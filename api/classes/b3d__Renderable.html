@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Renderable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Renderable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMesh">
+		<code>SetMesh(<span class="kw">const</span> HMesh &amp;mesh) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMaterial">
+		<code>SetMaterial(<span class="kw">u32</span> index, <span class="kw">const</span> HMaterial &amp;material) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMaterial-1">
+		<code>SetMaterial(<span class="kw">const</span> HMaterial &amp;material) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMaterials">
+		<code>SetMaterials(<span class="kw">const</span> Vector&lt;HMaterial&gt; &amp;materials) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLayer">
+		<code>SetLayer(<span class="kw">u64</span> layer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetOverrideBounds">
+		<code>SetOverrideBounds(<span class="kw">const</span> AABox &amp;bounds) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUseOverrideBounds">
+		<code>SetUseOverrideBounds(<span class="kw">bool</span> enable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetWriteVelocity">
+		<code>SetWriteVelocity(<span class="kw">bool</span> enable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCullDistanceFactor">
+		<code>SetCullDistanceFactor(<span class="kw">float</span> factor) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetAnimation">
+		<code>SetAnimation(<span class="kw">const</span> HAnimation &amp;animation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAnimation">
+		<code>GetAnimation() <span class="kw">const</span> -&gt; <span class="kw">const</span> HAnimation &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAnimated">
+		<code>IsAnimated() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBounds">
+		<code>GetBounds() <span class="kw">const</span> -&gt; Bounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateBounds">
+		<code>CalculateBounds(Bounds &amp;bounds) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMesh">
+		<code>GetMesh() <span class="kw">const</span> -&gt; MeshType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMaterial">
+		<code>GetMaterial(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; MaterialType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMaterials">
+		<code>GetMaterials() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;MaterialType&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWriteVelocity">
+		<code>GetWriteVelocity() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCullDistanceFactor">
+		<code>GetCullDistanceFactor() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLayer">
+		<code>GetLayer() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAnimType">
+		<code>GetAnimType() <span class="kw">const</span> -&gt; RenderableAnimType</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterAnimation">
+		<code>RegisterAnimation(<span class="kw">const</span> HAnimation &amp;animation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UnregisterAnimation">
+		<code>UnregisterAnimation() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Renderable">
+		<code>Renderable(<span class="kw">const</span> HSceneObject &amp;parent)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Renderable-1">
+		<code>Renderable()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RefreshAnimation">
+		<code>RefreshAnimation() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetCoreDependencies">
+		<code>GetCoreDependencies(Vector&lt;CoreObject *&gt; &amp;dependencies) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDependencyDirty">
+		<code>OnDependencyDirty(CoreObject *dependency, <span class="kw">u32</span> dirtyFlags) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetListenerResources">
+		<code>GetListenerResources(Vector&lt;HResource&gt; &amp;resources) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyResourceLoaded">
+		<code>NotifyResourceLoaded(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyResourceChanged">
+		<code>NotifyResourceChanged(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkRenderProxyDataDirty">
+		<code>MarkRenderProxyDataDirty(ComponentDirtyFlag flag = ComponentDirtyFlag::Everything) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkCoreObjectDependenciesDirty">
+		<code>MarkCoreObjectDependenciesDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkReferencedResourcesDirty">
+		<code>MarkReferencedResourcesDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnCreated">
+		<code>OnCreated() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnBeginPlay">
+		<code>OnBeginPlay() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnEnabled">
+		<code>OnEnabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDisabled">
+		<code>OnDisabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDestroyed">
+		<code>OnDestroyed() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnSceneChanged">
+		<code>OnSceneChanged(SceneInstance *oldScene, ecs::Entity oldEntity) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnTransformChanged">
+		<code>OnTransformChanged(TransformChangedFlags flags) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnMeshChanged">
+		<code>DoOnMeshChanged() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetRenderableData">
+		<code>GetRenderableData() <span class="kw">const</span> -&gt; <span class="kw">const</span> TRenderableData&lt;<span class="kw">false</span>&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetFragment">
+		<code>GetFragment() -&gt; ecs::Renderable &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetFragment-1">
+		<code>GetFragment() <span class="kw">const</span> -&gt; <span class="kw">const</span> ecs::Renderable &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAnimation">
+		<code>HAnimation mAnimation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Rendering.html">Rendering</a>
+				
+			
+			/ <span>Renderable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Renderable</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Component.html">Component</a>, 
+				
+					<a class="type-ref" href="b3d__TRenderableGetters.html">TRenderableGetters&lt;Renderable, false&gt;</a>, 
+				
+					<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>, 
+				
+					<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Renderable.html#mem-protected-Renderable">Renderable</a> represents any visible object in the scene.</p>
+<p>It has a mesh, bounds and a set of materials. <a class="type-ref" href="b3d__render__Renderer.html">Renderer</a> will
+render any <a class="type-ref" href="b3d__Renderable.html#mem-protected-Renderable">Renderable</a> objects visible by a camera.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetMesh" class="member public method">
+	<h4 class="member-name">SetMesh</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMesh(<span class="kw">const</span> HMesh &amp;mesh)</div>
+	<p class="brief">Determines the mesh to render.</p>
+	<div class="description"><p>All sub-meshes of the mesh will be rendered, and you may set individual materials
+for each sub-mesh.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetMaterial" class="member public method">
+	<h4 class="member-name">SetMaterial</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMaterial(<span class="kw">u32</span> index, <span class="kw">const</span> HMaterial &amp;material)</div>
+	<p class="brief">Sets a material that will be used for rendering a sub-mesh with the specified index.</p>
+	<div class="description"><p>If a sub-mesh doesn't have
+a specific material set then the primary material will be used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetMaterial-1" class="member public method">
+	<h4 class="member-name">SetMaterial</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMaterial(<span class="kw">const</span> HMaterial &amp;material)</div>
+	<p class="brief">Sets the primary material to use for rendering.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> sub-mesh that doesn't have an explicit material set will use
+this material.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetMaterials" class="member public method">
+	<h4 class="member-name">SetMaterials</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMaterials(<span class="kw">const</span> Vector&lt;HMaterial&gt; &amp;materials)</div>
+	<p class="brief">Determines all materials used for rendering this renderable.</p>
+	<div class="description"><p>Each of the materials is used for rendering a single
+sub-mesh. If number of materials is larger than number of sub-meshes, they will be ignored. If lower, the
+remaining materials will be removed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetLayer" class="member public method">
+	<h4 class="member-name">SetLayer</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLayer(<span class="kw">u64</span> layer)</div>
+	<p class="brief">Determines the layer bitfield that controls whether a renderable is considered visible in a specific camera.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Renderable.html#mem-protected-Renderable">Renderable</a> layer must match camera layer in order for the camera to render the component.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetOverrideBounds" class="member public method">
+	<h4 class="member-name">SetOverrideBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOverrideBounds(<span class="kw">const</span> <a class="type-ref" href="b3d__simd__AABox.html">AABox</a> &amp;bounds)</div>
+	<p class="brief">Sets bounds that will be used when determining if object is visible.</p>
+	<div class="description"><p>Only relevant if <a class="type-ref" href="b3d__Renderable.html#mem-public-SetUseOverrideBounds">SetUseOverrideBounds</a>() is
+set to true.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>bounds</dt><dd>Bounds in local space.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetUseOverrideBounds" class="member public method">
+	<h4 class="member-name">SetUseOverrideBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> SetUseOverrideBounds(<span class="kw">bool</span> enable)</div>
+	<p class="brief">Enables or disables override bounds.</p>
+	<div class="description"><p>When enabled the bounds provided to <a class="type-ref" href="b3d__Renderable.html#mem-public-SetOverrideBounds">SetOverrideBounds</a>() will be used for
+determining object visibility, otherwise the bounds from the object's mesh will be used. Disabled by default.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetWriteVelocity" class="member public method">
+	<h4 class="member-name">SetWriteVelocity</h4>
+	<div class="member-signature"><span class="kw">void</span> SetWriteVelocity(<span class="kw">bool</span> enable)</div>
+	<p class="brief">If enabled this renderable will write per-pixel velocity information when rendered.</p>
+	<div class="description"><p>This is required for effects
+such as temporal anti-aliasing and motion blur, but comes with a minor performance overhead. If you are not using
+those effects you can disable this for a performance gain.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetCullDistanceFactor" class="member public method">
+	<h4 class="member-name">SetCullDistanceFactor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCullDistanceFactor(<span class="kw">float</span> factor)</div>
+	<p class="brief">Factor to be applied to the cull distance set in the camera's render settings.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetAnimation" class="member public method">
+	<h4 class="member-name">SetAnimation</h4>
+	<div class="member-signature"><span class="kw">void</span> SetAnimation(<span class="kw">const</span> HAnimation &amp;animation)</div>
+	<p class="brief">Determines the animation that will be used for animating the attached mesh.</p>
+	<div class="description"><p>Note this will automatically be set if an
+animation component exists on the same scene object as the renderable.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetAnimation" class="member public method">
+	<h4 class="member-name">GetAnimation</h4>
+	<div class="member-signature"><span class="kw">const</span> HAnimation &amp;GetAnimation() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsAnimated" class="member public method">
+	<h4 class="member-name">IsAnimated</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAnimated() <span class="kw">const</span></div>
+	<p class="brief">Checks is the renderable animated or static.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBounds" class="member public method">
+	<h4 class="member-name">GetBounds</h4>
+	<div class="member-signature">Bounds GetBounds() <span class="kw">const</span></div>
+	<p class="brief">Gets world bounds of the mesh rendered by this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CalculateBounds" class="member public method">
+	<h4 class="member-name">CalculateBounds</h4>
+	<div class="member-signature"><span class="kw">bool</span> CalculateBounds(Bounds &amp;bounds) <span class="kw">override</span></div>
+	<p class="brief">Calculates bounds of the visible contents represented by this component (for example a mesh for <a class="type-ref" href="b3d__Renderable.html#mem-protected-Renderable">Renderable</a>).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>bounds</dt><dd>Bounds of the contents in world space coordinates.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the component has bounds with non-zero volume, otherwise false.</p>
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMesh" class="member public method">
+	<h4 class="member-name">GetMesh</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__DrawHelper__MeshType.html">MeshType</a> GetMesh() <span class="kw">const</span></div>
+	<p class="brief">Determines the mesh to render.</p>
+	<div class="description"><p>All sub-meshes of the mesh will be rendered, and you may set individual materials
+for each sub-mesh.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMaterial" class="member public method">
+	<h4 class="member-name">GetMaterial</h4>
+	<div class="member-signature">MaterialType GetMaterial(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns the material used for rendering a sub-mesh with the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMaterials" class="member public method">
+	<h4 class="member-name">GetMaterials</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;MaterialType&gt; &amp;GetMaterials() <span class="kw">const</span></div>
+	<p class="brief">Determines all materials used for rendering this renderable.</p>
+	<div class="description"><p>Each of the materials is used for rendering a single
+sub-mesh. If number of materials is larger than number of sub-meshes, they will be ignored. If lower, the
+remaining materials will be removed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetWriteVelocity" class="member public method">
+	<h4 class="member-name">GetWriteVelocity</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetWriteVelocity() <span class="kw">const</span></div>
+	<p class="brief">If enabled this renderable will write per-pixel velocity information when rendered.</p>
+	<div class="description"><p>This is required for effects
+such as temporal anti-aliasing and motion blur, but comes with a minor performance overhead. If you are not using
+those effects you can disable this for a performance gain.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetCullDistanceFactor" class="member public method">
+	<h4 class="member-name">GetCullDistanceFactor</h4>
+	<div class="member-signature"><span class="kw">float</span> GetCullDistanceFactor() <span class="kw">const</span></div>
+	<p class="brief">Factor to be applied to the cull distance set in the camera's render settings.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLayer" class="member public method">
+	<h4 class="member-name">GetLayer</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetLayer() <span class="kw">const</span></div>
+	<p class="brief">Determines the layer bitfield that controls whether a renderable is considered visible in a specific camera.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Renderable.html#mem-protected-Renderable">Renderable</a> layer must match camera layer in order for the camera to render the component.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetAnimType" class="member public method">
+	<h4 class="member-name">GetAnimType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RenderableAnimType.html">RenderableAnimType</a> GetAnimType() <span class="kw">const</span></div>
+	<p class="brief">Returns the type of animation influencing this renderable, if any.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-RegisterAnimation" class="member internal method">
+	<h4 class="member-name">RegisterAnimation</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterAnimation(<span class="kw">const</span> HAnimation &amp;animation)</div>
+	<p class="brief">Registers an <a class="type-ref" href="b3d__Animation.html">Animation</a> component that will be used for animating the renderable's mesh.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UnregisterAnimation" class="member internal method">
+	<h4 class="member-name">UnregisterAnimation</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterAnimation()</div>
+	<p class="brief">Removes the <a class="type-ref" href="b3d__Animation.html">Animation</a> component, making the renderable rendered as a static object.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-Renderable" class="member protected method">
+	<h4 class="member-name">Renderable</h4>
+	<div class="member-signature">Renderable(<span class="kw">const</span> HSceneObject &amp;parent)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-Renderable-1" class="member protected method">
+	<h4 class="member-name">Renderable</h4>
+	<div class="member-signature">Renderable()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-RefreshAnimation" class="member protected method">
+	<h4 class="member-name">RefreshAnimation</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshAnimation()</div>
+	<p class="brief">Updates animation properties depending on the current mesh.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetCoreDependencies" class="member protected method">
+	<h4 class="member-name">GetCoreDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> GetCoreDependencies(Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt; &amp;dependencies) <span class="kw">override</span></div>
+	<p class="brief">Populates the provided array with all core objects that this core object depends upon.</p>
+	<div class="description"><p>Dependencies are required
+for syncing to the render thread, so the system can be aware to update the dependant objects if a dependency is
+marked as dirty (for example updating a camera's viewport should also trigger an update on camera so it has
+a chance to potentially update its data).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDependencyDirty" class="member protected method">
+	<h4 class="member-name">OnDependencyDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDependencyDirty(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *dependency, <span class="kw">u32</span> dirtyFlags) <span class="kw">override</span></div>
+	<p class="brief">Gets called on an object when one of the dependencies (as returned from <a class="type-ref" href="b3d__Renderable.html#mem-protected-GetCoreDependencies">GetCoreDependencies</a>()) is marked as
+dirty.</p>
+	<div class="description"><p>It gives the dependant object a chance to determine should it mark itself as dirty due to the dependency
+change. Dirty flags of the dependency object can be examined for more information on what part of the dependency
+was modified.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetListenerResources" class="member protected method">
+	<h4 class="member-name">GetListenerResources</h4>
+	<div class="member-signature"><span class="kw">void</span> GetListenerResources(Vector&lt;HResource&gt; &amp;resources) <span class="kw">override</span></div>
+	<p class="brief">Retrieves all the resources that the class depends on.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyResourceLoaded" class="member protected method">
+	<h4 class="member-name">NotifyResourceLoaded</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyResourceLoaded(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span></div>
+	<p class="brief">Called when a resource has been fully loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyResourceChanged" class="member protected method">
+	<h4 class="member-name">NotifyResourceChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyResourceChanged(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span></div>
+	<p class="brief">Called when the internal resource the resource handle is pointing to changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-MarkRenderProxyDataDirty" class="member protected method">
+	<h4 class="member-name">MarkRenderProxyDataDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkRenderProxyDataDirty(<a class="type-ref" href="../enums/b3d__ComponentDirtyFlag.html">ComponentDirtyFlag</a> flag = <a class="type-ref" href="../enums/b3d__ComponentDirtyFlag.html#val-Everything">ComponentDirtyFlag::Everything</a>)</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-MarkCoreObjectDependenciesDirty" class="member protected method">
+	<h4 class="member-name">MarkCoreObjectDependenciesDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkCoreObjectDependenciesDirty()</div>
+	<p class="brief">Notifies the core object manager that this object is dependant on some other <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>(s), and the dependencies
+changed since the last call to this method.</p>
+	<div class="description"><p>This will trigger a call to <a class="type-ref" href="b3d__Renderable.html#mem-protected-GetCoreDependencies">GetCoreDependencies</a>() to collect the
+new dependencies.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-MarkReferencedResourcesDirty" class="member protected method">
+	<h4 class="member-name">MarkReferencedResourcesDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkReferencedResourcesDirty()</div>
+	<p class="brief">Marks the resource dependencies list as dirty and schedules it for rebuild.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-Initialize" class="member protected method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Construct any resources the component needs before use.</p>
+	<div class="description"><p>Called when the parent scene object is initialized.
+A non-initialized component shouldn't be used in a live scene (i.e. it should not receive any of the
+component logic updates or events).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnCreated" class="member protected method">
+	<h4 class="member-name">OnCreated</h4>
+	<div class="member-signature"><span class="kw">void</span> OnCreated() <span class="kw">override</span></div>
+	<p class="brief">Called once when the component has been created.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnBeginPlay" class="member protected method">
+	<h4 class="member-name">OnBeginPlay</h4>
+	<div class="member-signature"><span class="kw">void</span> OnBeginPlay() <span class="kw">override</span></div>
+	<p class="brief">Called once when the component first leaves the Stopped state.</p>
+	<div class="description"><p>This includes component creation if requirements
+for leaving Stopped state are met, in which case it is called after <a class="type-ref" href="b3d__Renderable.html#mem-protected-OnCreated">OnCreated</a>. Note this is called even if
+the component is in disabled state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnEnabled" class="member protected method">
+	<h4 class="member-name">OnEnabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnEnabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component leaves the Stopped state, if the component is enabled.</p>
+	<div class="description"><p>This includes component creation
+if requirements for leaving the Stopped state are met. When called during creation it is called after <a class="type-ref" href="b3d__Renderable.html#mem-protected-OnBeginPlay">OnBeginPlay</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDisabled" class="member protected method">
+	<h4 class="member-name">OnDisabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDisabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component is placed into the Stopped state.</p>
+	<div class="description"><p>This includes component destruction if component
+wasn't already in Stopped state during destruction. When called during destruction it is called before
+<a class="type-ref" href="b3d__Renderable.html#mem-protected-OnDestroyed">OnDestroyed</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDestroyed" class="member protected method">
+	<h4 class="member-name">OnDestroyed</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDestroyed() <span class="kw">override</span></div>
+	<p class="brief">Called once just before the component is destroyed.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnSceneChanged" class="member protected method">
+	<h4 class="member-name">OnSceneChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> OnSceneChanged(<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a> *oldScene, ecs::Entity oldEntity) <span class="kw">override</span></div>
+	<p class="brief">Called when the parent <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>'s ECS entity is migrated to a new registry (e.g. when moving between
+scenes).</p>
+	<div class="description"><p>The old scene and entity are provided so that components can access sub-systems (renderer, physics,
+etc.) and read any data stored only in ECS fragments.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnTransformChanged" class="member protected method">
+	<h4 class="member-name">OnTransformChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> OnTransformChanged(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags) <span class="kw">override</span></div>
+	<p class="brief">Called when the component's parent scene object has changed.</p>
+	<div class="description"><p>Not called if the component is in Stopped state.
+Also only called if necessary notify flags are set via SetNotifyFlagsInternal().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnMeshChanged" class="member protected method">
+	<h4 class="member-name">DoOnMeshChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnMeshChanged()</div>
+	<p class="brief">Triggered whenever the renderable's mesh changes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetRenderableData" class="member private method">
+	<h4 class="member-name">GetRenderableData</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TRenderableData.html">TRenderableData</a>&lt;<span class="kw">false</span>&gt; &amp;GetRenderableData() <span class="kw">const</span></div>
+	<p class="brief">Returns the renderable data from the ECS fragment.</p>
+	<div class="description"><p>Used by the CRTP getter interface.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetFragment" class="member private method">
+	<h4 class="member-name">GetFragment</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__Renderable.html">ecs::Renderable</a> &amp;GetFragment()</div>
+	<p class="brief">Returns the ECS fragment storing renderable data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetFragment-1" class="member private method">
+	<h4 class="member-name">GetFragment</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__Renderable.html">ecs::Renderable</a> &amp;GetFragment() <span class="kw">const</span></div>
+	<p class="brief">Returns the ECS fragment storing renderable data (const).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mAnimation" class="member private field">
+	<h4 class="member-name">mAnimation</h4>
+	<div class="member-signature">HAnimation mAnimation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

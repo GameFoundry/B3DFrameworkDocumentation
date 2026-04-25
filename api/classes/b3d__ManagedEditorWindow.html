@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ManagedEditorWindow — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ManagedEditorWindow</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ManagedEditorWindow">
+		<code>ManagedEditorWindow(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;type, <span class="kw">const</span> GUIPhysicalSize &amp;defaultSize, <span class="kw">bool</span> localUndoRedo, EditorWindowTabGroup &amp;tabGroup)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ManagedEditorWindow">
+		<code>~ManagedEditorWindow() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateScriptObject">
+		<code><span class="kw">static</span> CreateScriptObject(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;typeName) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsInitialized">
+		<code>IsInitialized() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNamespace">
+		<code>GetNamespace() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypename">
+		<code>GetTypename() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Close">
+		<code>Close() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WrapCursorToWindow">
+		<code>WrapCursorToWindow() <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPointerOverWindow">
+		<code>IsPointerOverWindow() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetupScriptBindings">
+		<code>SetupScriptBindings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TriggerOnInitialize">
+		<code>TriggerOnInitialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TriggerOnDestroy">
+		<code>TriggerOnDestroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUndoRedo">
+		<code>GetUndoRedo() <span class="kw">const</span> -&gt; SPtr&lt;UndoRedo&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOrOpenWindow">
+		<code><span class="kw">static</span> GetOrOpenWindow(<span class="kw">const</span> String &amp;nameSpace, <span class="kw">const</span> String &amp;typeName) -&gt; SPtr&lt;ManagedEditorWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWindow">
+		<code><span class="kw">static</span> GetWindow(<span class="kw">const</span> String &amp;nameSpace, <span class="kw">const</span> String &amp;typeName) -&gt; SPtr&lt;ManagedEditorWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAllOpenWindows">
+		<code><span class="kw">static</span> GetAllOpenWindows() -&gt; Vector&lt;SPtr&lt;ManagedEditorWindow&gt;&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterManagedEditorWindows">
+		<code><span class="kw">static</span> RegisterManagedEditorWindows() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ClearRegisteredEditorWindows">
+		<code><span class="kw">static</span> ClearRegisteredEditorWindows() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ShouldPersistScriptReload">
+		<code>ShouldPersistScriptReload() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyScriptWillReload">
+		<code>NotifyScriptWillReload() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RecreateScriptObjectAfterScriptReload">
+		<code>RecreateScriptObjectAfterScriptReload() <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyScriptReloadFinished">
+		<code>NotifyScriptReloadFinished() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnWindowResized">
+		<code>DoOnWindowResized(<span class="kw">const</span> GUIPhysicalSize &amp;size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnFocusChanged">
+		<code>DoOnFocusChanged(<span class="kw">bool</span> inFocus) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RegisterScriptEditorWindow">
+		<code><span class="kw">static</span> RegisterScriptEditorWindow(<span class="kw">const</span> SPtr&lt;ManagedEditorWindow&gt; &amp;editorWindow) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UnregisterScriptEditorWindow">
+		<code><span class="kw">static</span> UnregisterScriptEditorWindow(<span class="kw">const</span> String &amp;windowTypeName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OpenEditorWindowCallback">
+		<code><span class="kw">static</span> OpenEditorWindowCallback(String ns, String type, <span class="kw">const</span> GUIPhysicalSize &amp;size, <span class="kw">bool</span> localUndoRedo, EditorWindowTabGroup &amp;parentTabGroup) -&gt; SPtr&lt;DockableEditorWindow&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNamespace">
+		<code>String mNamespace</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTypename">
+		<code>String mTypename</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnInitializeThunk">
+		<code>OnInitializeThunkDef mOnInitializeThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnDestroyThunk">
+		<code>OnDestroyThunkDef mOnDestroyThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUpdateThunk">
+		<code>UpdateThunkDef mUpdateThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDoOnFocusChangedMethod">
+		<code>MonoMethod * mDoOnFocusChangedMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDoOnWindowResizedMethod">
+		<code>MonoMethod * mDoOnWindowResizedMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGetDisplayNameMethod">
+		<code>MonoMethod * mGetDisplayNameMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsInitialized">
+		<code><span class="kw">bool</span> mIsInitialized</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUndoRedo">
+		<code>SPtr&lt;UndoRedo&gt; mUndoRedo</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorScript.html">EditorScript</a>
+				
+			
+			/ <span>ManagedEditorWindow</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ManagedEditorWindow</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>
+				
+			</div>
+			
+			<div class="description"><p>Allows user to create dockable editor windows in managed code.</p>
+<p>Each managed editor window implementation is wrapped in
+this object and then managed by its parent interop object of ScriptEditorWindow type.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ManagedEditorWindow" class="member public method">
+	<h4 class="member-name">ManagedEditorWindow</h4>
+	<div class="member-signature">ManagedEditorWindow(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;type, <span class="kw">const</span> GUIPhysicalSize &amp;defaultSize, <span class="kw">bool</span> localUndoRedo, <a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> &amp;tabGroup)</div>
+	<p class="brief">Constructs a new managed window.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>ns</dt><dd>Namespace of the window type.</dd><dt>type</dt><dd>Name of the window type.</dd><dt>defaultSize</dt><dd>Default width/height of the window when initially created.</dd><dt>localUndoRedo</dt><dd>Determines should the window use a local undo/redo stack instead of the global one.</dd><dt>tabGroup</dt><dd>Container to initially dock the window in.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ManagedEditorWindow" class="member public method">
+	<h4 class="member-name">~ManagedEditorWindow</h4>
+	<div class="member-signature">~ManagedEditorWindow() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateScriptObject" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateScriptObject</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateScriptObject(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;typeName)</div>
+	<p class="brief">Attempts to create a script object for the editor window described by the provided type.</p>
+	<div class="description"><p>Returned object will not have the constructor called.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsInitialized" class="member public method">
+	<h4 class="member-name">IsInitialized</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsInitialized() <span class="kw">const</span></div>
+	<p class="brief">Checks has the OnInitialize method been called yet.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNamespace" class="member public method">
+	<h4 class="member-name">GetNamespace</h4>
+	<div class="member-signature">String GetNamespace() <span class="kw">const</span></div>
+	<p class="brief">Returns the namespace of the managed window type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTypename" class="member public method">
+	<h4 class="member-name">GetTypename</h4>
+	<div class="member-signature">String GetTypename() <span class="kw">const</span></div>
+	<p class="brief">Returns the managed window type name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update() <span class="kw">override</span></div>
+	<p class="brief">Called once every frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Close" class="member public method">
+	<h4 class="member-name">Close</h4>
+	<div class="member-signature"><span class="kw">void</span> Close() <span class="kw">override</span></div>
+	<p class="brief">Closes and destroys the window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WrapCursorToWindow" class="member public method">
+	<h4 class="member-name">WrapCursorToWindow</h4>
+	<div class="member-signature">GUIPhysicalPoint WrapCursorToWindow() <span class="kw">const</span></div>
+	<p class="brief">Moves the cursor so it is within the window bounds.</p>
+	<div class="description"><p>Returns the offset that the cursor was moved by.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsPointerOverWindow" class="member public method">
+	<h4 class="member-name">IsPointerOverWindow</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPointerOverWindow() <span class="kw">const</span></div>
+	<p class="brief">Checks is the pointer currently over the window area.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetupScriptBindings" class="member public method">
+	<h4 class="member-name">SetupScriptBindings</h4>
+	<div class="member-signature"><span class="kw">void</span> SetupScriptBindings()</div>
+	<p class="brief">Sets up script bindings between native and managed class.</p>
+	<div class="description"><p>Must be called after creating the script object wrapper, or after assembly is reloaded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-TriggerOnInitialize" class="member public method">
+	<h4 class="member-name">TriggerOnInitialize</h4>
+	<div class="member-signature"><span class="kw">void</span> TriggerOnInitialize()</div>
+	<p class="brief">Triggers OnInitialize callbacks on the managed instance.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TriggerOnDestroy" class="member public method">
+	<h4 class="member-name">TriggerOnDestroy</h4>
+	<div class="member-signature"><span class="kw">void</span> TriggerOnDestroy()</div>
+	<p class="brief">Triggers OnDestroy callbacks on the managed instance.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUndoRedo" class="member public method">
+	<h4 class="member-name">GetUndoRedo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoRedo.html">UndoRedo</a>&gt; GetUndoRedo() <span class="kw">const</span></div>
+	<p class="brief">Returns the local undo/redo stack specific to this editor window.</p>
+	<div class="description"><p>Only windows marked with [UndoRedoLocal] attribute will return a non-null value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetOrOpenWindow" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetOrOpenWindow</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedEditorWindow.html">ManagedEditorWindow</a>&gt; GetOrOpenWindow(<span class="kw">const</span> String &amp;nameSpace, <span class="kw">const</span> String &amp;typeName)</div>
+	<p class="brief">Attempts to find an existing managed editor window with the provided name, or if not found attempts to open
+a new instance of the window.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>nameSpace</dt><dd>Namespace of the managed window type.</dd><dt>typeName</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> name of the managed window type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Instance of the managed window, or null if window cannot be found or opened.</p>
+	
+</div><div id="mem-public-GetWindow" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetWindow</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedEditorWindow.html">ManagedEditorWindow</a>&gt; GetWindow(<span class="kw">const</span> String &amp;nameSpace, <span class="kw">const</span> String &amp;typeName)</div>
+	<p class="brief">Attempts to find a currently open managed editor window with the provided name.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>nameSpace</dt><dd>Namespace of the managed window type.</dd><dt>typeName</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> name of the managed window type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Instance of the managed window, or null if an open window is not found.</p>
+	
+</div><div id="mem-public-GetAllOpenWindows" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetAllOpenWindows</h4>
+	<div class="member-signature"><span class="kw">static</span> Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ManagedEditorWindow.html">ManagedEditorWindow</a>&gt;&gt; GetAllOpenWindows()</div>
+	<p class="brief">Returns a list of all currently open managed windows.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-RegisterManagedEditorWindows" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>RegisterManagedEditorWindows</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RegisterManagedEditorWindows()</div>
+	<p class="brief">Finds all editor window implementations in managed assemblies and registers them with the editor window system.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ClearRegisteredEditorWindows" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>ClearRegisteredEditorWindows</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ClearRegisteredEditorWindows()</div>
+	<p class="brief">Removes all editor windows registered previously with <a class="type-ref" href="b3d__ManagedEditorWindow.html#mem-internal-RegisterManagedEditorWindows">RegisterManagedEditorWindows</a>().</p>
+	<div class="description"><p>Useful during assembly
+refresh when editor window implementations might be added/removed.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-ShouldPersistScriptReload" class="member private method">
+	<h4 class="member-name">ShouldPersistScriptReload</h4>
+	<div class="member-signature"><span class="kw">bool</span> ShouldPersistScriptReload() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">If true, the object will be given an opportunity to back up its data before a script reload operation, and its script object will be automatically
+recreated once script reload ends, and given an opportunity to restore the backed up data.</p>
+	<div class="description"><p>If false, the script object and its wrapper will
+be destroyed on script reload.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-NotifyScriptWillReload" class="member private method">
+	<h4 class="member-name">NotifyScriptWillReload</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyScriptWillReload() <span class="kw">override</span></div>
+	<p class="brief">Called on all script objects before script object reload happens.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RecreateScriptObjectAfterScriptReload" class="member private method">
+	<h4 class="member-name">RecreateScriptObjectAfterScriptReload</h4>
+	<div class="member-signature"><span class="kw">bool</span> RecreateScriptObjectAfterScriptReload() <span class="kw">override</span></div>
+	<p class="brief">Called on all script objects after script assemblies have been reloaded.</p>
+	<div class="description"><p>This needs to recreate the internal script object using the new assemblies,
+as the old one will have been destroyed during the reload. Only relevant for script objects that persist script reload (i.e. <a class="type-ref" href="b3d__ManagedEditorWindow.html#mem-private-ShouldPersistScriptReload">ShouldPersistScriptReload</a>() returns true).
+Returns true if the script object was created, otherwise the responsibility will fall to the script object wrapper.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-NotifyScriptReloadFinished" class="member private method">
+	<h4 class="member-name">NotifyScriptReloadFinished</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyScriptReloadFinished() <span class="kw">override</span></div>
+	<p class="brief">Called on all script object wrappers as the final step in script reload, after RestoreDataAfterScriptReload().</p>
+	<div class="description"><p>Allows you to perform actions that require
+the entire scripting world to be fully recreated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DoOnWindowResized" class="member private method">
+	<h4 class="member-name">DoOnWindowResized</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnWindowResized(<span class="kw">const</span> GUIPhysicalSize &amp;size)</div>
+	<p class="brief">Triggered when the native editor window is resized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DoOnFocusChanged" class="member private method">
+	<h4 class="member-name">DoOnFocusChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnFocusChanged(<span class="kw">bool</span> inFocus)</div>
+	<p class="brief">Triggered when the native editor window gains or loses focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RegisterScriptEditorWindow" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>RegisterScriptEditorWindow</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RegisterScriptEditorWindow(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedEditorWindow.html">ManagedEditorWindow</a>&gt; &amp;editorWindow)</div>
+	<p class="brief">Registers a newly created editor window interop object and adds it to a list of currently active editor windows.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UnregisterScriptEditorWindow" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>UnregisterScriptEditorWindow</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UnregisterScriptEditorWindow(<span class="kw">const</span> String &amp;windowTypeName)</div>
+	<p class="brief">Removes a window from the active editor window list.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>windowTypeName</dt><dd>Name of the window type. Provided by ManagedEditorWindow::GetName().</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-OpenEditorWindowCallback" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>OpenEditorWindowCallback</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>&gt; OpenEditorWindowCallback(String ns, String type, <span class="kw">const</span> GUIPhysicalSize &amp;size, <span class="kw">bool</span> localUndoRedo, <a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> &amp;parentTabGroup)</div>
+	<p class="brief">Callback that is triggered when user requests a window to be opened.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mNamespace" class="member private field">
+	<h4 class="member-name">mNamespace</h4>
+	<div class="member-signature">String mNamespace</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTypename" class="member private field">
+	<h4 class="member-name">mTypename</h4>
+	<div class="member-signature">String mTypename</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnInitializeThunk" class="member private field">
+	<h4 class="member-name">mOnInitializeThunk</h4>
+	<div class="member-signature">OnInitializeThunkDef mOnInitializeThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnDestroyThunk" class="member private field">
+	<h4 class="member-name">mOnDestroyThunk</h4>
+	<div class="member-signature">OnDestroyThunkDef mOnDestroyThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUpdateThunk" class="member private field">
+	<h4 class="member-name">mUpdateThunk</h4>
+	<div class="member-signature">UpdateThunkDef mUpdateThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDoOnFocusChangedMethod" class="member private field">
+	<h4 class="member-name">mDoOnFocusChangedMethod</h4>
+	<div class="member-signature">MonoMethod * mDoOnFocusChangedMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDoOnWindowResizedMethod" class="member private field">
+	<h4 class="member-name">mDoOnWindowResizedMethod</h4>
+	<div class="member-signature">MonoMethod * mDoOnWindowResizedMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGetDisplayNameMethod" class="member private field">
+	<h4 class="member-name">mGetDisplayNameMethod</h4>
+	<div class="member-signature">MonoMethod * mGetDisplayNameMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsInitialized" class="member private field">
+	<h4 class="member-name">mIsInitialized</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsInitialized</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUndoRedo" class="member private field">
+	<h4 class="member-name">mUndoRedo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoRedo.html">UndoRedo</a>&gt; mUndoRedo</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

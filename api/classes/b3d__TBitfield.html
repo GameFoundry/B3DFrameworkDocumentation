@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TBitfield — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TBitfield</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TBitfield-Allocator-">
+		<code>TBitfield&lt;Allocator&gt;(<span class="kw">bool</span> value = <span class="kw">false</span>, <span class="kw">u64</span> count = 0)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TBitfield-Allocator--1">
+		<code>TBitfield&lt;Allocator&gt;(<span class="kw">const</span> TBitfield&lt;Allocator&gt; &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TBitfield-Allocator--2">
+		<code>TBitfield&lt;Allocator&gt;(TBitfield&lt;Allocator&gt; &amp;&amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TBitfield-Allocator-">
+		<code>~TBitfield&lt;Allocator&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add">
+		<code>Add(<span class="kw">bool</span> value) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Remove">
+		<code>Remove(<span class="kw">u64</span> index) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Find">
+		<code>Find(<span class="kw">bool</span> value) <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Count">
+		<code>Count(<span class="kw">bool</span> value) <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Resize">
+		<code>Resize(<span class="kw">u64</span> size, <span class="kw">bool</span> value = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reserve">
+		<code>Reserve(<span class="kw">u64</span> size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reset">
+		<code>Reset(<span class="kw">bool</span> value = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear(<span class="kw">bool</span> free = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Size">
+		<code>Size() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Capacity">
+		<code>Capacity() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Data">
+		<code>Data() <span class="kw">const</span> -&gt; <span class="kw">const</span> <span class="kw">u32</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Data-1">
+		<code>Data() -&gt; <span class="kw">u32</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin">
+		<code>Begin() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End">
+		<code>End() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin-1">
+		<code>Begin() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End-1">
+		<code>End() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin">
+		<code>begin() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end">
+		<code>end() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin-1">
+		<code>begin() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end-1">
+		<code>end() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>TBitfield&lt;Allocator&gt; &amp;operator=(<span class="kw">const</span> TBitfield&lt;Allocator&gt; &amp;rhs)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>TBitfield&lt;Allocator&gt; &amp;operator=(TBitfield&lt;Allocator&gt; &amp;&amp;rhs)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>BitReference operator[](<span class="kw">u64</span> index)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code>BitReferenceConst operator[](<span class="kw">u64</span> index) <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Realloc">
+		<code>Realloc(<span class="kw">u64</span> bitCapacity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAllocator">
+		<code><span class="kw">typename</span> Allocator::template ForElementType&lt;<span class="kw">u32</span>&gt; mAllocator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaxBits">
+		<code><span class="kw">u64</span> mMaxBits</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNumBits">
+		<code><span class="kw">u64</span> mNumBits</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Containers.html">Containers</a>
+				
+			
+			/ <span>TBitfield</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TBitfield</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;class Allocator = DefaultContainerAllocator&gt;</code></div>
+			
+			
+			<div class="description"><p>Dynamically sized field that contains a sequential list of bits.</p>
+<p>The bits are compactly stored and allow for
+quick sequential searches (compared to single or multi-byte type sequential searches).</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-TBitfield-Allocator-" class="member public method">
+	<h4 class="member-name">TBitfield&lt;Allocator&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt;(<span class="kw">bool</span> value = <span class="kw">false</span>, <span class="kw">u64</span> count = 0)</div>
+	<p class="brief">Initializes the bitfield with enough storage for
+bits and sets them to the initial value of .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TBitfield-Allocator--1" class="member public method">
+	<h4 class="member-name">TBitfield&lt;Allocator&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt;(<span class="kw">const</span> <a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt; &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TBitfield-Allocator--2" class="member public method">
+	<h4 class="member-name">TBitfield&lt;Allocator&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt;(<a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt; &amp;&amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TBitfield-Allocator-" class="member public method">
+	<h4 class="member-name">~TBitfield&lt;Allocator&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Add" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">u64</span> Add(<span class="kw">bool</span> value)</div>
+	<p class="brief">Adds a new bit value to the end of the bitfield and returns the index of the added bit.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Remove" class="member public method">
+	<h4 class="member-name">Remove</h4>
+	<div class="member-signature"><span class="kw">void</span> Remove(<span class="kw">u64</span> index)</div>
+	<p class="brief">Removes a bit at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Find" class="member public method">
+	<h4 class="member-name">Find</h4>
+	<div class="member-signature"><span class="kw">u64</span> Find(<span class="kw">bool</span> value) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find the first non-zero bit in the field.</p>
+	<div class="description"><p>Returns -1 if all bits are zero or the field is empty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Count" class="member public method">
+	<h4 class="member-name">Count</h4>
+	<div class="member-signature"><span class="kw">u64</span> Count(<span class="kw">bool</span> value) <span class="kw">const</span></div>
+	<p class="brief">Counts the number of values in the bit field.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Resize" class="member public method">
+	<h4 class="member-name">Resize</h4>
+	<div class="member-signature"><span class="kw">void</span> Resize(<span class="kw">u64</span> size, <span class="kw">bool</span> value = <span class="kw">false</span>)</div>
+	<p class="brief">Resizes the bitfield to the specified number of elements, initializing any new elements with .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Reserve" class="member public method">
+	<h4 class="member-name">Reserve</h4>
+	<div class="member-signature"><span class="kw">void</span> Reserve(<span class="kw">u64</span> size)</div>
+	<p class="brief">Resizes the internal buffer to the specified size, but doesn't add any new elements.</p>
+	<div class="description"><p>If existing capacity is equal or larger than the
+requested size, no operation is performed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Reset" class="member public method">
+	<h4 class="member-name">Reset</h4>
+	<div class="member-signature"><span class="kw">void</span> Reset(<span class="kw">bool</span> value = <span class="kw">false</span>)</div>
+	<p class="brief">Resets all the bits in the field to the specified value.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear(<span class="kw">bool</span> free = <span class="kw">false</span>)</div>
+	<p class="brief">Removes all the bits from the field.</p>
+	<div class="description"><p>If
+is true then the underlying memory buffers will be freed as
+well.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Size" class="member public method">
+	<h4 class="member-name">Size</h4>
+	<div class="member-signature"><span class="kw">u64</span> Size() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of bits in the bitfield.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Capacity" class="member public method">
+	<h4 class="member-name">Capacity</h4>
+	<div class="member-signature"><span class="kw">u64</span> Capacity() <span class="kw">const</span></div>
+	<p class="brief">Returns the total allocated capacity of the bitfield, in number of bits.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Data" class="member public method">
+	<h4 class="member-name">Data</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">u32</span> *Data() <span class="kw">const</span></div>
+	<p class="brief">Returns the underlying bitfield data.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__TBitfield.html#mem-public-Data">Data</a> is always sequential and allocated using 32-bit alignment.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Data-1" class="member public method">
+	<h4 class="member-name">Data</h4>
+	<div class="member-signature"><span class="kw">u32</span> *Data()</div>
+	<p class="brief">Returns the underlying bitfield data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Begin" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">Iterator Begin()</div>
+	<p class="brief">Returns a non-const iterator pointing to the first bit in the bitfield.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-End" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">Iterator End()</div>
+	<p class="brief">Returns a non-const interator pointing past the last bit in the bitfield.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Begin-1" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">ConstIterator Begin() <span class="kw">const</span></div>
+	<p class="brief">Returns a const iterator pointing to the first bit in the bitfield.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-End-1" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">ConstIterator End() <span class="kw">const</span></div>
+	<p class="brief">Returns a const interator pointing past the last bit in the bitfield.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">Iterator begin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">Iterator end()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin-1" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">ConstIterator begin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end-1" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">ConstIterator end() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt; &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt; &amp;rhs)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt; &amp;operator=(<a class="type-ref" href="b3d__TBitfield.html">TBitfield</a>&lt;Allocator&gt; &amp;&amp;rhs)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__BitReference.html">BitReference</a> operator[](<span class="kw">u64</span> index)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__BitReferenceConst.html">BitReferenceConst</a> operator[](<span class="kw">u64</span> index) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Realloc" class="member private method">
+	<h4 class="member-name">Realloc</h4>
+	<div class="member-signature"><span class="kw">void</span> Realloc(<span class="kw">u64</span> bitCapacity)</div>
+	<p class="brief">Reallocates the internal buffer making enough room for
+(rounded to a multiple of 32-bits).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mAllocator" class="member private field">
+	<h4 class="member-name">mAllocator</h4>
+	<div class="member-signature"><span class="kw">typename</span> Allocator::template <a class="type-ref" href="b3d__DefaultContainerAllocator__ForElementType.html">ForElementType</a>&lt;<span class="kw">u32</span>&gt; mAllocator</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaxBits" class="member private field">
+	<h4 class="member-name">mMaxBits</h4>
+	<div class="member-signature"><span class="kw">u64</span> mMaxBits</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNumBits" class="member private field">
+	<h4 class="member-name">mNumBits</h4>
+	<div class="member-signature"><span class="kw">u64</span> mNumBits</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

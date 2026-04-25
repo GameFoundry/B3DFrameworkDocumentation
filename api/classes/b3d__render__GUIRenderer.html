@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GUIRenderer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIRenderer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIRenderer">
+		<code>GUIRenderer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize(<span class="kw">const</span> Any &amp;data) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Check">
+		<code>Check(<span class="kw">const</span> Camera &amp;camera) <span class="kw">override</span> -&gt; RendererExtensionRequest</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Render">
+		<code>Render(<span class="kw">const</span> Camera &amp;camera, <span class="kw">const</span> RendererViewContext &amp;viewContext) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Update">
+		<code>Update(<span class="kw">float</span> time) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateDrawGroups">
+		<code>UpdateDrawGroups(<span class="kw">const</span> Camera *camera, <span class="kw">u64</span> widgetId, <span class="kw">u32</span> widgetDepth, <span class="kw">const</span> Matrix4 &amp;worldTransform, <span class="kw">const</span> GUIDrawGroupRenderDataUpdate &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClearDrawGroups">
+		<code>ClearDrawGroups(<span class="kw">u64</span> widgetId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPerCameraData">
+		<code>UnorderedMap&lt;<span class="kw">const</span> Camera *, GUICameraRenderData&gt; mPerCameraData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWidgetToCameraMap">
+		<code>UnorderedMap&lt;<span class="kw">u64</span>, <span class="kw">const</span> Camera *&gt; mWidgetToCameraMap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaterialParameterAdapterPool">
+		<code>UnorderedMap&lt;SpriteMaterial *, TArray&lt;SPtr&lt;MaterialParameterAdapter&gt;&gt;&gt; mMaterialParameterAdapterPool</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSamplerState">
+		<code>SPtr&lt;SamplerState&gt; mSamplerState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTime">
+		<code><span class="kw">float</span> mTime</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIRenderer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GUIRenderer</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles GUI rendering on the render thread.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIRenderer" class="member public method">
+	<h4 class="member-name">GUIRenderer</h4>
+	<div class="member-signature">GUIRenderer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;data) <span class="kw">override</span></div>
+	<p class="brief">Called when the renderer extension is first initialized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Check" class="member public method">
+	<h4 class="member-name">Check</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RendererExtensionRequest.html">RendererExtensionRequest</a> Check(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera) <span class="kw">override</span></div>
+	<p class="brief">Returns true if the render() method should be called for the provided camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Render" class="member public method">
+	<h4 class="member-name">Render</h4>
+	<div class="member-signature"><span class="kw">void</span> Render(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera, <span class="kw">const</span> <a class="type-ref" href="b3d__render__RendererViewContext.html">RendererViewContext</a> &amp;viewContext) <span class="kw">override</span></div>
+	<p class="brief">Called at the point at which rendering should be performed for the provided camera.</p>
+	<div class="description"><p>Relevant render targets
+are guaranteed to be already bound to the render API, depending on the <a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>. Note that actual structure
+of the render targets depends on the active renderer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__render__Camera.html">Camera</a> through which the renderer is currently rendering.</dd><dt>viewContext</dt><dd>Additional information about the currently rendered view.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Update" class="member private method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update(<span class="kw">float</span> time)</div>
+	<p class="brief">Called every frame from the main thread with the time of the current frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateDrawGroups" class="member private method">
+	<h4 class="member-name">UpdateDrawGroups</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateDrawGroups(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> *camera, <span class="kw">u64</span> widgetId, <span class="kw">u32</span> widgetDepth, <span class="kw">const</span> Matrix4 &amp;worldTransform, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIDrawGroupRenderDataUpdate.html">GUIDrawGroupRenderDataUpdate</a> &amp;data)</div>
+	<p class="brief">Updates the data required for rendering draw groups on the specified widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ClearDrawGroups" class="member private method">
+	<h4 class="member-name">ClearDrawGroups</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearDrawGroups(<span class="kw">u64</span> widgetId)</div>
+	<p class="brief">Clears all draw groups from the specified widget.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mPerCameraData" class="member private field">
+	<h4 class="member-name">mPerCameraData</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> *, <a class="type-ref" href="b3d__render__GUIRenderer__GUICameraRenderData.html">GUICameraRenderData</a>&gt; mPerCameraData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWidgetToCameraMap" class="member private field">
+	<h4 class="member-name">mWidgetToCameraMap</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u64</span>, <span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> *&gt; mWidgetToCameraMap</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaterialParameterAdapterPool" class="member private field">
+	<h4 class="member-name">mMaterialParameterAdapterPool</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__SpriteMaterial.html">SpriteMaterial</a> *, <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__MaterialParameterAdapter.html">MaterialParameterAdapter</a>&gt;&gt;&gt; mMaterialParameterAdapterPool</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSamplerState" class="member private field">
+	<h4 class="member-name">mSamplerState</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; mSamplerState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTime" class="member private field">
+	<h4 class="member-name">mTime</h4>
+	<div class="member-signature"><span class="kw">float</span> mTime</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

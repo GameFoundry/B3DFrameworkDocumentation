@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Implementation — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<article class="group-page page-is-internal">
+	<nav class="crumbs">
+		<a href="../index.html">API</a> / <span>Implementation</span>
+	</nav>
+	<h1>Implementation</h1>
+	<p class="group-desc">Very specialized base classes, templates and helper code used for construction of more concrete types.</p>
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+	<section class="internal-section">
+		<h2>Internal</h2>
+		<p class="group-desc">Symbols intended for engine-internal use. Not part of the public API.</p>
+		
+		
+		<section>
+			<h3>Structs</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TransposePolicy.html">TransposePolicy</a></code>
+				<span class="brief">— Policy class that allows us to re-use this template class for matrices which might need transposing, and other
+types which do not.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__B3DIsResourceHandle.html">B3DIsResourceHandle</a></code>
+				<span class="brief">— /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////// Various helper methods used for syncing data between the main and the render thread. /////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__B3DDecayResourceHandle.html">B3DDecayResourceHandle</a></code>
+				
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		
+		<section>
+			<h3>Free functions</h3>
+			
+		
+		<div id="fn-Min" class="member free-function internal">
+			<h3>Min</h3>
+			<pre class="signature"><code>const T &amp;Min(const T &amp;in)</code></pre>
+			<p class="brief">Helper method for implementing variable-parameter Math::Min.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Min-1" class="member free-function internal">
+			<h3>Min</h3>
+			<pre class="signature"><code>std::common_type_t&lt;A, B&gt; Min(const A &amp;a, const B &amp;b)</code></pre>
+			<p class="brief">Helper method for implementing variable-parameter Math::Min.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Min-2" class="member free-function internal">
+			<h3>Min</h3>
+			<pre class="signature"><code>std::common_type_t&lt;A, B, Args...&gt; Min(const A &amp;a, const B &amp;b, const Args &amp;...args)</code></pre>
+			<p class="brief">Helper method for implementing variable-parameter Math::Min.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Max" class="member free-function internal">
+			<h3>Max</h3>
+			<pre class="signature"><code>const T &amp;Max(const T &amp;in)</code></pre>
+			<p class="brief">Helper method for implementing variable-parameter Math::Max.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Max-1" class="member free-function internal">
+			<h3>Max</h3>
+			<pre class="signature"><code>std::common_type_t&lt;A, B&gt; Max(const A &amp;a, const B &amp;b)</code></pre>
+			<p class="brief">Helper method for implementing variable-parameter Math::Max.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Max-2" class="member free-function internal">
+			<h3>Max</h3>
+			<pre class="signature"><code>std::common_type_t&lt;A, B, Args...&gt; Max(const A &amp;a, const B &amp;b, const Args &amp;...args)</code></pre>
+			<p class="brief">Helper method for implementing variable-parameter Math::Max.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Gcd" class="member free-function internal">
+			<h3>Gcd</h3>
+			<pre class="signature"><code>std::common_type_t&lt;A, B&gt; Gcd(const A &amp;a, const B &amp;b)</code></pre>
+			<p class="brief">Helper method for implementing Math::Gcd.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Lcm" class="member free-function internal">
+			<h3>Lcm</h3>
+			<pre class="signature"><code>std::common_type_t&lt;A, B&gt; Lcm(const A &amp;a, const B &amp;b)</code></pre>
+			<p class="brief">Helper method for implementing Math::Lcm.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-Swap" class="member free-function internal">
+			<h3>Swap</h3>
+			<pre class="signature"><code>inline void Swap(b3d::BitReference &amp;&amp;lhs, b3d::BitReference &amp;&amp;rhs)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RemoveHandle" class="member free-function internal">
+			<h3>RemoveHandle</h3>
+			<pre class="signature"><code>T &amp;&amp;RemoveHandle(T &amp;&amp;value, std::enable_if_t&lt;!B3DIsResourceHandle&lt;std::decay_t&lt;T&gt;&gt;::value&gt; * = 0)</code></pre>
+			<p class="brief"><a class="type-ref" href="../classes/b3d__Pass.html">Pass</a> non-resource-handle types as is.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RemoveHandle-1" class="member free-function internal">
+			<h3>RemoveHandle</h3>
+			<pre class="signature"><code>decltype(((std::decay_t&lt;T&gt; *)nullptr)-&gt;GetShared()) RemoveHandle(T &amp;&amp;handle, std::enable_if_t&lt;B3DIsResourceHandle&lt;std::decay_t&lt;T&gt;&gt;::value&gt; * = 0)</code></pre>
+			<p class="brief">Convert a resource handle to the underlying resource SPtr.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-ScriptArrayGet" class="member free-function internal">
+			<h3>ScriptArrayGet</h3>
+			<pre class="signature"><code>T ScriptArrayGet(MonoArray *array, u32 idx)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-ScriptArraySet" class="member free-function internal">
+			<h3>ScriptArraySet</h3>
+			<pre class="signature"><code>void ScriptArraySet(MonoArray *array, u32 idx, const T &amp;value)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-ScriptArrayCreate" class="member free-function internal">
+			<h3>ScriptArrayCreate</h3>
+			<pre class="signature"><code>inline ScriptArray ScriptArrayCreate(u32 size)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+	
+		</section>
+		
+	</section>
+	
+</article>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ProjectLibraryDatabase — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ProjectLibraryDatabase</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProjectLibraryDatabase">
+		<code>ProjectLibraryDatabase()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-BuildFromFiles">
+		<code>BuildFromFiles(<span class="kw">const</span> Path &amp;rootFolderPath) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BuildEntriesForPackage">
+		<code>BuildEntriesForPackage(<span class="kw">const</span> Path &amp;rootFolderPath, <span class="kw">const</span> Path &amp;packagePath) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MoveEntry">
+		<code>MoveEntry(<span class="kw">const</span> Path &amp;sourceRelativePath, <span class="kw">const</span> Path &amp;destinationRelativePath) -&gt; TResult&lt;MoveOperationOutput&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CopyEntry">
+		<code>CopyEntry(<span class="kw">const</span> Path &amp;sourceRelativePath, <span class="kw">const</span> Path &amp;destinationRelativePath) -&gt; TResult&lt;CopyOperationOutput&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindEntry">
+		<code>FindEntry(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">const</span> -&gt; SPtr&lt;ProjectLibraryEntry&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindEntry-1">
+		<code>FindEntry(<span class="kw">const</span> UUID &amp;resourceId) <span class="kw">const</span> -&gt; SPtr&lt;ProjectLibraryResourceEntry&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindFirstValidEntry">
+		<code>FindFirstValidEntry(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">const</span> -&gt; SPtr&lt;ProjectLibraryEntry&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Search">
+		<code>Search(<span class="kw">const</span> String &amp;pattern) <span class="kw">const</span> -&gt; Vector&lt;SPtr&lt;ProjectLibraryEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Search-1">
+		<code>Search(<span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds) <span class="kw">const</span> -&gt; Vector&lt;SPtr&lt;ProjectLibraryEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Search-2">
+		<code>Search(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds, <span class="kw">bool</span> recurse) <span class="kw">const</span> -&gt; Vector&lt;SPtr&lt;ProjectLibraryEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Iterate">
+		<code>Iterate(<span class="kw">const</span> Path &amp;relativePath, std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> SPtr&lt;ProjectLibraryEntry&gt; &amp;)&gt; callback, <span class="kw">bool</span> recursive) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindOrCreateParentFolderHierarchy">
+		<code>FindOrCreateParentFolderHierarchy(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">const</span> -&gt; TResult&lt;SPtr&lt;ProjectLibraryContainerEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryCreateResourceEntry">
+		<code>TryCreateResourceEntry(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">const</span> SPtr&lt;PackageResourceMetaData&gt; &amp;resourceMetaData, <span class="kw">bool</span> allowCreateInReadOnly = <span class="kw">false</span>) -&gt; TResult&lt;SPtr&lt;ProjectLibraryResourceEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryCreateFolderEntry">
+		<code>TryCreateFolderEntry(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">bool</span> allowCreateInReadOnly = <span class="kw">false</span>) -&gt; TResult&lt;SPtr&lt;ProjectLibraryFolderEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryCreateSynchronizedPackageEntry">
+		<code>TryCreateSynchronizedPackageEntry(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">const</span> SPtr&lt;ProjectLibrarySynchronizedPackageMetaData&gt; &amp;synchronizedPackageMetaData) -&gt; TResult&lt;SPtr&lt;ProjectLibrarySynchronizedPackageEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeleteEntry">
+		<code>DeleteEntry(<span class="kw">const</span> Path &amp;relativePath) -&gt; TResult&lt;DeleteOperationOutput&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReloadPackageMetaDataForEntry">
+		<code>ReloadPackageMetaDataForEntry(<span class="kw">const</span> Path &amp;rootFolderPath, <span class="kw">const</span> Path &amp;relativePath) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReloadPackageMetaDataForEntry-1">
+		<code>ReloadPackageMetaDataForEntry(<span class="kw">const</span> Path &amp;rootFolderPath, <span class="kw">const</span> SPtr&lt;ProjectLibraryResourceEntry&gt; &amp;entry) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReloadMetaDataForSynchronizedPackageEntry">
+		<code>ReloadMetaDataForSynchronizedPackageEntry(<span class="kw">const</span> Path &amp;rootFolderPath, <span class="kw">const</span> SPtr&lt;ProjectLibrarySynchronizedPackageEntry&gt; &amp;entry) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-FindOrCreateParentFolderHierarchy-1">
+		<code>FindOrCreateParentFolderHierarchy(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">bool</span> allowCreateInReadOnly) <span class="kw">const</span> -&gt; TResult&lt;SPtr&lt;ProjectLibraryContainerEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreatePackageHierarchyRecursive">
+		<code>CreatePackageHierarchyRecursive(<span class="kw">const</span> Path &amp;relativeFolderPath, PackageHierarchy::Entry *entry, <span class="kw">bool</span> allowCreateInReadOnly) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRoot">
+		<code>SPtr&lt;ProjectLibraryFolderEntry&gt; mRoot</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResourceIdToRelativePath">
+		<code>UnorderedMap&lt;UUID, Path&gt; mResourceIdToRelativePath</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Library.html">Library</a>
+				
+			
+			/ <span>ProjectLibraryDatabase</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ProjectLibraryDatabase</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+				
+			</div>
+			
+			<div class="description"><p>Maintains a database for all entries in the project library.</p>
+<p>This allows for quick access to the project library structure,
+as well as meta-data for resources. Note this class does not deal with actual resources, folders or packages - instead it
+is just a reflection of the actual data present in the packages, and as such this database can always be rebuilt from
+the package data.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ProjectLibraryDatabase" class="member public method">
+	<h4 class="member-name">ProjectLibraryDatabase</h4>
+	<div class="member-signature">ProjectLibraryDatabase()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-BuildFromFiles" class="member public method">
+	<h4 class="member-name">BuildFromFiles</h4>
+	<div class="member-signature"><span class="kw">void</span> BuildFromFiles(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;rootFolderPath)</div>
+	<p class="brief">Rebuilds the database from files found in the provided folder.</p>
+	<div class="description"><p>Note packages must already be loaded by the package manager or they will be ignored.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>rootFolderPath</dt><dd>Absolute path to the folder containing packages which to visit to create the database from. All entries in the database will be
+stored relative to this folder. <a class="type-ref" href="b3d__Package.html">Package</a> file-names are not included in database paths. For example:
+A package 'C:/<a class="type-ref" href="b3d__Resources.html">Resources</a>/Imported/Textures/MyPackage.b3d' containing 'MyTexture' resource will have the resulting entry relative
+path be '/Textures/MyTexture/', provided
+
+is 'C:/<a class="type-ref" href="b3d__Resources.html">Resources</a>/Imported/'.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-BuildEntriesForPackage" class="member public method">
+	<h4 class="member-name">BuildEntriesForPackage</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> BuildEntriesForPackage(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;rootFolderPath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;packagePath)</div>
+	<p class="brief">Attempts to create project library entries from an existing package.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>rootFolderPath</dt><dd>Absolute path to the folder containing packages. See <a class="type-ref" href="b3d__ProjectLibraryDatabase.html#mem-public-BuildFromFiles">BuildFromFiles</a>().</dd><dt>packagePath</dt><dd>Absolute path to the package. Must be a child of .</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-MoveEntry" class="member public method">
+	<h4 class="member-name">MoveEntry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;<a class="type-ref" href="b3d__ProjectLibraryDatabase__MoveOperationOutput.html">MoveOperationOutput</a>&gt; MoveEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;sourceRelativePath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;destinationRelativePath)</div>
+	<p class="brief">Moves an entry from one location to another.</p>
+	<div class="description"><p>If the entry is a folder, all the children will be moved as well. If destination already contains an entry with the
+same name, the move operation will be skipped for that source entry - except if both source and destination is a folder, in which case their contents will be merged.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sourceRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the file or folder to move. Relative to the package folder path the database was built from.</dd><dt>destinationRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to which to move the file or folder. Relative to the package folder path the database was built from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed. If successful returns a list of all entries that were affected by the operation.</p>
+	
+</div><div id="mem-public-CopyEntry" class="member public method">
+	<h4 class="member-name">CopyEntry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;<a class="type-ref" href="b3d__ProjectLibraryDatabase__CopyOperationOutput.html">CopyOperationOutput</a>&gt; CopyEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;sourceRelativePath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;destinationRelativePath)</div>
+	<p class="brief">Copies an entry from one location to another.</p>
+	<div class="description"><p>If the entry is a folder, all the children will be copied as well. If destination already contains an entry with the
+same name, the copy operation will be skipped for that source entry - except if both source and destination is a folder, in which case their contents will be merged.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sourceRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the file or folder to move. Relative to the package folder path the database was built from.</dd><dt>destinationRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to which to move the file or folder. Relative to the package folder path the database was built from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed. If successful returns a list of all entries that were affected by the operation.</p>
+	
+</div><div id="mem-public-FindEntry" class="member public method">
+	<h4 class="member-name">FindEntry</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt; FindEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">const</span></div>
+	<p class="brief">Attempts to a find a library entry at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry to search. Relative to the package folder path the database was built from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Found entry, or null if not found.</p>
+	
+</div><div id="mem-public-FindEntry-1" class="member public method">
+	<h4 class="member-name">FindEntry</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryResourceEntry.html">ProjectLibraryResourceEntry</a>&gt; FindEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a library resource entry from the resource ID.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resourceId</dt><dd>ID of the resource to find.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Found entry, or null if not found.</p>
+	
+</div><div id="mem-public-FindFirstValidEntry" class="member public method">
+	<h4 class="member-name">FindFirstValidEntry</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt; FindFirstValidEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find an entry at the provided path.</p>
+	<div class="description"><p>If one doesn't exist, it searches for the parent of that path. And so on until the path root is reached.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry to search for. Relative to the package folder path the database was built from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> First existing parent folder. Returns null if invalid path is provided (e.g. absolute path).</p>
+	
+</div><div id="mem-public-Search" class="member public method">
+	<h4 class="member-name">Search</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt;&gt; Search(<span class="kw">const</span> String &amp;pattern) <span class="kw">const</span></div>
+	<p class="brief">Searches the library for a pattern and returns all entries matching it.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pattern</dt><dd>Pattern to search for. Use wildcard * to match any character(s).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A list of entries matching the pattern.</p>
+	
+</div><div id="mem-public-Search-1" class="member public method">
+	<h4 class="member-name">Search</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt;&gt; Search(<span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds) <span class="kw">const</span></div>
+	<p class="brief">Searches the library for a pattern, but only among specific resource types.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pattern</dt><dd>Pattern to search for. Use wildcard * to match any character(s).</dd><dt>typeIds</dt><dd>RTTI type IDs of the resource types to limit the search for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A list of entries matching the pattern.</p>
+	
+</div><div id="mem-public-Search-2" class="member public method">
+	<h4 class="member-name">Search</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt;&gt; Search(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds, <span class="kw">bool</span> recurse) <span class="kw">const</span></div>
+	<p class="brief">Searches a particular folder or package for a pattern, but only among specific resource types.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the folder or package to search.</dd><dt>pattern</dt><dd>Pattern to search for. Use wildcard * to match any character(s).</dd><dt>typeIds</dt><dd>RTTI type IDs of the resource types to limit the search for.</dd><dt>recurse</dt><dd>If true, child folders or packages of the current folder will also be searched.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A list of entries matching the pattern.</p>
+	
+</div><div id="mem-public-Iterate" class="member public method">
+	<h4 class="member-name">Iterate</h4>
+	<div class="member-signature"><span class="kw">void</span> Iterate(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt; &amp;)&gt; callback, <span class="kw">bool</span> recursive) <span class="kw">const</span></div>
+	<p class="brief">Iterates over all entries at the provided path, and triggers the callback for each entry.</p>
+	<div class="description"><p>Iteration is depth first.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to iterate. Callback will be triggered for this path (if valid), and any children if
+is true. Relative to the package folder path the database was built from.</dd><dt>callback</dt><dd>Callback to trigger for each found entry. Return false to stop iterating.</dd><dt>recursive</dt><dd>If true, children of child container entries will be iterated.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-FindOrCreateParentFolderHierarchy" class="member public method">
+	<h4 class="member-name">FindOrCreateParentFolderHierarchy</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryContainerEntry.html">ProjectLibraryContainerEntry</a>&gt;&gt; FindOrCreateParentFolderHierarchy(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">const</span></div>
+	<p class="brief">Creates a full hierarchy of folder entries up to the provided path, if any are needed.</p>
+	<div class="description"><p>Or returns existing container entry if it is already present.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry we're creating the parent hierarchy for. Relative to the package folder path the database was built from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-TryCreateResourceEntry" class="member public method">
+	<h4 class="member-name">TryCreateResourceEntry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryResourceEntry.html">ProjectLibraryResourceEntry</a>&gt;&gt; TryCreateResourceEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PackageResourceMetaData.html">PackageResourceMetaData</a>&gt; &amp;resourceMetaData, <span class="kw">bool</span> allowCreateInReadOnly = <span class="kw">false</span>)</div>
+	<p class="brief">Creates a new resource entry at the provided path.</p>
+	<div class="description"><p>Operation will fail if the entry already exists.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> at which to create the entry. Relative to the package folder path the database was built from.</dd><dt>allowCreateInReadOnly</dt><dd>Allows creation of entries with read-only parents.</dd><dt>resourceMetaData</dt><dd>Meta-data of the resource.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-TryCreateFolderEntry" class="member public method">
+	<h4 class="member-name">TryCreateFolderEntry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryFolderEntry.html">ProjectLibraryFolderEntry</a>&gt;&gt; TryCreateFolderEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">bool</span> allowCreateInReadOnly = <span class="kw">false</span>)</div>
+	<p class="brief">Creates a new folder entry at the provided path.</p>
+	<div class="description"><p>Operation will fail if the entry already exists.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> at which to create the entry. Relative to the package folder path the database was built from.</dd><dt>allowCreateInReadOnly</dt><dd>Allows creation of entries with read-only parents.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-TryCreateSynchronizedPackageEntry" class="member public method">
+	<h4 class="member-name">TryCreateSynchronizedPackageEntry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibrarySynchronizedPackageEntry.html">ProjectLibrarySynchronizedPackageEntry</a>&gt;&gt; TryCreateSynchronizedPackageEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ProjectLibrarySynchronizedPackageMetaData.html">ProjectLibrarySynchronizedPackageMetaData</a>&gt; &amp;synchronizedPackageMetaData)</div>
+	<p class="brief">Creates a new synchronized package entry at the provided path.</p>
+	<div class="description"><p>Operation will fail if the entry already exists.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> at which to create the entry. Relative to the package folder path the database was built from.</dd><dt>synchronizedPackageMetaData</dt><dd>Meta-data about the source resource the synchronized package was created from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-DeleteEntry" class="member public method">
+	<h4 class="member-name">DeleteEntry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;<a class="type-ref" href="b3d__ProjectLibraryDatabase__DeleteOperationOutput.html">DeleteOperationOutput</a>&gt; DeleteEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath)</div>
+	<p class="brief">Deletes an new entry at the provided path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> at which to delete the entry. Relative to the package folder path the database was built from.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ReloadPackageMetaDataForEntry" class="member public method">
+	<h4 class="member-name">ReloadPackageMetaDataForEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> ReloadPackageMetaDataForEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;rootFolderPath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath)</div>
+	<p class="brief">Reloads the resource meta-data for the resource entry at the provided path.</p>
+	<div class="description"><p>Does nothing if the path is not found, or is not a resource.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>rootFolderPath</dt><dd>Absolute path to which
+is relative to.</dd><dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry whose meta-data to reload. Relative to the package folder path the database was built from.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ReloadPackageMetaDataForEntry-1" class="member public method">
+	<h4 class="member-name">ReloadPackageMetaDataForEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> ReloadPackageMetaDataForEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;rootFolderPath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryResourceEntry.html">ProjectLibraryResourceEntry</a>&gt; &amp;entry)</div>
+	<p class="brief">Reloads the resource meta-data for the provided resource entry.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>rootFolderPath</dt><dd>Absolute path to which relative path of the provided entry is relative to.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ReloadMetaDataForSynchronizedPackageEntry" class="member public method">
+	<h4 class="member-name">ReloadMetaDataForSynchronizedPackageEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> ReloadMetaDataForSynchronizedPackageEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;rootFolderPath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ProjectLibrarySynchronizedPackageEntry.html">ProjectLibrarySynchronizedPackageEntry</a>&gt; &amp;entry)</div>
+	<p class="brief">Reloads the package meta-data for the provided synchronized package entry.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>rootFolderPath</dt><dd>Absolute path to which relative path of the provided entry is relative to.</dd><dt>entry</dt><dd><a class="type-ref" href="b3d__PackageHierarchy__Entry.html">Entry</a> for which to reload the meta-data for.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-FindOrCreateParentFolderHierarchy-1" class="member private method">
+	<h4 class="member-name">FindOrCreateParentFolderHierarchy</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryContainerEntry.html">ProjectLibraryContainerEntry</a>&gt;&gt; FindOrCreateParentFolderHierarchy(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">bool</span> allowCreateInReadOnly) <span class="kw">const</span></div>
+	<p class="brief">Creates a full hierarchy of folder entries up to the provided path, if any are needed.</p>
+	<div class="description"><p>Or returns existing container entry if it is already present.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry we're creating the parent hierarchy for. Relative to the package folder path the database was built from.</dd><dt>allowCreateInReadOnly</dt><dd>Allows creation of entries with read-only parents.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-private-CreatePackageHierarchyRecursive" class="member private method">
+	<h4 class="member-name">CreatePackageHierarchyRecursive</h4>
+	<div class="member-signature"><span class="kw">void</span> CreatePackageHierarchyRecursive(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativeFolderPath, <a class="type-ref" href="b3d__PackageHierarchy__Entry.html">PackageHierarchy::Entry</a> *entry, <span class="kw">bool</span> allowCreateInReadOnly)</div>
+	<p class="brief">Iterates the provided package hierarchy and creates entries for each file or folder in the package.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativeFolderPath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the folder in which to create the package hierarchy in. Relative to the package folder path the database was built from.</dd><dt>entry</dt><dd><a class="type-ref" href="b3d__PackageHierarchy__Entry.html">Entry</a> containing the root of the package hierarchy.</dd><dt>allowCreateInReadOnly</dt><dd>Allows creation of entries with read-only parents.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mRoot" class="member private field">
+	<h4 class="member-name">mRoot</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryFolderEntry.html">ProjectLibraryFolderEntry</a>&gt; mRoot</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mResourceIdToRelativePath" class="member private field">
+	<h4 class="member-name">mResourceIdToRelativePath</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__Path.html">Path</a>&gt; mResourceIdToRelativePath</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

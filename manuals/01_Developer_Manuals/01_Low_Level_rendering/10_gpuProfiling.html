@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU profiling — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="00_renderThread.html">Render Thread</a></li>
+	<li><a href="01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="04_renderTargets.html">Render targets</a></li>
+	<li><a href="05_geometry.html">Geometry</a></li>
+	<li><a href="06_drawing.html">Drawing</a></li>
+	<li><a href="07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="09_compute.html">Compute</a></li>
+	<li class="active"><a href="10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>GPU profiling</h1>
+		<p>GPU operations cannot be profiled using the CPU profiler as they are executed asynchronously. This means when you call a method that executes on the GPU (such as those on <strong>GpuCommandBuffer</strong>, as well as GPU resource read/write operations) it will return almost immediately, meaning the timing information reported by the CPU profiler will not be representative of the time it actually took to execute the operation.</p>
+<p>Therefore GPU profiling is instead handled by <a href="../../../api/classes/b3d__GpuProfiler.html" class="api-ref"><code>GpuProfiler</code></a>, globally accessible from <a href="../../../api/groups/Profiling.html#fn-GetGpuProfiler" class="api-ref"><code>GetGpuProfiler</code></a>. It allows you to track execution times of GPU operations, as well as other helpful information.</p>
+<h1 id="setting-up-profiling">Setting up profiling</h1>
+<p>GPU profiling is done on a per-command-buffer basis. Before you can record samples, you need to enable profiling on a <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html" class="api-ref"><code>render::GpuCommandBuffer</code></a> by calling <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html#mem-public-BeginProfiling" class="api-ref"><code>render::GpuCommandBuffer::BeginProfiling</code></a>. This returns a <a href="../../../api/classes/b3d__GpuCommandBufferProfiler.html" class="api-ref"><code>GpuCommandBufferProfiler</code></a> that you can use to record samples. When you're done recording commands, call <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html#mem-public-EndProfiling" class="api-ref"><code>render::GpuCommandBuffer::EndProfiling</code></a>.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;GpuCommandBuffer&gt; commandBuffer = commandBufferPool-&gt;FindOrCreate(GpuCommandBufferCreateInformation::Create(&quot;MyCommandBuffer&quot;));
+
+// Enable profiling on the command buffer
+SPtr&lt;GpuCommandBufferProfiler&gt; commandBufferProfiler = commandBuffer-&gt;BeginProfiling(&quot;MyProfilingScope&quot;);
+
+// ... record commands and samples ...
+
+// Finish profiling
+commandBuffer-&gt;EndProfiling();
+</code></pre><h1 id="sampling">Sampling</h1>
+<p>Once profiling is enabled, you issue sampling calls using <a href="../../../api/classes/b3d__GpuCommandBufferProfiler.html#mem-public-BeginSample" class="api-ref"><code>GpuCommandBufferProfiler::BeginSample</code></a> and <a href="../../../api/classes/b3d__GpuCommandBufferProfiler.html#mem-public-EndSample" class="api-ref"><code>GpuCommandBufferProfiler::EndSample</code></a>. Any GPU commands executed between these two calls will be measured.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;GpuCommandBuffer&gt; commandBuffer = commandBufferPool-&gt;FindOrCreate(GpuCommandBufferCreateInformation::Create(&quot;MyCommandBuffer&quot;));
+
+// Enable profiling
+SPtr&lt;GpuCommandBufferProfiler&gt; commandBufferProfiler = commandBuffer-&gt;BeginProfiling(&quot;MyProfilingScope&quot;);
+
+// ... bind pipeline states, buffers, etc.
+
+// Measure how long it takes the GPU to draw something
+commandBufferProfiler-&gt;BeginSample(*commandBuffer, &quot;DrawSample&quot;);
+commandBuffer-&gt;DrawIndexed(0, indexCount, 0, vertexCount);
+commandBufferProfiler-&gt;EndSample(*commandBuffer);
+
+// Finish profiling
+commandBuffer-&gt;EndProfiling();
+</code></pre><p>Each GPU sample will measure the time it took to execute the command on the GPU, but will also measure various resource usage stats. For example it will measure number of draw calls, number of vertices/primitives drawn, render state switches, and similar.</p>
+<p>All <strong>GpuCommandBufferProfiler::BeginSample()</strong> and <strong>GpuCommandBufferProfiler::EndSample()</strong> calls must be placed in-between the <strong>GpuCommandBuffer::BeginProfiling()</strong> and <strong>GpuCommandBuffer::EndProfiling()</strong> calls. If a command buffer is currently within a render pass, <strong>EndSample()</strong> must also be issued within a render pass. If a command buffer is currently outside of a render pass, <strong>EndSample()</strong> must be issued outside of a render pass.</p>
+<h1 id="reporting">Reporting</h1>
+<p>After you call <strong>GpuCommandBuffer::EndProfiling()</strong>, the profiler automatically submits the results for resolution. The profiling results will be generated once the command buffer has finished executing on the GPU. Since GPU execution is asynchronous, the results might not be available immediately. You can retrieve the results by calling <a href="../../../api/classes/b3d__GpuProfiler.html#mem-public-GetResults" class="api-ref"><code>GpuProfiler::GetResults</code></a> with the profiling scope name you provided to <strong>BeginProfiling()</strong>. If results are available, this method returns a <a href="../../../api/classes/b3d__GpuProfilerResults.html" class="api-ref"><code>GpuProfilerResults</code></a> structure. If no results are available yet, it returns an empty optional.</p>
+<pre class="code"><code class="language-cpp">TOptional&lt;GpuProfilerResults&gt; results = GetGpuProfiler().GetResults(&quot;MyProfilingScope&quot;);
+
+if(results.HasValue())
+{
+	for(const GpuProfilerSample&amp; sample : results.Value().Samples)
+	{
+		B3D_LOG(Verbose, LogUncategorized, &quot;Sample {0} took {1}ms to execute {2} draw calls.&quot;, sample.Name, sample.TimeMs, sample.DrawCallCount);
+	}
+}
+</code></pre><p>Retrieving the results removes them from the profiler. Each <strong>GetResults()</strong> call returns the latest available results for the specified profiling scope. If you don't retrieve results for multiple frames, the system will start discarding the oldest results.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

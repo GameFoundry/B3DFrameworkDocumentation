@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUILayout — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUILayout</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUILayout">
+		<code>GUILayout() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUILayout-1">
+		<code>GUILayout(<span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> GUISizeConstraints &amp;dimensions)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUILayout">
+		<code><span class="kw">virtual</span> ~GUILayout() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddElement">
+		<code>AddElement(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveElement">
+		<code>RemoveElement(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveElementAt">
+		<code>RemoveElementAt(<span class="kw">u32</span> index) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InsertElement">
+		<code>InsertElement(<span class="kw">u32</span> index, GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetChildCount">
+		<code>GetChildCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetChild">
+		<code>GetChild(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; GUIElement *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetEnableCulling">
+		<code>SetEnableCulling(<span class="kw">bool</span> enable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetConstrainedSizeRange">
+		<code>GetConstrainedSizeRange() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUIConstrainedSizeRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetChildrenConstrainedSizes">
+		<code>GetChildrenConstrainedSizes() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;GUIConstrainedSizeRange&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateUnconstrainedOptimalSize">
+		<code>CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUILogicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateAbsoluteCoordinates">
+		<code>UpdateAbsoluteCoordinates(<span class="kw">const</span> GUIPhysicalPointF &amp;parentOrigin, <span class="kw">float</span> parentScale, <span class="kw">const</span> GUIPhysicalAreaF &amp;parentVisibleArea) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetVisibleChildren">
+		<code>GetVisibleChildren() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> TInlineArray&lt;GUIElement *, 4&gt; &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RegisterChildElement">
+		<code>RegisterChildElement(GUIElement *element) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UnregisterChildElement">
+		<code>UnregisterChildElement(GUIElement *element) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateAbsoluteCoordinatesForChildren">
+		<code>UpdateAbsoluteCoordinatesForChildren() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mChildConstrainedSizeRanges">
+		<code>Vector&lt;GUIConstrainedSizeRange&gt; mChildConstrainedSizeRanges</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mConstrainedSizeRange">
+		<code>GUIConstrainedSizeRange mConstrainedSizeRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCulling">
+		<code>UPtr&lt;GUICulling&gt; mCulling</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUILayout</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUILayout</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a>
+				
+			</div>
+			
+			<div class="description"><p>Base class for layout GUI element.</p>
+<p>Layout element positions and sizes any child elements according to element styles
+and layout options.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUILayout" class="member public method">
+	<h4 class="member-name">GUILayout</h4>
+	<div class="member-signature">GUILayout() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GUILayout-1" class="member public method">
+	<h4 class="member-name">GUILayout</h4>
+	<div class="member-signature">GUILayout(<span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;dimensions)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUILayout" class="member public method">
+	<h4 class="member-name">~GUILayout</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUILayout() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddElement" class="member public method">
+	<h4 class="member-name">AddElement</h4>
+	<div class="member-signature"><span class="kw">void</span> AddElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Adds a new element to the layout after all existing elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RemoveElement" class="member public method">
+	<h4 class="member-name">RemoveElement</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Removes the specified element from the layout.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RemoveElementAt" class="member public method">
+	<h4 class="member-name">RemoveElementAt</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveElementAt(<span class="kw">u32</span> index)</div>
+	<p class="brief">Removes a child element at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-InsertElement" class="member public method">
+	<h4 class="member-name">InsertElement</h4>
+	<div class="member-signature"><span class="kw">void</span> InsertElement(<span class="kw">u32</span> index, <a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Inserts a GUI element before the element at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetChildCount" class="member public method">
+	<h4 class="member-name">GetChildCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetChildCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of children in the layout.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetChild" class="member public method">
+	<h4 class="member-name">GetChild</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *GetChild(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns a child element at the specified index, or null if the index is not valid.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Removes all child elements and destroys them.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetEnableCulling" class="member public method">
+	<h4 class="member-name">SetEnableCulling</h4>
+	<div class="member-signature"><span class="kw">void</span> SetEnableCulling(<span class="kw">bool</span> enable)</div>
+	<p class="brief">Enables/disables culling of child elements.</p>
+	<div class="description"><p>If culling is enabled all child elements that are fully outside of the parent visible bounds will be marked as culled.
+Culled elements will never have their contents or mesh updated, their absolute coordinate will not be updated and they wont be drawn
+This is useful for layouts with a large amount of children, but comes with an overhead so it is disabled by default. Note this has no impact on layout update,
+which may still be expensive with many elements.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetConstrainedSizeRange" class="member internal method">
+	<h4 class="member-name">GetConstrainedSizeRange</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIConstrainedSizeRange.html">GUIConstrainedSizeRange</a> GetConstrainedSizeRange() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns element size constrained by its size constraints.</p>
+	<div class="description"><p>This is different from CalculateConstrainedSize() because this method may return cached size.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetChildrenConstrainedSizes" class="member internal method">
+	<h4 class="member-name">GetChildrenConstrainedSizes</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__GUIConstrainedSizeRange.html">GUIConstrainedSizeRange</a>&gt; &amp;GetChildrenConstrainedSizes() <span class="kw">const</span></div>
+	<p class="brief">Returns a size ranges for all children that was cached during the last GUIElementBase::_updateOptimalLayoutSizes
+call.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CalculateUnconstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateAbsoluteCoordinates" class="member internal method">
+	<h4 class="member-name">UpdateAbsoluteCoordinates</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateAbsoluteCoordinates(<span class="kw">const</span> GUIPhysicalPointF &amp;parentOrigin, <span class="kw">float</span> parentScale, <span class="kw">const</span> GUIPhysicalAreaF &amp;parentVisibleArea) <span class="kw">override</span></div>
+	<p class="brief">Updates the absolute coordinates of the GUI element using the currently assigned relative coordinates and the provided
+.</p>
+	<div class="description"><p>Also calculates the visible area clip rectangle and marks culled elements if they have no visible area.
+This should be called after updating the layout (as layout update calculates the needed relative coordinates).
+This may also be called independently of layout update, which is useful for scroll areas that then do not require
+a full layout pass to scroll their children.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>parentOrigin</dt><dd>Absolute origin to add to the relative coordinates, in order to determine the absolute element coordinates.</dd><dt>parentScale</dt><dd>Scale of the parent GUI element.</dd><dt>parentVisibleArea</dt><dd>Absolute visible (clipped) area though which this element may be seen. This will be used for culling and clipping.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-GetVisibleChildren" class="member internal method">
+	<h4 class="member-name">GetVisibleChildren</h4>
+	<div class="member-signature"><span class="kw">const</span> TInlineArray&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *, 4&gt; &amp;GetVisibleChildren() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns all children that can be seen through the parent's visible area (i.e. all elements that are not culled or explicitly made invisible).</p>
+	<div class="description"><p>Note this
+may return all child elements on GUI elements that do not support culling. Only well defined after layout update.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-RegisterChildElement" class="member protected method">
+	<h4 class="member-name">RegisterChildElement</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterChildElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element) <span class="kw">override</span></div>
+	<p class="brief">Registers a new child element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UnregisterChildElement" class="member protected method">
+	<h4 class="member-name">UnregisterChildElement</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterChildElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element) <span class="kw">override</span></div>
+	<p class="brief">Unregisters an existing child element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateAbsoluteCoordinatesForChildren" class="member protected method">
+	<h4 class="member-name">UpdateAbsoluteCoordinatesForChildren</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateAbsoluteCoordinatesForChildren() <span class="kw">override</span></div>
+	<p class="brief">Calls <a class="type-ref" href="b3d__GUILayout.html#mem-internal-UpdateAbsoluteCoordinates">UpdateAbsoluteCoordinates</a>() on all child elements.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mChildConstrainedSizeRanges" class="member protected field">
+	<h4 class="member-name">mChildConstrainedSizeRanges</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIConstrainedSizeRange.html">GUIConstrainedSizeRange</a>&gt; mChildConstrainedSizeRanges</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mConstrainedSizeRange" class="member protected field">
+	<h4 class="member-name">mConstrainedSizeRange</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIConstrainedSizeRange.html">GUIConstrainedSizeRange</a> mConstrainedSizeRange</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCulling" class="member protected field">
+	<h4 class="member-name">mCulling</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__GUICulling.html">GUICulling</a>&gt; mCulling</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

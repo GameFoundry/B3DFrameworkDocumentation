@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::Renderer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Renderer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Renderer">
+		<code>Renderer() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Renderer">
+		<code><span class="kw">virtual</span> ~Renderer() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCurrentCommandBufferPool">
+		<code>GetCurrentCommandBufferPool() -&gt; GpuCommandBufferPool &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParameterSetPool">
+		<code>GetParameterSetPool() -&gt; GpuParameterSetPool &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code><span class="kw">virtual</span> Initialize(<span class="kw">const</span> SPtr&lt;GpuDevice&gt; &amp;gpuDevice) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code><span class="kw">virtual</span> Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code><span class="kw">virtual</span> GetName() <span class="kw">const</span> = 0 -&gt; <span class="kw">const</span> StringID &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderAll">
+		<code><span class="kw">virtual</span> RenderAll(PerFrameData perFrameData) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CaptureSceneCubeMap">
+		<code><span class="kw">virtual</span> CaptureSceneCubeMap(RendererScene &amp;scene, GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;Texture&gt; &amp;cubemap, <span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> CaptureSettings &amp;settings) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateScene">
+		<code><span class="kw">virtual</span> CreateScene() = 0 -&gt; SPtr&lt;RendererScene&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateMeshDataInternal">
+		<code><span class="kw">virtual</span> CreateMeshDataInternal(<span class="kw">u32</span> numVertices, <span class="kw">u32</span> numIndices, VertexLayout layout, IndexType indexType = IT_32BIT) -&gt; SPtr&lt;RendererMeshData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateMeshDataInternal-1">
+		<code><span class="kw">virtual</span> CreateMeshDataInternal(<span class="kw">const</span> SPtr&lt;MeshData&gt; &amp;meshData) -&gt; SPtr&lt;RendererMeshData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RequestDebugFrameCapture">
+		<code><span class="kw">virtual</span> RequestDebugFrameCapture() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RequestScreenCapture">
+		<code><span class="kw">virtual</span> RequestScreenCapture(Camera *camera, TAsyncOp&lt;SPtr&lt;PixelData&gt;&gt; asyncOp) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddExtension">
+		<code>AddExtension(RendererExtension *extension) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveExtension">
+		<code>RemoveExtension(RendererExtension *extension) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddTask">
+		<code>AddTask(<span class="kw">const</span> SPtr&lt;RendererTask&gt; &amp;task) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetOptions">
+		<code><span class="kw">virtual</span> SetOptions(<span class="kw">const</span> SPtr&lt;RendererOptions&gt; &amp;options) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOptions">
+		<code><span class="kw">virtual</span> GetOptions() <span class="kw">const</span> -&gt; SPtr&lt;RendererOptions&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitializeOnRenderThread">
+		<code><span class="kw">virtual</span> InitializeOnRenderThread() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DestroyOnRenderThread">
+		<code><span class="kw">virtual</span> DestroyOnRenderThread() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ProcessTasks">
+		<code>ProcessTasks(<span class="kw">bool</span> forceAll, <span class="kw">u64</span> upToFrame = std::numeric_limits&lt;<span class="kw">u64</span>&gt;::max()) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ProcessTask">
+		<code>ProcessTask(RendererTask &amp;task, <span class="kw">bool</span> forceAll) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDevice">
+		<code>SPtr&lt;GpuDevice&gt; mDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCommandBufferPoolRing">
+		<code>UPtr&lt;GpuCommandBufferPoolRing&gt; mCommandBufferPoolRing</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParameterSetPool">
+		<code>UPtr&lt;GpuParameterSetPool&gt; mParameterSetPool</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRendererExtensions">
+		<code>Set&lt;RendererExtension *, RendererExtension::SortFunction&gt; mRendererExtensions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRendererExtensionsDirty">
+		<code><span class="kw">bool</span> mRendererExtensionsDirty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mQueuedTasks">
+		<code>Vector&lt;RendererTaskQueuedInfo&gt; mQueuedTasks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUnresolvedTasks">
+		<code>Vector&lt;SPtr&lt;RendererTask&gt;&gt; mUnresolvedTasks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRemainingUnresolvedTasks">
+		<code>Vector&lt;SPtr&lt;RendererTask&gt;&gt; mRemainingUnresolvedTasks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRunningTasks">
+		<code>Vector&lt;SPtr&lt;RendererTask&gt;&gt; mRunningTasks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRemainingTasks">
+		<code>Vector&lt;SPtr&lt;RendererTask&gt;&gt; mRemainingTasks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTaskMutex">
+		<code>Mutex mTaskMutex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>Renderer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::Renderer</code>
+			</h1>
+			
+			
+			<div class="description"><p>Primarily rendering class that allows you to specify how to render objects that exist in the scene graph.</p>
+<p>You need
+to provide your own implementation of your class.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Renderer" class="member public method">
+	<h4 class="member-name">Renderer</h4>
+	<div class="member-signature">Renderer() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Renderer" class="member public method">
+	<h4 class="member-name">~Renderer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~Renderer() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCurrentCommandBufferPool" class="member public method">
+	<h4 class="member-name">GetCurrentCommandBufferPool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__render__GpuCommandBufferPool.html">GpuCommandBufferPool</a> &amp;GetCurrentCommandBufferPool()</div>
+	<p class="brief">Returns the command buffer pool for the current frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParameterSetPool" class="member public method">
+	<h4 class="member-name">GetParameterSetPool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuParameterSetPool.html">GpuParameterSetPool</a> &amp;GetParameterSetPool()</div>
+	<p class="brief">Returns the parameter set pool used for allocating GPU parameter sets.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Initialize(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>&gt; &amp;gpuDevice)</div>
+	<p class="brief">Initializes the renderer with the provided GPU device.</p>
+	<div class="description"><p>Must be called before using the renderer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called every frame.</p>
+	<div class="description"><p>Triggers render task callbacks.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Destroy()</div>
+	<p class="brief">Cleans up the renderer.</p>
+	<div class="description"><p>Must be called before the renderer is deleted.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;GetName() <span class="kw">const</span> = 0</div>
+	<p class="brief">Name of the renderer.</p>
+	<div class="description"><p>Used by materials to find an appropriate variation for this renderer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RenderAll" class="member public method">
+	<h4 class="member-name">RenderAll</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RenderAll(<a class="type-ref" href="b3d__PerFrameData.html">PerFrameData</a> perFrameData) = 0</div>
+	<p class="brief">Called in order to render all currently active cameras.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CaptureSceneCubeMap" class="member public method">
+	<h4 class="member-name">CaptureSceneCubeMap</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> CaptureSceneCubeMap(<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a> &amp;scene, <a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;cubemap, <span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> <a class="type-ref" href="b3d__render__CaptureSettings.html">CaptureSettings</a> &amp;settings) = 0</div>
+	<p class="brief">Captures the scene at the specified location into a cubemap.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>scene</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> to capture.</dd><dt>commandBuffer</dt><dd>Command buffer on which to encode the capture.</dd><dt>cubemap</dt><dd>Cubemap to store the results in.</dd><dt>position</dt><dd>Position to capture the scene at.</dd><dt>settings</dt><dd><a class="type-ref" href="b3d__Settings.html">Settings</a> that allow you to customize the capture.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateScene" class="member public method">
+	<h4 class="member-name">CreateScene</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>&gt; CreateScene() = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateMeshDataInternal" class="member public method">
+	<h4 class="member-name">CreateMeshDataInternal</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__RendererMeshData.html">RendererMeshData</a>&gt; CreateMeshDataInternal(<span class="kw">u32</span> numVertices, <span class="kw">u32</span> numIndices, <a class="type-ref" href="../enums/b3d__VertexLayout.html">VertexLayout</a> layout, <a class="type-ref" href="../enums/b3d__IndexType.html">IndexType</a> indexType = IT_32BIT)</div>
+	<p class="brief">Creates a new empty renderer mesh data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateMeshDataInternal-1" class="member public method">
+	<h4 class="member-name">CreateMeshDataInternal</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__RendererMeshData.html">RendererMeshData</a>&gt; CreateMeshDataInternal(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt; &amp;meshData)</div>
+	<p class="brief">Creates a new renderer mesh data using an existing generic mesh data buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RequestDebugFrameCapture" class="member public method">
+	<h4 class="member-name">RequestDebugFrameCapture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RequestDebugFrameCapture()</div>
+	<p class="brief">Queues GPU command capture of the next frame, if a frame capture is set up (e.g.</p>
+	<div class="description"><p>RenderDoc capture).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RequestScreenCapture" class="member public method">
+	<h4 class="member-name">RequestScreenCapture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RequestScreenCapture(<a class="type-ref" href="b3d__Camera.html">Camera</a> *camera, <a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; asyncOp)</div>
+	<p class="brief">Requests a screen capture for the specified camera.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd>The camera whose view should be captured.</dd><dt>asyncOp</dt><dd>Async operation to complete when capture finishes.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-AddExtension" class="member public method">
+	<h4 class="member-name">AddExtension</h4>
+	<div class="member-signature"><span class="kw">void</span> AddExtension(<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *extension)</div>
+	<p class="brief">Registers an extension object that will be called every frame, for each scene and view.</p>
+	<div class="description"><p>Allows external code to perform
+custom rendering interleaved with the renderer's output.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RemoveExtension" class="member public method">
+	<h4 class="member-name">RemoveExtension</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveExtension(<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *extension)</div>
+	<p class="brief">Unregisters an extension registered with AddRendererExtension().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddTask" class="member public method">
+	<h4 class="member-name">AddTask</h4>
+	<div class="member-signature"><span class="kw">void</span> AddTask(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__RendererTask.html">RendererTask</a>&gt; &amp;task)</div>
+	<p class="brief">Registers a new task for execution on the render thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetOptions" class="member public method">
+	<h4 class="member-name">SetOptions</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetOptions(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__RendererOptions.html">RendererOptions</a>&gt; &amp;options)</div>
+	<p class="brief">Sets options used for controlling the rendering.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetOptions" class="member public method">
+	<h4 class="member-name">GetOptions</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__RendererOptions.html">RendererOptions</a>&gt; GetOptions() <span class="kw">const</span></div>
+	<p class="brief">Returns current set of options used for controlling the rendering.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-InitializeOnRenderThread" class="member protected method">
+	<h4 class="member-name">InitializeOnRenderThread</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> InitializeOnRenderThread()</div>
+	<p class="brief">Performs the initialization on the render thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DestroyOnRenderThread" class="member protected method">
+	<h4 class="member-name">DestroyOnRenderThread</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DestroyOnRenderThread()</div>
+	<p class="brief">Performs tear-down on the render thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-ProcessTasks" class="member protected method">
+	<h4 class="member-name">ProcessTasks</h4>
+	<div class="member-signature"><span class="kw">void</span> ProcessTasks(<span class="kw">bool</span> forceAll, <span class="kw">u64</span> upToFrame = <a class="type-ref" href="std__numeric_limits.html">std::numeric_limits</a>&lt;<span class="kw">u64</span>&gt;::<a class="type-ref" href="../groups/Uncategorized.html#fn-max">max</a>())</div>
+	<p class="brief">Executes all renderer tasks queued for this frame.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>forceAll</dt><dd>If true, multi-frame tasks will be forced to execute fully within this call.</dd><dt>upToFrame</dt><dd>Only tasks that were queued before or during the frame with the provided index will
+be processed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-ProcessTask" class="member protected method">
+	<h4 class="member-name">ProcessTask</h4>
+	<div class="member-signature"><span class="kw">void</span> ProcessTask(<a class="type-ref" href="b3d__render__RendererTask.html">RendererTask</a> &amp;task, <span class="kw">bool</span> forceAll)</div>
+	<p class="brief">Executes the provided renderer task.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>task</dt><dd>Task to execute.</dd><dt>forceAll</dt><dd>If true, multi-frame tasks will be forced to execute fully within this call.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mDevice" class="member protected field">
+	<h4 class="member-name">mDevice</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>&gt; mDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCommandBufferPoolRing" class="member protected field">
+	<h4 class="member-name">mCommandBufferPoolRing</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBufferPoolRing.html">GpuCommandBufferPoolRing</a>&gt; mCommandBufferPoolRing</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParameterSetPool" class="member protected field">
+	<h4 class="member-name">mParameterSetPool</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__GpuParameterSetPool.html">GpuParameterSetPool</a>&gt; mParameterSetPool</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRendererExtensions" class="member protected field">
+	<h4 class="member-name">mRendererExtensions</h4>
+	<div class="member-signature">Set&lt;<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *, <a class="type-ref" href="b3d__RendererExtension__SortFunction.html">RendererExtension::SortFunction</a>&gt; mRendererExtensions</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRendererExtensionsDirty" class="member protected field">
+	<h4 class="member-name">mRendererExtensionsDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mRendererExtensionsDirty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mQueuedTasks" class="member protected field">
+	<h4 class="member-name">mQueuedTasks</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__render__Renderer__RendererTaskQueuedInfo.html">RendererTaskQueuedInfo</a>&gt; mQueuedTasks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUnresolvedTasks" class="member protected field">
+	<h4 class="member-name">mUnresolvedTasks</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__render__RendererTask.html">RendererTask</a>&gt;&gt; mUnresolvedTasks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRemainingUnresolvedTasks" class="member protected field">
+	<h4 class="member-name">mRemainingUnresolvedTasks</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__render__RendererTask.html">RendererTask</a>&gt;&gt; mRemainingUnresolvedTasks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRunningTasks" class="member protected field">
+	<h4 class="member-name">mRunningTasks</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__render__RendererTask.html">RendererTask</a>&gt;&gt; mRunningTasks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRemainingTasks" class="member protected field">
+	<h4 class="member-name">mRemainingTasks</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__render__RendererTask.html">RendererTask</a>&gt;&gt; mRemainingTasks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTaskMutex" class="member protected field">
+	<h4 class="member-name">mTaskMutex</h4>
+	<div class="member-signature">Mutex mTaskMutex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

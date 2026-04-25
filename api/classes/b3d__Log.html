@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Log — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Log</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Log">
+		<code>Log() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Log">
+		<code>~Log()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LogMessage">
+		<code>LogMessage(<span class="kw">const</span> String &amp;message, LogVerbosity verbosity, <span class="kw">const</span> String &amp;categoryName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear-1">
+		<code>Clear(<span class="kw">const</span> String &amp;categoryName, LogVerbosity verbosity = LogVerbosity::Any) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEntries">
+		<code>GetEntries() <span class="kw">const</span> -&gt; Vector&lt;LogEntry&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUnreadEntry">
+		<code>GetUnreadEntry(LogEntry &amp;outEntry) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLastEntry">
+		<code>GetLastEntry(LogEntry &amp;outEntry) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHash">
+		<code>GetHash() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCategoryMaximumVerbosity">
+		<code><span class="kw">static</span> SetCategoryMaximumVerbosity(<span class="kw">const</span> <span class="kw">char</span> *name, LogVerbosity maximumVerbosity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterCategory">
+		<code><span class="kw">static</span> RegisterCategory(LogCategoryBase &amp;category) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UnregisterCategory">
+		<code><span class="kw">static</span> UnregisterCategory(LogCategoryBase &amp;category) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCategoriesMap">
+		<code><span class="kw">static</span> GetCategoriesMap() -&gt; UnorderedMultimap&lt;<span class="kw">const</span> <span class="kw">char</span> *, LogCategoryBase *&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetAllEntries">
+		<code>GetAllEntries() <span class="kw">const</span> -&gt; Vector&lt;LogEntry&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEntries">
+		<code>Vector&lt;LogEntry&gt; mEntries</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUnreadEntries">
+		<code>Queue&lt;LogEntry&gt; mUnreadEntries</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHash">
+		<code><span class="kw">u64</span> mHash</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>RecursiveMutex mMutex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Debug.html">Debug</a>
+				
+			
+			/ <span>Log</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Log</code>
+			</h1>
+			
+			
+			<div class="description"><p>Used for logging messages.</p>
+<p>Messages can be categorized and filtered by verbosity, the log can be saved to a file
+and send out callbacks when a new message is added.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Log" class="member public method">
+	<h4 class="member-name">Log</h4>
+	<div class="member-signature">Log() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Log" class="member public method">
+	<h4 class="member-name">~Log</h4>
+	<div class="member-signature">~Log()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-LogMessage" class="member public method">
+	<h4 class="member-name">LogMessage</h4>
+	<div class="member-signature"><span class="kw">void</span> LogMessage(<span class="kw">const</span> String &amp;message, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a> verbosity, <span class="kw">const</span> String &amp;categoryName)</div>
+	<p class="brief">Logs a new message.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>message</dt><dd>The message describing the log entry.</dd><dt>verbosity</dt><dd>Verbosity of the message, determining its importance.</dd><dt>categoryName</dt><dd>Category of the message, determining which system is it relevant to.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Removes all log entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear-1" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear(<span class="kw">const</span> String &amp;categoryName, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a> verbosity = <a class="type-ref" href="../enums/b3d__LogVerbosity.html#val-Any">LogVerbosity::Any</a>)</div>
+	<p class="brief">Removes all log entries for a specific category and/or verbosity level.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>categoryName</dt><dd>Name of the category to clear. Specify empty string to clear all categories.</dd><dt>verbosity</dt><dd>Verbosity level to clear.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetEntries" class="member public method">
+	<h4 class="member-name">GetEntries</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a>&gt; GetEntries() <span class="kw">const</span></div>
+	<p class="brief">Returns all existing log entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUnreadEntry" class="member public method">
+	<h4 class="member-name">GetUnreadEntry</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetUnreadEntry(<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a> &amp;outEntry)</div>
+	<p class="brief">Returns the latest unread entry from the log queue, and removes the entry from the unread entries list.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outEntry</dt><dd><a class="type-ref" href="b3d__PackageHierarchy__Entry.html">Entry</a> that was retrieved, or undefined if no entries exist.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if an unread entry was retrieved, false otherwise.</p>
+	
+</div><div id="mem-public-GetLastEntry" class="member public method">
+	<h4 class="member-name">GetLastEntry</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetLastEntry(<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a> &amp;outEntry)</div>
+	<p class="brief">Returns the last available log entry.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outEntry</dt><dd><a class="type-ref" href="b3d__PackageHierarchy__Entry.html">Entry</a> that was retrieved, or undefined if no entries exist.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if an entry was retrieved, false otherwise.</p>
+	
+</div><div id="mem-public-GetHash" class="member public method">
+	<h4 class="member-name">GetHash</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetHash() <span class="kw">const</span></div>
+	<p class="brief">Returns a hash value that is modified whenever entries in the log change.</p>
+	<div class="description"><p>This can be used for
+checking for changes by external systems.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetCategoryMaximumVerbosity" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>SetCategoryMaximumVerbosity</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> SetCategoryMaximumVerbosity(<span class="kw">const</span> <span class="kw">char</span> *name, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a> maximumVerbosity)</div>
+	<p class="brief">Changes the maximum verbosity for a particular log category.</p>
+	<div class="description"><p>Verbosity levels higher than specified verbosity will not be logged.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-RegisterCategory" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>RegisterCategory</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RegisterCategory(<a class="type-ref" href="b3d__LogCategoryBase.html">LogCategoryBase</a> &amp;category)</div>
+	<p class="brief">Registers the new category object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UnregisterCategory" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>UnregisterCategory</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UnregisterCategory(<a class="type-ref" href="b3d__LogCategoryBase.html">LogCategoryBase</a> &amp;category)</div>
+	<p class="brief">Unregisters an existing category object.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetCategoriesMap" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GetCategoriesMap</h4>
+	<div class="member-signature"><span class="kw">static</span> UnorderedMultimap&lt;<span class="kw">const</span> <span class="kw">char</span> *, <a class="type-ref" href="b3d__LogCategoryBase.html">LogCategoryBase</a> *&gt; &amp;GetCategoriesMap()</div>
+	<p class="brief">Returns a modifyable map containing all the log categories.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetAllEntries" class="member private method">
+	<h4 class="member-name">GetAllEntries</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a>&gt; GetAllEntries() <span class="kw">const</span></div>
+	<p class="brief">Returns all log entries, including those marked as unread.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mEntries" class="member private field">
+	<h4 class="member-name">mEntries</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a>&gt; mEntries</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUnreadEntries" class="member private field">
+	<h4 class="member-name">mUnreadEntries</h4>
+	<div class="member-signature">Queue&lt;<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a>&gt; mUnreadEntries</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHash" class="member private field">
+	<h4 class="member-name">mHash</h4>
+	<div class="member-signature"><span class="kw">u64</span> mHash</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">RecursiveMutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

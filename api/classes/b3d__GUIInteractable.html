@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIInteractable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIInteractable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIInteractable">
+		<code>GUIInteractable(String styleClass, <span class="kw">const</span> GUISizeConstraints &amp;dimensions, GUIElementOptions options = GUIElementOptions(0))</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIInteractable-1">
+		<code>GUIInteractable(<span class="kw">const</span> <span class="kw">char</span> *styleClass, <span class="kw">const</span> GUISizeConstraints &amp;dimensions, GUIElementOptions options = GUIElementOptions(0))</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUIInteractable">
+		<code>~GUIInteractable() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFocus">
+		<code><span class="kw">virtual</span> SetFocus(<span class="kw">bool</span> enabled, <span class="kw">bool</span> clear = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetOptionFlags">
+		<code>SetOptionFlags(GUIElementOptions options) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOptionFlags">
+		<code>GetOptionFlags() <span class="kw">const</span> -&gt; GUIElementOptions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetContextMenu">
+		<code>SetContextMenu(<span class="kw">const</span> SPtr&lt;GUIContextMenu&gt; &amp;menu) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetNavigationGroup">
+		<code>SetNavigationGroup(<span class="kw">const</span> SPtr&lt;GUINavGroup&gt; &amp;navGroup) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetNavigationGroupIndex">
+		<code>SetNavigationGroupIndex(i32 index) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsInInteractionBounds">
+		<code><span class="kw">virtual</span> IsInInteractionBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnFocusGained">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnFocusGained</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnFocusLost">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnFocusLost</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DoOnMouseEvent">
+		<code><span class="kw">virtual</span> DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DoOnTextInputEvent">
+		<code><span class="kw">virtual</span> DoOnTextInputEvent(<span class="kw">const</span> GUITextInputEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DoOnCommandEvent">
+		<code><span class="kw">virtual</span> DoOnCommandEvent(<span class="kw">const</span> GUICommandEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DoOnVirtualButtonEvent">
+		<code><span class="kw">virtual</span> DoOnVirtualButtonEvent(<span class="kw">const</span> GUIVirtualButtonEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ChangeParentWidget">
+		<code>ChangeParentWidget(GUIWidget *widget) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyStateFlagsChanged">
+		<code><span class="kw">virtual</span> NotifyStateFlagsChanged() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetNavigationGroup">
+		<code>GetNavigationGroup() <span class="kw">const</span> -&gt; SPtr&lt;GUINavGroup&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-AddStateFlags">
+		<code>AddStateFlags(GUIElementStateFlags flags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RemoveStateFlags">
+		<code>RemoveStateFlags(GUIElementStateFlags flags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-HasCustomCursor">
+		<code><span class="kw">virtual</span> HasCustomCursor(<span class="kw">const</span> GUIPhysicalPoint &amp;position, CursorType &amp;type) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-AcceptDragAndDrop">
+		<code><span class="kw">virtual</span> AcceptDragAndDrop(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">u32</span> typeId) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetContextMenu">
+		<code><span class="kw">virtual</span> GetContextMenu() <span class="kw">const</span> -&gt; SPtr&lt;GUIContextMenu&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetTooltip">
+		<code><span class="kw">virtual</span> GetTooltip() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mOptionFlags">
+		<code>GUIElementOptions mOptionFlags</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mContextMenu">
+		<code>SPtr&lt;GUIContextMenu&gt; mContextMenu</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNavigationGroup">
+		<code>SPtr&lt;GUINavGroup&gt; mNavigationGroup</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIInteractable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIInteractable</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a>
+				
+			</div>
+			
+			<div class="description"><p>Represents a GUI element that can be interacted with.</p>
+<p>All interactable elements are also renderable (i.e. have a visual component).</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIInteractable" class="member public method">
+	<h4 class="member-name">GUIInteractable</h4>
+	<div class="member-signature">GUIInteractable(String styleClass, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;dimensions, GUIElementOptions options = GUIElementOptions(0))</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GUIInteractable-1" class="member public method">
+	<h4 class="member-name">GUIInteractable</h4>
+	<div class="member-signature">GUIInteractable(<span class="kw">const</span> <span class="kw">char</span> *styleClass, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;dimensions, GUIElementOptions options = GUIElementOptions(0))</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUIInteractable" class="member public method">
+	<h4 class="member-name">~GUIInteractable</h4>
+	<div class="member-signature">~GUIInteractable() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFocus" class="member public method">
+	<h4 class="member-name">SetFocus</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetFocus(<span class="kw">bool</span> enabled, <span class="kw">bool</span> clear = <span class="kw">false</span>)</div>
+	<p class="brief">Change the GUI element focus state.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>enabled</dt><dd>Give the element focus or take it away.</dd><dt>clear</dt><dd>If true the focus will be cleared from any elements currently in focus. Otherwise
+the element will just be appended to the in-focus list (if enabling focus).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetOptionFlags" class="member public method">
+	<h4 class="member-name">SetOptionFlags</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOptionFlags(GUIElementOptions options)</div>
+	<p class="brief">A set of flags controlling various aspects of the <a class="type-ref" href="b3d__GUIElement.html">GUIElement</a>.</p>
+	<div class="description"><p>See GUIElementOptions.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetOptionFlags" class="member public method">
+	<h4 class="member-name">GetOptionFlags</h4>
+	<div class="member-signature">GUIElementOptions GetOptionFlags() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetContextMenu" class="member public method">
+	<h4 class="member-name">SetContextMenu</h4>
+	<div class="member-signature"><span class="kw">void</span> SetContextMenu(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GUIContextMenu.html">GUIContextMenu</a>&gt; &amp;menu)</div>
+	<p class="brief">Assigns a new context menu that will be opened when the element is right clicked.</p>
+	<div class="description"><p>Null is allowed in case no
+context menu is wanted.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetNavigationGroup" class="member public method">
+	<h4 class="member-name">SetNavigationGroup</h4>
+	<div class="member-signature"><span class="kw">void</span> SetNavigationGroup(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GUINavGroup.html">GUINavGroup</a>&gt; &amp;navGroup)</div>
+	<p class="brief">Sets a navigation group that determines in what order are GUI elements visited when using a keyboard or gamepad
+to switch between the elements.</p>
+	<div class="description"><p>If you don't set a navigation group the elements will inherit the default
+navigation group from their parent <a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a>. Also see setNavGroupIndex().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetNavigationGroupIndex" class="member public method">
+	<h4 class="member-name">SetNavigationGroupIndex</h4>
+	<div class="member-signature"><span class="kw">void</span> SetNavigationGroupIndex(i32 index)</div>
+	<p class="brief">Sets the index that determines in what order is the element visited compared to all the other elements in the
+nav-group.</p>
+	<div class="description"><p>Elements with lower index will be visited before elements with a higher index. Elements with index
+0 (the default) are special and will have their visit order determines by their position compared to other
+elements. The applied index is tied to the nav-group, so if the nav-group changes the index will need to be
+re-applied.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsInInteractionBounds" class="member public method">
+	<h4 class="member-name">IsInInteractionBounds</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsInInteractionBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span></div>
+	<p class="brief">Checks is the specified position within interactable bounds of a GUI element.</p>
+	<div class="description"><p>These are the bounds that will be used for hit tests for e.g. mouse cursor.
+By default this is the same as the absolute clipped bounds of the GUI element. Position is relative to parent GUI widget.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief"><a class="type-ref" href="b3d__GUIInteractable.html#mem-public-Destroy">Destroy</a> the element.</p>
+	<div class="description"><p>Removes it from parent and widget, and queues it for deletion. <a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> memory will be
+released delayed, next frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnFocusGained" class="member public field">
+	<h4 class="member-name">OnFocusGained</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnFocusGained</div>
+	<p class="brief">Triggered when the element gains focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnFocusLost" class="member public field">
+	<h4 class="member-name">OnFocusLost</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnFocusLost</div>
+	<p class="brief">Triggered when the element loses focus.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-DoOnMouseEvent" class="member internal method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;event)</div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-DoOnTextInputEvent" class="member internal method">
+	<h4 class="member-name">DoOnTextInputEvent</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> DoOnTextInputEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUITextInputEvent.html">GUITextInputEvent</a> &amp;event)</div>
+	<p class="brief">Called when some text is input and the GUI element has input focus.</p>
+	<div class="description"><p>Return true if you have processed the event
+and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-DoOnCommandEvent" class="member internal method">
+	<h4 class="member-name">DoOnCommandEvent</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> DoOnCommandEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUICommandEvent.html">GUICommandEvent</a> &amp;event)</div>
+	<p class="brief">Called when a command event is triggered.</p>
+	<div class="description"><p>Return true if you have processed the event and don't want other
+elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-DoOnVirtualButtonEvent" class="member internal method">
+	<h4 class="member-name">DoOnVirtualButtonEvent</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> DoOnVirtualButtonEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVirtualButtonEvent.html">GUIVirtualButtonEvent</a> &amp;event)</div>
+	<p class="brief">Called when a virtual button is pressed/released and the GUI element has input focus.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-ChangeParentWidget" class="member internal method">
+	<h4 class="member-name">ChangeParentWidget</h4>
+	<div class="member-signature"><span class="kw">void</span> ChangeParentWidget(<a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *widget) <span class="kw">override</span></div>
+	<p class="brief">Changes the active GUI element widget.</p>
+	<div class="description"><p>This allows you to move an element to a different viewport, or change
+element style by using a widget with a different skin. You are allowed to pass null here, but elements with no
+parent will be unmanaged. You will be responsible for deleting them manually, and they will not render anywhere.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyStateFlagsChanged" class="member internal method">
+	<h4 class="member-name">NotifyStateFlagsChanged</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyStateFlagsChanged()</div>
+	<p class="brief">Notifies the system the state flag was added or removed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetNavigationGroup" class="member internal method">
+	<h4 class="member-name">GetNavigationGroup</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUINavGroup.html">GUINavGroup</a>&gt; GetNavigationGroup() <span class="kw">const</span></div>
+	<p class="brief">Returns the navigation group this element belongs to.</p>
+	<div class="description"><p>See setNavGroup().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-AddStateFlags" class="member internal method">
+	<h4 class="member-name">AddStateFlags</h4>
+	<div class="member-signature"><span class="kw">void</span> AddStateFlags(GUIElementStateFlags flags)</div>
+	<p class="brief">Transitions the GUI element into a new state by adding state flags.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RemoveStateFlags" class="member internal method">
+	<h4 class="member-name">RemoveStateFlags</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveStateFlags(GUIElementStateFlags flags)</div>
+	<p class="brief">Transitions the GUI element into a new state by removing state flags.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-HasCustomCursor" class="member internal method">
+	<h4 class="member-name">HasCustomCursor</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> HasCustomCursor(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> &amp;type) <span class="kw">const</span></div>
+	<p class="brief">Checks if the GUI element has a custom cursor and outputs the cursor type if it does.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-AcceptDragAndDrop" class="member internal method">
+	<h4 class="member-name">AcceptDragAndDrop</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> AcceptDragAndDrop(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">u32</span> typeId) <span class="kw">const</span></div>
+	<p class="brief">Checks if the GUI element accepts a drag and drop operation of the specified type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetContextMenu" class="member internal method">
+	<h4 class="member-name">GetContextMenu</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GUIContextMenu.html">GUIContextMenu</a>&gt; GetContextMenu() <span class="kw">const</span></div>
+	<p class="brief">Returns a context menu if a GUI element has one.</p>
+	<div class="description"><p>Otherwise returns nullptr.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetTooltip" class="member internal method">
+	<h4 class="member-name">GetTooltip</h4>
+	<div class="member-signature"><span class="kw">virtual</span> String GetTooltip() <span class="kw">const</span></div>
+	<p class="brief">Returns text to display when hovering over the element.</p>
+	<div class="description"><p>Returns empty string if no tooltip.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mOptionFlags" class="member protected field">
+	<h4 class="member-name">mOptionFlags</h4>
+	<div class="member-signature">GUIElementOptions mOptionFlags</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mContextMenu" class="member private field">
+	<h4 class="member-name">mContextMenu</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUIContextMenu.html">GUIContextMenu</a>&gt; mContextMenu</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNavigationGroup" class="member private field">
+	<h4 class="member-name">mNavigationGroup</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUINavGroup.html">GUINavGroup</a>&gt; mNavigationGroup</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

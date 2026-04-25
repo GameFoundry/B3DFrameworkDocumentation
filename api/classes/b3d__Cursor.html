@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Cursor — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Cursor</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cursor">
+		<code>Cursor()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetScreenPosition">
+		<code>SetScreenPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;screenPos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScreenPosition">
+		<code>GetScreenPosition() <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Hide">
+		<code>Hide() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Show">
+		<code>Show() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClipToWindow">
+		<code>ClipToWindow(<span class="kw">const</span> RenderWindow &amp;window) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClipToRect">
+		<code>ClipToRect(<span class="kw">const</span> Area2I &amp;screenRect) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClipDisable">
+		<code>ClipDisable() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCursor">
+		<code>SetCursor(CursorType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCursor-1">
+		<code>SetCursor(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCursorIcon">
+		<code>SetCursorIcon(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> PixelData &amp;pixelData, <span class="kw">const</span> Vector2I &amp;hotSpot) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCursorIcon-1">
+		<code>SetCursorIcon(CursorType type, <span class="kw">const</span> PixelData &amp;pixelData, <span class="kw">const</span> Vector2I &amp;hotSpot) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearCursorIcon">
+		<code>ClearCursorIcon(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearCursorIcon-1">
+		<code>ClearCursorIcon(CursorType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-RestoreCursorIcon">
+		<code>RestoreCursorIcon(CursorType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateCursorImage">
+		<code>UpdateCursorImage() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCustomIconNameToId">
+		<code>UnorderedMap&lt;String, <span class="kw">u32</span>&gt; mCustomIconNameToId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCustomIcons">
+		<code>UnorderedMap&lt;<span class="kw">u32</span>, CustomIcon&gt; mCustomIcons</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextUniqueId">
+		<code><span class="kw">u32</span> mNextUniqueId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveCursorId">
+		<code>i32 mActiveCursorId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Platform.html">Platform</a>
+				
+			
+			/ <span>Cursor</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Cursor</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;Cursor&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Allows you to manipulate the platform cursor in various ways.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Cursor" class="member public method">
+	<h4 class="member-name">Cursor</h4>
+	<div class="member-signature">Cursor()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetScreenPosition" class="member public method">
+	<h4 class="member-name">SetScreenPosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScreenPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;screenPos)</div>
+	<p class="brief">Moves the cursor to the specified screen position.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScreenPosition" class="member public method">
+	<h4 class="member-name">GetScreenPosition</h4>
+	<div class="member-signature">GUIPhysicalPoint GetScreenPosition() <span class="kw">const</span></div>
+	<p class="brief">Retrieves the cursor position in screen coordinates.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Hide" class="member public method">
+	<h4 class="member-name">Hide</h4>
+	<div class="member-signature"><span class="kw">void</span> Hide()</div>
+	<p class="brief">Hides the cursor.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Show" class="member public method">
+	<h4 class="member-name">Show</h4>
+	<div class="member-signature"><span class="kw">void</span> Show()</div>
+	<p class="brief">Shows the cursor.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClipToWindow" class="member public method">
+	<h4 class="member-name">ClipToWindow</h4>
+	<div class="member-signature"><span class="kw">void</span> ClipToWindow(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> &amp;window)</div>
+	<p class="brief">Limit cursor movement to the specified window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClipToRect" class="member public method">
+	<h4 class="member-name">ClipToRect</h4>
+	<div class="member-signature"><span class="kw">void</span> ClipToRect(<span class="kw">const</span> Area2I &amp;screenRect)</div>
+	<p class="brief">Limit cursor movement to specific area on the screen.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClipDisable" class="member public method">
+	<h4 class="member-name">ClipDisable</h4>
+	<div class="member-signature"><span class="kw">void</span> ClipDisable()</div>
+	<p class="brief">Disables cursor clipping that was set using any of the clipTo* methods.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetCursor" class="member public method">
+	<h4 class="member-name">SetCursor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCursor(<a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> type)</div>
+	<p class="brief">Sets a cursor icon.</p>
+	<div class="description"><p>Uses one of the built-in cursor types.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetCursor-1" class="member public method">
+	<h4 class="member-name">SetCursor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCursor(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Sets a cursor icon.</p>
+	<div class="description"><p>Uses one of the manually registered icons.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>The name to identify the cursor, one set previously by calling setCursorIcon().</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetCursorIcon" class="member public method">
+	<h4 class="member-name">SetCursorIcon</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCursorIcon(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;pixelData, <span class="kw">const</span> Vector2I &amp;hotSpot)</div>
+	<p class="brief">Registers a new custom cursor icon you can then set by calling &quot;setCursor&quot;.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>The name to identify the cursor.</dd><dt>pixelData</dt><dd><a class="type-ref" href="b3d__Cursor.html#mem-public-Cursor">Cursor</a> image data.</dd><dt>hotSpot</dt><dd>Offset on the cursor image to where the actual input happens (for example tip of the
+Arrow cursor).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetCursorIcon-1" class="member public method">
+	<h4 class="member-name">SetCursorIcon</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCursorIcon(<a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> type, <span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;pixelData, <span class="kw">const</span> Vector2I &amp;hotSpot)</div>
+	<p class="brief">Registers a new custom cursor icon you can then set by calling setCursor().</p>
+	
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd>One of the built-in cursor types.</dd><dt>pixelData</dt><dd><a class="type-ref" href="b3d__Cursor.html#mem-public-Cursor">Cursor</a> image data.</dd><dt>hotSpot</dt><dd>Offset on the cursor image to where the actual input happens (for example tip of the
+Arrow cursor).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ClearCursorIcon" class="member public method">
+	<h4 class="member-name">ClearCursorIcon</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearCursorIcon(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Removes a custom cursor icon and releases any data associated with it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClearCursorIcon-1" class="member public method">
+	<h4 class="member-name">ClearCursorIcon</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearCursorIcon(<a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> type)</div>
+	<p class="brief">Removes a custom cursor icon and releases any data associated with it.</p>
+	<div class="description"><p>Restores original icon associated with
+this cursor type.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-RestoreCursorIcon" class="member private method">
+	<h4 class="member-name">RestoreCursorIcon</h4>
+	<div class="member-signature"><span class="kw">void</span> RestoreCursorIcon(<a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> type)</div>
+	<p class="brief">Restores the default cursor icon for the specified cursor type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateCursorImage" class="member private method">
+	<h4 class="member-name">UpdateCursorImage</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateCursorImage()</div>
+	<p class="brief">Sends the cursor image to the OS, making it active.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCustomIconNameToId" class="member private field">
+	<h4 class="member-name">mCustomIconNameToId</h4>
+	<div class="member-signature">UnorderedMap&lt;String, <span class="kw">u32</span>&gt; mCustomIconNameToId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCustomIcons" class="member private field">
+	<h4 class="member-name">mCustomIcons</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u32</span>, <a class="type-ref" href="b3d__Cursor__CustomIcon.html">CustomIcon</a>&gt; mCustomIcons</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextUniqueId" class="member private field">
+	<h4 class="member-name">mNextUniqueId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextUniqueId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveCursorId" class="member private field">
+	<h4 class="member-name">mActiveCursorId</h4>
+	<div class="member-signature">i32 mActiveCursorId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

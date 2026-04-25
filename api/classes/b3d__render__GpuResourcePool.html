@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GpuResourcePool — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuResourcePool</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GpuResourcePool">
+		<code>GpuResourcePool()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get">
+		<code>Get(<span class="kw">const</span> PooledRenderTextureCreateInformation &amp;desc) -&gt; SPtr&lt;PooledRenderTexture&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get-1">
+		<code>Get(SPtr&lt;PooledRenderTexture&gt; &amp;texture, <span class="kw">const</span> PooledRenderTextureCreateInformation &amp;desc) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get-2">
+		<code>Get(<span class="kw">const</span> POOLED_STORAGE_BUFFER_DESC &amp;desc) -&gt; SPtr&lt;PooledStorageBuffer&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get-3">
+		<code>Get(SPtr&lt;PooledStorageBuffer&gt; &amp;buffer, <span class="kw">const</span> POOLED_STORAGE_BUFFER_DESC &amp;desc) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Prune">
+		<code>Prune(<span class="kw">u32</span> age) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Matches">
+		<code><span class="kw">static</span> Matches(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;texture, <span class="kw">const</span> PooledRenderTextureCreateInformation &amp;desc) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Matches-1">
+		<code><span class="kw">static</span> Matches(<span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;buffer, <span class="kw">const</span> POOLED_STORAGE_BUFFER_DESC &amp;desc) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDevice">
+		<code>SPtr&lt;GpuDevice&gt; mDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextures">
+		<code>TArray&lt;SPtr&lt;PooledRenderTexture&gt;&gt; mTextures</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBuffers">
+		<code>TArray&lt;SPtr&lt;PooledStorageBuffer&gt;&gt; mBuffers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentFrame">
+		<code><span class="kw">u32</span> mCurrentFrame</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Uncategorized.html">Uncategorized</a>
+				
+			
+			/ <span>GpuResourcePool</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GpuResourcePool</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;GpuResourcePool&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains a pool of textures and buffers meant to accommodate reuse of such resources for the main purpose of using
+them as write targets on the GPU.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GpuResourcePool" class="member public method">
+	<h4 class="member-name">GpuResourcePool</h4>
+	<div class="member-signature">GpuResourcePool()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Get" class="member public method">
+	<h4 class="member-name">Get</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__PooledRenderTexture.html">PooledRenderTexture</a>&gt; Get(<span class="kw">const</span> <a class="type-ref" href="b3d__render__PooledRenderTextureCreateInformation.html">PooledRenderTextureCreateInformation</a> &amp;desc)</div>
+	<p class="brief">Attempts to find the unused render texture with the specified parameters in the pool, or creates a new texture
+otherwise.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>desc</dt><dd>Descriptor structure that describes what kind of texture to retrieve.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Get-1" class="member public method">
+	<h4 class="member-name">Get</h4>
+	<div class="member-signature"><span class="kw">void</span> Get(SPtr&lt;<a class="type-ref" href="b3d__render__PooledRenderTexture.html">PooledRenderTexture</a>&gt; &amp;texture, <span class="kw">const</span> <a class="type-ref" href="b3d__render__PooledRenderTextureCreateInformation.html">PooledRenderTextureCreateInformation</a> &amp;desc)</div>
+	<p class="brief">Attempts to find the unused render texture with the specified parameters in the pool, or creates a new texture
+otherwise.</p>
+	<div class="description"><p>Use this variant of the method if you are already holding a reference to a pooled texture which
+you want to reuse - this is more efficient than releasing the old texture and calling the other <a class="type-ref" href="b3d__render__GpuResourcePool.html#mem-public-Get">Get</a>() variant.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>texture</dt><dd>Existing reference to a pooled texture that you would prefer to reuse. If it
+matches the provided descriptor the system will return the unchanged texture,
+otherwise it will try to find another unused texture, or allocate a new one. New
+value will be output through this parameter.</dd><dt>desc</dt><dd>Descriptor structure that describes what kind of texture to retrieve.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Get-2" class="member public method">
+	<h4 class="member-name">Get</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__PooledStorageBuffer.html">PooledStorageBuffer</a>&gt; Get(<span class="kw">const</span> <a class="type-ref" href="b3d__render__POOLED_STORAGE_BUFFER_DESC.html">POOLED_STORAGE_BUFFER_DESC</a> &amp;desc)</div>
+	<p class="brief">Attempts to find the unused storage buffer with the specified parameters in the pool, or creates a new buffer
+otherwise.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>desc</dt><dd>Descriptor structure that describes what kind of buffer to retrieve.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Get-3" class="member public method">
+	<h4 class="member-name">Get</h4>
+	<div class="member-signature"><span class="kw">void</span> Get(SPtr&lt;<a class="type-ref" href="b3d__render__PooledStorageBuffer.html">PooledStorageBuffer</a>&gt; &amp;buffer, <span class="kw">const</span> <a class="type-ref" href="b3d__render__POOLED_STORAGE_BUFFER_DESC.html">POOLED_STORAGE_BUFFER_DESC</a> &amp;desc)</div>
+	<p class="brief">Attempts to find the unused storage buffer with the specified parameters in the pool, or creates a new buffer
+otherwise.</p>
+	<div class="description"><p>Use this variant of the method if you are already holding a reference to a pooled buffer which
+you want to reuse - this is more efficient than releasing the old buffer and calling the other <a class="type-ref" href="b3d__render__GpuResourcePool.html#mem-public-Get">Get</a>() variant.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>buffer</dt><dd>Existing reference to a pooled buffer that you would prefer to reuse. If it
+matches the provided descriptor the system will return the unchanged buffer,
+otherwise it will try to find another unused buffer, or allocate a new one. New
+value will be output through this parameter.</dd><dt>desc</dt><dd>Descriptor structure that describes what kind of buffer to retrieve.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Lets the pool know that another frame has passed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Prune" class="member public method">
+	<h4 class="member-name">Prune</h4>
+	<div class="member-signature"><span class="kw">void</span> Prune(<span class="kw">u32</span> age)</div>
+	<p class="brief">Destroys all unreferenced resources with that were last used
+frames ago.</p>
+	<div class="description"><p>Specify 0 to destroy all
+unreferenced resources.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Matches" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>Matches</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Matches(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;texture, <span class="kw">const</span> <a class="type-ref" href="b3d__render__PooledRenderTextureCreateInformation.html">PooledRenderTextureCreateInformation</a> &amp;desc)</div>
+	<p class="brief">Checks does the provided texture match the parameters.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>texture</dt><dd><a class="type-ref" href="b3d__render__Texture.html">Texture</a> to check.</dd><dt>desc</dt><dd>Descriptor structure that describes what kind of texture to match.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the texture matches the descriptor, false otherwise.</p>
+	
+</div><div id="mem-private-Matches-1" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>Matches</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Matches(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;buffer, <span class="kw">const</span> <a class="type-ref" href="b3d__render__POOLED_STORAGE_BUFFER_DESC.html">POOLED_STORAGE_BUFFER_DESC</a> &amp;desc)</div>
+	<p class="brief">Checks does the provided buffer match the parameters.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>buffer</dt><dd>Buffer to check.</dd><dt>desc</dt><dd>Descriptor structure that describes what kind of buffer to match.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the buffer matches the descriptor, false otherwise.</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDevice" class="member private field">
+	<h4 class="member-name">mDevice</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>&gt; mDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextures" class="member private field">
+	<h4 class="member-name">mTextures</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__render__PooledRenderTexture.html">PooledRenderTexture</a>&gt;&gt; mTextures</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBuffers" class="member private field">
+	<h4 class="member-name">mBuffers</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__render__PooledStorageBuffer.html">PooledStorageBuffer</a>&gt;&gt; mBuffers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentFrame" class="member private field">
+	<h4 class="member-name">mCurrentFrame</h4>
+	<div class="member-signature"><span class="kw">u32</span> mCurrentFrame</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

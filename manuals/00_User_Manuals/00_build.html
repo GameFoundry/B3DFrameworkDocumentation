@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setting up a project — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../index.html">Manuals</a>
+		<a href="../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li class="active"><a href="00_build.html">Setting up a project</a></li>
+	<li><a href="01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="15_Utilities/04_events.html">Events</a></li>
+	<li><a href="15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="15_Utilities/06_math.html">Math</a></li>
+	<li><a href="15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Setting up a project</h1>
+		<p>This manual will explain how to set up your own project and link it with B3D Framework. We'll explore two options:</p>
+<ul>
+<li><strong>Link with binaries</strong> - Either download the precompiled set of binaries or compile them yourself. Then create a project that links with the binaries. If you do not wish to compile <code>bsf</code> yourself, this is the best approach to follow.</li>
+<li><strong>Link with source</strong> - Grab the source code and include it as part of your own project. Requires you to go through the same steps as if you were compiling <code>bsf</code> from scratch, but allows you to easily recompile the framework from latest source, or due to your own modifications. If you plan on making changes to the framework, or want to frequently update to the latest version, this is the best approach. Linux users should also prefer this approach as binary incompatibilities between different Linux distributions might make the provided binaries incompatible with your particular distribution.</li>
+</ul>
+<h1 id="link-with-binaries">Link with binaries</h1>
+<p>The first step is to actually get <code>bsf</code> binaries. You have two options:</p>
+<ol>
+<li>Get the precompiled set of binaries from the <a href="https://www.bsframework.io/download.html">Download</a> page. This is the simplest and easiest solution.</li>
+<li>Grab the source code and compile the program yourself. You can either get the latest code from the <a href="https://github.com/GameFoundry/bsf">GitHub</a> repository, or download an archived version of one of the releases from the <a href="https://www.bsframework.io/download.html">Download</a> page. Follow the compilation guide on the GitHub page for detailed instructions. Note that you should probably consider going with the <strong>Link with source</strong> approach if you plan on compiling <code>bsf</code> anyway.</li>
+</ol>
+<p>Whether you downloaded precompiled binaries or compiled them yourself you should now have three folders containing the entirety of <code>bsf</code>:</p>
+<ul>
+<li><code>bin</code> - Contains dynamic libraries and data files</li>
+<li><code>include</code> - Contains public header files</li>
+<li><code>lib</code> - Contains shared and import libraries</li>
+</ul>
+<p>If you downloaded a precompiled package these folders will be part of the downloaded archive.
+If you manually compiled they will be placed in the chosen <code>install</code> folder after you run the install step (as described by the compilation guide on the GitHub page).</p>
+<p>In order to get your project running you will need to:</p>
+<ul>
+<li>Provide a path to the bsf's include folder to your compiler</li>
+<li>Link with the <code>bsf</code> dynamic/shared library</li>
+<li>Make sure your executable can find all the dynamic libraries and data files</li>
+</ul>
+<p>We'll handle these steps by creating a CMake project that will ultimately work with any major build tool (like Visual Studio, XCode or Makefiles).</p>
+<h2 id="cmake">CMake</h2>
+<p>CMake is a build system that allows you define a project that can then be used for building across multiple platforms and build tools. Such CMake project can be used to create a Visual Studio solution, XCode project or Unix Makefiles. <code>bsf</code> also comes with modules that make using <code>bsf</code> in your CMake project easier.</p>
+<p>Note that CMake is fairly complex and we don't go into details about all of its syntax. There are many tutorials that do that. However our project will be pretty simple and should be easy to understand even to a newcomer to CMake.</p>
+<h2 id="preparation">Preparation</h2>
+<p>First create a new directory where you would like your project to live. Grab the <code>Findbsf.cmake</code> file from <a href="https://github.com/GameFoundry/bsf/raw/master/Source/CMake/Modules/Findbsf.cmake">here</a> and place it in the root of your project folder. This file will be used for helping us find <code>bsf</code> libraries and includes.</p>
+<h2 id="cmake-project">CMake project</h2>
+<p>In your project folder create <code>CMakeLists.txt</code>, and fill it out like so:</p>
+<pre class="code"><code class="language-cpp"># Minimum version of CMake as required by bsf
+cmake_minimum_required (VERSION 3.31.0)
+
+# Name of your project
+project (myProject)
+
+# Add necessary compiler flags
+if(CMAKE_CXX_COMPILER_ID MATCHES &quot;Clang&quot; OR 
+   CMAKE_CXX_COMPILER_ID MATCHES &quot;AppleClang&quot; OR
+   CMAKE_CXX_COMPILER_ID MATCHES &quot;GNU&quot;)
+	add_compile_options(-fno-rtti)
+endif()
+
+# Make sure to use the C++17 standard
+set(CMAKE_CXX_STANDARD 17)
+
+# Build an executable from the provided C++ files
+add_executable(myApp WIN32 &quot;Main.cpp&quot;)
+
+# Path to where you have installed bsf
+set(bsf_INSTALL_DIR &quot;C:/path/to/bsf/install&quot;)
+
+# Let CMake know where to find the Findbsf.cmake file (at current folder)
+set(CMAKE_MODULE_PATH &quot;${PROJECT_SOURCE_DIR}&quot;)
+
+# Find bsf libraries and headers
+find_package(bsf REQUIRED)
+
+# Link bsf library with your application
+target_link_libraries(myApp PRIVATE bsf)
+</code></pre><p>Make sure to modify <code>C:/path/to/bsf/install</code> and set it to the path where you extracted/installed <code>bsf</code>.</p>
+<h2 id="code">Code</h2>
+<p>The CMake file above references <code>Main.cpp</code> file. The most basic file that runs the framework looks like so:</p>
+<pre class="code"><code class="language-cpp">#include &quot;B3DApplication.h&quot;
+#include &quot;B3DEntry.h&quot;
+
+int B3DMain()
+{
+	using namespace b3d;
+
+	VideoMode videoMode(1280, 720);
+	Application::StartUp(videoMode, &quot;My Application&quot;, false);
+	Application::Instance().RunMainLoop();
+	Application::ShutDown();
+
+	return 0;
+}
+</code></pre><p>We will explain the code above in following manuals, but for now you can just copy/paste it and use it for the starting point.</p>
+<p>Place the <code>Main.cpp</code> into your project's root folder.</p>
+<h2 id="get-cmake">Get CMake</h2>
+<p>If you don't already have it, grab the latest version of CMake from <a href="https://cmake.org/download/">www.cmake.org</a>. Make sure to grab version 3.31.0 or later.</p>
+<h2 id="build">Build</h2>
+<p>You are now ready to build the project. From your project's root folder execute the following commands in terminal/command line:</p>
+<ul>
+<li><code>mkdir build</code></li>
+<li><code>cd build</code></li>
+<li><code>cmake -G &quot;$generator&quot; ..</code>
+<ul>
+<li>Where <em>$generator</em> should be replaced with any of the supported generators. Some common ones:
+<ul>
+<li><code>Visual Studio 17 2022</code> - Visual Studio 20 (64-bit build)</li>
+<li><code>Unix Makefiles</code></li>
+<li><code>Ninja</code></li>
+<li><code>Xcode</code></li>
+<li>See all valid generators: <a href="https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html">cmake-generators</a></li>
+</ul>
+</li>
+<li>If your system complains that <code>cmake</code> is not a valid command, you need to add the path of CMake binaries to your $PATH environment variable</li>
+</ul>
+</li>
+</ul>
+<p>Your build files will be output to the <code>build</code> folder.</p>
+<ul>
+<li>If you are using Visual Studio open up the <code>build/myProject.sln</code> solution and proceed building as normal</li>
+<li>If you are using XCode open up the project in the <code>build</code> folder and proceed building as normal</li>
+<li>If you are using Makefiles simply run <code>make</code> within the <code>build</code> folder</li>
+</ul>
+<h2 id="copy-files">Copy files</h2>
+<p>Before you can run the application you must first copy the data files and dynamic libraries so that your application can find them when it starts.</p>
+<ul>
+<li>Copy the <code>bin/Data</code> folder to the location where is your executable is located</li>
+<li>If on Windows you should also copy any .dll files in the <code>bin</code> folder to where your executable is located. Note that precompiled binaries package comes with separate set of dynamic libraries for Debug and Release builds in <code>bin/Debug</code> and <code>bin/Release</code> folders. You should copy them to the appropriate folder depending on the configuration you are building with.</li>
+</ul>
+<p>For example in Visual Studio the executable will be placed at <code>Debug/</code> folder within your project root, for a Release configuration. This is where you should place the dynamic libraries and the data files.</p>
+<p><img src="../Images/BuildStructure.png" alt="Structure of the executable folder on Windows" /></p>
+<h2 id="run">Run</h2>
+<p>You are now ready to run the application. If you used the default <code>Main.cpp</code> code above an empty window should open.</p>
+<h1 id="link-with-source">Link with source</h1>
+<p>This is an alternative approach to linking with binaries. <code>bsf</code> source code will be included as part of your own project, making sure any changes you make can easily be compiled and tested.</p>
+<h2 id="preparation-1">Preparation</h2>
+<p>First make sure to follow the compilation guide on <a href="https://github.com/GameFoundry/bsf">GitHub</a>. You only need to do the first few steps of that guide and ensure you have installed all the required dependencies, as well as checked out <code>bsf</code> from its repository. Actual CMake calls can be skipped at this point.</p>
+<h2 id="cmake-project-1">CMake project</h2>
+<p>Create a new project folder, with a <code>CMakeLists.txt</code> file with the following contents:</p>
+<pre class="code"><code class="language-cpp"># Minimum version of CMake as required by bsf
+cmake_minimum_required (VERSION 3.31.0)
+
+# Name of your project
+project (myProject)
+
+# Let the system know where `bsf` source code is located
+set(B3D_FRAMEWORK_ROOT_FOLDER &quot;C:/bsf&quot; CACHE STRING &quot;bsf directory&quot;)
+
+# Include bsf projects and their CMake code
+include(${B3D_FRAMEWORK_ROOT_FOLDER}/Source/CMake/ProjectDefaults.cmake)
+
+# Build an executable from the provided C++ files
+add_executable(myApp WIN32 &quot;Main.cpp&quot;)
+
+# Add bsf as a dependency
+target_link_libraries(myApp bsf)
+
+# Add required plugin bsf dependencies (as selected through CMake properties)
+B3DAddRuntimeDependencies(myApp)
+
+# Add optional dependencies (specify all, some, or none of these as required)
+add_dependencies(myApp bsfFBXImporter bsfFontImporter bsfFreeImgImporter)
+</code></pre><p>Make sure to set <code>C:/bsf</code> to the directory where you cloned <code>bsf</code>.</p>
+<h2 id="code-1">Code</h2>
+<p>The CMake file above references <code>Main.cpp</code> file. The most basic file that runs the framework looks like so:</p>
+<pre class="code"><code class="language-cpp">#include &quot;B3DApplication.h&quot;
+#include &quot;B3DEntry.h&quot;
+
+int B3DMain()
+{
+	using namespace b3d;
+
+	VideoMode videoMode(1280, 720);
+	Application::StartUp(videoMode, &quot;My Application&quot;, false);
+	Application::Instance().RunMainLoop();
+	Application::ShutDown();
+
+	return 0;
+}
+</code></pre><p>We will explain the code above in following manuals, but for now you can just copy/paste it and use it for the starting point.</p>
+<p>Place the <code>Main.cpp</code> into your project's root folder.</p>
+<h2 id="build-1">Build</h2>
+<p>You are now ready to build the project. From your project's root folder execute the following commands in terminal/command line:</p>
+<ul>
+<li><code>mkdir build</code></li>
+<li><code>cd build</code></li>
+<li><code>cmake -G &quot;$generator&quot; ..</code>
+<ul>
+<li>Where <em>$generator</em> should be replaced with any of the supported generators. Some common ones:
+<ul>
+<li><code>Visual Studio 17 2022</code> - Visual Studio 2022 (64-bit build)</li>
+<li><code>Unix Makefiles</code></li>
+<li><code>Ninja</code></li>
+<li><code>Xcode</code></li>
+<li>See all valid generators: <a href="https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html">cmake-generators</a></li>
+</ul>
+</li>
+<li>If your system complains that <code>cmake</code> is not a valid command, you need to add the path of CMake binaries to your $PATH environment variable</li>
+</ul>
+</li>
+</ul>
+<p>Your build files will be output to the <code>build</code> folder.</p>
+<ul>
+<li>If you are using Visual Studio open up the <code>build/myProject.sln</code> solution and proceed building as normal</li>
+<li>If you are using XCode open up the project in the <code>build</code> folder and proceed building as normal</li>
+<li>If you are using Makefiles simply run <code>make</code> within the <code>build</code> folder</li>
+</ul>
+<p>After building any executables/dynamic libraries will be placed in the <code>bin</code> sub-folder in your <code>build</code> folder, and any static/shared libraries will be placed in the <code>lib</code> sub-folder.</p>
+<p>Unlike with <strong>Link with binaries</strong> approach you do not need to do any file copying, until you are ready to send the application to your users. After the build the application is ready to run.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

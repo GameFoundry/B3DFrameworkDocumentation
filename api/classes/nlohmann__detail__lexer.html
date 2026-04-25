@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::lexer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">lexer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-lexer-BasicJsonType-">
+		<code><span class="kw">explicit</span> lexer&lt;BasicJsonType&gt;(detail::input_adapter_t &amp;&amp;adapter)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-token_type_name">
+		<code><span class="kw">static</span> token_type_name(<span class="kw">const</span> token_type t) <span class="kw">noexcept</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-get_number_integer">
+		<code><span class="kw">constexpr</span> get_number_integer() <span class="kw">const</span> <span class="kw">noexcept</span> -&gt; number_integer_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-get_number_unsigned">
+		<code><span class="kw">constexpr</span> get_number_unsigned() <span class="kw">const</span> <span class="kw">noexcept</span> -&gt; number_unsigned_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-get_number_float">
+		<code><span class="kw">constexpr</span> get_number_float() <span class="kw">const</span> <span class="kw">noexcept</span> -&gt; number_float_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-get_string">
+		<code>get_string() -&gt; string_t &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-get_position">
+		<code><span class="kw">constexpr</span> get_position() <span class="kw">const</span> <span class="kw">noexcept</span> -&gt; std::size_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-get_token_string">
+		<code>get_token_string() <span class="kw">const</span> -&gt; std::string</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-get_error_message">
+		<code><span class="kw">constexpr</span> get_error_message() <span class="kw">const</span> <span class="kw">noexcept</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-skip_bom">
+		<code>skip_bom() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-scan">
+		<code>scan() -&gt; token_type</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_decimal_point">
+		<code><span class="kw">static</span> get_decimal_point() <span class="kw">noexcept</span> -&gt; <span class="kw">char</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_codepoint">
+		<code>get_codepoint() -&gt; <span class="kw">int</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-next_byte_in_range">
+		<code>next_byte_in_range(std::initializer_list&lt;<span class="kw">int</span>&gt; ranges) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-scan_string">
+		<code>scan_string() -&gt; token_type</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-strtof">
+		<code><span class="kw">static</span> strtof(<span class="kw">float</span> &amp;f, <span class="kw">const</span> <span class="kw">char</span> *str, <span class="kw">char</span> **endptr) <span class="kw">noexcept</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-strtof-1">
+		<code><span class="kw">static</span> strtof(<span class="kw">double</span> &amp;f, <span class="kw">const</span> <span class="kw">char</span> *str, <span class="kw">char</span> **endptr) <span class="kw">noexcept</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-strtof-2">
+		<code><span class="kw">static</span> strtof(<span class="kw">long</span> <span class="kw">double</span> &amp;f, <span class="kw">const</span> <span class="kw">char</span> *str, <span class="kw">char</span> **endptr) <span class="kw">noexcept</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-scan_number">
+		<code>scan_number() -&gt; token_type</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-scan_literal">
+		<code>scan_literal(<span class="kw">const</span> <span class="kw">char</span> *literal_text, <span class="kw">const</span> std::size_t length, token_type return_type) -&gt; token_type</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-reset">
+		<code>reset() <span class="kw">noexcept</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get">
+		<code>get() -&gt; std::char_traits&lt;<span class="kw">char</span>&gt;::int_type</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-unget">
+		<code>unget() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-add">
+		<code>add(<span class="kw">int</span> c) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ia">
+		<code>detail::input_adapter_t ia</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-current">
+		<code>std::char_traits&lt;<span class="kw">char</span>&gt;::int_type current</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-next_unget">
+		<code><span class="kw">bool</span> next_unget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-chars_read">
+		<code>std::size_t chars_read</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-token_string">
+		<code>std::vector&lt;<span class="kw">char</span>&gt; token_string</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-token_buffer">
+		<code>string_t token_buffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-error_message">
+		<code><span class="kw">const</span> <span class="kw">char</span> * error_message</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-value_integer">
+		<code>number_integer_t value_integer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-value_unsigned">
+		<code>number_unsigned_t value_unsigned</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-value_float">
+		<code>number_float_t value_float</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-decimal_point_char">
+		<code><span class="kw">const</span> <span class="kw">char</span> decimal_point_char</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>lexer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::lexer</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename BasicJsonType&gt;</code></div>
+			
+			
+			<div class="description"><p>lexical analysis</p>
+<p>This class organizes the lexical analysis during JSON deserialization.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-lexer-BasicJsonType-" class="member public method">
+	<h4 class="member-name">lexer&lt;BasicJsonType&gt;</h4>
+	<div class="member-signature"><span class="kw">explicit</span> <a class="type-ref" href="nlohmann__detail__lexer.html">lexer</a>&lt;BasicJsonType&gt;(detail::input_adapter_t &amp;&amp;adapter)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-token_type_name" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>token_type_name</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *token_type_name(<span class="kw">const</span> <a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html">token_type</a> t) <span class="kw">noexcept</span></div>
+	<p class="brief">return name of values of type token_type (only used for errors)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-get_number_integer" class="member public method">
+	<h4 class="member-name">get_number_integer</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> number_integer_t get_number_integer() <span class="kw">const</span> <span class="kw">noexcept</span></div>
+	<p class="brief">return integer value</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-get_number_unsigned" class="member public method">
+	<h4 class="member-name">get_number_unsigned</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> number_unsigned_t get_number_unsigned() <span class="kw">const</span> <span class="kw">noexcept</span></div>
+	<p class="brief">return unsigned integer value</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-get_number_float" class="member public method">
+	<h4 class="member-name">get_number_float</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> number_float_t get_number_float() <span class="kw">const</span> <span class="kw">noexcept</span></div>
+	<p class="brief">return floating-point value</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-get_string" class="member public method">
+	<h4 class="member-name">get_string</h4>
+	<div class="member-signature">string_t &amp;get_string()</div>
+	<p class="brief">return current string value (implicitly resets the token; useful only once)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-get_position" class="member public method">
+	<h4 class="member-name">get_position</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> std::size_t get_position() <span class="kw">const</span> <span class="kw">noexcept</span></div>
+	<p class="brief">return position of last read token</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-get_token_string" class="member public method">
+	<h4 class="member-name">get_token_string</h4>
+	<div class="member-signature">std::string get_token_string() <span class="kw">const</span></div>
+	<p class="brief">return the last read token (for errors only).</p>
+	<div class="description"><p>Will never contain EOF
+(an arbitrary value that is not a valid char value, often -1), because
+255 may legitimately occur.  May contain NUL, which should be escaped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-get_error_message" class="member public method">
+	<h4 class="member-name">get_error_message</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> <span class="kw">const</span> <span class="kw">char</span> *get_error_message() <span class="kw">const</span> <span class="kw">noexcept</span></div>
+	<p class="brief">return syntax error message</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-skip_bom" class="member public method">
+	<h4 class="member-name">skip_bom</h4>
+	<div class="member-signature"><span class="kw">bool</span> skip_bom()</div>
+	<p class="brief">skip the UTF-8 byte order mark</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> true iff there is no BOM or the correct BOM has been skipped</p>
+	
+</div><div id="mem-public-scan" class="member public method">
+	<h4 class="member-name">scan</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html">token_type</a> scan()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-get_decimal_point" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>get_decimal_point</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">char</span> get_decimal_point() <span class="kw">noexcept</span></div>
+	<p class="brief">return the locale-dependent decimal point</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-get_codepoint" class="member private method">
+	<h4 class="member-name">get_codepoint</h4>
+	<div class="member-signature"><span class="kw">int</span> get_codepoint()</div>
+	<p class="brief">get codepoint from 4 hex characters following <code>  </code>
+
+For input &quot;\u c1 c2 c3 c4&quot; the codepoint is:
+(c1 * 0x1000) + (c2 * 0x0100) + (c3 * 0x0010) + c4
+
+= (c1
+
+&lt;
+
+&lt;
+
+12) + (c2
+
+&lt;
+
+&lt;
+
+8) + (c3
+
+&lt;
+
+&lt;
+
+4) + (c4
+
+&lt;
+
+&lt;
+
+0)
+
+Furthermore, the possible characters '0'..'9', 'A'..'F', and 'a'..'f'
+
+must be converted to the integers 0x0..0x9, 0xA..0xF, 0xA..0xF, resp.</p>
+	<div class="description"><p>The
+conversion is done by subtracting the offset (0x30, 0x37, and 0x57)
+between the ASCII value of the character and the desired integer value.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> codepoint (0x0000..0xFFFF) or -1 in case of an error (e.g. EOF or
+non-hex character)</p>
+	
+</div><div id="mem-private-next_byte_in_range" class="member private method">
+	<h4 class="member-name">next_byte_in_range</h4>
+	<div class="member-signature"><span class="kw">bool</span> next_byte_in_range(std::initializer_list&lt;<span class="kw">int</span>&gt; ranges)</div>
+	<p class="brief">check if the next byte(s) are inside a given range
+
+Adds the current byte and, for each passed range, reads a new byte and
+checks if it is inside the range.</p>
+	<div class="description"><p>If a violation was detected, set up an
+error message and return false. Otherwise, return true.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>ranges</dt><dd>list of integers; interpreted as list of pairs of
+inclusive lower and upper bound, respectively</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> true if and only if no range violation was detected</p>
+	
+</div><div id="mem-private-scan_string" class="member private method">
+	<h4 class="member-name">scan_string</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html">token_type</a> scan_string()</div>
+	<p class="brief">scan a string literal
+
+This function scans a string according to Sect. 7 of RFC 7159.</p>
+	<div class="description"><p>While
+scanning, bytes are escaped and copied into buffer token_buffer. Then the
+function returns successfully, token_buffer is <em>not</em> null-terminated (as it
+may contain</p>
+<p>\</p>
+<p>0 bytes), and token_buffer.size() is the number of bytes in the
+string.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html#val-value_string">token_type::value_string</a> if string could be successfully scanned,
+<a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html#val-parse_error">token_type::parse_error</a> otherwise</p>
+	
+</div><div id="mem-private-strtof" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>strtof</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> strtof(<span class="kw">float</span> &amp;f, <span class="kw">const</span> <span class="kw">char</span> *str, <span class="kw">char</span> **endptr) <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-strtof-1" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>strtof</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> strtof(<span class="kw">double</span> &amp;f, <span class="kw">const</span> <span class="kw">char</span> *str, <span class="kw">char</span> **endptr) <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-strtof-2" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>strtof</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> strtof(<span class="kw">long</span> <span class="kw">double</span> &amp;f, <span class="kw">const</span> <span class="kw">char</span> *str, <span class="kw">char</span> **endptr) <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-scan_number" class="member private method">
+	<h4 class="member-name">scan_number</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html">token_type</a> scan_number()</div>
+	<p class="brief">scan a number literal
+
+This function scans a string according to Sect. 6 of RFC 7159.</p>
+	<div class="description"><p>The function is realized with a deterministic finite state machine derived
+from the grammar described in RFC 7159. Starting in state &quot;init&quot;, the
+input is read and used to determined the next state. Only state &quot;done&quot;
+accepts the number. <a class="type-ref" href="../enums/b3d__Fiber__State.html">State</a> &quot;error&quot; is a trap state to model errors. In the
+table below, &quot;anything&quot; means any character but the ones listed before.</p>
+<table>
+<thead>
+<tr>
+<th>state</th>
+<th>0</th>
+<th>1-9</th>
+<th>e E</th>
+<th>+</th>
+<th>-</th>
+<th>.</th>
+<th>anything</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>init</td>
+<td>zero</td>
+<td>any1</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>minus</td>
+<td>[error]</td>
+<td>[error]</td>
+</tr>
+<tr>
+<td>minus</td>
+<td>zero</td>
+<td>any1</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+</tr>
+<tr>
+<td>zero</td>
+<td>done</td>
+<td>done</td>
+<td>exponent</td>
+<td>done</td>
+<td>done</td>
+<td>decimal1</td>
+<td>done</td>
+</tr>
+<tr>
+<td>any1</td>
+<td>any1</td>
+<td>any1</td>
+<td>exponent</td>
+<td>done</td>
+<td>done</td>
+<td>decimal1</td>
+<td>done</td>
+</tr>
+<tr>
+<td>decimal1</td>
+<td>decimal2</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+</tr>
+<tr>
+<td>decimal2</td>
+<td>decimal2</td>
+<td>decimal2</td>
+<td>exponent</td>
+<td>done</td>
+<td>done</td>
+<td>done</td>
+<td>done</td>
+</tr>
+<tr>
+<td>exponent</td>
+<td>any2</td>
+<td>any2</td>
+<td>[error]</td>
+<td>sign</td>
+<td>sign</td>
+<td>[error]</td>
+<td>[error]</td>
+</tr>
+<tr>
+<td>sign</td>
+<td>any2</td>
+<td>any2</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+<td>[error]</td>
+</tr>
+<tr>
+<td>any2</td>
+<td>any2</td>
+<td>any2</td>
+<td>done</td>
+<td>done</td>
+<td>done</td>
+<td>done</td>
+<td>done</td>
+</tr>
+</tbody>
+</table>
+<p>The state machine is realized with one label per state (prefixed with
+&quot;scan_number_&quot;) and <code>goto</code> statements between them. The state machine
+contains cycles, but any cycle can be left when EOF is read. Therefore,
+the function is guaranteed to terminate.</p>
+<p>During scanning, the read bytes are stored in token_buffer. This string is
+then converted to a signed integer, an unsigned integer, or a
+floating-point number.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html#val-value_unsigned">token_type::value_unsigned</a>, <a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html#val-value_integer">token_type::value_integer</a>, or
+<a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html#val-value_float">token_type::value_float</a> if number could be successfully scanned,
+<a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html#val-parse_error">token_type::parse_error</a> otherwise</p>
+	
+</div><div id="mem-private-scan_literal" class="member private method">
+	<h4 class="member-name">scan_literal</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html">token_type</a> scan_literal(<span class="kw">const</span> <span class="kw">char</span> *literal_text, <span class="kw">const</span> std::size_t length, <a class="type-ref" href="../enums/nlohmann__detail__lexer__token_type.html">token_type</a> return_type)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>literal_text</dt><dd>the literal text to expect</dd><dt>length</dt><dd>the length of the passed literal text</dd><dt>return_type</dt><dd>the token type to return on success</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-reset" class="member private method">
+	<h4 class="member-name">reset</h4>
+	<div class="member-signature"><span class="kw">void</span> reset() <span class="kw">noexcept</span></div>
+	<p class="brief">reset token_buffer; current character is beginning of token</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-get" class="member private method">
+	<h4 class="member-name">get</h4>
+	<div class="member-signature">std::char_traits&lt;<span class="kw">char</span>&gt;::int_type get()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-unget" class="member private method">
+	<h4 class="member-name">unget</h4>
+	<div class="member-signature"><span class="kw">void</span> unget()</div>
+	<p class="brief">unget current character (read it again on next get)
+
+We implement unget by setting variable next_unget to true.</p>
+	<div class="description"><p>The input is not
+changed - we just simulate ungetting by modifying chars_read and
+token_string. The next call to get() will behave as if the unget character
+is read again.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-add" class="member private method">
+	<h4 class="member-name">add</h4>
+	<div class="member-signature"><span class="kw">void</span> add(<span class="kw">int</span> c)</div>
+	<p class="brief">add a character to token_buffer</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-ia" class="member private field">
+	<h4 class="member-name">ia</h4>
+	<div class="member-signature">detail::input_adapter_t ia</div>
+	<p class="brief">input adapter</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-current" class="member private field">
+	<h4 class="member-name">current</h4>
+	<div class="member-signature">std::char_traits&lt;<span class="kw">char</span>&gt;::int_type current</div>
+	<p class="brief">the current character</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-next_unget" class="member private field">
+	<h4 class="member-name">next_unget</h4>
+	<div class="member-signature"><span class="kw">bool</span> next_unget</div>
+	<p class="brief">whether the next get() call should just return current</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-chars_read" class="member private field">
+	<h4 class="member-name">chars_read</h4>
+	<div class="member-signature">std::size_t chars_read</div>
+	<p class="brief">the number of characters read</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-token_string" class="member private field">
+	<h4 class="member-name">token_string</h4>
+	<div class="member-signature">std::vector&lt;<span class="kw">char</span>&gt; token_string</div>
+	<p class="brief">raw input token string (for error messages)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-token_buffer" class="member private field">
+	<h4 class="member-name">token_buffer</h4>
+	<div class="member-signature">string_t token_buffer</div>
+	<p class="brief">buffer for variable-length tokens (numbers, strings)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-error_message" class="member private field">
+	<h4 class="member-name">error_message</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> * error_message</div>
+	<p class="brief">a description of occurred lexer errors</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-value_integer" class="member private field">
+	<h4 class="member-name">value_integer</h4>
+	<div class="member-signature">number_integer_t value_integer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-value_unsigned" class="member private field">
+	<h4 class="member-name">value_unsigned</h4>
+	<div class="member-signature">number_unsigned_t value_unsigned</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-value_float" class="member private field">
+	<h4 class="member-name">value_float</h4>
+	<div class="member-signature">number_float_t value_float</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-decimal_point_char" class="member private field">
+	<h4 class="member-name">decimal_point_char</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> decimal_point_char</div>
+	<p class="brief">the decimal point</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

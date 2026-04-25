@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ecs::Registry — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Registry</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetStorage">
+		<code>TryGetStorage(TypeId typeId) <span class="kw">const</span> -&gt; <span class="kw">const</span> SparseSet *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetStorage-1">
+		<code>TryGetStorage(TypeId typeId) -&gt; SparseSet *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveStorage">
+		<code>RemoveStorage(TypeId typeId) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEntityValid">
+		<code>IsEntityValid(Entity entity) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasEntityAnyComponents">
+		<code>HasEntityAnyComponents(Entity entity) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEntityVersion">
+		<code>GetEntityVersion(Entity entity) <span class="kw">const</span> -&gt; Entity::VersionType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateEntity">
+		<code>CreateEntity() -&gt; Entity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateEntity-1">
+		<code>CreateEntity(Entity hint) -&gt; Entity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EraseEntity">
+		<code>EraseEntity(Entity entity) -&gt; Entity::VersionType</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEntityStorage">
+		<code>EntitySparseSet mEntityStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mComponentStorage">
+		<code>UnorderedMap&lt;TypeId, SPtr&lt;SparseSet&gt;&gt; mComponentStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGroupStorage">
+		<code>UnorderedMap&lt;TypeId, SPtr&lt;GroupCommon&gt;&gt; mGroupStorage</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ECS.html">ECS</a>
+				
+			
+			/ <span>Registry</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ecs::Registry</code>
+			</h1>
+			
+			
+			<div class="description"><p>Stores all entities and components in their respective storages.</p>
+<p>Allows creation</p>
+<p>&amp;
+destruction of entities, as well as a way to
+add or remove components to/from those entities. Allows creation of views or groups that allow iteration over entities containing
+a certain subset of components. Provides other helper functionality such as sorting.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-TryGetStorage" class="member public method">
+	<h4 class="member-name">TryGetStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *TryGetStorage(TypeId typeId) <span class="kw">const</span></div>
+	<p class="brief">Tries to retrieve the storage that contains a component identified with .</p>
+	<div class="description"><p>Returns null if the storage has not been created.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-TryGetStorage-1" class="member public method">
+	<h4 class="member-name">TryGetStorage</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *TryGetStorage(TypeId typeId)</div>
+	<p class="brief">Tries to retrieve the storage that contains a component identified with .</p>
+	<div class="description"><p>Returns null if the storage has not been created.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RemoveStorage" class="member public method">
+	<h4 class="member-name">RemoveStorage</h4>
+	<div class="member-signature"><span class="kw">bool</span> RemoveStorage(TypeId typeId)</div>
+	<p class="brief">Destroys storage and all associated components of type .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Clears all components and entities from the registry.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsEntityValid" class="member public method">
+	<h4 class="member-name">IsEntityValid</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEntityValid(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the entity has been created and is still valid.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasEntityAnyComponents" class="member public method">
+	<h4 class="member-name">HasEntityAnyComponents</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasEntityAnyComponents(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns true if entity has at least one associated component.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetEntityVersion" class="member public method">
+	<h4 class="member-name">GetEntityVersion</h4>
+	<div class="member-signature">Entity::VersionType GetEntityVersion(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns the current version of the entity.</p>
+	<div class="description"><p>If an entity is destroyed and its identifier re-used, the version will be incremented.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CreateEntity" class="member public method">
+	<h4 class="member-name">CreateEntity</h4>
+	<div class="member-signature">Entity CreateEntity()</div>
+	<p class="brief">Creates a brand new entity with a unique identifier.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateEntity-1" class="member public method">
+	<h4 class="member-name">CreateEntity</h4>
+	<div class="member-signature">Entity CreateEntity(Entity hint)</div>
+	<p class="brief">Creates a new entity while attempting to re-use an invalid entity identifier as provided by .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-EraseEntity" class="member public method">
+	<h4 class="member-name">EraseEntity</h4>
+	<div class="member-signature">Entity::VersionType EraseEntity(Entity entity)</div>
+	<p class="brief">Removes an entity and all associated components from the set if it exists, otherwise does nothing.</p>
+	<div class="description"><p>Returns the version of the entity that was removed.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mEntityStorage" class="member private field">
+	<h4 class="member-name">mEntityStorage</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__EntitySparseSet.html">EntitySparseSet</a> mEntityStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mComponentStorage" class="member private field">
+	<h4 class="member-name">mComponentStorage</h4>
+	<div class="member-signature">UnorderedMap&lt;TypeId, SPtr&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a>&gt;&gt; mComponentStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGroupStorage" class="member private field">
+	<h4 class="member-name">mGroupStorage</h4>
+	<div class="member-signature">UnorderedMap&lt;TypeId, SPtr&lt;<a class="type-ref" href="b3d__ecs__GroupCommon.html">GroupCommon</a>&gt;&gt; mGroupStorage</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUICurves — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUICurves</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGuiTypeName">
+		<code><span class="kw">static</span> GetGuiTypeName() -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCurves">
+		<code>SetCurves(<span class="kw">const</span> Vector&lt;CurveDrawInfo&gt; &amp;curves) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCurves">
+		<code>GetCurves() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;CurveDrawInfo&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRange">
+		<code>SetRange(<span class="kw">float</span> xRange, <span class="kw">float</span> yRange) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetOffset">
+		<code>SetOffset(<span class="kw">const</span> Vector2 &amp;offset) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CenterAndZoom">
+		<code>CenterAndZoom() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PixelToCurveSpace">
+		<code>PixelToCurveSpace(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords, Vector2 &amp;curveCoords, <span class="kw">bool</span> padding = <span class="kw">false</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CurveToPixelSpace">
+		<code>CurveToPixelSpace(<span class="kw">const</span> Vector2 &amp;curveCoords) <span class="kw">const</span> -&gt; GUILogicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindCurve">
+		<code>FindCurve(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindKeyFrame">
+		<code>FindKeyFrame(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords, KeyframeRef &amp;keyframe) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindTangent">
+		<code>FindTangent(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords, TangentRef &amp;tangent) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SelectKeyframe">
+		<code>SelectKeyframe(<span class="kw">const</span> KeyframeRef &amp;keyframeRef, <span class="kw">const</span> TangentMode &amp;tangentMode, <span class="kw">bool</span> selected) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearSelectedKeyframes">
+		<code>ClearSelectedKeyframes() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> ContentType &amp;contents, <span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> TInlineArray&lt;GUIOption, 4&gt; &amp;options) -&gt; GUIElementType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnClicked">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnClicked</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GUICurves">
+		<code>GUICurves(PrivatelyConstruct, <span class="kw">const</span> GUICurvesContent &amp;content, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUICurves">
+		<code>~GUICurves() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TangentToNormal">
+		<code>TangentToNormal(<span class="kw">float</span> tangent) <span class="kw">const</span> -&gt; Vector2</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetTangentPosition">
+		<code>GetTangentPosition(<span class="kw">const</span> TKeyframe&lt;<span class="kw">float</span>&gt; &amp;keyFrame, TangentType type) <span class="kw">const</span> -&gt; GUILogicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsTangentDisplayed">
+		<code>IsTangentDisplayed(TangentMode mode, TangentType type) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsSelected">
+		<code>IsSelected(<span class="kw">int</span> curveIdx, <span class="kw">int</span> keyIdx) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawFrameMarker">
+		<code>DrawFrameMarker(<span class="kw">float</span> t, Color color, <span class="kw">bool</span> onTop) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawCenterLine">
+		<code>DrawCenterLine() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawDiamond">
+		<code>DrawDiamond(GUILogicalPoint center, GUILogicalUnit size, Color innerColor, Color outerColor) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawKeyframe">
+		<code>DrawKeyframe(<span class="kw">float</span> t, <span class="kw">float</span> y, <span class="kw">bool</span> selected) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawTangents">
+		<code>DrawTangents(<span class="kw">const</span> TKeyframe&lt;<span class="kw">float</span>&gt; &amp;keyFrame, TangentMode tangentMode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawCurve">
+		<code>DrawCurve(<span class="kw">const</span> TAnimationCurve&lt;<span class="kw">float</span>&gt; &amp;curve, <span class="kw">const</span> Color &amp;color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawCurveRange">
+		<code>DrawCurveRange(<span class="kw">const</span> Vector&lt;TAnimationCurve&lt;<span class="kw">float</span>&gt;&gt; &amp;curves, Color color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateRenderElements">
+		<code>UpdateRenderElements() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnMouseEvent">
+		<code>DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurves">
+		<code>Vector&lt;CurveDrawInfo&gt; mCurves</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectedKeyframes">
+		<code>Vector&lt;SelectedKeyframe&gt; mSelectedKeyframes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mYRange">
+		<code><span class="kw">float</span> mYRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mYOffset">
+		<code><span class="kw">float</span> mYOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDrawOptions">
+		<code>CurveDrawOptions mDrawOptions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTickHandler">
+		<code>GUIGraphTicks mTickHandler</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI-Editor.html">GUI</a>
+				
+			
+			/ <span>GUICurves</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUICurves</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUITimeline.html">GUITimeline</a>, 
+				
+					<a class="type-ref" href="b3d__TGUIConstructionMethods.html">TGUIConstructionMethods&lt;GUICurves, GUICurvesContent&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>GUI element that displays one or multiple curves.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetGuiTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGuiTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> String &amp;GetGuiTypeName()</div>
+	<p class="brief">Returns type name of the GUI element used for finding GUI element styles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetCurves" class="member public method">
+	<h4 class="member-name">SetCurves</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCurves(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__CurveDrawInfo.html">CurveDrawInfo</a>&gt; &amp;curves)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Animation.html">Animation</a> curves to display.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCurves" class="member public method">
+	<h4 class="member-name">GetCurves</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__CurveDrawInfo.html">CurveDrawInfo</a>&gt; &amp;GetCurves() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRange" class="member public method">
+	<h4 class="member-name">SetRange</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRange(<span class="kw">float</span> xRange, <span class="kw">float</span> yRange)</div>
+	<p class="brief">Changes the visible range that the GUI element displays.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>xRange</dt><dd><a class="type-ref" href="b3d__simd__Range.html">Range</a> of the horizontal area. Displayed area will range from [0, xRange].</dd><dt>yRange</dt><dd><a class="type-ref" href="b3d__simd__Range.html">Range</a> of the vertical area. Displayed area will range from [-yRange * 0.5, yRange * 0.5]</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetOffset" class="member public method">
+	<h4 class="member-name">SetOffset</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOffset(<span class="kw">const</span> Vector2 &amp;offset)</div>
+	<p class="brief">Returns the offset at which the displayed timeline values start at.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>offset</dt><dd>Value to start the timeline values at, where x = time, y = value.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CenterAndZoom" class="member public method">
+	<h4 class="member-name">CenterAndZoom</h4>
+	<div class="member-signature"><span class="kw">void</span> CenterAndZoom()</div>
+	<p class="brief">Centers and zooms the view to fully display the provided set of curves.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PixelToCurveSpace" class="member public method">
+	<h4 class="member-name">PixelToCurveSpace</h4>
+	<div class="member-signature"><span class="kw">bool</span> PixelToCurveSpace(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords, Vector2 &amp;curveCoords, <span class="kw">bool</span> padding = <span class="kw">false</span>) <span class="kw">const</span></div>
+	<p class="brief">Converts pixel coordinates into coordinates in curve space.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pixelCoords</dt><dd>Coordinates relative to this GUI element, in pixels.</dd><dt>curveCoords</dt><dd>Curve coordinates within the range as specified by setRange(). Only valid when
+function returns true.</dd><dt>padding</dt><dd>Determines should coordinates over the area reserved for padding be registered.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the coordinates are within the curve area, false otherwise.</p>
+	
+</div><div id="mem-public-CurveToPixelSpace" class="member public method">
+	<h4 class="member-name">CurveToPixelSpace</h4>
+	<div class="member-signature">GUILogicalPoint CurveToPixelSpace(<span class="kw">const</span> Vector2 &amp;curveCoords) <span class="kw">const</span></div>
+	<p class="brief">Converts coordinate in curve space (time, value) into pixel coordinates relative to this element's origin.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>curveCoords</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> and value of the location to convert.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Coordinates relative to this element's origin, in pixels.</p>
+	
+</div><div id="mem-public-FindCurve" class="member public method">
+	<h4 class="member-name">FindCurve</h4>
+	<div class="member-signature"><span class="kw">u32</span> FindCurve(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords)</div>
+	<p class="brief">Attempts to find a curve under the provided coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pixelCoords</dt><dd>Coordinates relative to this GUI element in pixels.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Index of the curve, or -1 if none found.</p>
+	
+</div><div id="mem-public-FindKeyFrame" class="member public method">
+	<h4 class="member-name">FindKeyFrame</h4>
+	<div class="member-signature"><span class="kw">bool</span> FindKeyFrame(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords, <a class="type-ref" href="b3d__KeyframeRef.html">KeyframeRef</a> &amp;keyframe)</div>
+	<p class="brief">Attempts to find a keyframe under the provided coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pixelCoords</dt><dd>Coordinates relative to this GUI element in pixels.</dd><dt>keyframe</dt><dd>Output object containing keyframe index and index of the curve it belongs to. Only
+valid if method returns true.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if there is a keyframe under the coordinates, false otherwise.</p>
+	
+</div><div id="mem-public-FindTangent" class="member public method">
+	<h4 class="member-name">FindTangent</h4>
+	<div class="member-signature"><span class="kw">bool</span> FindTangent(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords, <a class="type-ref" href="b3d__TangentRef.html">TangentRef</a> &amp;tangent)</div>
+	<p class="brief">Attempts to find a a tangent handle under the provided coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pixelCoords</dt><dd>Coordinates relative to this GUI element in pixels.</dd><dt>tangent</dt><dd>Output object containing keyframe information and tangent type. Only valid if method
+returns true.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if there is a tangent handle under the coordinates, false otherwise.</p>
+	
+</div><div id="mem-public-SelectKeyframe" class="member public method">
+	<h4 class="member-name">SelectKeyframe</h4>
+	<div class="member-signature"><span class="kw">void</span> SelectKeyframe(<span class="kw">const</span> <a class="type-ref" href="b3d__KeyframeRef.html">KeyframeRef</a> &amp;keyframeRef, <span class="kw">const</span> TangentMode &amp;tangentMode, <span class="kw">bool</span> selected)</div>
+	<p class="brief">Marks the specified key-frame as selected, changing the way it is displayed.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>keyframeRef</dt><dd>Keyframe reference containing the curve and keyframe index.</dd><dt>tangentMode</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of tangent to display on the selected keyframe.</dd><dt>selected</dt><dd>True to select it, false to deselect it.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ClearSelectedKeyframes" class="member public method">
+	<h4 class="member-name">ClearSelectedKeyframes</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearSelectedKeyframes()</div>
+	<p class="brief">Clears any key-frames that were marked as selected.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> GUIElementType *Create(<span class="kw">const</span> ContentType &amp;contents, <span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> TInlineArray&lt;GUIOption, 4&gt; &amp;options)</div>
+	<p class="brief">Creates a new GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>contents</dt><dd>Structure describing the contents of the GUI element to create.</dd><dt>styleClass</dt><dd>Style class that will be used for determining GUI element visuals from the current style sheet. If no class is provided, default style is determined based on GUI element type.</dd><dt>options</dt><dd>Additional options that control GUI element size and position. This will override options set in the style sheet.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnClicked" class="member public field">
+	<h4 class="member-name">OnClicked</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnClicked</div>
+	<p class="brief">Triggered when the user clicks on the GUI element.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-internal-GUICurves" class="member internal method">
+	<h4 class="member-name">GUICurves</h4>
+	<div class="member-signature">GUICurves(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>, <span class="kw">const</span> <a class="type-ref" href="b3d__GUICurvesContent.html">GUICurvesContent</a> &amp;content, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUICurves" class="member protected method">
+	<h4 class="member-name">~GUICurves</h4>
+	<div class="member-signature">~GUICurves() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-TangentToNormal" class="member protected method">
+	<h4 class="member-name">TangentToNormal</h4>
+	<div class="member-signature">Vector2 TangentToNormal(<span class="kw">float</span> tangent) <span class="kw">const</span></div>
+	<p class="brief">Converts a keyframe tangent (slope) value into a 2D normal vector.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>tangent</dt><dd>Keyframe tangent (slope).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Normalized 2D vector pointing in the direction of the tangent.</p>
+	
+</div><div id="mem-protected-GetTangentPosition" class="member protected method">
+	<h4 class="member-name">GetTangentPosition</h4>
+	<div class="member-signature">GUILogicalPoint GetTangentPosition(<span class="kw">const</span> <a class="type-ref" href="b3d__TKeyframe.html">TKeyframe</a>&lt;<span class="kw">float</span>&gt; &amp;keyFrame, <a class="type-ref" href="../enums/b3d__TangentType.html">TangentType</a> type) <span class="kw">const</span></div>
+	<p class="brief">Returns the position of the tangent, in element's pixel space.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>keyFrame</dt><dd>Keyframe that the tangent belongs to.</dd><dt>type</dt><dd>Which tangent to retrieve the position for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Position of the tangent, relative to the this GUI element's origin, in pixels.</p>
+	
+</div><div id="mem-protected-IsTangentDisplayed" class="member protected method">
+	<h4 class="member-name">IsTangentDisplayed</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsTangentDisplayed(TangentMode mode, <a class="type-ref" href="../enums/b3d__TangentType.html">TangentType</a> type) <span class="kw">const</span></div>
+	<p class="brief">Checks if the tangent should be displayed, depending on the active tangent mode.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>mode</dt><dd>Tangent mode for the keyframe.</dd><dt>type</dt><dd>Which tangent to check for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the tangent should be displayed.</p>
+	
+</div><div id="mem-protected-IsSelected" class="member protected method">
+	<h4 class="member-name">IsSelected</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsSelected(<span class="kw">int</span> curveIdx, <span class="kw">int</span> keyIdx) <span class="kw">const</span></div>
+	<p class="brief">Checks is the provided key-frame currently marked as selected.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>curveIdx</dt><dd>Index of the curve the keyframe is on.</dd><dt>keyIdx</dt><dd>Index of the keyframe.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if selected, false otherwise.</p>
+	
+</div><div id="mem-protected-DrawFrameMarker" class="member protected method">
+	<h4 class="member-name">DrawFrameMarker</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawFrameMarker(<span class="kw">float</span> t, <a class="type-ref" href="b3d__Color.html">Color</a> color, <span class="kw">bool</span> onTop)</div>
+	<p class="brief">Draws a vertical frame marker on the curve area.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>t</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> at which to draw the marker.</dd><dt>color</dt><dd><a class="type-ref" href="b3d__Color.html">Color</a> with which to draw the marker.</dd><dt>onTop</dt><dd>Determines should the marker be drawn above or below the curve.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-DrawCenterLine" class="member protected method">
+	<h4 class="member-name">DrawCenterLine</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawCenterLine()</div>
+	<p class="brief">Draws a horizontal line representing the line at y = 0.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DrawDiamond" class="member protected method">
+	<h4 class="member-name">DrawDiamond</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawDiamond(GUILogicalPoint center, GUILogicalUnit size, <a class="type-ref" href="b3d__Color.html">Color</a> innerColor, <a class="type-ref" href="b3d__Color.html">Color</a> outerColor)</div>
+	<p class="brief">Draws a diamond shape of the specified size at the coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>center</dt><dd>Position at which to place the diamond's center, in pixel coordinates.</dd><dt>size</dt><dd>Determines number of pixels to extend the diamond in each direction.</dd><dt>innerColor</dt><dd><a class="type-ref" href="b3d__Color.html">Color</a> of the diamond's background.</dd><dt>outerColor</dt><dd><a class="type-ref" href="b3d__Color.html">Color</a> of the diamond's outline.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-DrawKeyframe" class="member protected method">
+	<h4 class="member-name">DrawKeyframe</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawKeyframe(<span class="kw">float</span> t, <span class="kw">float</span> y, <span class="kw">bool</span> selected)</div>
+	<p class="brief">Draws a keyframe a the specified time and value.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>t</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> to draw the keyframe at.</dd><dt>y</dt><dd>Y value to draw the keyframe at.</dd><dt>selected</dt><dd>Determines should the keyframe be drawing using the selected color scheme, or normally.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-DrawTangents" class="member protected method">
+	<h4 class="member-name">DrawTangents</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawTangents(<span class="kw">const</span> <a class="type-ref" href="b3d__TKeyframe.html">TKeyframe</a>&lt;<span class="kw">float</span>&gt; &amp;keyFrame, TangentMode tangentMode)</div>
+	<p class="brief">Draws zero, one or two tangents for the specified keyframe.</p>
+	<div class="description"><p>Whether tangents are drawn depends on the provided
+mode.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>keyFrame</dt><dd>Keyframe to draw the tangents for.</dd><dt>tangentMode</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of tangents in the keyframe.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-DrawCurve" class="member protected method">
+	<h4 class="member-name">DrawCurve</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawCurve(<span class="kw">const</span> <a class="type-ref" href="b3d__TAnimationCurve.html">TAnimationCurve</a>&lt;<span class="kw">float</span>&gt; &amp;curve, <span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color)</div>
+	<p class="brief">Draws the curve using the provided color.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>curve</dt><dd>Curve to draw within the currently set range.</dd><dt>color</dt><dd><a class="type-ref" href="b3d__Color.html">Color</a> to draw the curve with.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-DrawCurveRange" class="member protected method">
+	<h4 class="member-name">DrawCurveRange</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawCurveRange(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__TAnimationCurve.html">TAnimationCurve</a>&lt;<span class="kw">float</span>&gt;&gt; &amp;curves, <a class="type-ref" href="b3d__Color.html">Color</a> color)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateRenderElements" class="member protected method">
+	<h4 class="member-name">UpdateRenderElements</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateRenderElements() <span class="kw">override</span></div>
+	<p class="brief">Recreates the internal render elements.</p>
+	<div class="description"><p>Must be called before GetRenderElementVertexAndIndexData/FillBuffer if element is dirty.
+Marks the element as non dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnMouseEvent" class="member protected method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCurves" class="member private field">
+	<h4 class="member-name">mCurves</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__CurveDrawInfo.html">CurveDrawInfo</a>&gt; mCurves</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectedKeyframes" class="member private field">
+	<h4 class="member-name">mSelectedKeyframes</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUICurves__SelectedKeyframe.html">SelectedKeyframe</a>&gt; mSelectedKeyframes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mYRange" class="member private field">
+	<h4 class="member-name">mYRange</h4>
+	<div class="member-signature"><span class="kw">float</span> mYRange</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mYOffset" class="member private field">
+	<h4 class="member-name">mYOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> mYOffset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDrawOptions" class="member private field">
+	<h4 class="member-name">mDrawOptions</h4>
+	<div class="member-signature">CurveDrawOptions mDrawOptions</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTickHandler" class="member private field">
+	<h4 class="member-name">mTickHandler</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIGraphTicks.html">GUIGraphTicks</a> mTickHandler</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

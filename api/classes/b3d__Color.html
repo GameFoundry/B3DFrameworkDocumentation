@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Color — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Color</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Color">
+		<code><span class="kw">constexpr</span> Color(<span class="kw">float</span> red = 1.F, <span class="kw">float</span> green = 1.F, <span class="kw">float</span> blue = 1.F, <span class="kw">float</span> alpha = 1.F)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAsRgba">
+		<code>GetAsRgba() <span class="kw">const</span> -&gt; RGBA</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAsArgb">
+		<code>GetAsArgb() <span class="kw">const</span> -&gt; ARGB</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAsBgra">
+		<code>GetAsBgra() <span class="kw">const</span> -&gt; BGRA</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAsAbgr">
+		<code>GetAsAbgr() <span class="kw">const</span> -&gt; ABGR</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHsb">
+		<code>GetHsb(<span class="kw">float</span> *outHue, <span class="kw">float</span> *outSaturation, <span class="kw">float</span> *outBrightness) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLinear">
+		<code>GetLinear() <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGamma">
+		<code>GetGamma() <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Saturate">
+		<code>Saturate() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaturateCopy">
+		<code>SaturateCopy() <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Ptr">
+		<code>Ptr() -&gt; <span class="kw">float</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Ptr-1">
+		<code>Ptr() <span class="kw">const</span> -&gt; <span class="kw">const</span> <span class="kw">float</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FromRgba">
+		<code><span class="kw">static</span> FromRgba(RGBA val) -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FromArgb">
+		<code><span class="kw">static</span> FromArgb(ARGB val) -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FromBgra">
+		<code><span class="kw">static</span> FromBgra(BGRA val) -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FromAbgr">
+		<code><span class="kw">static</span> FromAbgr(ABGR val) -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FromHSB">
+		<code><span class="kw">static</span> FromHSB(<span class="kw">float</span> hue, <span class="kw">float</span> saturation, <span class="kw">float</span> brightness, <span class="kw">float</span> alpha = 1.F) -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FromHSL">
+		<code><span class="kw">static</span> FromHSL(<span class="kw">float</span> hue, <span class="kw">float</span> saturation, <span class="kw">float</span> lightness, <span class="kw">float</span> alpha = 1.F) -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Lerp">
+		<code><span class="kw">static</span> Lerp(<span class="kw">float</span> t, <span class="kw">const</span> Color &amp;a, <span class="kw">const</span> Color &amp;b) -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Lerp-1">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> Lerp(<span class="kw">u8</span> t, RGBA from, RGBA to) -&gt; RGBA</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-R">
+		<code><span class="kw">float</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-G">
+		<code><span class="kw">float</span> G</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-B">
+		<code><span class="kw">float</span> B</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-A">
+		<code><span class="kw">float</span> A</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator==(<span class="kw">const</span> Color &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator!=(<span class="kw">const</span> Color &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">float</span> operator[](<span class="kw">const</span> <span class="kw">u32</span> i) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code><span class="kw">float</span> &amp;operator[](<span class="kw">const</span> <span class="kw">u32</span> i)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>Color operator+(<span class="kw">const</span> Color &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>Color operator-(<span class="kw">const</span> Color &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>Color operator*(<span class="kw">float</span> rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>Color operator*(<span class="kw">const</span> Color &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>Color operator/(<span class="kw">const</span> Color &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>Color operator/(<span class="kw">float</span> rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Color &amp;operator+=(<span class="kw">const</span> Color &amp;rhs)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Color &amp;operator-=(<span class="kw">const</span> Color &amp;rhs)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Color &amp;operator*=(<span class="kw">const</span> Color &amp;rhs)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code>Color &amp;operator*=(<span class="kw">float</span> rhs)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Color &amp;operator/=(<span class="kw">float</span> rhs)</code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Image.html">Image</a>
+				
+			
+			/ <span>Color</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Color</code>
+			</h1>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Color.html#mem-public-Color">Color</a> represented as 4 components, each being a floating point value ranging from 0 to 1.</p>
+<p><a class="type-ref" href="b3d__Color.html#mem-public-Color">Color</a> components are
+red, green, blue and alpha.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Color" class="member public method">
+	<h4 class="member-name">Color</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> Color(<span class="kw">float</span> red = 1.F, <span class="kw">float</span> green = 1.F, <span class="kw">float</span> blue = 1.F, <span class="kw">float</span> alpha = 1.F)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetAsRgba" class="member public method">
+	<h4 class="member-name">GetAsRgba</h4>
+	<div class="member-signature">RGBA GetAsRgba() <span class="kw">const</span></div>
+	<p class="brief">Returns the color as a 32-bit value in RGBA order.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAsArgb" class="member public method">
+	<h4 class="member-name">GetAsArgb</h4>
+	<div class="member-signature">ARGB GetAsArgb() <span class="kw">const</span></div>
+	<p class="brief">Returns the color as a 32-bit value in ARGB order.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAsBgra" class="member public method">
+	<h4 class="member-name">GetAsBgra</h4>
+	<div class="member-signature">BGRA GetAsBgra() <span class="kw">const</span></div>
+	<p class="brief">Returns the color as a 32-bit value in BGRA order.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAsAbgr" class="member public method">
+	<h4 class="member-name">GetAsAbgr</h4>
+	<div class="member-signature">ABGR GetAsAbgr() <span class="kw">const</span></div>
+	<p class="brief">Returns the color as a 32-bit value in ABGR order.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHsb" class="member public method">
+	<h4 class="member-name">GetHsb</h4>
+	<div class="member-signature"><span class="kw">void</span> GetHsb(<span class="kw">float</span> *outHue, <span class="kw">float</span> *outSaturation, <span class="kw">float</span> *outBrightness) <span class="kw">const</span></div>
+	<p class="brief">Convert the current color to hue, saturation and brightness values.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outHue</dt><dd>Output hue value, scaled to the [0,1] range.</dd><dt>outSaturation</dt><dd>Output saturation level, [0,1].</dd><dt>outBrightness</dt><dd>Output brightness level, [0,1].</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetLinear" class="member public method">
+	<h4 class="member-name">GetLinear</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> GetLinear() <span class="kw">const</span></div>
+	<p class="brief">Converts the current color from gamma to linear space and returns the result.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGamma" class="member public method">
+	<h4 class="member-name">GetGamma</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> GetGamma() <span class="kw">const</span></div>
+	<p class="brief">Converts the current color from linear to gamma space and returns the result.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Saturate" class="member public method">
+	<h4 class="member-name">Saturate</h4>
+	<div class="member-signature"><span class="kw">void</span> Saturate()</div>
+	<p class="brief">Clamps color value to the range [0, 1].</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SaturateCopy" class="member public method">
+	<h4 class="member-name">SaturateCopy</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> SaturateCopy() <span class="kw">const</span></div>
+	<p class="brief">Clamps colour value to the range [0, 1].</p>
+	<div class="description"><p>Returned saturated color as a copy.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Ptr" class="member public method">
+	<h4 class="member-name">Ptr</h4>
+	<div class="member-signature"><span class="kw">float</span> *Ptr()</div>
+	<p class="brief">Pointer accessor for direct copying.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Ptr-1" class="member public method">
+	<h4 class="member-name">Ptr</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">float</span> *Ptr() <span class="kw">const</span></div>
+	<p class="brief">Pointer accessor for direct copying.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FromRgba" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FromRgba</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Color.html">Color</a> FromRgba(RGBA val)</div>
+	<p class="brief">Creates a color value from a 32-bit value that encodes a RGBA color.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FromArgb" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FromArgb</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Color.html">Color</a> FromArgb(ARGB val)</div>
+	<p class="brief">Creates a color value from a 32-bit value that encodes a ARGB color.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FromBgra" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FromBgra</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Color.html">Color</a> FromBgra(BGRA val)</div>
+	<p class="brief">Creates a color value from a 32-bit value that encodes a BGRA color.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FromAbgr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FromAbgr</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Color.html">Color</a> FromAbgr(ABGR val)</div>
+	<p class="brief">Creates a color value from a 32-bit value that encodes a ABGR color.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FromHSB" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FromHSB</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Color.html">Color</a> FromHSB(<span class="kw">float</span> hue, <span class="kw">float</span> saturation, <span class="kw">float</span> brightness, <span class="kw">float</span> alpha = 1.F)</div>
+	<p class="brief">Creates a color value from hue, saturation and brightness.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>hue</dt><dd>Hue value, scaled to the [0,1] range.</dd><dt>saturation</dt><dd>Saturation level, [0,1].</dd><dt>brightness</dt><dd>Brightness level, [0,1].</dd><dt>alpha</dt><dd>Transparency level, [0,1].</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-FromHSL" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FromHSL</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Color.html">Color</a> FromHSL(<span class="kw">float</span> hue, <span class="kw">float</span> saturation, <span class="kw">float</span> lightness, <span class="kw">float</span> alpha = 1.F)</div>
+	<p class="brief">Creates an RGBA color from a HSL(A) color.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>hue</dt><dd>Hue value, scaled to the [0,1] range.</dd><dt>saturation</dt><dd>Saturation level, [0,1].</dd><dt>lightness</dt><dd>Lightness level, [0,1].</dd><dt>alpha</dt><dd>Transparency level, [0,1].</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Lerp" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Lerp</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Color.html">Color</a> Lerp(<span class="kw">float</span> t, <span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;a, <span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;b)</div>
+	<p class="brief">Linearly interpolates between the two colors using .
+t should be in [0, 1] range, where t = 0 corresponds
+to the left color, while t = 1 corresponds to the right color.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Lerp-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Lerp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> RGBA Lerp(<span class="kw">u8</span> t, RGBA from, RGBA to)</div>
+	<p class="brief">Linearly interpolates between the two colors using .
+t should be in [0, 255] range, where t = 0 corresponds
+to the left color, while t = 1 corresponds to the right color.</p>
+	<div class="description"><p>Operates directly on 8-bit per channel
+encoded color instead of on floating point values.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-R" class="member public field">
+	<h4 class="member-name">R</h4>
+	<div class="member-signature"><span class="kw">float</span> R</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-G" class="member public field">
+	<h4 class="member-name">G</h4>
+	<div class="member-signature"><span class="kw">float</span> G</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-B" class="member public field">
+	<h4 class="member-name">B</h4>
+	<div class="member-signature"><span class="kw">float</span> B</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-A" class="member public field">
+	<h4 class="member-name">A</h4>
+	<div class="member-signature"><span class="kw">float</span> A</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator==</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator==(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator!=</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator!=(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><span class="kw">float</span> operator[](<span class="kw">const</span> <span class="kw">u32</span> i) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><span class="kw">float</span> &amp;operator[](<span class="kw">const</span> <span class="kw">u32</span> i)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator+</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> operator+(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator-</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> operator-(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator*</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> operator*(<span class="kw">float</span> rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator*</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> operator*(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator/</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> operator/(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator/</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> operator/(<span class="kw">float</span> rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator+=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> &amp;operator+=(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator-=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> &amp;operator-=(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator*=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> &amp;operator*=(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;rhs)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator*=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> &amp;operator*=(<span class="kw">float</span> rhs)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator/=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> &amp;operator/=(<span class="kw">float</span> rhs)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

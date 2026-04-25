@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ecs::SparseSet — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SparseSet</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SparseSet">
+		<code>SparseSet(TypeHash elementTypeHash = B3DGetTypeHash&lt;<span class="kw">void</span>&gt;())</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SparseSet">
+		<code><span class="kw">virtual</span> ~SparseSet() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElementTypeHash">
+		<code>GetElementTypeHash() <span class="kw">const</span> -&gt; TypeHash</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add">
+		<code>Add(Entity entity) -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add-1">
+		<code>Add(Iterator first, Iterator last) -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Erase">
+		<code>Erase(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Erase-1">
+		<code>Erase(Iterator first, Iterator last) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EraseIfValid">
+		<code>EraseIfValid(Entity entity) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EraseIfValid-1">
+		<code>EraseIfValid(Iterator first, Iterator last) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code><span class="kw">virtual</span> Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearInvalid">
+		<code><span class="kw">virtual</span> ClearInvalid() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Shrink">
+		<code><span class="kw">virtual</span> Shrink() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reserve">
+		<code><span class="kw">virtual</span> Reserve(<span class="kw">u64</span> capacity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Capacity">
+		<code><span class="kw">virtual</span> Capacity() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVersion">
+		<code>GetVersion(Entity entity) <span class="kw">const</span> -&gt; Entity::VersionType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateVersion">
+		<code>UpdateVersion(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Find">
+		<code>Find(Entity entity) <span class="kw">const</span> -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Contains">
+		<code>Contains(Entity entity) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPackedIndex">
+		<code>GetPackedIndex(Entity entity) <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Size">
+		<code>Size() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEmpty">
+		<code>IsEmpty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Data">
+		<code>Data() <span class="kw">const</span> -&gt; <span class="kw">const</span> Entity *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Swap">
+		<code><span class="kw">virtual</span> Swap(Entity lhs, Entity rhs) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDeletePolicy">
+		<code><span class="kw">virtual</span> GetDeletePolicy() <span class="kw">const</span> -&gt; SparseSetDeletePolicy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFirstFreeElementPackedIndex">
+		<code><span class="kw">virtual</span> GetFirstFreeElementPackedIndex() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin">
+		<code>Begin() <span class="kw">const</span> -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cbegin">
+		<code>Cbegin() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End">
+		<code>End() <span class="kw">const</span> -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cend">
+		<code>Cend() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rbegin">
+		<code>Rbegin() <span class="kw">const</span> -&gt; ReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Crbegin">
+		<code>Crbegin() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rend">
+		<code>Rend() <span class="kw">const</span> -&gt; ReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Crend">
+		<code>Crend() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin">
+		<code>begin() <span class="kw">const</span> -&gt; iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-cbegin">
+		<code>cbegin() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end">
+		<code>end() <span class="kw">const</span> -&gt; iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-cend">
+		<code>cend() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rbegin">
+		<code>rbegin() <span class="kw">const</span> -&gt; reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-crbegin">
+		<code>crbegin() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rend">
+		<code>rend() <span class="kw">const</span> -&gt; reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-crend">
+		<code>crend() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnWasAdded">
+		<code>Event&lt;<span class="kw">void</span> (Entity), ThreadUnsafe&gt; OnWasAdded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnWillRemove">
+		<code>Event&lt;<span class="kw">void</span> (Entity), ThreadUnsafe&gt; OnWillRemove</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnWasUpdated">
+		<code>Event&lt;<span class="kw">void</span> (Entity), ThreadUnsafe&gt; OnWasUpdated</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Entity operator[](<span class="kw">u64</span> index)</code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AddInternal">
+		<code><span class="kw">virtual</span> AddInternal(Entity entity, <span class="kw">bool</span> forceAddAtEnd) -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-EraseInternal">
+		<code><span class="kw">virtual</span> EraseInternal(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ClearInternal">
+		<code>ClearInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SwapEntities">
+		<code>SwapEntities(<span class="kw">u64</span> lhsPackedIndex, <span class="kw">u64</span> rhsPackedIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetOrCreateSparseEntryReference">
+		<code>GetOrCreateSparseEntryReference(Entity entity) -&gt; Entity &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetSparseEntryReference">
+		<code>GetSparseEntryReference(Entity value) <span class="kw">const</span> -&gt; Entity &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetSparseEntryPointer">
+		<code>GetSparseEntryPointer(Entity value) <span class="kw">const</span> -&gt; Entity *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetIterator">
+		<code>GetIterator(Entity entity) <span class="kw">const</span> -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-FreeSparsePages">
+		<code>FreeSparsePages() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetPackedIndexAsEntryIdentifier">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> GetPackedIndexAsEntryIdentifier(<span class="kw">u64</span> packedIndex) -&gt; Entity::IdentifierType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetSparseIndexWithinPage">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> GetSparseIndexWithinPage(<span class="kw">u64</span> entityIdentifier) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetSparsePage">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> GetSparsePage(<span class="kw">u64</span> entityIdentifier) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSparseIndices">
+		<code>SparseContainerType mSparseIndices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPackedEntities">
+		<code>PackedContainerType mPackedEntities</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mElementTypeHash">
+		<code>TypeHash mElementTypeHash</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ECS.html">ECS</a>
+				
+			
+			/ <span>SparseSet</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ecs::SparseSet</code>
+			</h1>
+			
+			
+			<div class="description"><p>Similar to an array, but saves memory by not allocating data if there are large gaps in the stored indices. i.e. while a regular array would
+require you to allocate an array of size 100 000 to store an entry at index 99 999, sparse set will only allocate a single page of data.</p>
+<p>Internally the set works by allocating two arrays:</p>
+<ul>
+<li>Sparse: Stores lookup from the user-provided index to the internal packed array index. Uses pages to avoid allocating memory for unused index ranges.</li>
+<li>Packed: Stores all the data in one contiguous array.</li>
+</ul>
+<p>Packed array can be iterated as efficiently as a regular array, while lookups based on index come with a cost of an additional layer of
+indirection (packed[sparse[index]]), as well as some arithmetic for page calculation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SparseSet" class="member public method">
+	<h4 class="member-name">SparseSet</h4>
+	<div class="member-signature">SparseSet(TypeHash elementTypeHash = <a class="type-ref" href="../groups/RTTI.html#fn-B3DGetTypeHash">B3DGetTypeHash</a>&lt;<span class="kw">void</span>&gt;())</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SparseSet" class="member public method">
+	<h4 class="member-name">~SparseSet</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~SparseSet() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetElementTypeHash" class="member public method">
+	<h4 class="member-name">GetElementTypeHash</h4>
+	<div class="member-signature">TypeHash GetElementTypeHash() <span class="kw">const</span></div>
+	<p class="brief">Returns a hash value that represents the element type stored in this set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Add" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature">Iterator Add(Entity entity)</div>
+	<p class="brief">Adds a new entity to the set and returns an iterator of the added entity.</p>
+	<div class="description"><p>Caller must ensure not to add an entity with an index that's already in the set.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Add-1" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature">Iterator Add(Iterator first, Iterator last)</div>
+	<p class="brief">Adds all entities from the provided iterator range to the set, and returns a pointer to the last added entity.</p>
+	<div class="description"><p>Caller must ensure not to add an entity with an index that's already in the set.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Erase" class="member public method">
+	<h4 class="member-name">Erase</h4>
+	<div class="member-signature"><span class="kw">void</span> Erase(Entity entity)</div>
+	<p class="brief">Removes an entity from the set.</p>
+	<div class="description"><p>Caller must ensure that entity is actually part of the set.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Erase-1" class="member public method">
+	<h4 class="member-name">Erase</h4>
+	<div class="member-signature"><span class="kw">void</span> Erase(Iterator first, Iterator last)</div>
+	<p class="brief">Removes all entities from the provided iterator range from the set.</p>
+	<div class="description"><p>Caller must ensure that entity is actually part of the set.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-EraseIfValid" class="member public method">
+	<h4 class="member-name">EraseIfValid</h4>
+	<div class="member-signature"><span class="kw">bool</span> EraseIfValid(Entity entity)</div>
+	<p class="brief">Removes an entity from the set if it exists, otherwise does nothing.</p>
+	<div class="description"><p>Returns true if entity was removed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-EraseIfValid-1" class="member public method">
+	<h4 class="member-name">EraseIfValid</h4>
+	<div class="member-signature"><span class="kw">u64</span> EraseIfValid(Iterator first, Iterator last)</div>
+	<p class="brief">Removes all existing entities from the provided iterator range from the set.</p>
+	<div class="description"><p>Ignores entities that are not part of the set.
+Returns number of entities that were removed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Clear()</div>
+	<p class="brief">Removes everything from the set and clears the internal arrays.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClearInvalid" class="member public method">
+	<h4 class="member-name">ClearInvalid</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ClearInvalid()</div>
+	<p class="brief">Removes all invalid entities from the set.</p>
+	<div class="description"><p>Only relevant for sets using in-place deletion policy.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Shrink" class="member public method">
+	<h4 class="member-name">Shrink</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Shrink()</div>
+	<p class="brief">Shrinks the memory use of the set to accomodate the currently assigned entries, without any reserve for new entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Reserve" class="member public method">
+	<h4 class="member-name">Reserve</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Reserve(<span class="kw">u64</span> capacity)</div>
+	<p class="brief">Reserves internal memory in order to fit
+entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Capacity" class="member public method">
+	<h4 class="member-name">Capacity</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u64</span> Capacity() <span class="kw">const</span></div>
+	<p class="brief">Returns how many entries can fit into the internal memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVersion" class="member public method">
+	<h4 class="member-name">GetVersion</h4>
+	<div class="member-signature">Entity::VersionType GetVersion(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns the current version of the provided entity, or invalid version if entity is not part of this set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateVersion" class="member public method">
+	<h4 class="member-name">UpdateVersion</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateVersion(Entity entity)</div>
+	<p class="brief">Updates the version for the entity with identifier as specified by .</p>
+	<div class="description"><p>New version is taken from the provided
+parameter.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Find" class="member public method">
+	<h4 class="member-name">Find</h4>
+	<div class="member-signature">Iterator Find(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns the iterator to an entity with the provided identifier and version.</p>
+	<div class="description"><p>Returns an iterator past the edge of the set if no entity is found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Contains" class="member public method">
+	<h4 class="member-name">Contains</h4>
+	<div class="member-signature"><span class="kw">bool</span> Contains(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the set contains an entity with the provided identifier and version.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPackedIndex" class="member public method">
+	<h4 class="member-name">GetPackedIndex</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetPackedIndex(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns an index of an entity in the internal packed array.</p>
+	<div class="description"><p>If the entity is not part of the set, behaviour is undefined.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Size" class="member public method">
+	<h4 class="member-name">Size</h4>
+	<div class="member-signature"><span class="kw">u64</span> Size() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of entities in the set.</p>
+	<div class="description"><p>Note for in-place and swap-only deletion policies this will also count the number of invalid entries.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsEmpty" class="member public method">
+	<h4 class="member-name">IsEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEmpty() <span class="kw">const</span></div>
+	<p class="brief">Returns true if no entries are stored in the set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Data" class="member public method">
+	<h4 class="member-name">Data</h4>
+	<div class="member-signature"><span class="kw">const</span> Entity *Data() <span class="kw">const</span></div>
+	<p class="brief">Returns raw pointer to the internal packed entity array.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Swap" class="member public method">
+	<h4 class="member-name">Swap</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Swap(Entity lhs, Entity rhs) = 0</div>
+	<p class="brief">Swaps the location of the provided entities in the packed array, as well as the relevant payload (data associated with the entities), if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDeletePolicy" class="member public method">
+	<h4 class="member-name">GetDeletePolicy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html">SparseSetDeletePolicy</a> GetDeletePolicy() <span class="kw">const</span></div>
+	<p class="brief">Returns the current delete policy.</p>
+	<div class="description"><p>See <a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html">SparseSetDeletePolicy</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFirstFreeElementPackedIndex" class="member public method">
+	<h4 class="member-name">GetFirstFreeElementPackedIndex</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u64</span> GetFirstFreeElementPackedIndex() <span class="kw">const</span></div>
+	<p class="brief">When using in-place deletion policy returns the packed index to the first invalid element.</p>
+	<div class="description"><p>When using swap-only deletion policy returns the number of valid entities in the set.
+Not relevant if using swap-and-erase deletion policy.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Begin" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">Iterator Begin() <span class="kw">const</span></div>
+	<p class="brief">Returns an iterator to the start of the internal packed entity array.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cbegin" class="member public method">
+	<h4 class="member-name">Cbegin</h4>
+	<div class="member-signature">ConstIterator Cbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-End" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">Iterator End() <span class="kw">const</span></div>
+	<p class="brief">Returns an iterator to the past the end of the internal packed entity array.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cend" class="member public method">
+	<h4 class="member-name">Cend</h4>
+	<div class="member-signature">ConstIterator Cend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rbegin" class="member public method">
+	<h4 class="member-name">Rbegin</h4>
+	<div class="member-signature">ReverseIterator Rbegin() <span class="kw">const</span></div>
+	<p class="brief">Returns a reverse iterator to the last element of the internal packed entity array.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Crbegin" class="member public method">
+	<h4 class="member-name">Crbegin</h4>
+	<div class="member-signature">ConstReverseIterator Crbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rend" class="member public method">
+	<h4 class="member-name">Rend</h4>
+	<div class="member-signature">ReverseIterator Rend() <span class="kw">const</span></div>
+	<p class="brief">Returns a reverse iterator before the first element of the internal packed entity array.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Crend" class="member public method">
+	<h4 class="member-name">Crend</h4>
+	<div class="member-signature">ConstReverseIterator Crend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">iterator begin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-cbegin" class="member public method">
+	<h4 class="member-name">cbegin</h4>
+	<div class="member-signature">const_iterator cbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">iterator end() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-cend" class="member public method">
+	<h4 class="member-name">cend</h4>
+	<div class="member-signature">const_iterator cend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rbegin" class="member public method">
+	<h4 class="member-name">rbegin</h4>
+	<div class="member-signature">reverse_iterator rbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-crbegin" class="member public method">
+	<h4 class="member-name">crbegin</h4>
+	<div class="member-signature">const_reverse_iterator crbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rend" class="member public method">
+	<h4 class="member-name">rend</h4>
+	<div class="member-signature">reverse_iterator rend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-crend" class="member public method">
+	<h4 class="member-name">crend</h4>
+	<div class="member-signature">const_reverse_iterator crend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnWasAdded" class="member public field">
+	<h4 class="member-name">OnWasAdded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (Entity), ThreadUnsafe&gt; OnWasAdded</div>
+	<p class="brief">Triggers any time a new entity is added to the set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnWillRemove" class="member public field">
+	<h4 class="member-name">OnWillRemove</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (Entity), ThreadUnsafe&gt; OnWillRemove</div>
+	<p class="brief">Triggers right before an entity is removed from the set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnWasUpdated" class="member public field">
+	<h4 class="member-name">OnWasUpdated</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (Entity), ThreadUnsafe&gt; OnWasUpdated</div>
+	<p class="brief">Triggers when an existing component is updated or replaced.</p>
+	<div class="description"><p>Must be explicitly triggered by the caller.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature">Entity operator[](<span class="kw">u64</span> index)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-AddInternal" class="member protected method">
+	<h4 class="member-name">AddInternal</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Iterator AddInternal(Entity entity, <span class="kw">bool</span> forceAddAtEnd)</div>
+	<p class="brief">Adds a new entity to the set.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>entity</dt><dd>Entity to add.</dd><dt>forceAddAtEnd</dt><dd>Only relevant when using in-place deletion policy. When true it will add an entity at the end of the packaged data array,
+rather than re-using the first available invalid entity entry.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Iterator to the added entity.</p>
+	
+</div><div id="mem-protected-EraseInternal" class="member protected method">
+	<h4 class="member-name">EraseInternal</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> EraseInternal(Entity entity)</div>
+	<p class="brief">Removed an entity from the sparse set.</p>
+	<div class="description"><p>Entity must be a part of the sparse set.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-ClearInternal" class="member protected method">
+	<h4 class="member-name">ClearInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearInternal()</div>
+	<p class="brief">Removes everything from the set and clears the internal arrays.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SwapEntities" class="member protected method">
+	<h4 class="member-name">SwapEntities</h4>
+	<div class="member-signature"><span class="kw">void</span> SwapEntities(<span class="kw">u64</span> lhsPackedIndex, <span class="kw">u64</span> rhsPackedIndex)</div>
+	<p class="brief">Swaps the location of two entities.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>lhsPackedIndex</dt><dd>Index within the packed array of the first element to swap.</dd><dt>rhsPackedIndex</dt><dd>Index within the packed array of the second element to swap.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-GetOrCreateSparseEntryReference" class="member protected method">
+	<h4 class="member-name">GetOrCreateSparseEntryReference</h4>
+	<div class="member-signature">Entity &amp;GetOrCreateSparseEntryReference(Entity entity)</div>
+	<p class="brief">Retrieves an existing entry from the sparse array, or adds a new entry if one doesn't already exist.</p>
+	<div class="description"><p>Note that returned entity
+is not a regular entity, but rather its identifier is an index into the packed array.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetSparseEntryReference" class="member protected method">
+	<h4 class="member-name">GetSparseEntryReference</h4>
+	<div class="member-signature">Entity &amp;GetSparseEntryReference(Entity value) <span class="kw">const</span></div>
+	<p class="brief">Retrieves an existing entry from the sparse array.</p>
+	<div class="description"><p>Note that returned entity is not a regular entity, but rather its
+identifier is an index into the packed array. Caller must ensure the entity is part of the set before calling.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetSparseEntryPointer" class="member protected method">
+	<h4 class="member-name">GetSparseEntryPointer</h4>
+	<div class="member-signature">Entity *GetSparseEntryPointer(Entity value) <span class="kw">const</span></div>
+	<p class="brief">Attempts to retrieve an existing entry from the sparse array, or null if one cannot be found.</p>
+	<div class="description"><p>Note that returned entity
+is not a regular entity, but rather its identifier is an index into the packed array.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetIterator" class="member protected method">
+	<h4 class="member-name">GetIterator</h4>
+	<div class="member-signature">Iterator GetIterator(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns an iterator to the provided entity.</p>
+	<div class="description"><p>Caller must ensure the entity is part of the set before calling.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-FreeSparsePages" class="member protected method">
+	<h4 class="member-name">FreeSparsePages</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeSparsePages()</div>
+	<p class="brief">Frees any sparse pages that don't contain any entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetPackedIndexAsEntryIdentifier" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>GetPackedIndexAsEntryIdentifier</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> Entity::IdentifierType GetPackedIndexAsEntryIdentifier(<span class="kw">u64</span> packedIndex)</div>
+	<p class="brief">Converts an index into the packed array into an entity identifier.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetSparseIndexWithinPage" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>GetSparseIndexWithinPage</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="kw">u64</span> GetSparseIndexWithinPage(<span class="kw">u64</span> entityIdentifier)</div>
+	<p class="brief">Calculates an index within a page, for an entity with the provided identifier.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetSparsePage" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>GetSparsePage</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="kw">u64</span> GetSparsePage(<span class="kw">u64</span> entityIdentifier)</div>
+	<p class="brief">Calculates the page at which to store the entity with the provided identifier.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mSparseIndices" class="member protected field">
+	<h4 class="member-name">mSparseIndices</h4>
+	<div class="member-signature">SparseContainerType mSparseIndices</div>
+	<p class="brief">List of pages that map entity identifier into packed array indices.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPackedEntities" class="member protected field">
+	<h4 class="member-name">mPackedEntities</h4>
+	<div class="member-signature">PackedContainerType mPackedEntities</div>
+	<p class="brief">Packed array of entities.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mElementTypeHash" class="member protected field">
+	<h4 class="member-name">mElementTypeHash</h4>
+	<div class="member-signature">TypeHash mElementTypeHash</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

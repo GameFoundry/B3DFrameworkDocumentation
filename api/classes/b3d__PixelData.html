@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PixelData — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PixelData</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-PixelData">
+		<code>PixelData() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PixelData-1">
+		<code>PixelData(<span class="kw">const</span> PixelVolume &amp;extents, PixelFormat pixelFormat)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PixelData-2">
+		<code>PixelData(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, PixelFormat pixelFormat)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PixelData-3">
+		<code>PixelData(<span class="kw">const</span> PixelData &amp;copy)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRowPitch">
+		<code>GetRowPitch() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSlicePitch">
+		<code>GetSlicePitch() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRowPitch">
+		<code>SetRowPitch(<span class="kw">u32</span> rowPitch) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSlicePitch">
+		<code>SetSlicePitch(<span class="kw">u32</span> slicePitch) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRowSkip">
+		<code>GetRowSkip() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSliceSkip">
+		<code>GetSliceSkip() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFormat">
+		<code>GetFormat() <span class="kw">const</span> -&gt; PixelFormat</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWidth">
+		<code>GetWidth() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHeight">
+		<code>GetHeight() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDepth">
+		<code>GetDepth() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLeft">
+		<code>GetLeft() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRight">
+		<code>GetRight() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTop">
+		<code>GetTop() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBottom">
+		<code>GetBottom() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFront">
+		<code>GetFront() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBack">
+		<code>GetBack() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetExtents">
+		<code>GetExtents() <span class="kw">const</span> -&gt; PixelVolume</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsConsecutive">
+		<code>IsConsecutive() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetConsecutiveSize">
+		<code>GetConsecutiveSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSize">
+		<code>GetSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSubVolume">
+		<code>GetSubVolume(<span class="kw">const</span> PixelVolume &amp;volume) <span class="kw">const</span> -&gt; PixelData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SampleColorAt">
+		<code>SampleColorAt(<span class="kw">const</span> Vector2 &amp;coords, TextureFilter filter = TF_BILINEAR) <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColorAt">
+		<code>GetColorAt(<span class="kw">u32</span> x, <span class="kw">u32</span> y, <span class="kw">u32</span> z = 0) <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColorAt">
+		<code>SetColorAt(<span class="kw">const</span> Color &amp;color, <span class="kw">u32</span> x, <span class="kw">u32</span> y, <span class="kw">u32</span> z = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColors">
+		<code>GetColors() <span class="kw">const</span> -&gt; Vector&lt;Color&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColors">
+		<code>SetColors(<span class="kw">const</span> Vector&lt;Color&gt; &amp;colors) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColors-1">
+		<code>SetColors(Color *colors, <span class="kw">u32</span> elementCount) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColors-2">
+		<code>SetColors(<span class="kw">const</span> Color &amp;color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDepthAt">
+		<code>GetDepthAt(<span class="kw">u32</span> x, <span class="kw">u32</span> y, <span class="kw">u32</span> z = 0) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDepths">
+		<code>GetDepths() <span class="kw">const</span> -&gt; Vector&lt;<span class="kw">float</span>&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> PixelVolume &amp;extents, PixelFormat pixelFormat) -&gt; SPtr&lt;PixelData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create-1">
+		<code><span class="kw">static</span> Create(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, PixelFormat pixelFormat) -&gt; SPtr&lt;PixelData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>PixelData &amp;operator=(<span class="kw">const</span> PixelData &amp;rhs)</code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetInternalBufferSize">
+		<code>GetInternalBufferSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mExtents">
+		<code>PixelVolume mExtents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFormat">
+		<code>PixelFormat mFormat</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRowPitch">
+		<code><span class="kw">u32</span> mRowPitch</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSlicePitch">
+		<code><span class="kw">u32</span> mSlicePitch</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Image.html">Image</a>
+				
+			
+			/ <span>PixelData</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PixelData</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GpuResourceData.html">GpuResourceData</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>A buffer describing a volume (3D), image (2D) or line (1D) of pixels in memory.</p>
+<p>Pixels are stored as a succession
+of &quot;depth&quot; slices, each containing &quot;height&quot; rows of &quot;width&quot; pixels.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-PixelData" class="member public method">
+	<h4 class="member-name">PixelData</h4>
+	<div class="member-signature">PixelData() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-PixelData-1" class="member public method">
+	<h4 class="member-name">PixelData</h4>
+	<div class="member-signature">PixelData(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelVolume.html">PixelVolume</a> &amp;extents, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> pixelFormat)</div>
+	<p class="brief">Constructs a new object with an internal buffer capable of holding &quot;extents&quot; volume of pixels, where each pixel
+is of the specified pixel format.</p>
+	<div class="description"><p>Extent offsets are also stored, but are not used internally.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PixelData-2" class="member public method">
+	<h4 class="member-name">PixelData</h4>
+	<div class="member-signature">PixelData(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> pixelFormat)</div>
+	<p class="brief">Constructs a new object with an internal buffer capable of holding volume of pixels described by    provided width,
+height and depth, where each pixel is of the specified pixel format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PixelData-3" class="member public method">
+	<h4 class="member-name">PixelData</h4>
+	<div class="member-signature">PixelData(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;copy)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetRowPitch" class="member public method">
+	<h4 class="member-name">GetRowPitch</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRowPitch() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of bytes that offsets one row from another.</p>
+	<div class="description"><p>This can be exact number of bytes required
+to hold &quot;width&quot; pixel, but doesn't have to be as some buffers require padding.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSlicePitch" class="member public method">
+	<h4 class="member-name">GetSlicePitch</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSlicePitch() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of bytes that offsets one depth slice from another.</p>
+	<div class="description"><p>This can be exact number of bytes
+required to hold &quot;width * height&quot; pixels, but doesn't have to be as some buffers require padding.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetRowPitch" class="member public method">
+	<h4 class="member-name">SetRowPitch</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRowPitch(<span class="kw">u32</span> rowPitch)</div>
+	<p class="brief">Sets the pitch (in bytes) that determines offset between rows of the pixel buffer.</p>
+	<div class="description"><p>Call this before allocating
+the buffer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetSlicePitch" class="member public method">
+	<h4 class="member-name">SetSlicePitch</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSlicePitch(<span class="kw">u32</span> slicePitch)</div>
+	<p class="brief">Sets the pitch (in bytes) that determines offset between depth slices of the pixel buffer.</p>
+	<div class="description"><p>Call this before
+allocating the buffer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRowSkip" class="member public method">
+	<h4 class="member-name">GetRowSkip</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRowSkip() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of extra bytes in a row (non-zero only if rows are not consecutive (row pitch is larger
+than the number of bytes required to hold &quot;width&quot; pixels)).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSliceSkip" class="member public method">
+	<h4 class="member-name">GetSliceSkip</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSliceSkip() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of extra bytes in a depth slice (non-zero only if slices aren't consecutive (slice pitch is
+larger than the number of bytes required to hold &quot;width * height&quot;).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFormat" class="member public method">
+	<h4 class="member-name">GetFormat</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> GetFormat() <span class="kw">const</span></div>
+	<p class="brief">Returns the pixel format used by the internal buffer for storing the pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWidth" class="member public method">
+	<h4 class="member-name">GetWidth</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetWidth() <span class="kw">const</span></div>
+	<p class="brief">Returns width of the buffer in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHeight" class="member public method">
+	<h4 class="member-name">GetHeight</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetHeight() <span class="kw">const</span></div>
+	<p class="brief">Returns height of the buffer in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDepth" class="member public method">
+	<h4 class="member-name">GetDepth</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDepth() <span class="kw">const</span></div>
+	<p class="brief">Returns depth of the buffer in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLeft" class="member public method">
+	<h4 class="member-name">GetLeft</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetLeft() <span class="kw">const</span></div>
+	<p class="brief">Returns left-most start of the pixel volume.</p>
+	<div class="description"><p>This value is not used internally in any way. It is just passed
+through from the constructor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRight" class="member public method">
+	<h4 class="member-name">GetRight</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRight() <span class="kw">const</span></div>
+	<p class="brief">Returns right-most end of the pixel volume.</p>
+	<div class="description"><p>This value is not used internally in any way. It is just passed
+through from the constructor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTop" class="member public method">
+	<h4 class="member-name">GetTop</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTop() <span class="kw">const</span></div>
+	<p class="brief">Returns top-most start of the pixel volume.</p>
+	<div class="description"><p>This value is not used internally in any way. It is just passed
+through from the constructor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBottom" class="member public method">
+	<h4 class="member-name">GetBottom</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetBottom() <span class="kw">const</span></div>
+	<p class="brief">Returns bottom-most end of the pixel volume.</p>
+	<div class="description"><p>This value is not used internally in any way. It is just passed
+through from the constructor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFront" class="member public method">
+	<h4 class="member-name">GetFront</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetFront() <span class="kw">const</span></div>
+	<p class="brief">Returns front-most start of the pixel volume.</p>
+	<div class="description"><p>This value is not used internally in any way. It is just passed
+through from the constructor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBack" class="member public method">
+	<h4 class="member-name">GetBack</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetBack() <span class="kw">const</span></div>
+	<p class="brief">Returns back-most end of the pixel volume.</p>
+	<div class="description"><p>This value is not used internally in any way. It is just passed
+through from the constructor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetExtents" class="member public method">
+	<h4 class="member-name">GetExtents</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PixelVolume.html">PixelVolume</a> GetExtents() <span class="kw">const</span></div>
+	<p class="brief">Returns extents of the pixel volume this object is capable of holding.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsConsecutive" class="member public method">
+	<h4 class="member-name">IsConsecutive</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsConsecutive() <span class="kw">const</span></div>
+	<p class="brief">Return whether this buffer is laid out consecutive in memory (meaning the pitches are equal to the dimensions).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetConsecutiveSize" class="member public method">
+	<h4 class="member-name">GetConsecutiveSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetConsecutiveSize() <span class="kw">const</span></div>
+	<p class="brief">Return the size (in bytes) this image would take if it was laid out consecutive in memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSize" class="member public method">
+	<h4 class="member-name">GetSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSize() <span class="kw">const</span></div>
+	<p class="brief">Return the size (in bytes) of the buffer this image requires.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSubVolume" class="member public method">
+	<h4 class="member-name">GetSubVolume</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PixelData.html">PixelData</a> GetSubVolume(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelVolume.html">PixelVolume</a> &amp;volume) <span class="kw">const</span></div>
+	<p class="brief">Returns pixel data containing a sub-volume of this object.</p>
+	<div class="description"><p>Returned data will not have its own buffer, but will
+instead point to this one. It is up to the caller to ensure this object outlives any sub-volume objects.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SampleColorAt" class="member public method">
+	<h4 class="member-name">SampleColorAt</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> SampleColorAt(<span class="kw">const</span> Vector2 &amp;coords, <a class="type-ref" href="../enums/b3d__TextureFilter.html">TextureFilter</a> filter = TF_BILINEAR) <span class="kw">const</span></div>
+	<p class="brief">Samples a color at the specified coordinates using a specific filter.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>coords</dt><dd>Coordinates to sample the color at. They start at top left corner (0, 0), and are in range
+[0, 1].</dd><dt>filter</dt><dd>Filtering mode to use when sampling the color.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Sampled color.</p>
+	
+</div><div id="mem-public-GetColorAt" class="member public method">
+	<h4 class="member-name">GetColorAt</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> GetColorAt(<span class="kw">u32</span> x, <span class="kw">u32</span> y, <span class="kw">u32</span> z = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns pixel color at the specified coordinates.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetColorAt" class="member public method">
+	<h4 class="member-name">SetColorAt</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColorAt(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color, <span class="kw">u32</span> x, <span class="kw">u32</span> y, <span class="kw">u32</span> z = 0)</div>
+	<p class="brief">Sets the pixel color at the specified coordinates.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetColors" class="member public method">
+	<h4 class="member-name">GetColors</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__Color.html">Color</a>&gt; GetColors() <span class="kw">const</span></div>
+	<p class="brief">Converts all the internal data into an array of colors.</p>
+	<div class="description"><p>Array is mapped as such:
+arrayIdx = x + y * width + z * width * height.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetColors" class="member public method">
+	<h4 class="member-name">SetColors</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColors(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__Color.html">Color</a>&gt; &amp;colors)</div>
+	<p class="brief">Initializes the internal buffer with the provided set of colors.</p>
+	<div class="description"><p>The array should be of width * height * depth
+size and mapped as such: arrayIdx = x + y * width + z * width * height.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetColors-1" class="member public method">
+	<h4 class="member-name">SetColors</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColors(<a class="type-ref" href="b3d__Color.html">Color</a> *colors, <span class="kw">u32</span> elementCount)</div>
+	<p class="brief">Initializes the internal buffer with the provided set of colors.</p>
+	<div class="description"><p>The array should be of
+width * height * depth size and mapped as such: arrayIdx = x + y * width + z * width * height.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetColors-2" class="member public method">
+	<h4 class="member-name">SetColors</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColors(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color)</div>
+	<p class="brief">Initializes all the pixels with a single color.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDepthAt" class="member public method">
+	<h4 class="member-name">GetDepthAt</h4>
+	<div class="member-signature"><span class="kw">float</span> GetDepthAt(<span class="kw">u32</span> x, <span class="kw">u32</span> y, <span class="kw">u32</span> z = 0) <span class="kw">const</span></div>
+	<p class="brief">Interprets pixel data as depth information as retrieved from the GPU's depth buffer.</p>
+	<div class="description"><p>Converts the device specific
+depth value to range [0, 1] and returns it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDepths" class="member public method">
+	<h4 class="member-name">GetDepths</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">float</span>&gt; GetDepths() <span class="kw">const</span></div>
+	<p class="brief">Converts all the internal data into an array of floats as if each individual pixel is retrieved with
+getDepthAt().</p>
+	<div class="description"><p>Array is mapped as such: arrayIdx = x + y * width + z * width * height.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; Create(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelVolume.html">PixelVolume</a> &amp;extents, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> pixelFormat)</div>
+	<p class="brief">Constructs a new object with an internal buffer capable of holding &quot;extents&quot; volume of pixels, where each pixel
+is of the specified pixel format.</p>
+	<div class="description"><p>Extent offsets are also stored, but are not used internally.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; Create(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> pixelFormat)</div>
+	<p class="brief">Constructs a new object with an internal buffer capable of holding volume of pixels described by provided width,
+height and depth, where each pixel is of the specified pixel format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;rhs)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetInternalBufferSize" class="member private method">
+	<h4 class="member-name">GetInternalBufferSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetInternalBufferSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the needed size of the internal buffer, in bytes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mExtents" class="member private field">
+	<h4 class="member-name">mExtents</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PixelVolume.html">PixelVolume</a> mExtents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFormat" class="member private field">
+	<h4 class="member-name">mFormat</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> mFormat</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRowPitch" class="member private field">
+	<h4 class="member-name">mRowPitch</h4>
+	<div class="member-signature"><span class="kw">u32</span> mRowPitch</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSlicePitch" class="member private field">
+	<h4 class="member-name">mSlicePitch</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSlicePitch</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

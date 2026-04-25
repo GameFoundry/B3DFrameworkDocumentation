@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::DragAndDrop — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">DragAndDrop</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-DragAndDrop">
+		<code>DragAndDrop()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--DragAndDrop">
+		<code>~DragAndDrop() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartDrag">
+		<code>StartDrag(<span class="kw">const</span> SPtr&lt;DragAndDropData&gt; &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartDrag-1">
+		<code>StartDrag(<span class="kw">const</span> SPtr&lt;DragAndDropData&gt; &amp;data, Function&lt;<span class="kw">void</span> (<span class="kw">bool</span>)&gt; &amp;&amp;dropCallback, <span class="kw">bool</span> needsValidDropTarget = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDragInProgress">
+		<code>IsDragInProgress() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDropInProgress">
+		<code>IsDropInProgress() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDragTypeId">
+		<code>GetDragTypeId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDropTypeId">
+		<code>GetDropTypeId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDragData">
+		<code>GetDragData() <span class="kw">const</span> -&gt; SPtr&lt;DragAndDropData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDropData">
+		<code>GetDropData() <span class="kw">const</span> -&gt; SPtr&lt;DragAndDropData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NeedsValidDropTarget">
+		<code>NeedsValidDropTarget() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddDropCallback">
+		<code>AddDropCallback(Function&lt;<span class="kw">void</span> (<span class="kw">bool</span>)&gt; &amp;&amp;dropCallback) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnDragEnded">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> PointerEvent &amp;, DragCallbackInfo &amp;)&gt; OnDragEnded</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-EndDrag">
+		<code>EndDrag(<span class="kw">bool</span> processed) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MouseCaptureChanged">
+		<code>MouseCaptureChanged() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CursorReleased">
+		<code>CursorReleased(<span class="kw">const</span> PointerEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragData">
+		<code>SPtr&lt;DragAndDropData&gt; mDragData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDropData">
+		<code>SPtr&lt;DragAndDropData&gt; mDropData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDropCallbacks">
+		<code>Vector&lt;Function&lt;<span class="kw">void</span> (<span class="kw">bool</span>)&gt;&gt; mDropCallbacks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNeedsValidDropTarget">
+		<code><span class="kw">bool</span> mNeedsValidDropTarget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsDropActiveThisFrame">
+		<code><span class="kw">bool</span> mIsDropActiveThisFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseCaptureChangedConn">
+		<code>HEvent mMouseCaptureChangedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaptureChanged">
+		<code>std::atomic&lt;<span class="kw">bool</span>&gt; mCaptureChanged</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaptureActive">
+		<code>std::atomic&lt;<span class="kw">int</span>&gt; mCaptureActive</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaptureChangeFrame">
+		<code>std::atomic&lt;<span class="kw">u64</span>&gt; mCaptureChangeFrame</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>DragAndDrop</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">DragAndDrop</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;DragAndDrop&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles GUI drag and drop operations.</p>
+<p>When active GUI elements will be notified of any drag events and will be able
+to retrieve dragged data. When cursor is released the data will be dropped and underlying GUI elements will be
+notified the data is dropped. The dropped data is also available for a single frame via <a class="type-ref" href="b3d__DragAndDrop.html#mem-public-GetDropData">GetDropData</a>() method.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-DragAndDrop" class="member public method">
+	<h4 class="member-name">DragAndDrop</h4>
+	<div class="member-signature">DragAndDrop()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--DragAndDrop" class="member public method">
+	<h4 class="member-name">~DragAndDrop</h4>
+	<div class="member-signature">~DragAndDrop() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-StartDrag" class="member public method">
+	<h4 class="member-name">StartDrag</h4>
+	<div class="member-signature"><span class="kw">void</span> StartDrag(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; &amp;data)</div>
+	<p class="brief">Starts a drag operation with the specified data.</p>
+	<div class="description"><p>This means GUI elements will start receiving drag and drop
+related events and they may choose to handle them.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Some operation specific data that is just passed through to however needs it.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-StartDrag-1" class="member public method">
+	<h4 class="member-name">StartDrag</h4>
+	<div class="member-signature"><span class="kw">void</span> StartDrag(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; &amp;data, Function&lt;<span class="kw">void</span> (<span class="kw">bool</span>)&gt; &amp;&amp;dropCallback, <span class="kw">bool</span> needsValidDropTarget = <span class="kw">false</span>)</div>
+	<p class="brief">Starts a drag operation with the specified data.</p>
+	<div class="description"><p>This means GUI elements will start receiving drag and drop
+related events and they may choose to handle them.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Some operation specific data that is just passed through to however needs it.</dd><dt>dropCallback</dt><dd>The drop callback that gets triggered whenever mouse button is released and
+drag operation ends. You should perform any cleanup here.</dd><dt>needsValidDropTarget</dt><dd>(optional) Determines whether the drop operation may happen anywhere or
+does the GUI element need to specifically accept the drag of this type.
+If false all GUI elements we mouse over will receive drag/drop events,
+otherwise only those that specifically subscribe to the specified drag
+operation of this typeId will.
+Additionally this will determine the cursor displayed (whether or not it
+can have a &quot;denied&quot; state).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsDragInProgress" class="member public method">
+	<h4 class="member-name">IsDragInProgress</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDragInProgress() <span class="kw">const</span></div>
+	<p class="brief">Returns true if drag is currently in progress.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsDropInProgress" class="member public method">
+	<h4 class="member-name">IsDropInProgress</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDropInProgress() <span class="kw">const</span></div>
+	<p class="brief">Returns true if a drop operation happened this frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDragTypeId" class="member public method">
+	<h4 class="member-name">GetDragTypeId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDragTypeId() <span class="kw">const</span></div>
+	<p class="brief">Get RTTI ID of the dragged data.</p>
+	<div class="description"><p>Only valid if drag is in progress.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDropTypeId" class="member public method">
+	<h4 class="member-name">GetDropTypeId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDropTypeId() <span class="kw">const</span></div>
+	<p class="brief">Get RTTI ID of the dropped data.</p>
+	<div class="description"><p>Only valid if drop is in progress.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDragData" class="member public method">
+	<h4 class="member-name">GetDragData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; GetDragData() <span class="kw">const</span></div>
+	<p class="brief">Gets drag specific data specified when the drag started.</p>
+	<div class="description"><p>Only valid if drag is in progress.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDropData" class="member public method">
+	<h4 class="member-name">GetDropData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; GetDropData() <span class="kw">const</span></div>
+	<p class="brief">Gets drag specific data specified when the drag started.</p>
+	<div class="description"><p>Only valid if drop is in progress. This is only valid for a single frame when a drop happens.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-NeedsValidDropTarget" class="member public method">
+	<h4 class="member-name">NeedsValidDropTarget</h4>
+	<div class="member-signature"><span class="kw">bool</span> NeedsValidDropTarget() <span class="kw">const</span></div>
+	<p class="brief">Determines whether the drop operation may happen anywhere or does the GUI element need to specifically accept the
+drag of this type.</p>
+	<div class="description"><p>If false all GUI elements we mouse over will receive drag/drop events, otherwise only those
+that specifically subscribe to the specified drag operation of this typeId will.</p>
+<p>Additionally this will determine the cursor displayed (whether or not it can have a &quot;denied&quot; state).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddDropCallback" class="member public method">
+	<h4 class="member-name">AddDropCallback</h4>
+	<div class="member-signature"><span class="kw">void</span> AddDropCallback(Function&lt;<span class="kw">void</span> (<span class="kw">bool</span>)&gt; &amp;&amp;dropCallback)</div>
+	<p class="brief">Registers a new callback that will be triggered when dragged item is dropped.</p>
+	<div class="description"><p>Provided parameter specifies if
+the drop operation was handled by anyone or not.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Checks if drag ended, drop started/ended or if window loses focus.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnDragEnded" class="member public field">
+	<h4 class="member-name">OnDragEnded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;, <a class="type-ref" href="b3d__DragCallbackInfo.html">DragCallbackInfo</a> &amp;)&gt; OnDragEnded</div>
+	<p class="brief">Triggers a callback when user releases the pointer and the drag operation ends.</p>
+	<div class="description"><p>Provided parameters inform the
+subscriber where the pointer was released, and allows the subscriber to note whether the drag operation was
+processed or not.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-EndDrag" class="member private method">
+	<h4 class="member-name">EndDrag</h4>
+	<div class="member-signature"><span class="kw">void</span> EndDrag(<span class="kw">bool</span> processed)</div>
+	<p class="brief">Triggers any drop callbacks, clears callback data and starts drop operation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-MouseCaptureChanged" class="member private method">
+	<h4 class="member-name">MouseCaptureChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> MouseCaptureChanged()</div>
+	<p class="brief">Called by the render thread whenever mouse capture state changes.</p>
+	<div class="description"><p>This can happen when window loses focus
+(for example alt+tab). In that case we want to end the drag even if the user is still holding the dragged item.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-CursorReleased" class="member private method">
+	<h4 class="member-name">CursorReleased</h4>
+	<div class="member-signature"><span class="kw">void</span> CursorReleased(<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;event)</div>
+	<p class="brief">Called by the input system when pointer is released.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDragData" class="member private field">
+	<h4 class="member-name">mDragData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; mDragData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDropData" class="member private field">
+	<h4 class="member-name">mDropData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; mDropData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDropCallbacks" class="member private field">
+	<h4 class="member-name">mDropCallbacks</h4>
+	<div class="member-signature">Vector&lt;Function&lt;<span class="kw">void</span> (<span class="kw">bool</span>)&gt;&gt; mDropCallbacks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNeedsValidDropTarget" class="member private field">
+	<h4 class="member-name">mNeedsValidDropTarget</h4>
+	<div class="member-signature"><span class="kw">bool</span> mNeedsValidDropTarget</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsDropActiveThisFrame" class="member private field">
+	<h4 class="member-name">mIsDropActiveThisFrame</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsDropActiveThisFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseCaptureChangedConn" class="member private field">
+	<h4 class="member-name">mMouseCaptureChangedConn</h4>
+	<div class="member-signature">HEvent mMouseCaptureChangedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaptureChanged" class="member private field">
+	<h4 class="member-name">mCaptureChanged</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">bool</span>&gt; mCaptureChanged</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaptureActive" class="member private field">
+	<h4 class="member-name">mCaptureActive</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">int</span>&gt; mCaptureActive</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaptureChangeFrame" class="member private field">
+	<h4 class="member-name">mCaptureChangeFrame</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">u64</span>&gt; mCaptureChangeFrame</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

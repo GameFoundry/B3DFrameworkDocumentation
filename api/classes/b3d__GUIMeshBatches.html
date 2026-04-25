@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIMeshBatches — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIMeshBatches</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIMeshBatches">
+		<code>GUIMeshBatches(GUIWidget *parentWidget)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add">
+		<code>Add(GUIRenderable *guiElement) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Remove">
+		<code>Remove(GUIRenderable *guiElement) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RebuildDirty">
+		<code>RebuildDirty(<span class="kw">bool</span> forceRebuildMeshes) -&gt; GUIDrawGroupRenderDataUpdate</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MarkContentDirty">
+		<code>MarkContentDirty(GUIRenderable *guiElement) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MarkMeshDirty">
+		<code>MarkMeshDirty(GUIRenderable *guiElement) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-AllocateBatchId">
+		<code>AllocateBatchId() -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreeBatchId">
+		<code>FreeBatchId(<span class="kw">u32</span> id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SplitDepthRange">
+		<code>SplitDepthRange(<span class="kw">u32</span> depthRangeIndex, <span class="kw">u32</span> depth) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CollapseDepthRange">
+		<code>CollapseDepthRange(<span class="kw">u32</span> depthRangeIndex) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RebuildMesh">
+		<code>RebuildMesh(Batch &amp;batch) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RebuildMeshes">
+		<code>RebuildMeshes() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Add-1">
+		<code>Add(BatchedGUIElement &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex, <span class="kw">u32</span> depthRangeIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Add-2">
+		<code>Add(BatchedGUIElement &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Add-3">
+		<code>Add(BatchedGUIElement &amp;batchedGuiElement, <span class="kw">const</span> BatchedGUIRenderElement &amp;batchedGuiRenderElement, <span class="kw">const</span> BatchedMaterial &amp;batchedMaterial, <span class="kw">u32</span> depthRangeIndex) -&gt; Batch *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Remove-1">
+		<code>Remove(BatchedGUIElement &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex, <span class="kw">u32</span> depthRangeIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Remove-2">
+		<code>Remove(BatchedGUIElement &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MarkBoundsDirty">
+		<code>MarkBoundsDirty(<span class="kw">const</span> BatchedGUIElement &amp;element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MarkBoundsDirty-1">
+		<code>MarkBoundsDirty(<span class="kw">const</span> BatchedGUIElement &amp;element, <span class="kw">u32</span> batchId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetRenderData">
+		<code><span class="kw">static</span> GetRenderData(<span class="kw">const</span> Batch &amp;batch) -&gt; GUIBatchRenderData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CalculateBounds">
+		<code><span class="kw">static</span> CalculateBounds(Batch &amp;batch) -&gt; Area2I</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateBatchedMaterial">
+		<code><span class="kw">static</span> CreateBatchedMaterial(<span class="kw">const</span> BatchedGUIRenderElement &amp;batchedGuiRenderElement) -&gt; BatchedMaterial</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateBatchedMaterial-1">
+		<code><span class="kw">static</span> CreateBatchedMaterial(<span class="kw">const</span> GUIRenderable &amp;guiElement, <span class="kw">u32</span> renderElementIndex) -&gt; BatchedMaterial</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDepthRanges">
+		<code>Vector&lt;BatchesInDepthRange&gt; mDepthRanges</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBatches">
+		<code>UnorderedMap&lt;<span class="kw">u32</span>, Batch&gt; mBatches</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mElements">
+		<code>UnorderedMap&lt;GUIRenderable *, BatchedGUIElement&gt; mElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyElements">
+		<code>UnorderedMap&lt;GUIRenderable *, <span class="kw">u32</span>&gt; mDirtyElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyRegionsForRemovedBatches">
+		<code>Vector&lt;Area2I&gt; mDirtyRegionsForRemovedBatches</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBatchesOutOfDateInRenderer">
+		<code><span class="kw">bool</span> mBatchesOutOfDateInRenderer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWidget">
+		<code>GUIWidget * mWidget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextDepthRangeId">
+		<code><span class="kw">u32</span> mNextDepthRangeId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextBatchId">
+		<code><span class="kw">u32</span> mNextBatchId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeBatchIds">
+		<code>Vector&lt;<span class="kw">u32</span>&gt; mFreeBatchIds</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIMeshBatches</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIMeshBatches</code>
+			</h1>
+			
+			
+			<div class="description"><p>Maintains a set of meshes used for drawing GUI elements.</p>
+<p>When possible GUI render elements will be merged into the same mesh (i.e. a batch)
+in order to reduce render time. Additionally, each batch maintains a list of dirty regions that need to be updated by the GUI renderer.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIMeshBatches" class="member public method">
+	<h4 class="member-name">GUIMeshBatches</h4>
+	<div class="member-signature">GUIMeshBatches(<a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *parentWidget)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Add" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *guiElement)</div>
+	<p class="brief">Iterates over all the render elements in the GUI elements and adds them to suitable batches.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Remove" class="member public method">
+	<h4 class="member-name">Remove</h4>
+	<div class="member-signature"><span class="kw">void</span> Remove(<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *guiElement)</div>
+	<p class="brief">Removes all render elements in the provided GUI element from their current set of batches.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RebuildDirty" class="member public method">
+	<h4 class="member-name">RebuildDirty</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIDrawGroupRenderDataUpdate.html">GUIDrawGroupRenderDataUpdate</a> RebuildDirty(<span class="kw">bool</span> forceRebuildMeshes)</div>
+	<p class="brief">Rebuilds any dirty internal data and returns the data structure required for updating the GUI renderer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MarkContentDirty" class="member public method">
+	<h4 class="member-name">MarkContentDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkContentDirty(<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *guiElement)</div>
+	<p class="brief">Notifies the system that element's contents were marked as dirty.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MarkMeshDirty" class="member public method">
+	<h4 class="member-name">MarkMeshDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkMeshDirty(<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *guiElement)</div>
+	<p class="brief">Notifies the system that element's mesh was marked as dirty.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-AllocateBatchId" class="member private method">
+	<h4 class="member-name">AllocateBatchId</h4>
+	<div class="member-signature"><span class="kw">u32</span> AllocateBatchId()</div>
+	<p class="brief">Returns a unique batch id.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FreeBatchId" class="member private method">
+	<h4 class="member-name">FreeBatchId</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeBatchId(<span class="kw">u32</span> id)</div>
+	<p class="brief">Frees a batch id allocated with <a class="type-ref" href="b3d__GUIMeshBatches.html#mem-private-AllocateBatchId">AllocateBatchId</a>().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SplitDepthRange" class="member private method">
+	<h4 class="member-name">SplitDepthRange</h4>
+	<div class="member-signature"><span class="kw">u32</span> SplitDepthRange(<span class="kw">u32</span> depthRangeIndex, <span class="kw">u32</span> depth)</div>
+	<p class="brief">Splits the provided depth range at the specified depth.</p>
+	<div class="description"><p>Returns the index of second half of the depth range.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-CollapseDepthRange" class="member private method">
+	<h4 class="member-name">CollapseDepthRange</h4>
+	<div class="member-signature"><span class="kw">bool</span> CollapseDepthRange(<span class="kw">u32</span> depthRangeIndex)</div>
+	<p class="brief">Attempts to collapse the provided depth range and the previous depth range into a single depth range.</p>
+	<div class="description"><p>Returns true if the merge was performed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-RebuildMesh" class="member private method">
+	<h4 class="member-name">RebuildMesh</h4>
+	<div class="member-signature"><span class="kw">void</span> RebuildMesh(<a class="type-ref" href="b3d__GUIMeshBatches__Batch.html">Batch</a> &amp;batch)</div>
+	<p class="brief">Builds a mesh used for rendering the provided batch.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RebuildMeshes" class="member private method">
+	<h4 class="member-name">RebuildMeshes</h4>
+	<div class="member-signature"><span class="kw">void</span> RebuildMeshes()</div>
+	<p class="brief">Rebuilds the GUI element meshes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Add-1" class="member private method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a> &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex, <span class="kw">u32</span> depthRangeIndex)</div>
+	<p class="brief">Adds a specific render element of a GUI element to a batch in the depth range at the provided index.</p>
+	<div class="description"><p>Caller is responsible for
+ensuring the element falls within the correct depth range.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Add-2" class="member private method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a> &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex)</div>
+	<p class="brief">Adds a specific render element of a GUI element to a batch in a suitable depth range.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Add-3" class="member private method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIMeshBatches__Batch.html">Batch</a> *Add(<a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a> &amp;batchedGuiElement, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIRenderElement.html">BatchedGUIRenderElement</a> &amp;batchedGuiRenderElement, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIMeshBatches__BatchedMaterial.html">BatchedMaterial</a> &amp;batchedMaterial, <span class="kw">u32</span> depthRangeIndex)</div>
+	<p class="brief">Adds the specified render element of a GUI element to the specified depth range.</p>
+	<div class="description"><p>Based on the provided material information a new batch will be created
+in the depth range, or the render element will be appended to an existing batch. <a class="type-ref" href="b3d__GUIMeshBatches__Batch.html">Batch</a> it was added to will be returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Remove-1" class="member private method">
+	<h4 class="member-name">Remove</h4>
+	<div class="member-signature"><span class="kw">void</span> Remove(<a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a> &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex, <span class="kw">u32</span> depthRangeIndex)</div>
+	<p class="brief">Removes a specific render element in the provided GUI element from their batch in the provided depth range.</p>
+	<div class="description"><p>Caller is responsible for ensuring the provided draw group is contained in the provided depth range.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Remove-2" class="member private method">
+	<h4 class="member-name">Remove</h4>
+	<div class="member-signature"><span class="kw">void</span> Remove(<a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a> &amp;batchedGuiElement, <span class="kw">u32</span> renderElementIndex)</div>
+	<p class="brief">Removes a specific render element in the provided GUI element from their current batch.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-MarkBoundsDirty" class="member private method">
+	<h4 class="member-name">MarkBoundsDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkBoundsDirty(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a> &amp;element)</div>
+	<p class="brief">Marks region covered by
+of all the batches associated with the element as dirty, so they
+will be redrawn on the next frame.</p>
+	<div class="description"><p>If element is being resized or moved, this should be called on the old
+position/size, as well as on the new position/size.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-MarkBoundsDirty-1" class="member private method">
+	<h4 class="member-name">MarkBoundsDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkBoundsDirty(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a> &amp;element, <span class="kw">u32</span> batchId)</div>
+	<p class="brief">Marks region covered by
+of a particular batch associated with the element as dirty, so it
+will be redrawn on the next frame.</p>
+	<div class="description"><p>If element is being resized or moved, this should be called on the old
+position/size, as well as on the new position/size.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetRenderData" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GetRenderData</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__GUIBatchRenderData.html">GUIBatchRenderData</a> GetRenderData(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMeshBatches__Batch.html">Batch</a> &amp;batch)</div>
+	<p class="brief">Builds a structure with information required for rendering the provided batch.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CalculateBounds" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CalculateBounds</h4>
+	<div class="member-signature"><span class="kw">static</span> Area2I CalculateBounds(<a class="type-ref" href="b3d__GUIMeshBatches__Batch.html">Batch</a> &amp;batch)</div>
+	<p class="brief">Calculates the bounds of all elements in all the batches in the provided batch.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CreateBatchedMaterial" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CreateBatchedMaterial</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__GUIMeshBatches__BatchedMaterial.html">BatchedMaterial</a> CreateBatchedMaterial(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIRenderElement.html">BatchedGUIRenderElement</a> &amp;batchedGuiRenderElement)</div>
+	<p class="brief">Creates information about a material for the provided render element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CreateBatchedMaterial-1" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CreateBatchedMaterial</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__GUIMeshBatches__BatchedMaterial.html">BatchedMaterial</a> CreateBatchedMaterial(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> &amp;guiElement, <span class="kw">u32</span> renderElementIndex)</div>
+	<p class="brief">Creates information about a material for the provided render element.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDepthRanges" class="member private field">
+	<h4 class="member-name">mDepthRanges</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIMeshBatches__BatchesInDepthRange.html">BatchesInDepthRange</a>&gt; mDepthRanges</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBatches" class="member private field">
+	<h4 class="member-name">mBatches</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u32</span>, <a class="type-ref" href="b3d__GUIMeshBatches__Batch.html">Batch</a>&gt; mBatches</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mElements" class="member private field">
+	<h4 class="member-name">mElements</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *, <a class="type-ref" href="b3d__GUIMeshBatches__BatchedGUIElement.html">BatchedGUIElement</a>&gt; mElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyElements" class="member private field">
+	<h4 class="member-name">mDirtyElements</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *, <span class="kw">u32</span>&gt; mDirtyElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyRegionsForRemovedBatches" class="member private field">
+	<h4 class="member-name">mDirtyRegionsForRemovedBatches</h4>
+	<div class="member-signature">Vector&lt;Area2I&gt; mDirtyRegionsForRemovedBatches</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBatchesOutOfDateInRenderer" class="member private field">
+	<h4 class="member-name">mBatchesOutOfDateInRenderer</h4>
+	<div class="member-signature"><span class="kw">bool</span> mBatchesOutOfDateInRenderer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWidget" class="member private field">
+	<h4 class="member-name">mWidget</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> * mWidget</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextDepthRangeId" class="member private field">
+	<h4 class="member-name">mNextDepthRangeId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextDepthRangeId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextBatchId" class="member private field">
+	<h4 class="member-name">mNextBatchId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextBatchId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeBatchIds" class="member private field">
+	<h4 class="member-name">mFreeBatchIds</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">u32</span>&gt; mFreeBatchIds</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

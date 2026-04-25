@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::FileDataStream — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">FileDataStream</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-FileDataStream">
+		<code>FileDataStream(<span class="kw">const</span> Path &amp;filePath, AccessMode accessMode = READ)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--FileDataStream">
+		<code>~FileDataStream() <span class="kw">noexcept</span> <span class="kw">override</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Open">
+		<code>Open() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsFile">
+		<code>IsFile() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code>Read(<span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write">
+		<code>Write(<span class="kw">const</span> <span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Skip">
+		<code>Skip(<span class="kw">size_t</span> count) <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Seek">
+		<code>Seek(<span class="kw">size_t</span> pos) <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Tell">
+		<code>Tell() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Eof">
+		<code>Eof() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clone">
+		<code>Clone(<span class="kw">bool</span> copyData = <span class="kw">true</span>) <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;DataStream&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Flush">
+		<code>Flush() <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Close">
+		<code>Close() <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPath">
+		<code>GetPath() <span class="kw">const</span> -&gt; <span class="kw">const</span> Path &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPath">
+		<code>Path mPath</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFileStream">
+		<code>std::fstream mFileStream</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Filesystem.html">File system</a>
+				
+			
+			/ <span>FileDataStream</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">FileDataStream</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__DataStream.html">DataStream</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Any__Data.html">Data</a> stream for handling data from standard streams.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-FileDataStream" class="member public method">
+	<h4 class="member-name">FileDataStream</h4>
+	<div class="member-signature">FileDataStream(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;filePath, <a class="type-ref" href="../enums/b3d__DataStream__AccessMode.html">AccessMode</a> accessMode = READ)</div>
+	<p class="brief">Constructs a file stream.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>filePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> of the file to open.</dd><dt>accessMode</dt><dd>Determines should the file be opened in read, write or read/write mode.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--FileDataStream" class="member public method">
+	<h4 class="member-name">~FileDataStream</h4>
+	<div class="member-signature">~FileDataStream() <span class="kw">noexcept</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Open" class="member public method">
+	<h4 class="member-name">Open</h4>
+	<div class="member-signature"><span class="kw">bool</span> Open()</div>
+	<p class="brief">Opens the file stream.</p>
+	<div class="description"><p>Must be called before any actions on the stream. Returns false if not successful.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsFile" class="member public method">
+	<h4 class="member-name">IsFile</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsFile() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks whether the stream reads/writes from a file system.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name">Read</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Read(<span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief"><a class="type-ref" href="b3d__FileDataStream.html#mem-public-Read">Read</a> the requisite number of bytes from the stream, stopping at the end of the file.</p>
+	<div class="description"><p>Advances
+the read pointer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Pre-allocated buffer to read the data into.</dd><dt>byteCount</dt><dd>Number of bytes to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes actually read.</p>
+	
+</div><div id="mem-public-Write" class="member public method">
+	<h4 class="member-name">Write</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Write(<span class="kw">const</span> <span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">override</span></div>
+	<p class="brief"><a class="type-ref" href="b3d__FileDataStream.html#mem-public-Write">Write</a> the requisite number of bytes to the stream and advance the write pointer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Buffer containing bytes to write.</dd><dt>byteCount</dt><dd>Number of bytes to write.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes actually written.</p>
+	
+</div><div id="mem-public-Skip" class="member public method">
+	<h4 class="member-name">Skip</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Skip(<span class="kw">size_t</span> count) <span class="kw">override</span></div>
+	<p class="brief"><a class="type-ref" href="b3d__FileDataStream.html#mem-public-Skip">Skip</a> a defined number of bytes.</p>
+	<div class="description"><p>Returns the actual number of bytes skipped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Seek" class="member public method">
+	<h4 class="member-name">Seek</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Seek(<span class="kw">size_t</span> pos) <span class="kw">override</span></div>
+	<p class="brief">Repositions the read or write cursor to the specified byte.</p>
+	<div class="description"><p>Returns the actual byte the cursor has been placed at, in case end has been reached earlier</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Tell" class="member public method">
+	<h4 class="member-name">Tell</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Tell() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the current cursor byte offset from beginning.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Eof" class="member public method">
+	<h4 class="member-name">Eof</h4>
+	<div class="member-signature"><span class="kw">bool</span> Eof() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns true if the stream has reached the end.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clone" class="member public method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; Clone(<span class="kw">bool</span> copyData = <span class="kw">true</span>) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates a copy of this stream.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>copyData</dt><dd>If true the internal stream data will be copied as well, otherwise it will just
+reference the data from the original stream (in which case the caller must ensure the
+original stream outlives the clone). This is not relevant for file streams.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Flush" class="member public method">
+	<h4 class="member-name">Flush</h4>
+	<div class="member-signature"><span class="kw">bool</span> Flush() <span class="kw">override</span></div>
+	<p class="brief">Flushes the stream, writing any buffer data to the destination.</p>
+	<div class="description"><p>Returns false if some error occurred and data was not written correctly. Does not need to be called if stream was just read from.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Close" class="member public method">
+	<h4 class="member-name">Close</h4>
+	<div class="member-signature"><span class="kw">bool</span> Close() <span class="kw">override</span></div>
+	<p class="brief">Closes the stream.</p>
+	<div class="description"><p>This makes further operations invalid. Executes a <a class="type-ref" href="b3d__FileDataStream.html#mem-public-Flush">Flush</a>() before closing, and passes the return value from <a class="type-ref" href="b3d__FileDataStream.html#mem-public-Flush">Flush</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetPath" class="member public method">
+	<h4 class="member-name">GetPath</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;GetPath() <span class="kw">const</span></div>
+	<p class="brief">Returns the path of the file opened by the stream.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mPath" class="member protected field">
+	<h4 class="member-name">mPath</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> mPath</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFileStream" class="member protected field">
+	<h4 class="member-name">mFileStream</h4>
+	<div class="member-signature">std::fstream mFileStream</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuProgram — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuProgram</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuProgram">
+		<code><span class="kw">virtual</span> ~GpuProgram() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code><span class="kw">virtual</span> Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsSupported">
+		<code><span class="kw">virtual</span> IsSupported() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsCompiled">
+		<code><span class="kw">virtual</span> IsCompiled() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCompileErrorMessage">
+		<code><span class="kw">virtual</span> GetCompileErrorMessage() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetAdjacencyInfoRequired">
+		<code><span class="kw">virtual</span> SetAdjacencyInfoRequired(<span class="kw">bool</span> required) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAdjacencyInfoRequired">
+		<code><span class="kw">virtual</span> IsAdjacencyInfoRequired() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetType">
+		<code>GetType() <span class="kw">const</span> -&gt; GpuProgramType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParameterDescription">
+		<code>GetParameterDescription() <span class="kw">const</span> -&gt; SPtr&lt;GpuProgramParameterDescription&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVertexInputDescription">
+		<code>GetVertexInputDescription() <span class="kw">const</span> -&gt; SPtr&lt;VertexDescription&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBytecode">
+		<code>GetBytecode() <span class="kw">const</span> -&gt; SPtr&lt;GpuProgramBytecode&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GpuProgram">
+		<code>GpuProgram(<span class="kw">const</span> GpuProgramCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mNeedsAdjacencyInfo">
+		<code><span class="kw">bool</span> mNeedsAdjacencyInfo</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsCompiled">
+		<code><span class="kw">bool</span> mIsCompiled</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCompileMessages">
+		<code>String mCompileMessages</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParametersDescription">
+		<code>SPtr&lt;GpuProgramParameterDescription&gt; mParametersDescription</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mVertexInputDescription">
+		<code>SPtr&lt;VertexDescription&gt; mVertexInputDescription</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mType">
+		<code>GpuProgramType mType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLanguage">
+		<code>String mLanguage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mEntryPoint">
+		<code>String mEntryPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSource">
+		<code>String mSource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBytecode">
+		<code>SPtr&lt;GpuProgramBytecode&gt; mBytecode</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuProgram</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuProgram</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains a GPU program such as vertex or fragment program which gets compiled from the provided source code.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuProgram" class="member public method">
+	<h4 class="member-name">~GpuProgram</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuProgram() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Initialize()</div>
+	<p class="brief">Initializes the object.</p>
+	<div class="description"><p>The object should not be used before this is called.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsSupported" class="member public method">
+	<h4 class="member-name">IsSupported</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsSupported() <span class="kw">const</span></div>
+	<p class="brief">Returns whether this program can be supported on the current renderer and hardware.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsCompiled" class="member public method">
+	<h4 class="member-name">IsCompiled</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsCompiled() <span class="kw">const</span></div>
+	<p class="brief">Returns true if program was successfully compiled.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCompileErrorMessage" class="member public method">
+	<h4 class="member-name">GetCompileErrorMessage</h4>
+	<div class="member-signature"><span class="kw">virtual</span> String GetCompileErrorMessage() <span class="kw">const</span></div>
+	<p class="brief">Returns an error message returned by the compiler, if the compilation failed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetAdjacencyInfoRequired" class="member public method">
+	<h4 class="member-name">SetAdjacencyInfoRequired</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetAdjacencyInfoRequired(<span class="kw">bool</span> required)</div>
+	<p class="brief">Sets whether this geometry program requires adjacency information from the input primitives.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsAdjacencyInfoRequired" class="member public method">
+	<h4 class="member-name">IsAdjacencyInfoRequired</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsAdjacencyInfoRequired() <span class="kw">const</span></div>
+	<p class="brief">Returns whether this geometry program requires adjacency information from the input primitives.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetType" class="member public method">
+	<h4 class="member-name">GetType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GpuProgramType.html">GpuProgramType</a> GetType() <span class="kw">const</span></div>
+	<p class="brief"><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of GPU program (for example fragment, vertex).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParameterDescription" class="member public method">
+	<h4 class="member-name">GetParameterDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuProgramParameterDescription.html">GpuProgramParameterDescription</a>&gt; GetParameterDescription() <span class="kw">const</span></div>
+	<p class="brief">Returns description of all parameters in this GPU program.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVertexInputDescription" class="member public method">
+	<h4 class="member-name">GetVertexInputDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; GetVertexInputDescription() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of vertex elements that a vertex program expects as inputs.</p>
+	<div class="description"><p>Only relevant for vertex programs.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBytecode" class="member public method">
+	<h4 class="member-name">GetBytecode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuProgramBytecode.html">GpuProgramBytecode</a>&gt; GetBytecode() <span class="kw">const</span></div>
+	<p class="brief">Returns the compiled bytecode of this program.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GpuProgram" class="member protected method">
+	<h4 class="member-name">GpuProgram</h4>
+	<div class="member-signature">GpuProgram(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuProgramCreateInformation.html">GpuProgramCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mNeedsAdjacencyInfo" class="member protected field">
+	<h4 class="member-name">mNeedsAdjacencyInfo</h4>
+	<div class="member-signature"><span class="kw">bool</span> mNeedsAdjacencyInfo</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsCompiled" class="member protected field">
+	<h4 class="member-name">mIsCompiled</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsCompiled</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCompileMessages" class="member protected field">
+	<h4 class="member-name">mCompileMessages</h4>
+	<div class="member-signature">String mCompileMessages</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParametersDescription" class="member protected field">
+	<h4 class="member-name">mParametersDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuProgramParameterDescription.html">GpuProgramParameterDescription</a>&gt; mParametersDescription</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mVertexInputDescription" class="member protected field">
+	<h4 class="member-name">mVertexInputDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mVertexInputDescription</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mType" class="member protected field">
+	<h4 class="member-name">mType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GpuProgramType.html">GpuProgramType</a> mType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLanguage" class="member protected field">
+	<h4 class="member-name">mLanguage</h4>
+	<div class="member-signature">String mLanguage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mName" class="member protected field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mEntryPoint" class="member protected field">
+	<h4 class="member-name">mEntryPoint</h4>
+	<div class="member-signature">String mEntryPoint</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSource" class="member protected field">
+	<h4 class="member-name">mSource</h4>
+	<div class="member-signature">String mSource</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mBytecode" class="member protected field">
+	<h4 class="member-name">mBytecode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuProgramBytecode.html">GpuProgramBytecode</a>&gt; mBytecode</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

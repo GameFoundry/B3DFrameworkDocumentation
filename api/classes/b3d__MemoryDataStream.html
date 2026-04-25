@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::MemoryDataStream — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MemoryDataStream</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-MemoryDataStream">
+		<code>MemoryDataStream()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MemoryDataStream-1">
+		<code>MemoryDataStream(<span class="kw">size_t</span> capacity)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MemoryDataStream-2">
+		<code>MemoryDataStream(<span class="kw">void</span> *memory, <span class="kw">size_t</span> size)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MemoryDataStream-3">
+		<code>MemoryDataStream(<span class="kw">const</span> MemoryDataStream &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MemoryDataStream-4">
+		<code>MemoryDataStream(<span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MemoryDataStream-5">
+		<code>MemoryDataStream(MemoryDataStream &amp;&amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--MemoryDataStream">
+		<code>~MemoryDataStream() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Data">
+		<code>Data() <span class="kw">const</span> -&gt; uint8_t *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cursor">
+		<code>Cursor() <span class="kw">const</span> -&gt; uint8_t *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsFile">
+		<code>IsFile() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code>Read(<span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write">
+		<code>Write(<span class="kw">const</span> <span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Skip">
+		<code>Skip(<span class="kw">size_t</span> byteCount) <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Seek">
+		<code>Seek(<span class="kw">size_t</span> position) <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Tell">
+		<code>Tell() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Eof">
+		<code>Eof() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clone">
+		<code>Clone(<span class="kw">bool</span> copyData = <span class="kw">true</span>) <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;DataStream&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Flush">
+		<code>Flush() <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Close">
+		<code>Close() <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DisownMemory">
+		<code>DisownMemory() -&gt; uint8_t *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>MemoryDataStream &amp;operator=(<span class="kw">const</span> MemoryDataStream &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>MemoryDataStream &amp;operator=(MemoryDataStream &amp;&amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ReallocateBuffer">
+		<code>ReallocateBuffer(<span class="kw">size_t</span> byteCount) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-EnsureEnoughSpace">
+		<code>EnsureEnoughSpace(<span class="kw">size_t</span> size) -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mData">
+		<code>uint8_t * mData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCursor">
+		<code>uint8_t * mCursor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mEnd">
+		<code>uint8_t * mEnd</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCapacity">
+		<code><span class="kw">size_t</span> mCapacity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mOwnsMemory">
+		<code><span class="kw">bool</span> mOwnsMemory</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Filesystem.html">File system</a>
+				
+			
+			/ <span>MemoryDataStream</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">MemoryDataStream</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__DataStream.html">DataStream</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Data">Data</a> stream for handling data from memory.</p>
+<p><a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Data">Data</a> is stored in a memory block that is either owned by the stream (freed when stream goes out of scope), or owned externally.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-MemoryDataStream" class="member public method">
+	<h4 class="member-name">MemoryDataStream</h4>
+	<div class="member-signature">MemoryDataStream()</div>
+	<p class="brief">Initializes an empty memory stream.</p>
+	<div class="description"><p>As data is written the stream will grow its internal memory storage
+automatically.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MemoryDataStream-1" class="member public method">
+	<h4 class="member-name">MemoryDataStream</h4>
+	<div class="member-signature">MemoryDataStream(<span class="kw">size_t</span> capacity)</div>
+	<p class="brief">Initializes a stream with some initial capacity.</p>
+	<div class="description"><p>If more bytes than capacity is written, the stream will
+grow its internal memory storage.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>capacity</dt><dd>Number of bytes to initially allocate for the internal memory storage.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-MemoryDataStream-2" class="member public method">
+	<h4 class="member-name">MemoryDataStream</h4>
+	<div class="member-signature">MemoryDataStream(<span class="kw">void</span> *memory, <span class="kw">size_t</span> size)</div>
+	<p class="brief">Wrap an existing memory chunk in a stream.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>memory</dt><dd>Memory to wrap the data stream around.</dd><dt>size</dt><dd>Size of the memory chunk in bytes.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-MemoryDataStream-3" class="member public method">
+	<h4 class="member-name">MemoryDataStream</h4>
+	<div class="member-signature">MemoryDataStream(<span class="kw">const</span> <a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a> &amp;other)</div>
+	<p class="brief">Create a stream which pre-buffers the contents of another stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Data">Data</a> from the other buffer will be entirely
+read and stored in an internal buffer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MemoryDataStream-4" class="member public method">
+	<h4 class="member-name">MemoryDataStream</h4>
+	<div class="member-signature">MemoryDataStream(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;other)</div>
+	<p class="brief">Create a stream which pre-buffers the contents of another stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Data">Data</a> from the other buffer will be entirely
+read and stored in an internal buffer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MemoryDataStream-5" class="member public method">
+	<h4 class="member-name">MemoryDataStream</h4>
+	<div class="member-signature">MemoryDataStream(<a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a> &amp;&amp;other)</div>
+	<p class="brief">Inherits the data from the provided stream, invalidating the source stream.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--MemoryDataStream" class="member public method">
+	<h4 class="member-name">~MemoryDataStream</h4>
+	<div class="member-signature">~MemoryDataStream() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Data" class="member public method">
+	<h4 class="member-name">Data</h4>
+	<div class="member-signature">uint8_t *Data() <span class="kw">const</span></div>
+	<p class="brief">Get a pointer to the start of the memory block this stream holds.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cursor" class="member public method">
+	<h4 class="member-name">Cursor</h4>
+	<div class="member-signature">uint8_t *Cursor() <span class="kw">const</span></div>
+	<p class="brief">Get a pointer to the current position in the memory block this stream holds.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsFile" class="member public method">
+	<h4 class="member-name">IsFile</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsFile() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks whether the stream reads/writes from a file system.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name">Read</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Read(<span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief"><a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Read">Read</a> the requisite number of bytes from the stream, stopping at the end of the file.</p>
+	<div class="description"><p>Advances
+the read pointer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Pre-allocated buffer to read the data into.</dd><dt>byteCount</dt><dd>Number of bytes to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes actually read.</p>
+	
+</div><div id="mem-public-Write" class="member public method">
+	<h4 class="member-name">Write</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Write(<span class="kw">const</span> <span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) <span class="kw">override</span></div>
+	<p class="brief"><a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Write">Write</a> the requisite number of bytes to the stream and advance the write pointer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Buffer containing bytes to write.</dd><dt>byteCount</dt><dd>Number of bytes to write.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes actually written.</p>
+	
+</div><div id="mem-public-Skip" class="member public method">
+	<h4 class="member-name">Skip</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Skip(<span class="kw">size_t</span> byteCount) <span class="kw">override</span></div>
+	<p class="brief"><a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Skip">Skip</a> a defined number of bytes.</p>
+	<div class="description"><p>Returns the actual number of bytes skipped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Seek" class="member public method">
+	<h4 class="member-name">Seek</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Seek(<span class="kw">size_t</span> position) <span class="kw">override</span></div>
+	<p class="brief">Repositions the read or write cursor to the specified byte.</p>
+	<div class="description"><p>Returns the actual byte the cursor has been placed at, in case end has been reached earlier</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Tell" class="member public method">
+	<h4 class="member-name">Tell</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Tell() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the current cursor byte offset from beginning.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Eof" class="member public method">
+	<h4 class="member-name">Eof</h4>
+	<div class="member-signature"><span class="kw">bool</span> Eof() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns true if the stream has reached the end.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clone" class="member public method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; Clone(<span class="kw">bool</span> copyData = <span class="kw">true</span>) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates a copy of this stream.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>copyData</dt><dd>If true the internal stream data will be copied as well, otherwise it will just
+reference the data from the original stream (in which case the caller must ensure the
+original stream outlives the clone). This is not relevant for file streams.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Flush" class="member public method">
+	<h4 class="member-name">Flush</h4>
+	<div class="member-signature"><span class="kw">bool</span> Flush() <span class="kw">override</span></div>
+	<p class="brief">Flushes the stream, writing any buffer data to the destination.</p>
+	<div class="description"><p>Returns false if some error occurred and data was not written correctly. Does not need to be called if stream was just read from.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Close" class="member public method">
+	<h4 class="member-name">Close</h4>
+	<div class="member-signature"><span class="kw">bool</span> Close() <span class="kw">override</span></div>
+	<p class="brief">Closes the stream.</p>
+	<div class="description"><p>This makes further operations invalid. Executes a <a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Flush">Flush</a>() before closing, and passes the return value from <a class="type-ref" href="b3d__MemoryDataStream.html#mem-public-Flush">Flush</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-DisownMemory" class="member public method">
+	<h4 class="member-name">DisownMemory</h4>
+	<div class="member-signature">uint8_t *DisownMemory()</div>
+	<p class="brief">Disowns the internal memory buffer, ensuring it wont be released when the stream goes out of scope.</p>
+	<div class="description"><p>The caller becomes responsible for freeing the internal data buffer.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a> &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a> &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a> &amp;operator=(<a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a> &amp;&amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-ReallocateBuffer" class="member protected method">
+	<h4 class="member-name">ReallocateBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> ReallocateBuffer(<span class="kw">size_t</span> byteCount)</div>
+	<p class="brief">Reallocates the internal buffer making enough room for .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-EnsureEnoughSpace" class="member protected method">
+	<h4 class="member-name">EnsureEnoughSpace</h4>
+	<div class="member-signature"><span class="kw">size_t</span> EnsureEnoughSpace(<span class="kw">size_t</span> size)</div>
+	<p class="brief">Ensures the underlying buffer has enough space to store
+bytes.</p>
+	<div class="description"><p>This will be calculated starting from the current offset.
+If the new size exceeds current capacity and buffer supports resizing, it will be increased to fit the new size. If the buffer
+cannot be resized, the amount of bytes that fit into the current buffer will be returned by this method.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mData" class="member protected field">
+	<h4 class="member-name">mData</h4>
+	<div class="member-signature">uint8_t * mData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCursor" class="member protected field">
+	<h4 class="member-name">mCursor</h4>
+	<div class="member-signature">uint8_t * mCursor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mEnd" class="member protected field">
+	<h4 class="member-name">mEnd</h4>
+	<div class="member-signature">uint8_t * mEnd</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCapacity" class="member protected field">
+	<h4 class="member-name">mCapacity</h4>
+	<div class="member-signature"><span class="kw">size_t</span> mCapacity</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mOwnsMemory" class="member protected field">
+	<h4 class="member-name">mOwnsMemory</h4>
+	<div class="member-signature"><span class="kw">bool</span> mOwnsMemory</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

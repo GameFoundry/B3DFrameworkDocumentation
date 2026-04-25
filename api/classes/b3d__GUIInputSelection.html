@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIInputSelection — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIInputSelection</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIInputSelection">
+		<code>GUIInputSelection() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUIInputSelection">
+		<code>~GUIInputSelection()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSprites">
+		<code>GetSprites() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;ImageSprite *&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBounds">
+		<code>GetBounds(<span class="kw">u32</span> spriteIndex) <span class="kw">const</span> -&gt; Area2I</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateSprite">
+		<code>UpdateSprite() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShowSelection">
+		<code>ShowSelection(<span class="kw">u32</span> anchorCaretPos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearSelectionVisuals">
+		<code>ClearSelectionVisuals() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MoveSelectionToCaret">
+		<code>MoveSelectionToCaret(<span class="kw">u32</span> caretPos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsSelectionEmpty">
+		<code>IsSelectionEmpty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SelectAll">
+		<code>SelectAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SelectionDragStart">
+		<code>SelectionDragStart(<span class="kw">u32</span> caretPos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SelectionDragUpdate">
+		<code>SelectionDragUpdate(<span class="kw">u32</span> caretPos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SelectionDragEnd">
+		<code>SelectionDragEnd() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSelectionStart">
+		<code>GetSelectionStart() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSelectionEnd">
+		<code>GetSelectionEnd() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetSelectionRects">
+		<code>GetSelectionRects() <span class="kw">const</span> -&gt; Vector&lt;Area2I&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionStart">
+		<code><span class="kw">u32</span> mSelectionStart</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionEnd">
+		<code><span class="kw">u32</span> mSelectionEnd</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionAnchor">
+		<code><span class="kw">u32</span> mSelectionAnchor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionDragAnchor">
+		<code><span class="kw">u32</span> mSelectionDragAnchor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionRects">
+		<code>Vector&lt;Area2I&gt; mSelectionRects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSprites">
+		<code>Vector&lt;ImageSprite *&gt; mSprites</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIInputSelection</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIInputSelection</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIInputTool.html">GUIInputTool</a>
+				
+			</div>
+			
+			<div class="description"><p>Helper class for dealing with text selection for text input boxes and similar controls.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIInputSelection" class="member public method">
+	<h4 class="member-name">GUIInputSelection</h4>
+	<div class="member-signature">GUIInputSelection() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUIInputSelection" class="member public method">
+	<h4 class="member-name">~GUIInputSelection</h4>
+	<div class="member-signature">~GUIInputSelection()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSprites" class="member public method">
+	<h4 class="member-name">GetSprites</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__ImageSprite.html">ImageSprite</a> *&gt; &amp;GetSprites() <span class="kw">const</span></div>
+	<p class="brief">Returns sprites representing the currently selected areas.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBounds" class="member public method">
+	<h4 class="member-name">GetBounds</h4>
+	<div class="member-signature">Area2I GetBounds(<span class="kw">u32</span> spriteIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns the bounds of the particular selection sprite, relative to the current parent GUI element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateSprite" class="member public method">
+	<h4 class="member-name">UpdateSprite</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateSprite()</div>
+	<p class="brief">Recreates the selection clip sprites.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ShowSelection" class="member public method">
+	<h4 class="member-name">ShowSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> ShowSelection(<span class="kw">u32</span> anchorCaretPos)</div>
+	<p class="brief">Shows the selection using the specified anchor.</p>
+	<div class="description"><p>By default this will select 0 characters so you must manually
+move the selection using <a class="type-ref" href="b3d__GUIInputSelection.html#mem-public-MoveSelectionToCaret">MoveSelectionToCaret</a>() before anything is considered selected.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>anchorCaretPos</dt><dd>Anchor position which to initially select. Anchor position determines selection
+area behavior when the input caret moves (determines whether left or right side of
+the selection will move with the caret).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ClearSelectionVisuals" class="member public method">
+	<h4 class="member-name">ClearSelectionVisuals</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearSelectionVisuals()</div>
+	<p class="brief">Clears the currently active selection.</p>
+	<div class="description"><p>Note this does not clear the internal selection range, just the
+selection sprites.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MoveSelectionToCaret" class="member public method">
+	<h4 class="member-name">MoveSelectionToCaret</h4>
+	<div class="member-signature"><span class="kw">void</span> MoveSelectionToCaret(<span class="kw">u32</span> caretPos)</div>
+	<p class="brief">Moves the selection to caret.</p>
+	<div class="description"><p>Selected area will be from the anchor provided in <a class="type-ref" href="b3d__GUIInputSelection.html#mem-public-ShowSelection">ShowSelection</a>() to the caret
+position provided here.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsSelectionEmpty" class="member public method">
+	<h4 class="member-name">IsSelectionEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsSelectionEmpty() <span class="kw">const</span></div>
+	<p class="brief">Checks is anything selected.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SelectAll" class="member public method">
+	<h4 class="member-name">SelectAll</h4>
+	<div class="member-signature"><span class="kw">void</span> SelectAll()</div>
+	<p class="brief">Selects all available text.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SelectionDragStart" class="member public method">
+	<h4 class="member-name">SelectionDragStart</h4>
+	<div class="member-signature"><span class="kw">void</span> SelectionDragStart(<span class="kw">u32</span> caretPos)</div>
+	<p class="brief">Starts selection drag at the specified caret position.</p>
+	<div class="description"><p>Call <a class="type-ref" href="b3d__GUIInputSelection.html#mem-public-SelectionDragUpdate">SelectionDragUpdate</a>() and <a class="type-ref" href="b3d__GUIInputSelection.html#mem-public-SelectionDragEnd">SelectionDragEnd</a>() as the
+drag operation progresses.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SelectionDragUpdate" class="member public method">
+	<h4 class="member-name">SelectionDragUpdate</h4>
+	<div class="member-signature"><span class="kw">void</span> SelectionDragUpdate(<span class="kw">u32</span> caretPos)</div>
+	<p class="brief">Updates selection drag at the specified caret position.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SelectionDragEnd" class="member public method">
+	<h4 class="member-name">SelectionDragEnd</h4>
+	<div class="member-signature"><span class="kw">void</span> SelectionDragEnd()</div>
+	<p class="brief">Stops selection drag.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSelectionStart" class="member public method">
+	<h4 class="member-name">GetSelectionStart</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSelectionStart() <span class="kw">const</span></div>
+	<p class="brief">Gets caret index of selection start.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSelectionEnd" class="member public method">
+	<h4 class="member-name">GetSelectionEnd</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSelectionEnd() <span class="kw">const</span></div>
+	<p class="brief">Gets caret index of selection end.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetSelectionRects" class="member private method">
+	<h4 class="member-name">GetSelectionRects</h4>
+	<div class="member-signature">Vector&lt;Area2I&gt; GetSelectionRects() <span class="kw">const</span></div>
+	<p class="brief">Returns rectangles describing the currently selected areas.</p>
+	<div class="description"><p>Rectangles are relative to parent GUI element.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSelectionStart" class="member private field">
+	<h4 class="member-name">mSelectionStart</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSelectionStart</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionEnd" class="member private field">
+	<h4 class="member-name">mSelectionEnd</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSelectionEnd</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionAnchor" class="member private field">
+	<h4 class="member-name">mSelectionAnchor</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSelectionAnchor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionDragAnchor" class="member private field">
+	<h4 class="member-name">mSelectionDragAnchor</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSelectionDragAnchor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionRects" class="member private field">
+	<h4 class="member-name">mSelectionRects</h4>
+	<div class="member-signature">Vector&lt;Area2I&gt; mSelectionRects</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSprites" class="member private field">
+	<h4 class="member-name">mSprites</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ImageSprite.html">ImageSprite</a> *&gt; mSprites</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::render::TextureUtility — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TextureUtility</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateStagingBuffer">
+		<code><span class="kw">static</span> CreateStagingBuffer(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;texture, <span class="kw">u32</span> mipLevel, <span class="kw">bool</span> readable) -&gt; SPtr&lt;GpuBuffer&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateStagingBuffer-1">
+		<code><span class="kw">static</span> CreateStagingBuffer(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;texture, <span class="kw">const</span> PixelData &amp;pixelData, <span class="kw">bool</span> readable) -&gt; SPtr&lt;GpuBuffer&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write">
+		<code><span class="kw">static</span> Write(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;texture, <span class="kw">const</span> PixelData &amp;source, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0, TextureWriteFlags flags = TextureWriteFlag::Normal, SPtr&lt;GpuCommandBuffer&gt; commandBuffer = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code><span class="kw">static</span> Read(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;texture, PixelData &amp;destination, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0, <span class="kw">const</span> SPtr&lt;GpuQueue&gt; &amp;gpuQueue = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadAsync">
+		<code><span class="kw">static</span> ReadAsync(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;texture, GpuCommandBuffer &amp;commandBuffer, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0) -&gt; TAsyncOp&lt;SPtr&lt;PixelData&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code><span class="kw">static</span> Clear(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;texture, <span class="kw">const</span> Color &amp;value, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0, <span class="kw">const</span> SPtr&lt;GpuCommandBuffer&gt; &amp;commandBuffer = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>TextureUtility</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">render::TextureUtility</code>
+			</h1>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Utility.html">Utility</a> class for working with textures, providing helper methods for staging buffer operations and data transfer.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-CreateStagingBuffer" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateStagingBuffer</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; CreateStagingBuffer(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;texture, <span class="kw">u32</span> mipLevel, <span class="kw">bool</span> readable)</div>
+	<p class="brief">Creates a staging buffer sized appropriately for texture data transfer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>texture</dt><dd><a class="type-ref" href="b3d__render__Texture.html">Texture</a> for which to create the staging buffer.</dd><dt>mipLevel</dt><dd>Mip level of the texture subresource.</dd><dt>readable</dt><dd>True if the buffer needs to be CPU-readable (for readback), false if CPU-writeable (for upload).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Newly created staging buffer sized for the specified texture subresource.</p>
+	
+</div><div id="mem-public-CreateStagingBuffer-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateStagingBuffer</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; CreateStagingBuffer(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;texture, <span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;pixelData, <span class="kw">bool</span> readable)</div>
+	<p class="brief">Creates a staging buffer with the specified size.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>texture</dt><dd><a class="type-ref" href="b3d__render__Texture.html">Texture</a> for which to create the staging buffer.</dd><dt>pixelData</dt><dd>Pixel data structure with initialized row/depth pitch, used to determine buffer size.</dd><dt>readable</dt><dd>True if the buffer needs to be CPU-readable (for readback), false if CPU-writeable (for upload).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Newly created staging buffer.</p>
+	
+</div><div id="mem-public-Write" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Write</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Write(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;texture, <span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;source, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0, TextureWriteFlags flags = <a class="type-ref" href="../enums/b3d__render__TextureWriteFlag.html#val-Normal">TextureWriteFlag::Normal</a>, SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a>&gt; commandBuffer = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Writes pixel data to a texture subresource.</p>
+	<div class="description"><p>This method automatically chooses the optimal path:</p>
+<ul>
+<li>For directly mappable textures: Uses Map() + BulkPixelConversion</li>
+<li>For non-mappable textures: Uses staging buffer + CopyBufferToTexture</li>
+</ul>
+</div>
+	
+	
+	<dl class="params">
+	<dt>texture</dt><dd><a class="type-ref" href="b3d__render__Texture.html">Texture</a> to write data to.</dd><dt>source</dt><dd>Pixel data to write. Must be compatible with texture format and dimensions.</dd><dt>mipLevel</dt><dd>Destination mipmap level.</dd><dt>arrayLayer</dt><dd>Destination array layer (or cubemap face or depth slice).</dd><dt>flags</dt><dd>Optional flags controlling write behavior.</dd><dt>commandBuffer</dt><dd>Command buffer for staging operations. If null, uses internal transfer buffer.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Read</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Read(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;texture, <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;destination, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuQueue.html">GpuQueue</a>&gt; &amp;gpuQueue = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Reads data from the texture subresource into the provided buffer.</p>
+	<div class="description"><p>This method automatically chooses the optimal path:</p>
+<ul>
+<li>For directly mappable textures: Uses Map() + BulkPixelConversion</li>
+<li>For non-mappable textures: Uses staging buffer + CopyTextureToBuffer</li>
+<li>If the texture is currently being used by the GPU, this method will block until the GPU is done executing.</li>
+</ul>
+</div>
+	
+	
+	<dl class="params">
+	<dt>texture</dt><dd><a class="type-ref" href="b3d__render__Texture.html">Texture</a> to read the data from.</dd><dt>destination</dt><dd>Previously allocated buffer to read data into.</dd><dt>mipLevel</dt><dd>Mipmap level to read from.</dd><dt>arrayLayer</dt><dd>Array layer (or cubemap face or depth slice) to read from.</dd><dt>gpuQueue</dt><dd>GPU queue on which to perform the read. If not specified the default transfer queue will be used.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ReadAsync" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ReadAsync</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; ReadAsync(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;texture, <a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0)</div>
+	<p class="brief">Performs a non-blocking read operation.</p>
+	<div class="description"><p>The GPU will execute the read when the command buffer reaches the execution point
+and the asynchronous operation will be signaled with the return value.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to queue the operation on.</dd><dt>mipLevel</dt><dd>Mipmap level to read from.</dd><dt>arrayLayer</dt><dd><a class="type-ref" href="b3d__render__Texture.html">Texture</a> array layer (or cubemap face or depth slice) to read from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation that will be signaled when the data is ready to be read.</p>
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Clear</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Clear(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;texture, <span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;value, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a>&gt; &amp;commandBuffer = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Sets all the pixels of the specified face and mip level to the provided value.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>texture</dt><dd><a class="type-ref" href="b3d__render__Texture.html">Texture</a> to write data to.</dd><dt>value</dt><dd><a class="type-ref" href="b3d__Color.html">Color</a> to clear the pixels to.</dd><dt>mipLevel</dt><dd>Mip level to clear.</dd><dt>arrayLayer</dt><dd>Array layer (or cubemap face or depth slice) to clear.</dd><dt>commandBuffer</dt><dd>Command buffer on which to encode the staging texture copy, in case the texture is not directly writeable.
+If not provided the operation will be queued on an internal command buffer that will be submitted before
+any regular command buffer submission.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

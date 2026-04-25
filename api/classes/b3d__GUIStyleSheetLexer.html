@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIStyleSheetLexer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIStyleSheetLexer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIStyleSheetLexer">
+		<code>GUIStyleSheetLexer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartScanning">
+		<code>StartScanning(<span class="kw">const</span> SPtr&lt;SourceCode&gt; &amp;sourceCode) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScanNextToken">
+		<code>ScanNextToken(<span class="kw">bool</span> skipWhitespace = <span class="kw">true</span>) -&gt; TOptional&lt;GUIStyleSheetToken&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetErrors">
+		<code>GetErrors() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsCurrentCharacterNewLine">
+		<code>IsCurrentCharacterNewLine() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsCurrentCharacter">
+		<code>IsCurrentCharacter(<span class="kw">char</span> character) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentCharacter">
+		<code>GetCurrentCharacter() <span class="kw">const</span> -&gt; <span class="kw">char</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentCharacterAndAdvance">
+		<code>GetCurrentCharacterAndAdvance() -&gt; <span class="kw">char</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentCharacterAndAdvance-1">
+		<code>GetCurrentCharacterAndAdvance(<span class="kw">char</span> expected, <span class="kw">char</span> &amp;outCharacter) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateToken">
+		<code>CreateToken(<span class="kw">const</span> TokenType &amp;type, <span class="kw">bool</span> takeCharacter = <span class="kw">false</span>) -&gt; GUIStyleSheetToken</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateToken-1">
+		<code>CreateToken(<span class="kw">const</span> TokenType &amp;type, String &amp;spelling, <span class="kw">bool</span> takeCharacter = <span class="kw">false</span>) -&gt; GUIStyleSheetToken</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateToken-2">
+		<code>CreateToken(<span class="kw">const</span> TokenType &amp;type, String &amp;spelling, <span class="kw">const</span> SourceCodePosition &amp;sourceCodePosition, <span class="kw">bool</span> takeCharacter = <span class="kw">false</span>) -&gt; GUIStyleSheetToken</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SkipMatching">
+		<code>SkipMatching(<span class="kw">const</span> Function&lt;<span class="kw">bool</span> (<span class="kw">char</span>)&gt; &amp;predicate) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SkipWhiteSpaces">
+		<code>SkipWhiteSpaces(<span class="kw">bool</span> includeNewLines = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SaveCurrentSourcePosition">
+		<code>SaveCurrentSourcePosition() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ScanToken">
+		<code>ScanToken() -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ScanElementSelectorOrHexColor">
+		<code>ScanElementSelectorOrHexColor() -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ScanIdentifier">
+		<code>ScanIdentifier(<span class="kw">bool</span> isStartingWithDot) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ScanStringLiteral">
+		<code>ScanStringLiteral() -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ScanNumberOrClassSelector">
+		<code>ScanNumberOrClassSelector() -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ScanNumber">
+		<code>ScanNumber(<span class="kw">bool</span> isStartingWithDot) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Error">
+		<code>Error(<span class="kw">const</span> String &amp;message) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ErrorUnexpected">
+		<code>ErrorUnexpected() -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ErrorUnexpected-1">
+		<code>ErrorUnexpected(<span class="kw">char</span> expectedCharacter) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSourceCode">
+		<code>SPtr&lt;SourceCode&gt; mSourceCode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentCharacter">
+		<code><span class="kw">char</span> mCurrentCharacter</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentPosition">
+		<code>SourceCodePosition mCurrentPosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mErrors">
+		<code>String mErrors</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPropertyKeywords">
+		<code>UnorderedMap&lt;String, TokenType&gt; mPropertyKeywords</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIStyleSheetLexer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIStyleSheetLexer</code>
+			</h1>
+			
+			
+			<div class="description"><p>Scans style sheet code and outputs token that can then by used by the parser to parse style sheet code.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIStyleSheetLexer" class="member public method">
+	<h4 class="member-name">GUIStyleSheetLexer</h4>
+	<div class="member-signature">GUIStyleSheetLexer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-StartScanning" class="member public method">
+	<h4 class="member-name">StartScanning</h4>
+	<div class="member-signature"><span class="kw">bool</span> StartScanning(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SourceCode.html">SourceCode</a>&gt; &amp;sourceCode)</div>
+	<p class="brief">Starts scanning the provided code.</p>
+	<div class="description"><p>Calling this method starts (or restarts scanning). Returns true if the scanning started successfully.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ScanNextToken" class="member public method">
+	<h4 class="member-name">ScanNextToken</h4>
+	<div class="member-signature">TOptional&lt;<a class="type-ref" href="b3d__GUIStyleSheetToken.html">GUIStyleSheetToken</a>&gt; ScanNextToken(<span class="kw">bool</span> skipWhitespace = <span class="kw">true</span>)</div>
+	<p class="brief">Returns the current token and advances to the next token.</p>
+	<div class="description"><p>EndOfStream token will be returned once end of stream has been reached.
+Returns null if token scanning failed. <a class="type-ref" href="b3d__GUIStyleSheetLexer.html#mem-private-Error">Error</a> that caused the failure can be read from <a class="type-ref" href="b3d__GUIStyleSheetLexer.html#mem-public-GetErrors">GetErrors</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetErrors" class="member public method">
+	<h4 class="member-name">GetErrors</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetErrors() <span class="kw">const</span></div>
+	<p class="brief">Returns errors that occurred during scanning, if any.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-IsCurrentCharacterNewLine" class="member private method">
+	<h4 class="member-name">IsCurrentCharacterNewLine</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCurrentCharacterNewLine() <span class="kw">const</span></div>
+	<p class="brief">Checks is the current character a newline character.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-IsCurrentCharacter" class="member private method">
+	<h4 class="member-name">IsCurrentCharacter</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCurrentCharacter(<span class="kw">char</span> character) <span class="kw">const</span></div>
+	<p class="brief">Checks is the current character the provided character.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentCharacter" class="member private method">
+	<h4 class="member-name">GetCurrentCharacter</h4>
+	<div class="member-signature"><span class="kw">char</span> GetCurrentCharacter() <span class="kw">const</span></div>
+	<p class="brief">Returns the current character.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentCharacterAndAdvance" class="member private method">
+	<h4 class="member-name">GetCurrentCharacterAndAdvance</h4>
+	<div class="member-signature"><span class="kw">char</span> GetCurrentCharacterAndAdvance()</div>
+	<p class="brief">Returns the current character and advances to the next character.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentCharacterAndAdvance-1" class="member private method">
+	<h4 class="member-name">GetCurrentCharacterAndAdvance</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetCurrentCharacterAndAdvance(<span class="kw">char</span> expected, <span class="kw">char</span> &amp;outCharacter)</div>
+	<p class="brief">Reads the current character and compares it to the expected value.</p>
+	<div class="description"><p>If the value matches the character is output in ,
+stream
+is advanced to the next character and the method returns true.</p>
+<p>If the value does not match the expected character an error is logged and false is returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-CreateToken" class="member private method">
+	<h4 class="member-name">CreateToken</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIStyleSheetToken.html">GUIStyleSheetToken</a> CreateToken(<span class="kw">const</span> TokenType &amp;type, <span class="kw">bool</span> takeCharacter = <span class="kw">false</span>)</div>
+	<p class="brief">Constructs a new token.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the token to create.</dd><dt>takeCharacter</dt><dd>If true, the current character is consumed and the stream advanced. The token spelling will be the taken character.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Created token.</p>
+	
+</div><div id="mem-private-CreateToken-1" class="member private method">
+	<h4 class="member-name">CreateToken</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIStyleSheetToken.html">GUIStyleSheetToken</a> CreateToken(<span class="kw">const</span> TokenType &amp;type, String &amp;spelling, <span class="kw">bool</span> takeCharacter = <span class="kw">false</span>)</div>
+	<p class="brief">Constructs a new token.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the token to create.</dd><dt>spelling</dt><dd>Text that was scanned matching the token.</dd><dt>takeCharacter</dt><dd>If true, the current character is consumed and the stream advanced. The token spelling will be appended with the taken character.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Created token.</p>
+	
+</div><div id="mem-private-CreateToken-2" class="member private method">
+	<h4 class="member-name">CreateToken</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIStyleSheetToken.html">GUIStyleSheetToken</a> CreateToken(<span class="kw">const</span> TokenType &amp;type, String &amp;spelling, <span class="kw">const</span> <a class="type-ref" href="b3d__SourceCodePosition.html">SourceCodePosition</a> &amp;sourceCodePosition, <span class="kw">bool</span> takeCharacter = <span class="kw">false</span>)</div>
+	<p class="brief">Constructs a new token.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the token to create.</dd><dt>spelling</dt><dd>Text that was scanned matching the token.</dd><dt>sourceCodePosition</dt><dd>Explicit source code position at which the token is located.</dd><dt>takeCharacter</dt><dd>If true, the current character is consumed and the stream advanced. The token spelling will be appended with the taken character.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Created token.</p>
+	
+</div><div id="mem-private-SkipMatching" class="member private method">
+	<h4 class="member-name">SkipMatching</h4>
+	<div class="member-signature"><span class="kw">void</span> SkipMatching(<span class="kw">const</span> Function&lt;<span class="kw">bool</span> (<span class="kw">char</span>)&gt; &amp;predicate)</div>
+	<p class="brief">Advances the stream as long as the characters are matching the provided predicate (predicate returns true).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SkipWhiteSpaces" class="member private method">
+	<h4 class="member-name">SkipWhiteSpaces</h4>
+	<div class="member-signature"><span class="kw">void</span> SkipWhiteSpaces(<span class="kw">bool</span> includeNewLines = <span class="kw">true</span>)</div>
+	<p class="brief">Advances the stream until the current character is not a whitespace.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>includeNewLines</dt><dd>If true, newline are counted as whitespace and will also be skipped.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SaveCurrentSourcePosition" class="member private method">
+	<h4 class="member-name">SaveCurrentSourcePosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveCurrentSourcePosition()</div>
+	<p class="brief">Saves current source code position to be used for any following call using the source code position (e.g. error reporting).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ScanToken" class="member private method">
+	<h4 class="member-name">ScanToken</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ScanToken()</div>
+	<p class="brief">Tries to scan the next token and returns the token if scanning is successful.</p>
+	<div class="description"><p>Token type will be automatically determined based on the current character.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ScanElementSelectorOrHexColor" class="member private method">
+	<h4 class="member-name">ScanElementSelectorOrHexColor</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ScanElementSelectorOrHexColor()</div>
+	<p class="brief">Tries to scan the next token as an element selector identifier or a hex color (both starting with #).</p>
+	<div class="description"><p>Returns null if the scanning failed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ScanIdentifier" class="member private method">
+	<h4 class="member-name">ScanIdentifier</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ScanIdentifier(<span class="kw">bool</span> isStartingWithDot)</div>
+	<p class="brief">Tries to scan the next token as an identifier.</p>
+	<div class="description"><p>Returns null if the scanning failed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ScanStringLiteral" class="member private method">
+	<h4 class="member-name">ScanStringLiteral</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ScanStringLiteral()</div>
+	<p class="brief">Tries to scan the next token as a string literal (text surrounded by &quot;&quot;).</p>
+	<div class="description"><p>Returns null if the scanning failed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ScanNumberOrClassSelector" class="member private method">
+	<h4 class="member-name">ScanNumberOrClassSelector</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ScanNumberOrClassSelector()</div>
+	<p class="brief">Tries to scan the next token as a number or a class selector.</p>
+	<div class="description"><p>Assumes the current token is a '.'. Returns null if the scanning failed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ScanNumber" class="member private method">
+	<h4 class="member-name">ScanNumber</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ScanNumber(<span class="kw">bool</span> isStartingWithDot)</div>
+	<p class="brief">Tries to scan the next token as a number.</p>
+	<div class="description"><p>Returns null if the scanning failed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Error" class="member private method">
+	<h4 class="member-name">Error</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; Error(<span class="kw">const</span> String &amp;message)</div>
+	<p class="brief">Records an error message and returns null.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ErrorUnexpected" class="member private method">
+	<h4 class="member-name">ErrorUnexpected</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ErrorUnexpected()</div>
+	<p class="brief">Records an error message that the current character is unexpected and returns null.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ErrorUnexpected-1" class="member private method">
+	<h4 class="member-name">ErrorUnexpected</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ErrorUnexpected(<span class="kw">char</span> expectedCharacter)</div>
+	<p class="brief">Records an error message that the current character doesn't match
+and returns null.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSourceCode" class="member private field">
+	<h4 class="member-name">mSourceCode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SourceCode.html">SourceCode</a>&gt; mSourceCode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentCharacter" class="member private field">
+	<h4 class="member-name">mCurrentCharacter</h4>
+	<div class="member-signature"><span class="kw">char</span> mCurrentCharacter</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentPosition" class="member private field">
+	<h4 class="member-name">mCurrentPosition</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SourceCodePosition.html">SourceCodePosition</a> mCurrentPosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mErrors" class="member private field">
+	<h4 class="member-name">mErrors</h4>
+	<div class="member-signature">String mErrors</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPropertyKeywords" class="member private field">
+	<h4 class="member-name">mPropertyKeywords</h4>
+	<div class="member-signature">UnorderedMap&lt;String, TokenType&gt; mPropertyKeywords</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

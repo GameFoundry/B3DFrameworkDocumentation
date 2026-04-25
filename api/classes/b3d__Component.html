@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Component — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Component</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Component">
+		<code><span class="kw">virtual</span> ~Component() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHandle">
+		<code>GetHandle() <span class="kw">const</span> -&gt; HComponent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneObject">
+		<code>SceneObject() <span class="kw">const</span> -&gt; <span class="kw">const</span> HSceneObject &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SO">
+		<code>SO() <span class="kw">const</span> -&gt; <span class="kw">const</span> HSceneObject &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code><span class="kw">virtual</span> Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FixedUpdate">
+		<code><span class="kw">virtual</span> FixedUpdate() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateBounds">
+		<code><span class="kw">virtual</span> CalculateBounds(Bounds &amp;bounds) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TypeEquals">
+		<code><span class="kw">virtual</span> TypeEquals(<span class="kw">const</span> Component &amp;other) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy(<span class="kw">bool</span> immediate = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetEnabled">
+		<code>SetEnabled(<span class="kw">bool</span> enabled) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEnabled">
+		<code>GetEnabled(<span class="kw">bool</span> self = <span class="kw">false</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateECSEntity">
+		<code>CreateECSEntity(ecs::Registry *) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Initialize">
+		<code><span class="kw">virtual</span> Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetNotifyFlags">
+		<code>SetNotifyFlags(TransformChangedFlags flags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RefreshEnabledState">
+		<code>RefreshEnabledState(<span class="kw">bool</span> triggerEvents = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetNotifyFlags">
+		<code>GetNotifyFlags() <span class="kw">const</span> -&gt; TransformChangedFlags</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Component">
+		<code>Component(HSceneObject parent)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Component-2">
+		<code>Component() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnCreated">
+		<code><span class="kw">virtual</span> OnCreated() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnBeginPlay">
+		<code><span class="kw">virtual</span> OnBeginPlay() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDestroyed">
+		<code><span class="kw">virtual</span> OnDestroyed() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDisabled">
+		<code><span class="kw">virtual</span> OnDisabled() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnEnabled">
+		<code><span class="kw">virtual</span> OnEnabled() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnTransformChanged">
+		<code><span class="kw">virtual</span> OnTransformChanged(TransformChangedFlags flags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnSceneChanged">
+		<code><span class="kw">virtual</span> OnSceneChanged(SceneInstance *oldScene, ecs::Entity oldEntity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DestroyImmediate">
+		<code>DestroyImmediate(<span class="kw">bool</span> removeFromParent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-QueueForDestroy">
+		<code>QueueForDestroy(<span class="kw">bool</span> removeFromParent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SupportsNotify">
+		<code>SupportsNotify(TransformChangedFlags flags) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetFlag">
+		<code>SetFlag(ComponentFlag flag, <span class="kw">bool</span> enabled) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-HasFlag">
+		<code>HasFlag(ComponentFlag flag) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetSceneManagerId">
+		<code>SetSceneManagerId(<span class="kw">u32</span> id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetSceneManagerId">
+		<code>GetSceneManagerId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mNotifyFlags">
+		<code>TransformChangedFlags mNotifyFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFlags">
+		<code>ComponentFlags mFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSceneManagerId">
+		<code><span class="kw">u32</span> mSceneManagerId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Component-1">
+		<code>Component(<span class="kw">const</span> Component &amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParent">
+		<code>HSceneObject mParent</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>Component</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Component</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GameObject.html">GameObject</a>
+				
+			</div>
+			
+			<div class="description"><p>Components represent primary logic elements in the scene.</p>
+<p>They are attached to scene objects.</p>
+<p>You should implement some or all of <a class="type-ref" href="b3d__Component.html#mem-public-Update">Update</a>/<a class="type-ref" href="b3d__Component.html#mem-public-FixedUpdate">FixedUpdate</a>/<a class="type-ref" href="b3d__Component.html#mem-protected-OnCreated">OnCreated</a>/<a class="type-ref" href="b3d__Component.html#mem-protected-OnBeginPlay">OnBeginPlay</a>/<a class="type-ref" href="b3d__Component.html#mem-protected-OnEnabled">OnEnabled</a>/<a class="type-ref" href="b3d__Component.html#mem-protected-OnDisabled">OnDisabled</a>/
+<a class="type-ref" href="b3d__Component.html#mem-protected-OnTransformChanged">OnTransformChanged</a>/<a class="type-ref" href="b3d__Component.html#mem-protected-OnDestroyed">OnDestroyed</a> methods to implement the relevant component logic. Avoid putting logic in constructors
+or destructors.</p>
+<p>Components can be in different states. These states control which of the events listed above trigger:</p>
+<ul>
+<li>Running - <a class="type-ref" href="b3d__Scene.html">Scene</a> manager is sending out events.</li>
+<li>Paused - <a class="type-ref" href="b3d__Scene.html">Scene</a> manager is sending out all events except per-frame update().
+<ul>
+<li>Stopped - <a class="type-ref" href="b3d__Scene.html">Scene</a> manager is not sending out events except for <a class="type-ref" href="b3d__Component.html#mem-protected-OnCreated">OnCreated</a>/<a class="type-ref" href="b3d__Component.html#mem-protected-OnDestroyed">OnDestroyed</a>.</li>
+</ul>
+</li>
+</ul>
+<p>These states can be changed globally though <a class="type-ref" href="b3d__SceneManager.html">SceneManager</a> and affect all components. Individual components can
+override these states in two ways:</p>
+<ul>
+<li>Set the <a class="type-ref" href="../enums/b3d__ComponentFlag.html#val-AlwaysRun">ComponentFlag::AlwaysRun</a> to true and the component will always stay in Running state, regardless of
+state set in <a class="type-ref" href="b3d__SceneManager.html">SceneManager</a>. This flag should be set in constructor and not change during component lifetime.</li>
+<li>If the component's parent <a class="type-ref" href="b3d__Component.html#mem-public-SceneObject">SceneObject</a> is inactive (SceneObject::setActive(false)), or any of his parents are
+inactive, then the component is considered to be in Stopped state, regardless whether the <a class="type-ref" href="../enums/b3d__ComponentFlag.html#val-AlwaysRun">ComponentFlag::AlwaysRun</a>
+flag is set or not.</li>
+</ul>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Component" class="member public method">
+	<h4 class="member-name">~Component</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~Component() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHandle" class="member public method">
+	<h4 class="member-name">GetHandle</h4>
+	<div class="member-signature">HComponent GetHandle() <span class="kw">const</span></div>
+	<p class="brief">Returns a handle to this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SceneObject" class="member public method">
+	<h4 class="member-name">SceneObject</h4>
+	<div class="member-signature"><span class="kw">const</span> HSceneObject &amp;SceneObject() <span class="kw">const</span></div>
+	<p class="brief">Returns the <a class="type-ref" href="b3d__Component.html#mem-public-SceneObject">SceneObject</a> this <a class="type-ref" href="b3d__Component.html#mem-protected-Component">Component</a> is assigned to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SO" class="member public method">
+	<h4 class="member-name">SO</h4>
+	<div class="member-signature"><span class="kw">const</span> HSceneObject &amp;SO() <span class="kw">const</span></div>
+	<p class="brief">An object in the scene graph.</p>
+	<div class="description"><p>It has a transform object that allows it to be positioned, scaled and rotated. It can
+have other scene objects as children, and will have a scene object as a parent, in which case transform changes
+to the parent are reflected to the child scene objects (children are relative to the parent).</p>
+<p>Each scene object can have one or multiple <a class="type-ref" href="b3d__Component.html#mem-protected-Component">Component</a>s attached to it, where the components inherit the scene
+object's transform, and receive updates about transform and hierarchy changes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Update()</div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Only called if the component is in Running state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FixedUpdate" class="member public method">
+	<h4 class="member-name">FixedUpdate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> FixedUpdate()</div>
+	<p class="brief">Called at fixed time intervals (e.g. 60 times per frame).</p>
+	<div class="description"><p>Generally any physics-related functionality should
+go in this method in order to ensure stability of calculations. Only called if the component is in Running
+state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CalculateBounds" class="member public method">
+	<h4 class="member-name">CalculateBounds</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> CalculateBounds(Bounds &amp;bounds)</div>
+	<p class="brief">Calculates bounds of the visible contents represented by this component (for example a mesh for <a class="type-ref" href="b3d__Renderable.html">Renderable</a>).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>bounds</dt><dd>Bounds of the contents in world space coordinates.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the component has bounds with non-zero volume, otherwise false.</p>
+	
+</div><div id="mem-public-TypeEquals" class="member public method">
+	<h4 class="member-name">TypeEquals</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> TypeEquals(<span class="kw">const</span> <a class="type-ref" href="b3d__Component.html">Component</a> &amp;other)</div>
+	<p class="brief">Checks if this and the provided component represent the same type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy(<span class="kw">bool</span> immediate = <span class="kw">false</span>)</div>
+	<p class="brief">Removes the component from parent <a class="type-ref" href="b3d__Component.html#mem-public-SceneObject">SceneObject</a> and deletes it.</p>
+	<div class="description"><p>All the references to this component will be
+marked as destroyed and you will get an exception if you try to use them.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>immediate</dt><dd>If true the destruction will be performed immediately, otherwise it will be delayed
+until the end of the current frame (preferred option).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetEnabled" class="member public method">
+	<h4 class="member-name">SetEnabled</h4>
+	<div class="member-signature"><span class="kw">void</span> SetEnabled(<span class="kw">bool</span> enabled)</div>
+	<p class="brief">Enables or disables this object.</p>
+	<div class="description"><p>Disabled component is not updated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetEnabled" class="member public method">
+	<h4 class="member-name">GetEnabled</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetEnabled(<span class="kw">bool</span> self = <span class="kw">false</span>) <span class="kw">const</span></div>
+	<p class="brief">Returns whether or not an object is enabled.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>self</dt><dd>If true, the method will only check if this particular object was enabled or disabled
+directly via <a class="type-ref" href="b3d__Component.html#mem-public-SetEnabled">SetEnabled</a>. If false we also check if any of the objects parents are disabled.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateECSEntity" class="member public method">
+	<h4 class="member-name">CreateECSEntity</h4>
+	<div class="member-signature"><span class="kw">void</span> CreateECSEntity(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> *) <span class="kw">override</span></div>
+	<p class="brief">Creates an ECS entity in the provided registry and adds default fragments.</p>
+	<div class="description"><p>Asserts if entity already exists.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-Initialize" class="member internal method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Initialize()</div>
+	<p class="brief">Construct any resources the component needs before use.</p>
+	<div class="description"><p>Called when the parent scene object is initialized.
+A non-initialized component shouldn't be used in a live scene (i.e. it should not receive any of the
+component logic updates or events).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetNotifyFlags" class="member internal method">
+	<h4 class="member-name">SetNotifyFlags</h4>
+	<div class="member-signature"><span class="kw">void</span> SetNotifyFlags(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags)</div>
+	<p class="brief">Sets new flags that determine when is onTransformChanged called.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RefreshEnabledState" class="member internal method">
+	<h4 class="member-name">RefreshEnabledState</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshEnabledState(<span class="kw">bool</span> triggerEvents = <span class="kw">true</span>)</div>
+	<p class="brief">Sets or unsets the disable state flag depending on the enabled state of the parent and the component itself.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetNotifyFlags" class="member internal method">
+	<h4 class="member-name">GetNotifyFlags</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> GetNotifyFlags() <span class="kw">const</span></div>
+	<p class="brief">Gets the currently assigned notify flags.</p>
+	<div class="description"><p>See SetNotifyFlagsInternal().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-Component" class="member protected method">
+	<h4 class="member-name">Component</h4>
+	<div class="member-signature">Component(HSceneObject parent)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-Component-2" class="member protected method">
+	<h4 class="member-name">Component</h4>
+	<div class="member-signature">Component() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-OnCreated" class="member protected method">
+	<h4 class="member-name">OnCreated</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnCreated()</div>
+	<p class="brief">Called once when the component has been created.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnBeginPlay" class="member protected method">
+	<h4 class="member-name">OnBeginPlay</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnBeginPlay()</div>
+	<p class="brief">Called once when the component first leaves the Stopped state.</p>
+	<div class="description"><p>This includes component creation if requirements
+for leaving Stopped state are met, in which case it is called after <a class="type-ref" href="b3d__Component.html#mem-protected-OnCreated">OnCreated</a>. Note this is called even if
+the component is in disabled state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDestroyed" class="member protected method">
+	<h4 class="member-name">OnDestroyed</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnDestroyed()</div>
+	<p class="brief">Called once just before the component is destroyed.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDisabled" class="member protected method">
+	<h4 class="member-name">OnDisabled</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnDisabled()</div>
+	<p class="brief">Called every time a component is placed into the Stopped state.</p>
+	<div class="description"><p>This includes component destruction if component
+wasn't already in Stopped state during destruction. When called during destruction it is called before
+<a class="type-ref" href="b3d__Component.html#mem-protected-OnDestroyed">OnDestroyed</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnEnabled" class="member protected method">
+	<h4 class="member-name">OnEnabled</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnEnabled()</div>
+	<p class="brief">Called every time a component leaves the Stopped state, if the component is enabled.</p>
+	<div class="description"><p>This includes component creation
+if requirements for leaving the Stopped state are met. When called during creation it is called after <a class="type-ref" href="b3d__Component.html#mem-protected-OnBeginPlay">OnBeginPlay</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnTransformChanged" class="member protected method">
+	<h4 class="member-name">OnTransformChanged</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnTransformChanged(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags)</div>
+	<p class="brief">Called when the component's parent scene object has changed.</p>
+	<div class="description"><p>Not called if the component is in Stopped state.
+Also only called if necessary notify flags are set via SetNotifyFlagsInternal().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnSceneChanged" class="member protected method">
+	<h4 class="member-name">OnSceneChanged</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnSceneChanged(<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a> *oldScene, ecs::Entity oldEntity)</div>
+	<p class="brief">Called when the parent <a class="type-ref" href="b3d__Component.html#mem-public-SceneObject">SceneObject</a>'s ECS entity is migrated to a new registry (e.g. when moving between
+scenes).</p>
+	<div class="description"><p>The old scene and entity are provided so that components can access sub-systems (renderer, physics,
+etc.) and read any data stored only in ECS fragments.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DestroyImmediate" class="member protected method">
+	<h4 class="member-name">DestroyImmediate</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyImmediate(<span class="kw">bool</span> removeFromParent)</div>
+	<p class="brief">Destroys the component without delay.</p>
+	<div class="description"><p>Object will be removed from its game object collection, and reference to the object
+in all active handles will become null. If
+is specified, the component will be removed from the parent's
+child list, otherwise it's expected the caller to perform the removal.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-QueueForDestroy" class="member protected method">
+	<h4 class="member-name">QueueForDestroy</h4>
+	<div class="member-signature"><span class="kw">void</span> QueueForDestroy(<span class="kw">bool</span> removeFromParent)</div>
+	<p class="brief">Queues the component to be destroyed at the end of the frame.</p>
+	<div class="description"><p>If
+is specified, the component
+will be removed from the parent's child list, otherwise it's expected the caller to perform the removal.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-SupportsNotify" class="member protected method">
+	<h4 class="member-name">SupportsNotify</h4>
+	<div class="member-signature"><span class="kw">bool</span> SupportsNotify(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags) <span class="kw">const</span></div>
+	<p class="brief">Checks whether the component wants to received the specified transform changed message.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetFlag" class="member protected method">
+	<h4 class="member-name">SetFlag</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFlag(<a class="type-ref" href="../enums/b3d__ComponentFlag.html">ComponentFlag</a> flag, <span class="kw">bool</span> enabled)</div>
+	<p class="brief">Enables or disabled a flag controlling component's behaviour.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-HasFlag" class="member protected method">
+	<h4 class="member-name">HasFlag</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasFlag(<a class="type-ref" href="../enums/b3d__ComponentFlag.html">ComponentFlag</a> flag) <span class="kw">const</span></div>
+	<p class="brief">Checks if the component has a certain flag enabled.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetSceneManagerId" class="member protected method">
+	<h4 class="member-name">SetSceneManagerId</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSceneManagerId(<span class="kw">u32</span> id)</div>
+	<p class="brief">Sets an index that uniquely identifies a component with the <a class="type-ref" href="b3d__SceneManager.html">SceneManager</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetSceneManagerId" class="member protected method">
+	<h4 class="member-name">GetSceneManagerId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSceneManagerId() <span class="kw">const</span></div>
+	<p class="brief">Returns an index that unique identifies a component with the <a class="type-ref" href="b3d__SceneManager.html">SceneManager</a>.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mNotifyFlags" class="member protected field">
+	<h4 class="member-name">mNotifyFlags</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> mNotifyFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFlags" class="member protected field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">ComponentFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSceneManagerId" class="member protected field">
+	<h4 class="member-name">mSceneManagerId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSceneManagerId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-Component-1" class="member private method">
+	<h4 class="member-name">Component</h4>
+	<div class="member-signature">Component(<span class="kw">const</span> <a class="type-ref" href="b3d__Component.html">Component</a> &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mParent" class="member private field">
+	<h4 class="member-name">mParent</h4>
+	<div class="member-signature">HSceneObject mParent</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

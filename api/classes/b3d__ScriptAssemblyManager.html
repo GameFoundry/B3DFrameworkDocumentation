@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ScriptAssemblyManager — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ScriptAssemblyManager</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-LoadAssemblyInfo">
+		<code>LoadAssemblyInfo(<span class="kw">const</span> String &amp;assemblyName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearAssemblyInfo">
+		<code>ClearAssemblyInfo() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSerializableObjectInfo">
+		<code>GetSerializableObjectInfo(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;typeName, SPtr&lt;ManagedObjectInfo&gt; &amp;outInfo) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSerializableObjectInfo-1">
+		<code>GetSerializableObjectInfo(MonoReflectionType *objectType) -&gt; SPtr&lt;ManagedObjectInfo&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeInfo">
+		<code>GetTypeInfo(MonoClass *monoClass) -&gt; SPtr&lt;ManagedTypeInfo&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScriptWrapperMetaData">
+		<code>GetScriptWrapperMetaData(<span class="kw">u32</span> typeId) <span class="kw">const</span> -&gt; <span class="kw">const</span> ScriptTypeMetaData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScriptWrapperMetaData-1">
+		<code>GetScriptWrapperMetaData(::MonoReflectionType *type) <span class="kw">const</span> -&gt; <span class="kw">const</span> ScriptTypeMetaData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasSerializableObjectInfo">
+		<code>HasSerializableObjectInfo(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;typeName) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScriptAssemblies">
+		<code>GetScriptAssemblies() <span class="kw">const</span> -&gt; Vector&lt;String&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBuiltinClasses">
+		<code>GetBuiltinClasses() <span class="kw">const</span> -&gt; <span class="kw">const</span> BuiltinScriptClasses &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectableFromManagedObject">
+		<code>GetReflectableFromManagedObject(MonoObject *value) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetManagedObjectFromReflectable">
+		<code>GetManagedObjectFromReflectable(<span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClearScriptObjects">
+		<code>ClearScriptObjects() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InitializeBaseTypes">
+		<code>InitializeBaseTypes() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InitializeScriptWrapperMetaDataLookup">
+		<code>InitializeScriptWrapperMetaDataLookup(MonoAssembly &amp;assembly) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAssemblyInfos">
+		<code>UnorderedMap&lt;String, SPtr&lt;ManagedAssemblyInfo&gt;&gt; mAssemblyInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScriptWrapperMetaDataByTypeId">
+		<code>UnorderedMap&lt;<span class="kw">u32</span>, ScriptTypeMetaData *&gt; mScriptWrapperMetaDataByTypeId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScriptWrapperMetaDataByScriptClass">
+		<code>UnorderedMap&lt; ::MonoReflectionType *, ScriptTypeMetaData *&gt; mScriptWrapperMetaDataByScriptClass</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBaseTypesInitialized">
+		<code><span class="kw">bool</span> mBaseTypesInitialized</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBuiltin">
+		<code>BuiltinScriptClasses mBuiltin</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>ScriptAssemblyManager</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ScriptAssemblyManager</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;ScriptAssemblyManager&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Stores data about managed serializable objects in specified assemblies.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-LoadAssemblyInfo" class="member public method">
+	<h4 class="member-name">LoadAssemblyInfo</h4>
+	<div class="member-signature"><span class="kw">void</span> LoadAssemblyInfo(<span class="kw">const</span> String &amp;assemblyName)</div>
+	<p class="brief">Loads all information about managed serializable objects in an assembly with the specified name.</p>
+	<div class="description"><p>Assembly must be
+currently loaded. Once the data has been loaded you will be able to call <a class="type-ref" href="b3d__ScriptAssemblyManager.html#mem-public-GetSerializableObjectInfo">GetSerializableObjectInfo</a>() and
+<a class="type-ref" href="b3d__ScriptAssemblyManager.html#mem-public-HasSerializableObjectInfo">HasSerializableObjectInfo</a>() to retrieve information about those objects. If an assembly already had data loaded
+it will be rebuilt.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>assemblyName</dt><dd>Name of the assembly to load the information about.</dd><dt>typeMappings</dt><dd>Contains information about managed objects that wrap native objects.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ClearAssemblyInfo" class="member public method">
+	<h4 class="member-name">ClearAssemblyInfo</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearAssemblyInfo()</div>
+	<p class="brief">Clears any assembly data previously loaded with loadAssemblyInfo().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSerializableObjectInfo" class="member public method">
+	<h4 class="member-name">GetSerializableObjectInfo</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetSerializableObjectInfo(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;typeName, SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; &amp;outInfo)</div>
+	<p class="brief">Returns managed serializable object info for a specific managed type.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>ns</dt><dd>Namespace of the type.</dd><dt>typeName</dt><dd>Name of the type.</dd><dt>outInfo</dt><dd>Output object containing information about the type if the type was found, unmodified
+otherwise.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the type was found, false otherwise.</p>
+	
+</div><div id="mem-public-GetSerializableObjectInfo-1" class="member public method">
+	<h4 class="member-name">GetSerializableObjectInfo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; GetSerializableObjectInfo(MonoReflectionType *objectType)</div>
+	<p class="brief">Returns managed serializable object info for a specific managed type.</p>
+	<div class="description"><p>Object must be serializable for this
+information to be present.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeInfo" class="member public method">
+	<h4 class="member-name">GetTypeInfo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfo.html">ManagedTypeInfo</a>&gt; GetTypeInfo(<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *monoClass)</div>
+	<p class="brief">Generates or retrieves a type info object for the specified managed class, if the class is serializable.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScriptWrapperMetaData" class="member public method">
+	<h4 class="member-name">GetScriptWrapperMetaData</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> *GetScriptWrapperMetaData(<span class="kw">u32</span> typeId) <span class="kw">const</span></div>
+	<p class="brief">Returns script wrapper object meta-data for the type as specified by the provided RTTI type ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScriptWrapperMetaData-1" class="member public method">
+	<h4 class="member-name">GetScriptWrapperMetaData</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> *GetScriptWrapperMetaData(::MonoReflectionType *type) <span class="kw">const</span></div>
+	<p class="brief">Returns script wrapper object meta-data for the type as specified by the script type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasSerializableObjectInfo" class="member public method">
+	<h4 class="member-name">HasSerializableObjectInfo</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasSerializableObjectInfo(<span class="kw">const</span> String &amp;ns, <span class="kw">const</span> String &amp;typeName)</div>
+	<p class="brief">Checks if the managed serializable object info for the specified type exists.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>ns</dt><dd>Namespace of the type.</dd><dt>typeName</dt><dd>Name of the type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the object info was found, false otherwise.</p>
+	
+</div><div id="mem-public-GetScriptAssemblies" class="member public method">
+	<h4 class="member-name">GetScriptAssemblies</h4>
+	<div class="member-signature">Vector&lt;String&gt; GetScriptAssemblies() <span class="kw">const</span></div>
+	<p class="brief">Returns names of all assemblies that currently have managed serializable object data loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBuiltinClasses" class="member public method">
+	<h4 class="member-name">GetBuiltinClasses</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__BuiltinScriptClasses.html">BuiltinScriptClasses</a> &amp;GetBuiltinClasses() <span class="kw">const</span></div>
+	<p class="brief">Returns type information for various built-in classes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectableFromManagedObject" class="member public method">
+	<h4 class="member-name">GetReflectableFromManagedObject</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; GetReflectableFromManagedObject(MonoObject *value)</div>
+	<p class="brief">Converts a managed object into an <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object.</p>
+	<div class="description"><p>The system first checks if the managed object is just a
+wrapper for a reflectable object already, and if so returns the wrapped reflectable object. Otherwise the managed
+object is serialized and the serialized version of the object is returned. The provided object cannot be an array,
+list, dictionary, component or a resource.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetManagedObjectFromReflectable" class="member public method">
+	<h4 class="member-name">GetManagedObjectFromReflectable</h4>
+	<div class="member-signature">MonoObject *GetManagedObjectFromReflectable(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object)</div>
+	<p class="brief">Converts a reflectable object into a managed object.</p>
+	<div class="description"><p>The system first checks if the <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> is just
+a serialized managed object, in which case the object is deserialized and returned. Otherwise the system
+assumes the reflectable type is script exportable and attempts to retrieve or the script object wrapper
+for the object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-ClearScriptObjects" class="member private method">
+	<h4 class="member-name">ClearScriptObjects</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearScriptObjects()</div>
+	<p class="brief">Deletes all stored managed serializable object infos for all assemblies.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InitializeBaseTypes" class="member private method">
+	<h4 class="member-name">InitializeBaseTypes</h4>
+	<div class="member-signature"><span class="kw">void</span> InitializeBaseTypes()</div>
+	<p class="brief">Initializes the base managed types.</p>
+	<div class="description"><p>These are the types we expect must exist in loaded assemblies as they're used
+for various common operations.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-InitializeScriptWrapperMetaDataLookup" class="member private method">
+	<h4 class="member-name">InitializeScriptWrapperMetaDataLookup</h4>
+	<div class="member-signature"><span class="kw">void</span> InitializeScriptWrapperMetaDataLookup(MonoAssembly &amp;assembly)</div>
+	<p class="brief">Creates a lookup that allows you to find script object wrapper type based on RTTI type ID or script type.</p>
+	<div class="description"><p>Should be called after
+an assembly is loaded or reloaded.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mAssemblyInfos" class="member private field">
+	<h4 class="member-name">mAssemblyInfos</h4>
+	<div class="member-signature">UnorderedMap&lt;String, SPtr&lt;<a class="type-ref" href="b3d__ManagedAssemblyInfo.html">ManagedAssemblyInfo</a>&gt;&gt; mAssemblyInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mScriptWrapperMetaDataByTypeId" class="member private field">
+	<h4 class="member-name">mScriptWrapperMetaDataByTypeId</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u32</span>, <a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> *&gt; mScriptWrapperMetaDataByTypeId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mScriptWrapperMetaDataByScriptClass" class="member private field">
+	<h4 class="member-name">mScriptWrapperMetaDataByScriptClass</h4>
+	<div class="member-signature">UnorderedMap&lt; ::MonoReflectionType *, <a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> *&gt; mScriptWrapperMetaDataByScriptClass</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBaseTypesInitialized" class="member private field">
+	<h4 class="member-name">mBaseTypesInitialized</h4>
+	<div class="member-signature"><span class="kw">bool</span> mBaseTypesInitialized</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBuiltin" class="member private field">
+	<h4 class="member-name">mBuiltin</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__BuiltinScriptClasses.html">BuiltinScriptClasses</a> mBuiltin</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

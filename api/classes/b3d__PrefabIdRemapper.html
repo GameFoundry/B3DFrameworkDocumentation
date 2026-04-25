@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PrefabIdRemapper — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PrefabIdRemapper</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-PrefabIdRemapper">
+		<code>PrefabIdRemapper(<span class="kw">const</span> HSceneObject &amp;originalPrefabHierarchy, <span class="kw">const</span> UUID &amp;rootPrefabId, <span class="kw">const</span> SPtr&lt;GameObjectCollection&gt; &amp;newGameObjectCollection)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RestoreOriginalPrefabIds">
+		<code>RestoreOriginalPrefabIds(<span class="kw">const</span> HSceneObject &amp;hierarchyRoot) -&gt; UnorderedMap&lt;UUID, UUID&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetOrPopulatePrefabInformation">
+		<code>GetOrPopulatePrefabInformation(<span class="kw">const</span> UUID &amp;prefabResourceId) -&gt; <span class="kw">const</span> PrefabInformation &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DeduceInternalPrefabIds">
+		<code>DeduceInternalPrefabIds(<span class="kw">const</span> UUID &amp;prefabObjectId, <span class="kw">const</span> UUID &amp;prefabResourceId, <span class="kw">const</span> SceneObjectInformation &amp;associatedSceneObjectInformation, i32 nestingLevel = 0) -&gt; PrefabObjectIdAndLinkInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AssignInternalPrefabIds">
+		<code>AssignInternalPrefabIds(GameObjectHandle &amp;gameObject, <span class="kw">const</span> UUID &amp;gameObjectIdInPrefab, <span class="kw">const</span> PrefabLinkInformation &amp;linkInformationInPrefab, <span class="kw">const</span> UUID &amp;rootPrefabResourceId, i32 nestingLevel) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabCache">
+		<code>UnorderedMap&lt;UUID, PrefabInformation&gt; mPrefabCache</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabId">
+		<code>UUID mPrefabId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNewGameObjectCollection">
+		<code>SPtr&lt;GameObjectCollection&gt; mNewGameObjectCollection</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>PrefabIdRemapper</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PrefabIdRemapper</code>
+			</h1>
+			
+			
+			<div class="description"><p>Helper class that allows prefab instance hierarchy remap their IDs for use within prefab internals.</p>
+<p>This includes game object ID, prefab object ID and prefab resource ID.
+Examples are provided below for better understanding - the main purpose of this class is find the original IDs from within the prefab, from an instance of that prefab
+(or assign new IDs if that is not possible).</p>
+<p>//////////////////////////////////////////////////////////////////////////////////////////////////////////
+The mapping of instance -&gt; prefab is as follows:
+All objects within the prefab internal hierarchy will have a unique game object ID.
+All instance objects of that prefab will have a prefab object ID pointing to that game object ID, and prefab resource ID pointing to the prefab resource.</p>
+<p>For example:
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1) internal hierarchy:
+Root [Game Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]</p>
+<p>Instance of <a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1
+Root [Game Object ID=OBI1, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OBI2, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]</p>
+<p>//////////////////////////////////////////////////////////////////////////////////////////////////////////
+A prefab may contain nested prefabs, but this is not reflected in the instance of that prefab. An instance of a prefab will link directly to its parent prefab. Information
+about nested prefabs is instead stored in the parent prefab resource's internal prefab hierarchy. There prefab object ID and prefab resource ID will point to the nested prefab.
+If that nested prefab contains nested prefabs in itself, that information is stored in the nested prefab resource's internal prefab hierarchy, and so on.</p>
+<p>For example:
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2) internal hierarchy:
+Root [Game Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2]</p>
+<p><a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1) internal hierarchy:
+Root [Game Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 instance [Game Object ID=OB13, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2]</p>
+<p>Instance of <a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1
+Root [Game Object ID=OBI1, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OBI2, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 instance [Game Object ID=OBI3, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB13, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]</p>
+<p>//////////////////////////////////////////////////////////////////////////////////////////////////////////
+The above means that generally there is only ever a single level of prefab nesting as visible from the prefab internals hierarchy. One exception are prefabs that are added to a
+nested prefab, but this change doesn't get applied to the nested prefab resource. In such case those prefabs are treated as instance modifications, and will result in multiple
+levels of nesting within the hierarchy.</p>
+<p>For example:
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #3 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB3) internal hierarchy:
+Root [Game Object ID=OB31, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB31, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB3]</p>
+<p><a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2) internal hierarchy:
+Root [Game Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2]
+// Note PFB3 is not part of this prefab</p>
+<p><a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1) internal hierarchy:
+Root [Game Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 instance [Game Object ID=OB13, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #3 instance [Game Object ID=OB14, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB31, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB3] // Links directly to PFB3, as it's an instance modification of PFB1, and not part of PFB2</p>
+<p>Instance of <a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1
+Root [Game Object ID=OBI1, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OBI2, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 instance [Game Object ID=OBI3, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB13, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #3 instance [Game Object ID=OBI4, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB14, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]</p>
+<p>If we were to apply the change to PFB2 within PFB1, PFB3 becomes part of PFB2, and PFB1 then links only to PFB2:
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #3 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB3) internal hierarchy:
+Root [Game Object ID=OB31, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB31, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB3]</p>
+<p><a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2) internal hierarchy:
+Root [Game Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #3 instance [Game Object ID=OB22, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB31, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB3] // PFB3 now nested prefab of PFB2</p>
+<p><a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1 (<a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1) internal hierarchy:
+Root [Game Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 instance [Game Object ID=OB13, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB21, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #3 instance [Game Object ID=OB14, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB22, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB2] // This instance now links to PFB2</p>
+<p>Instance of <a class="type-ref" href="b3d__Prefab.html">Prefab</a> #1
+Root [Game Object ID=OBI1, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB11, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+My object [Game Object ID=OBI2, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB12, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #2 instance [Game Object ID=OBI3, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB13, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]
+<a class="type-ref" href="b3d__Prefab.html">Prefab</a> #3 instance [Game Object ID=OBI4, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> Object ID=OB14, <a class="type-ref" href="b3d__Prefab.html">Prefab</a> <a class="type-ref" href="b3d__Resource.html">Resource</a> ID=PFB1]</p>
+<p>//////////////////////////////////////////////////////////////////////////////////////////////////////////
+As may be seen from examples above, if an object within internal prefab hierarchy is not part of a nested prefab, its prefab object ID will be equal to its game object ID,
+and resource ID point to the prefab resource it is contained in.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-PrefabIdRemapper" class="member public method">
+	<h4 class="member-name">PrefabIdRemapper</h4>
+	<div class="member-signature">PrefabIdRemapper(<span class="kw">const</span> HSceneObject &amp;originalPrefabHierarchy, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;rootPrefabId, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; &amp;newGameObjectCollection)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-RestoreOriginalPrefabIds" class="member public method">
+	<h4 class="member-name">RestoreOriginalPrefabIds</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; RestoreOriginalPrefabIds(<span class="kw">const</span> HSceneObject &amp;hierarchyRoot)</div>
+	<p class="brief">Updates all objects in
+with IDs so they match previously stored prefab hierarchy.</p>
+	<div class="description"><p>Returns a map containing a remapping from instance game object IDs to prefab game object IDs, which may be used for updating the original
+scene object hierarchy, so it links to the created/updated prefab hierarchy.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetOrPopulatePrefabInformation" class="member private method">
+	<h4 class="member-name">GetOrPopulatePrefabInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__PrefabIdRemapper__PrefabInformation.html">PrefabInformation</a> &amp;GetOrPopulatePrefabInformation(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;prefabResourceId)</div>
+	<p class="brief">Finds the prefab associated with the scene object instance, and populates a lookup from instance ID to { prefab object id, prefab resource id }.</p>
+	<div class="description"><p>If a prefab has already been processed, cached data will be returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DeduceInternalPrefabIds" class="member private method">
+	<h4 class="member-name">DeduceInternalPrefabIds</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PrefabIdRemapper__PrefabObjectIdAndLinkInformation.html">PrefabObjectIdAndLinkInformation</a> DeduceInternalPrefabIds(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;prefabObjectId, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;prefabResourceId, <span class="kw">const</span> <a class="type-ref" href="b3d__PrefabIdRemapper__SceneObjectInformation.html">SceneObjectInformation</a> &amp;associatedSceneObjectInformation, i32 nestingLevel = 0)</div>
+	<p class="brief">Attempts to find existing instance ID, prefab object ID and prefab resource ID for
+in the active prefab.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>prefabObjectId</dt><dd>Object ID to perform lookup for.</dd><dt>prefabResourceId</dt><dd><a class="type-ref" href="b3d__Resource.html">Resource</a> ID of the prefab in which to perform lookup for.</dd><dt>associatedSceneObjectInformation</dt><dd>Information about the associated scene object for the object we're looking up the IDs for.</dd><dt>nestingLevel</dt><dd>Incremented by one each time search into a nested prefab. Should be 0 when initially called.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Instance ID, prefab object ID and prefab resource ID for .
+If active prefab
+contains information about ,
+existing information will be returned, otherwise
+new instance ID will be generated and prefab object ID and prefab resource ID extracted from
+provided data</p>
+	
+</div><div id="mem-private-AssignInternalPrefabIds" class="member private method">
+	<h4 class="member-name">AssignInternalPrefabIds</h4>
+	<div class="member-signature"><span class="kw">void</span> AssignInternalPrefabIds(<a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;gameObject, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;gameObjectIdInPrefab, <span class="kw">const</span> <a class="type-ref" href="b3d__PrefabLinkInformation.html">PrefabLinkInformation</a> &amp;linkInformationInPrefab, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;rootPrefabResourceId, i32 nestingLevel)</div>
+	<p class="brief">Assigns original prefab game object ID, prefab object ID and prefab resource ID to the provided game object.</p>
+	<div class="description"><p>The original prefab IDs refers to the IDs stored when a game object
+is part of the internal prefab hierarchy.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>gameObject</dt><dd>Game object to which to assign the IDs to.</dd><dt>gameObjectIdInPrefab</dt><dd>ID of the game object within the prefab hierarchy, as output by DeduceOriginalPrefabIds().</dd><dt>linkInformationInPrefab</dt><dd>Link information to nested prefabs, as output by DeduceOriginalPrefabIds().</dd><dt>rootPrefabResourceId</dt><dd>ID of the prefab resource that the resulting hierarchy will be stored in.</dd><dt>nestingLevel</dt><dd>Current depth of nested prefab we are at. 0 for root, 1 for first nested prefab, etc.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mPrefabCache" class="member private field">
+	<h4 class="member-name">mPrefabCache</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__PrefabIdRemapper__PrefabInformation.html">PrefabInformation</a>&gt; mPrefabCache</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrefabId" class="member private field">
+	<h4 class="member-name">mPrefabId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mPrefabId</div>
+	<p class="brief">ID of the prefab we're restoring IDs for.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNewGameObjectCollection" class="member private field">
+	<h4 class="member-name">mNewGameObjectCollection</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; mNewGameObjectCollection</div>
+	<p class="brief">Game object collection to use for remapping the object IDs.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

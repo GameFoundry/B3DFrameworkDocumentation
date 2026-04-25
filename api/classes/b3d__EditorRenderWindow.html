@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::EditorRenderWindow — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">EditorRenderWindow</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-EditorRenderWindow">
+		<code>EditorRenderWindow() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--EditorRenderWindow">
+		<code>~EditorRenderWindow() <span class="kw">noexcept</span> <span class="kw">override</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPosition">
+		<code>SetPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPosition">
+		<code>GetPosition() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSize">
+		<code>SetSize(<span class="kw">const</span> GUIPhysicalSize &amp;size) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSize">
+		<code>GetSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUIPhysicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetContentSize">
+		<code>SetContentSize(<span class="kw">const</span> GUIPhysicalSize &amp;size) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetContentSize">
+		<code>GetContentSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUIPhysicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDPIScale">
+		<code>GetDPIScale() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRenderWindow">
+		<code>GetRenderWindow() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;RenderWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGUIWidget">
+		<code>GetGUIWidget() <span class="kw">const</span> <span class="kw">override</span> -&gt; HGUIWidget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGUICamera">
+		<code>GetGUICamera() <span class="kw">const</span> <span class="kw">override</span> -&gt; HCamera</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Close">
+		<code>Close() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Hide">
+		<code>Hide() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScreenToWindowPosition">
+		<code>ScreenToWindowPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;screenPoint) <span class="kw">const</span> <span class="kw">override</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WindowToScreenPosition">
+		<code>WindowToScreenPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;windowPoint) <span class="kw">const</span> <span class="kw">override</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasFocus">
+		<code>HasFocus() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnWindowResized">
+		<code><span class="kw">virtual</span> DoOnWindowResized() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnWindowDPIScaleChanged">
+		<code><span class="kw">virtual</span> DoOnWindowDPIScaleChanged(<span class="kw">float</span> dpiScale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderWindow">
+		<code><span class="kw">static</span> CreateRenderWindow(<span class="kw">const</span> GUIPhysicalSize &amp;size, <span class="kw">bool</span> isModal) -&gt; SPtr&lt;RenderWindow&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderWindow">
+		<code>SPtr&lt;RenderWindow&gt; mRenderWindow</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSceneObject">
+		<code>HSceneObject mSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGUI">
+		<code>HGUIWidget mGUI</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCamera">
+		<code>HCamera mCamera</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWindowFrame">
+		<code>TGameObjectHandle&lt;WindowFrameWidget&gt; mWindowFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mOwnsRenderWindow">
+		<code><span class="kw">bool</span> mOwnsRenderWindow</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUseModalFrame">
+		<code><span class="kw">bool</span> mUseModalFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDPIScale">
+		<code><span class="kw">float</span> mDPIScale</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResizedConnection">
+		<code>HEvent mResizedConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDPIScaleChangedConnection">
+		<code>HEvent mDPIScaleChangedConnection</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorWindow.html">EditorWindow</a>
+				
+			
+			/ <span>EditorRenderWindow</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">EditorRenderWindow</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IEditorWindow.html">IEditorWindow</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of editor window that has a backing <a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>.</p>
+<p>This means these are actual windows (in operating system terms),
+while other editor window types may be virtual (i.e. they cannot exist on their own, and they must be docked in an <a class="type-ref" href="b3d__EditorRenderWindow.html#mem-public-EditorRenderWindow">EditorRenderWindow</a>).</p>
+<p>Each window contains a GUI widget and a basic window background and frame, and it may be dragged and optionally resized.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-EditorRenderWindow" class="member public method">
+	<h4 class="member-name">EditorRenderWindow</h4>
+	<div class="member-signature">EditorRenderWindow() = default</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--EditorRenderWindow" class="member public method">
+	<h4 class="member-name">~EditorRenderWindow</h4>
+	<div class="member-signature">~EditorRenderWindow() <span class="kw">noexcept</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetPosition" class="member public method">
+	<h4 class="member-name">SetPosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">override</span></div>
+	<p class="brief">Top-left corner of the window in screen space.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPosition" class="member public method">
+	<h4 class="member-name">GetPosition</h4>
+	<div class="member-signature">GUIPhysicalPoint GetPosition() <span class="kw">const</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSize" class="member public method">
+	<h4 class="member-name">SetSize</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSize(<span class="kw">const</span> GUIPhysicalSize &amp;size) <span class="kw">override</span></div>
+	<p class="brief">Size of the window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSize" class="member public method">
+	<h4 class="member-name">GetSize</h4>
+	<div class="member-signature">GUIPhysicalSize GetSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetContentSize" class="member public method">
+	<h4 class="member-name">SetContentSize</h4>
+	<div class="member-signature"><span class="kw">void</span> SetContentSize(<span class="kw">const</span> GUIPhysicalSize &amp;size) <span class="kw">override</span></div>
+	<p class="brief">Width
+
+&amp;
+height of the content area of the window, in pixels.</p>
+	<div class="description"><p>The content area represents the area of
+the window not including the titlebar and the border.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetContentSize" class="member public method">
+	<h4 class="member-name">GetContentSize</h4>
+	<div class="member-signature">GUIPhysicalSize GetContentSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDPIScale" class="member public method">
+	<h4 class="member-name">GetDPIScale</h4>
+	<div class="member-signature"><span class="kw">float</span> GetDPIScale() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns currently set DPI scale.</p>
+	<div class="description"><p>Scale of 1.0 corresponds to 96 DPI.
+physical pixel = logical pixel * DPI scale
+logical pixel = physical pixel / DPI ccale;</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRenderWindow" class="member public method">
+	<h4 class="member-name">GetRenderWindow</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; GetRenderWindow() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the render window that this editor window is being rendered to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGUIWidget" class="member public method">
+	<h4 class="member-name">GetGUIWidget</h4>
+	<div class="member-signature">HGUIWidget GetGUIWidget() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the GUI widget used for displaying GUI contents in the window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGUICamera" class="member public method">
+	<h4 class="member-name">GetGUICamera</h4>
+	<div class="member-signature">HCamera GetGUICamera() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the camera used for rendering the window GUI contents.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Close" class="member public method">
+	<h4 class="member-name">Close</h4>
+	<div class="member-signature"><span class="kw">void</span> Close() <span class="kw">override</span></div>
+	<p class="brief">Closes and destroys the window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Hide" class="member public method">
+	<h4 class="member-name">Hide</h4>
+	<div class="member-signature"><span class="kw">void</span> Hide() <span class="kw">override</span></div>
+	<p class="brief">Hides the window without closing it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ScreenToWindowPosition" class="member public method">
+	<h4 class="member-name">ScreenToWindowPosition</h4>
+	<div class="member-signature">GUIPhysicalPoint ScreenToWindowPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;screenPoint) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Converts screen coordinates to coordinates relative to the window's GUI content panel.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WindowToScreenPosition" class="member public method">
+	<h4 class="member-name">WindowToScreenPosition</h4>
+	<div class="member-signature">GUIPhysicalPoint WindowToScreenPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;windowPoint) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Converts coordinates relative to the window's GUI content panel to screen coordinates.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasFocus" class="member public method">
+	<h4 class="member-name">HasFocus</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasFocus() <span class="kw">const</span></div>
+	<p class="brief">Checks whether the window currently has keyboard focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Initialize" class="member protected method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes data that cannot be initialized in the constructor.</p>
+	<div class="description"><p>Must be called right after construction.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnWindowResized" class="member protected method">
+	<h4 class="member-name">DoOnWindowResized</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DoOnWindowResized()</div>
+	<p class="brief">Callback that triggers whenever the underlying render window changes size.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnWindowDPIScaleChanged" class="member protected method">
+	<h4 class="member-name">DoOnWindowDPIScaleChanged</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DoOnWindowDPIScaleChanged(<span class="kw">float</span> dpiScale)</div>
+	<p class="brief">Callback that triggers whenever the underlying render window DPI scale changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderWindow" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CreateRenderWindow</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; CreateRenderWindow(<span class="kw">const</span> GUIPhysicalSize &amp;size, <span class="kw">bool</span> isModal)</div>
+	<p class="brief">Creates a render window suitable for <a class="type-ref" href="b3d__EditorRenderWindow.html#mem-public-EditorRenderWindow">EditorRenderWindow</a> use.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>size</dt><dd>Size of the window.</dd><dt>isModal</dt><dd>True if the window is modal (always in front, non-resizable).</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mRenderWindow" class="member protected field">
+	<h4 class="member-name">mRenderWindow</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; mRenderWindow</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSceneObject" class="member protected field">
+	<h4 class="member-name">mSceneObject</h4>
+	<div class="member-signature">HSceneObject mSceneObject</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mGUI" class="member protected field">
+	<h4 class="member-name">mGUI</h4>
+	<div class="member-signature">HGUIWidget mGUI</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCamera" class="member protected field">
+	<h4 class="member-name">mCamera</h4>
+	<div class="member-signature">HCamera mCamera</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mWindowFrame" class="member protected field">
+	<h4 class="member-name">mWindowFrame</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TGameObjectHandle.html">TGameObjectHandle</a>&lt;<a class="type-ref" href="b3d__WindowFrameWidget.html">WindowFrameWidget</a>&gt; mWindowFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mOwnsRenderWindow" class="member protected field">
+	<h4 class="member-name">mOwnsRenderWindow</h4>
+	<div class="member-signature"><span class="kw">bool</span> mOwnsRenderWindow</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUseModalFrame" class="member protected field">
+	<h4 class="member-name">mUseModalFrame</h4>
+	<div class="member-signature"><span class="kw">bool</span> mUseModalFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDPIScale" class="member protected field">
+	<h4 class="member-name">mDPIScale</h4>
+	<div class="member-signature"><span class="kw">float</span> mDPIScale</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mResizedConnection" class="member private field">
+	<h4 class="member-name">mResizedConnection</h4>
+	<div class="member-signature">HEvent mResizedConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDPIScaleChangedConnection" class="member private field">
+	<h4 class="member-name">mDPIScaleChangedConnection</h4>
+	<div class="member-signature">HEvent mDPIScaleChangedConnection</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

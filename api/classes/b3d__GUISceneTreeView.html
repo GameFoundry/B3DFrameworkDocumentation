@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUISceneTreeView — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUISceneTreeView</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGuiTypeName">
+		<code><span class="kw">static</span> GetGuiTypeName() -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene) -&gt; GUISceneTreeView *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create-1">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene, <span class="kw">const</span> GUIOptions &amp;options) -&gt; GUISceneTreeView *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSelection">
+		<code>GetSelection() <span class="kw">const</span> -&gt; Vector&lt;HSceneObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSelection">
+		<code>SetSelection(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;objects) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Ping">
+		<code>Ping(<span class="kw">const</span> HSceneObject &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DuplicateSelection">
+		<code>DuplicateSelection() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CopySelection">
+		<code>CopySelection() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CutSelection">
+		<code>CutSelection() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Paste">
+		<code>Paste() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetState">
+		<code>GetState() <span class="kw">const</span> -&gt; SPtr&lt;SceneTreeViewState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetState">
+		<code>SetState(<span class="kw">const</span> SPtr&lt;SceneTreeViewState&gt; &amp;state) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnSelectionChanged">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnSelectionChanged</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnModified">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnModified</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnResourceDropped">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> HSceneObject &amp;, <span class="kw">const</span> Vector&lt;Path&gt; &amp;)&gt; OnResourceDropped</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GUISceneTreeView">
+		<code>GUISceneTreeView(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUISceneTreeView">
+		<code><span class="kw">virtual</span> ~GUISceneTreeView() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateTreeElement">
+		<code>UpdateTreeElement(SceneTreeElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DragAndDropFinalize">
+		<code>DragAndDropFinalize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetRootElement">
+		<code>GetRootElement() <span class="kw">override</span> -&gt; TreeElement &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetRootElementConst">
+		<code>GetRootElementConst() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> TreeElement &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateTreeElementHierarchy">
+		<code>UpdateTreeElementHierarchy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RenameTreeElement">
+		<code>RenameTreeElement(TreeElement *element, <span class="kw">const</span> String &amp;name) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DeleteTreeElement">
+		<code>DeleteTreeElement(TreeElement *element) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AcceptDragAndDrop">
+		<code>AcceptDragAndDrop() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DragAndDropStart">
+		<code>DragAndDropStart(<span class="kw">const</span> Vector&lt;TreeElement *&gt; &amp;elements) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DragAndDropEnded">
+		<code>DragAndDropEnded(TreeElement *overTreeElement) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AcceptDragAndDrop-1">
+		<code>AcceptDragAndDrop(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">u32</span> typeId) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SelectionChanged">
+		<code>SelectionChanged() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DeleteTreeElementInternal">
+		<code>DeleteTreeElementInternal(TreeElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-FindTreeElement">
+		<code>FindTreeElement(<span class="kw">const</span> HSceneObject &amp;so) -&gt; SceneTreeElement *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateNewSo">
+		<code>CreateNewSo() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ClearCopyList">
+		<code>ClearCopyList() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetSelection-1">
+		<code>SetSelection(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;objects, <span class="kw">bool</span> triggerEvents) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CleanDuplicates">
+		<code><span class="kw">static</span> CleanDuplicates(Vector&lt;HSceneObject&gt; &amp;objects) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mScene">
+		<code>WeakSPtr&lt;SceneInstance&gt; mScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRootElement">
+		<code>SceneTreeElement mRootElement</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCopyList">
+		<code>Vector&lt;HSceneObject&gt; mCopyList</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCutFlag">
+		<code><span class="kw">bool</span> mCutFlag</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI-Editor.html">GUI</a>
+				
+			
+			/ <span>GUISceneTreeView</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUISceneTreeView</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUITreeView.html">GUITreeView</a>
+				
+			</div>
+			
+			<div class="description"><p>GUI element that displays all <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>s in the current scene in the active project in a tree view.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetGuiTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGuiTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> String &amp;GetGuiTypeName()</div>
+	<p class="brief">Returns type name of the GUI element used for finding GUI element styles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__GUISceneTreeView.html">GUISceneTreeView</a> *Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene)</div>
+	<p class="brief">Creates a new scene tree view for the specified scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__GUISceneTreeView.html">GUISceneTreeView</a> *Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIOptions.html">GUIOptions</a> &amp;options)</div>
+	<p class="brief">Creates a new scene tree view for the specified scene.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>scene</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> which objects to display.</dd><dt>options</dt><dd>Options that allow you to control how is the element positioned and
+sized. This will override any similar options set by style.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetSelection" class="member public method">
+	<h4 class="member-name">GetSelection</h4>
+	<div class="member-signature">Vector&lt;HSceneObject&gt; GetSelection() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>
+
+&amp;s
+currently selected (if any).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSelection" class="member public method">
+	<h4 class="member-name">SetSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSelection(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;objects)</div>
+	<p class="brief">Changes the active selection to the provided <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>s.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Ping" class="member public method">
+	<h4 class="member-name">Ping</h4>
+	<div class="member-signature"><span class="kw">void</span> Ping(<span class="kw">const</span> HSceneObject &amp;object)</div>
+	<p class="brief">Scrolls to and highlights the selected object (does not select it).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DuplicateSelection" class="member public method">
+	<h4 class="member-name">DuplicateSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> DuplicateSelection() <span class="kw">override</span></div>
+	<p class="brief">Duplicates the currently selected entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CopySelection" class="member public method">
+	<h4 class="member-name">CopySelection</h4>
+	<div class="member-signature"><span class="kw">void</span> CopySelection() <span class="kw">override</span></div>
+	<p class="brief">Marks the current selection for copying.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CutSelection" class="member public method">
+	<h4 class="member-name">CutSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> CutSelection() <span class="kw">override</span></div>
+	<p class="brief">Marks the current selection for cutting.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Paste" class="member public method">
+	<h4 class="member-name">Paste</h4>
+	<div class="member-signature"><span class="kw">void</span> Paste() <span class="kw">override</span></div>
+	<p class="brief">Pastes a set of entries previously marked for cut or copy.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetState" class="member public method">
+	<h4 class="member-name">GetState</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneTreeViewState.html">SceneTreeViewState</a>&gt; GetState() <span class="kw">const</span></div>
+	<p class="brief">Returns the expand/collapse state of the elements in the tree view, allowing it to be restored later.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetState" class="member public method">
+	<h4 class="member-name">SetState</h4>
+	<div class="member-signature"><span class="kw">void</span> SetState(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneTreeViewState.html">SceneTreeViewState</a>&gt; &amp;state)</div>
+	<p class="brief">Sets the expand/collapse state of the elements in the tree view.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnSelectionChanged" class="member public field">
+	<h4 class="member-name">OnSelectionChanged</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnSelectionChanged</div>
+	<p class="brief">Triggered whenever the selection changes.</p>
+	<div class="description"><p>Call getSelection() to retrieve new selection.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnModified" class="member public field">
+	<h4 class="member-name">OnModified</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnModified</div>
+	<p class="brief">Triggered whenever the scene is modified in any way from within the scene tree view (for example object is
+deleted, added, etc.).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnResourceDropped" class="member public field">
+	<h4 class="member-name">OnResourceDropped</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> HSceneObject &amp;, <span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__Path.html">Path</a>&gt; &amp;)&gt; OnResourceDropped</div>
+	<p class="brief">Triggered when a resource drag and drop operation finishes over the scene tree view.</p>
+	<div class="description"><p>Provided scene object
+is the tree view element that the operation finished over (or null if none), and the list of paths is the list
+of paths of the resources that were dropped. The paths are relative to the project library imported resources folder.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GUISceneTreeView" class="member protected method">
+	<h4 class="member-name">GUISceneTreeView</h4>
+	<div class="member-signature">GUISceneTreeView(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUISceneTreeView" class="member protected method">
+	<h4 class="member-name">~GUISceneTreeView</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUISceneTreeView() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateTreeElement" class="member protected method">
+	<h4 class="member-name">UpdateTreeElement</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTreeElement(<a class="type-ref" href="b3d__GUISceneTreeView__SceneTreeElement.html">SceneTreeElement</a> *element)</div>
+	<p class="brief">Checks it the <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a> referenced by this tree element changed in any way and updates the tree element.</p>
+	<div class="description"><p>This
+can involve recursing all children and updating them as well.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DragAndDropFinalize" class="member protected method">
+	<h4 class="member-name">DragAndDropFinalize</h4>
+	<div class="member-signature"><span class="kw">void</span> DragAndDropFinalize()</div>
+	<p class="brief">Triggered when a drag and drop operation that was started by the tree view ends, regardless if it was processed
+or not.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetRootElement" class="member protected method">
+	<h4 class="member-name">GetRootElement</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> &amp;GetRootElement() <span class="kw">override</span></div>
+	<p class="brief">Returns the top level <a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetRootElementConst" class="member protected method">
+	<h4 class="member-name">GetRootElementConst</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> &amp;GetRootElementConst() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the top level <a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> that cannot be modified.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateTreeElementHierarchy" class="member protected method">
+	<h4 class="member-name">UpdateTreeElementHierarchy</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTreeElementHierarchy() <span class="kw">override</span></div>
+	<p class="brief">Checks if the hierarchy needs any updates and performs those updates if needed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RenameTreeElement" class="member protected method">
+	<h4 class="member-name">RenameTreeElement</h4>
+	<div class="member-signature"><span class="kw">void</span> RenameTreeElement(<a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> *element, <span class="kw">const</span> String &amp;name) <span class="kw">override</span></div>
+	<p class="brief">Changes the name of the content associated with the provided tree element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DeleteTreeElement" class="member protected method">
+	<h4 class="member-name">DeleteTreeElement</h4>
+	<div class="member-signature"><span class="kw">void</span> DeleteTreeElement(<a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> *element) <span class="kw">override</span></div>
+	<p class="brief">Deletes the content associated with the provided tree element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-AcceptDragAndDrop" class="member protected method">
+	<h4 class="member-name">AcceptDragAndDrop</h4>
+	<div class="member-signature"><span class="kw">bool</span> AcceptDragAndDrop() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks whether the tree view can accept the currently active drag and drop operation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DragAndDropStart" class="member protected method">
+	<h4 class="member-name">DragAndDropStart</h4>
+	<div class="member-signature"><span class="kw">void</span> DragAndDropStart(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> *&gt; &amp;elements) <span class="kw">override</span></div>
+	<p class="brief">Triggered when the user drags a tree element and starts a drag and drop operation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DragAndDropEnded" class="member protected method">
+	<h4 class="member-name">DragAndDropEnded</h4>
+	<div class="member-signature"><span class="kw">void</span> DragAndDropEnded(<a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> *overTreeElement) <span class="kw">override</span></div>
+	<p class="brief">Triggered when the user ends a drag and drop operation over the tree view.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>overTreeElement</dt><dd><a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> the drag operation ended over, if any.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-AcceptDragAndDrop-1" class="member protected method">
+	<h4 class="member-name">AcceptDragAndDrop</h4>
+	<div class="member-signature"><span class="kw">bool</span> AcceptDragAndDrop(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">u32</span> typeId) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks if the GUI element accepts a drag and drop operation of the specified type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SelectionChanged" class="member protected method">
+	<h4 class="member-name">SelectionChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> SelectionChanged() <span class="kw">override</span></div>
+	<p class="brief">Triggered whenever a <a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> gets selected or deselected.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DeleteTreeElementInternal" class="member protected method">
+	<h4 class="member-name">DeleteTreeElementInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> DeleteTreeElementInternal(<a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> *element)</div>
+	<p class="brief">Deletes the internal <a class="type-ref" href="b3d__GUITreeView__TreeElement.html">TreeElement</a> representation without actually deleting the referenced <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-FindTreeElement" class="member protected method">
+	<h4 class="member-name">FindTreeElement</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUISceneTreeView__SceneTreeElement.html">SceneTreeElement</a> *FindTreeElement(<span class="kw">const</span> HSceneObject &amp;so)</div>
+	<p class="brief">Attempts to find a tree element referencing the specified scene object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateNewSo" class="member protected method">
+	<h4 class="member-name">CreateNewSo</h4>
+	<div class="member-signature"><span class="kw">void</span> CreateNewSo()</div>
+	<p class="brief">Creates a new scene object as a child of the currently selected object (if any).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-ClearCopyList" class="member protected method">
+	<h4 class="member-name">ClearCopyList</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearCopyList()</div>
+	<p class="brief">Removes all elements from the list used for copy/cut operations.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetSelection-1" class="member protected method">
+	<h4 class="member-name">SetSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSelection(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;objects, <span class="kw">bool</span> triggerEvents)</div>
+	<p class="brief">Changes the active selection to the provided <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>s and optionally triggers the necessary event
+callbacks.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CleanDuplicates" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CleanDuplicates</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> CleanDuplicates(Vector&lt;HSceneObject&gt; &amp;objects)</div>
+	<p class="brief">Cleans duplicate objects from the provided scene object list.</p>
+	<div class="description"><p>This involves removing child elements if their
+parents are already part of the list.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mScene" class="member protected field">
+	<h4 class="member-name">mScene</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; mScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRootElement" class="member protected field">
+	<h4 class="member-name">mRootElement</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUISceneTreeView__SceneTreeElement.html">SceneTreeElement</a> mRootElement</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCopyList" class="member protected field">
+	<h4 class="member-name">mCopyList</h4>
+	<div class="member-signature">Vector&lt;HSceneObject&gt; mCopyList</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCutFlag" class="member protected field">
+	<h4 class="member-name">mCutFlag</h4>
+	<div class="member-signature"><span class="kw">bool</span> mCutFlag</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

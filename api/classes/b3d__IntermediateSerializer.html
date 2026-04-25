@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::IntermediateSerializer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">IntermediateSerializer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-IntermediateSerializer">
+		<code>IntermediateSerializer(FrameAllocator *allocator, RTTIOperationContext &amp;context)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Encode">
+		<code>Encode(IReflectable *object, SerializedObjectEncodeFlags flags) -&gt; SPtr&lt;SerializedObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Decode">
+		<code>Decode(<span class="kw">const</span> SerializedObject *serializedObject) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SerializeIterableField">
+		<code>SerializeIterableField(IReflectable &amp;object, RTTIType &amp;rttiInstance, RTTIIteratorField &amp;field, SerializedObjectEncodeFlags flags) -&gt; SPtr&lt;ISerialized&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SerializeDataBlockField">
+		<code>SerializeDataBlockField(IReflectable *object, RTTIType *rtti, RTTIField *field, SerializedObjectEncodeFlags flags) -&gt; SPtr&lt;ISerialized&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SerializeElement">
+		<code>SerializeElement(IReflectable &amp;object, RTTIType &amp;rttiInstance, RTTIIteratorField &amp;field, IRTTIIterator &amp;iterator, SerializedObjectEncodeFlags flags) -&gt; SPtr&lt;ISerialized&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SerializeTupleElement">
+		<code>SerializeTupleElement(IReflectable &amp;object, RTTIType &amp;rttiInstance, RTTIIteratorField &amp;field, IRTTIIterator &amp;iterator, <span class="kw">u32</span> tupleElementIndex, SerializedObjectEncodeFlags flags) -&gt; SPtr&lt;ISerialized&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DeserializeElement">
+		<code>DeserializeElement(RTTIType &amp;rttiInstance, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object, RTTIIteratorField &amp;field, <span class="kw">const</span> SPtr&lt;IRTTIIterator&gt; &amp;iterator, <span class="kw">const</span> SPtr&lt;ISerialized&gt; &amp;entry) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DeserializeElement-1">
+		<code>DeserializeElement(RTTIIteratorField &amp;field, <span class="kw">void</span> *outFieldValue, <span class="kw">const</span> SPtr&lt;ISerialized&gt; &amp;entry) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DeserializeTupleElement">
+		<code>DeserializeTupleElement(RTTIIteratorField &amp;field, <span class="kw">void</span> *outFieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">const</span> SPtr&lt;ISerialized&gt; &amp;entry) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-DeserializeReflectableObject">
+		<code>DeserializeReflectableObject(<span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object, <span class="kw">const</span> SerializedObject *serializableObject) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetOrDeserializeReflectableObject">
+		<code>GetOrDeserializeReflectableObject(<span class="kw">const</span> SPtr&lt;SerializedObject&gt; &amp;serializedObject) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetReflectableObject">
+		<code>GetReflectableObject(<span class="kw">const</span> SPtr&lt;SerializedObject&gt; &amp;serializedObject) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SerializeReflectableObject">
+		<code>SerializeReflectableObject(<span class="kw">const</span> IReflectable &amp;object, SerializedObjectEncodeFlags flags) -&gt; SPtr&lt;SerializedObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetOrSerializeReflectableObject">
+		<code>GetOrSerializeReflectableObject(<span class="kw">const</span> IReflectable &amp;object, SerializedObjectEncodeFlags flags) -&gt; SPtr&lt;SerializedObject&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDeserializedObjectMap">
+		<code>UnorderedMap&lt;<span class="kw">const</span> SerializedObject *, ObjectDeserializationData&gt; mDeserializedObjectMap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSerializedObjectMap">
+		<code>UnorderedMap&lt;<span class="kw">const</span> IReflectable *, SPtr&lt;SerializedObject&gt;&gt; mSerializedObjectMap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mContext">
+		<code>RTTIOperationContext &amp; mContext</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAllocator">
+		<code>FrameAllocator * mAllocator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>IntermediateSerializer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">IntermediateSerializer</code>
+			</h1>
+			
+			
+			<div class="description"><p>Helper class for performing <a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a></p>
+<p>&lt;</p>
+<p>-&gt; <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> encoding</p>
+<p>&amp;
+decoding.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-IntermediateSerializer" class="member public method">
+	<h4 class="member-name">IntermediateSerializer</h4>
+	<div class="member-signature">IntermediateSerializer(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> *allocator, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Encode" class="member public method">
+	<h4 class="member-name">Encode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; Encode(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *object, SerializedObjectEncodeFlags flags)</div>
+	<p class="brief">Encodes an <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object into an intermediate representation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Decode" class="member public method">
+	<h4 class="member-name">Decode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; Decode(<span class="kw">const</span> <a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a> *serializedObject)</div>
+	<p class="brief">Decodes an intermediate representation of a serialized object into the actual object.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SerializeIterableField" class="member internal method">
+	<h4 class="member-name">SerializeIterableField</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; SerializeIterableField(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> &amp;rttiInstance, <a class="type-ref" href="b3d__RTTIIteratorField.html">RTTIIteratorField</a> &amp;field, SerializedObjectEncodeFlags flags)</div>
+	<p class="brief">Serializes an entire field from the provided reflectable object.</p>
+	<div class="description"><p>Field must support RTTI iterators.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Object that contains the field to serialize.</dd><dt>rttiInstance</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> information describing .</dd><dt>field</dt><dd>Field to serialize.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> controlling the serialization process.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Serialized field, or null if the field data is null.</p>
+	
+</div><div id="mem-internal-SerializeDataBlockField" class="member internal method">
+	<h4 class="member-name">SerializeDataBlockField</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; SerializeDataBlockField(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *object, <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rtti, <a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> *field, SerializedObjectEncodeFlags flags)</div>
+	<p class="brief">Serializes a data block field entry from a reflectable object into a SerializedInstance.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SerializeElement" class="member internal method">
+	<h4 class="member-name">SerializeElement</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; SerializeElement(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> &amp;rttiInstance, <a class="type-ref" href="b3d__RTTIIteratorField.html">RTTIIteratorField</a> &amp;field, <a class="type-ref" href="b3d__IRTTIIterator.html">IRTTIIterator</a> &amp;iterator, SerializedObjectEncodeFlags flags)</div>
+	<p class="brief">Serializes an element at the provided iterator location.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Object that contains the field to serialize.</dd><dt>rttiInstance</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> information describing .</dd><dt>field</dt><dd>Field from which the element is being serialized.</dd><dt>iterator</dt><dd>Iterator pointing to the location of the element to serialize.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> controlling the serialization process.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Serialized element, or null if the source element is null.</p>
+	
+</div><div id="mem-internal-SerializeTupleElement" class="member internal method">
+	<h4 class="member-name">SerializeTupleElement</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; SerializeTupleElement(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> &amp;rttiInstance, <a class="type-ref" href="b3d__RTTIIteratorField.html">RTTIIteratorField</a> &amp;field, <a class="type-ref" href="b3d__IRTTIIterator.html">IRTTIIterator</a> &amp;iterator, <span class="kw">u32</span> tupleElementIndex, SerializedObjectEncodeFlags flags)</div>
+	<p class="brief">Serializes a single tuple element from the provided iterator location.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Object that contains the field to serialize.</dd><dt>rttiInstance</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> information describing .</dd><dt>field</dt><dd>Field from which the element is being serialized.</dd><dt>iterator</dt><dd>Iterator pointing to the location of the element to serialize.</dd><dt>tupleElementIndex</dt><dd>Tuple index to serialize. e.g. if element is of std::pair
+&lt;K
+, V&gt; type, index 0 would represent K and index 1 would represent V. Should be 0 if the iterator element is not a tuple type.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> controlling the serialization process.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Serialized tuple element, or null if the source element is null.</p>
+	
+</div><div id="mem-internal-DeserializeElement" class="member internal method">
+	<h4 class="member-name">DeserializeElement</h4>
+	<div class="member-signature"><span class="kw">void</span> DeserializeElement(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> &amp;rttiInstance, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object, <a class="type-ref" href="b3d__RTTIIteratorField.html">RTTIIteratorField</a> &amp;field, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IRTTIIterator.html">IRTTIIterator</a>&gt; &amp;iterator, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; &amp;entry)</div>
+	<p class="brief">Deserializes a single field, array or map entry from the provided field, at the provided iterator location.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-DeserializeElement-1" class="member internal method">
+	<h4 class="member-name">DeserializeElement</h4>
+	<div class="member-signature"><span class="kw">void</span> DeserializeElement(<a class="type-ref" href="b3d__RTTIIteratorField.html">RTTIIteratorField</a> &amp;field, <span class="kw">void</span> *outFieldValue, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; &amp;entry)</div>
+	<p class="brief">Similar to <a class="type-ref" href="b3d__IntermediateSerializer.html#mem-internal-DeserializeElement">DeserializeElement</a> overload accepting an iterator, except accepts a pre-allocated output field value in which to write to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-DeserializeTupleElement" class="member internal method">
+	<h4 class="member-name">DeserializeTupleElement</h4>
+	<div class="member-signature"><span class="kw">void</span> DeserializeTupleElement(<a class="type-ref" href="b3d__RTTIIteratorField.html">RTTIIteratorField</a> &amp;field, <span class="kw">void</span> *outFieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; &amp;entry)</div>
+	<p class="brief">Decodes
+and writes it into
+at the specified tuple element index.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-DeserializeReflectableObject" class="member private method">
+	<h4 class="member-name">DeserializeReflectableObject</h4>
+	<div class="member-signature"><span class="kw">void</span> DeserializeReflectableObject(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object, <span class="kw">const</span> <a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a> *serializableObject)</div>
+	<p class="brief">Deserializes a single <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetOrDeserializeReflectableObject" class="member private method">
+	<h4 class="member-name">GetOrDeserializeReflectableObject</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; GetOrDeserializeReflectableObject(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; &amp;serializedObject)</div>
+	<p class="brief">Attempts to retrieve a previously deserialized reflectable object from the deserialized object map.</p>
+	<div class="description"><p>If not present, deserializes the object and adds it to the deserializes object map, and returns the new object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetReflectableObject" class="member private method">
+	<h4 class="member-name">GetReflectableObject</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; GetReflectableObject(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; &amp;serializedObject)</div>
+	<p class="brief">Attempts to retrieve a previously deserialized reflectable object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SerializeReflectableObject" class="member private method">
+	<h4 class="member-name">SerializeReflectableObject</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; SerializeReflectableObject(<span class="kw">const</span> <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, SerializedObjectEncodeFlags flags)</div>
+	<p class="brief">Serializes a single <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetOrSerializeReflectableObject" class="member private method">
+	<h4 class="member-name">GetOrSerializeReflectableObject</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; GetOrSerializeReflectableObject(<span class="kw">const</span> <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, SerializedObjectEncodeFlags flags)</div>
+	<p class="brief">Attempts to retrieve a previously serialized object for the provided reflectable object, or if not found, serializes the object.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDeserializedObjectMap" class="member private field">
+	<h4 class="member-name">mDeserializedObjectMap</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a> *, <a class="type-ref" href="b3d__IntermediateSerializer__ObjectDeserializationData.html">ObjectDeserializationData</a>&gt; mDeserializedObjectMap</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSerializedObjectMap" class="member private field">
+	<h4 class="member-name">mSerializedObjectMap</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *, SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt;&gt; mSerializedObjectMap</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mContext" class="member private field">
+	<h4 class="member-name">mContext</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp; mContext</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAllocator" class="member private field">
+	<h4 class="member-name">mAllocator</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> * mAllocator</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

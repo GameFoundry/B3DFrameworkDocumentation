@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIStyleSheetParser — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIStyleSheetParser</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIStyleSheetParser">
+		<code>GUIStyleSheetParser()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Parse">
+		<code>Parse(<span class="kw">const</span> SPtr&lt;SourceCode&gt; &amp;sourceCode) -&gt; SPtr&lt;GUIStyleSheet&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetErrors">
+		<code>GetErrors() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWarnings">
+		<code>GetWarnings() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseIntegerLiteral">
+		<code>TryParseIntegerLiteral(i32 &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseIntegerLiteral-1">
+		<code>TryParseIntegerLiteral(<span class="kw">u32</span> &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParsePixelLiteral">
+		<code>TryParsePixelLiteral(i32 &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParsePixelLiteral-1">
+		<code>TryParsePixelLiteral(<span class="kw">u32</span> &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseDecimalLiteral">
+		<code>TryParseDecimalLiteral(<span class="kw">float</span> &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParsePercentLiteral">
+		<code>TryParsePercentLiteral(<span class="kw">float</span> &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseStringLiteral">
+		<code>TryParseStringLiteral(String &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseElementSelector">
+		<code>TryParseElementSelector(String &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseNone">
+		<code>TryParseNone() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseColor">
+		<code>TryParseColor(Color &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseURL">
+		<code>TryParseURL(String &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseIcon">
+		<code>TryParseIcon(String &amp;outIconName, <span class="kw">float</span> &amp;outIconSize) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseImage">
+		<code>TryParseImage(HSpriteImage &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseFont">
+		<code>TryParseFont(HFont &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseRectOffset">
+		<code>TryParseRectOffset(RectOffset &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseBorderStyle">
+		<code>TryParseBorderStyle(GUIBorderElementStyle &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseBorderStyle-1">
+		<code>TryParseBorderStyle(GUIBorderElementStyle &amp;outTop, GUIBorderElementStyle &amp;outRight, GUIBorderElementStyle &amp;outBottom, GUIBorderElementStyle &amp;outLeft) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseBorderWidth">
+		<code>TryParseBorderWidth(<span class="kw">u32</span> &amp;outTop, <span class="kw">u32</span> &amp;outRight, <span class="kw">u32</span> &amp;outBottom, <span class="kw">u32</span> &amp;outLeft) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseBorderColor">
+		<code>TryParseBorderColor(Color &amp;outTop, Color &amp;outRight, Color &amp;outBottom, Color &amp;outLeft) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseTextAlign">
+		<code>TryParseTextAlign(GUIHorizontalTextAlignment &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseVerticalAlign">
+		<code>TryParseVerticalAlign(GUIVerticalTextAlignment &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseWordWrapMode">
+		<code>TryParseWordWrapMode(GUIWordWrapMode &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseVisibility">
+		<code>TryParseVisibility(GUIElementVisibility &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseBorderElement">
+		<code>TryParseBorderElement(GUIStyleSheetBorderElement &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseBorderRadius">
+		<code>TryParseBorderRadius(<span class="kw">u32</span> &amp;outTopLeft, <span class="kw">u32</span> &amp;outTopRight, <span class="kw">u32</span> &amp;outBottomLeft, <span class="kw">u32</span> &amp;outBottomRight) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseAndLookupVariableValue">
+		<code>TryParseAndLookupVariableValue(ValueType expectedType, VariableValue &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseProperty">
+		<code>TryParseProperty(GUIStyleSheetRules &amp;inOutValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseVariable">
+		<code>TryParseVariable(VariableContext &amp;inOutVariableContext) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseRuleset">
+		<code>TryParseRuleset() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseSelectorList">
+		<code>TryParseSelectorList() -&gt; TOptional&lt;GUIStyleSheetSelectorList&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseAndLookupVariableValue-1">
+		<code>TryParseAndLookupVariableValue(ValueType expectedType, String &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseAndLookupVariableValue-2">
+		<code>TryParseAndLookupVariableValue(ValueType expectedType, HSpriteImage &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseAndLookupVariableValue-3">
+		<code>TryParseAndLookupVariableValue(ValueType expectedType, HFont &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseInteger">
+		<code>TryParseInteger(<span class="kw">const</span> StringView &amp;toParse, i32 &amp;outValue) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseFloat">
+		<code>TryParseFloat(<span class="kw">const</span> StringView &amp;toParse, <span class="kw">float</span> &amp;outValue) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryParseHexColor">
+		<code>TryParseHexColor(<span class="kw">const</span> StringView &amp;toParse, Color &amp;outValue) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsCurrentToken">
+		<code>IsCurrentToken(TokenType type) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsCurrentToken-1">
+		<code>IsCurrentToken(TokenType type, <span class="kw">const</span> String &amp;spelling) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentTokenType">
+		<code>GetCurrentTokenType() <span class="kw">const</span> -&gt; TokenType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentToken">
+		<code>GetCurrentToken() <span class="kw">const</span> -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentTokenAndAdvance">
+		<code>GetCurrentTokenAndAdvance(<span class="kw">bool</span> skipWhitespace = <span class="kw">true</span>) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentTokenAndAdvance-1">
+		<code>GetCurrentTokenAndAdvance(TokenType expectedType) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentTokenAndAdvance-2">
+		<code>GetCurrentTokenAndAdvance(TokenType expectedType, <span class="kw">const</span> String &amp;spelling) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SkipToken">
+		<code>SkipToken(TokenType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Warning">
+		<code>Warning(<span class="kw">const</span> String &amp;message) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Error">
+		<code>Error(<span class="kw">const</span> String &amp;message) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ErrorUnexpected">
+		<code>ErrorUnexpected() -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ErrorUnexpected-1">
+		<code>ErrorUnexpected(TokenType expectedTokenType) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ErrorUnexpected-2">
+		<code>ErrorUnexpected(<span class="kw">const</span> String &amp;expectedTokenSpelling) -&gt; TOptional&lt;Token&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ValueTypeToString">
+		<code><span class="kw">static</span> ValueTypeToString(ValueType type) -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CanCastValue">
+		<code><span class="kw">static</span> CanCastValue(ValueType expectedType, ValueType receivedType) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSourceCode">
+		<code>SPtr&lt;SourceCode&gt; mSourceCode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLexer">
+		<code>GUIStyleSheetLexer mLexer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentToken">
+		<code>TOptional&lt;Token&gt; mCurrentToken</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParsedRulesets">
+		<code>TArray&lt;GUIStyleSheetRuleset&gt; mParsedRulesets</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGlobalVariableContext">
+		<code>VariableContext mGlobalVariableContext</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLocalVariableContext">
+		<code>VariableContext mLocalVariableContext</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mStringLiterals">
+		<code>Vector&lt;String&gt; mStringLiterals</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mErrors">
+		<code>String mErrors</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWarnings">
+		<code>StringStream mWarnings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPropertyKeywords">
+		<code>UnorderedMap&lt;String, PropertyInformation&gt; mPropertyKeywords</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIStyleSheetParser</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIStyleSheetParser</code>
+			</h1>
+			
+			
+			<div class="description"><p>Parses a GUI style sheet source file and outputs a <a class="type-ref" href="b3d__GUIStyleSheet.html">GUIStyleSheet</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIStyleSheetParser" class="member public method">
+	<h4 class="member-name">GUIStyleSheetParser</h4>
+	<div class="member-signature">GUIStyleSheetParser()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Parse" class="member public method">
+	<h4 class="member-name">Parse</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUIStyleSheet.html">GUIStyleSheet</a>&gt; Parse(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SourceCode.html">SourceCode</a>&gt; &amp;sourceCode)</div>
+	<p class="brief">Attempts to parse the provided style sheet file and outputs the parsed style sheet, if successful.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetErrors" class="member public method">
+	<h4 class="member-name">GetErrors</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetErrors() <span class="kw">const</span></div>
+	<p class="brief">Returns errors in case parsing failed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWarnings" class="member public method">
+	<h4 class="member-name">GetWarnings</h4>
+	<div class="member-signature">String GetWarnings() <span class="kw">const</span></div>
+	<p class="brief">Returns any warnings generated during the parse process.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-TryParseIntegerLiteral" class="member private method">
+	<h4 class="member-name">TryParseIntegerLiteral</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseIntegerLiteral(i32 &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as an integer literal.</p>
+	<div class="description"><p>Integer literal is detected as a set of digits with no decimal point or suffix. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseIntegerLiteral-1" class="member private method">
+	<h4 class="member-name">TryParseIntegerLiteral</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseIntegerLiteral(<span class="kw">u32</span> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as an integer literal.</p>
+	<div class="description"><p>Integer literal is detected as a set of digits with no decimal point or suffix. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParsePixelLiteral" class="member private method">
+	<h4 class="member-name">TryParsePixelLiteral</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParsePixelLiteral(i32 &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a pixel literal.</p>
+	<div class="description"><p>Pixel literal is detected as a set of digits with no decimal point with 'px' suffix. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParsePixelLiteral-1" class="member private method">
+	<h4 class="member-name">TryParsePixelLiteral</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParsePixelLiteral(<span class="kw">u32</span> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a pixel literal.</p>
+	<div class="description"><p>Pixel literal is detected as a set of digits with no decimal point with 'px' suffix. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseDecimalLiteral" class="member private method">
+	<h4 class="member-name">TryParseDecimalLiteral</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseDecimalLiteral(<span class="kw">float</span> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a decimal literal.</p>
+	<div class="description"><p>Decimal literal is detected as a set of digits with an optional decimal point. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParsePercentLiteral" class="member private method">
+	<h4 class="member-name">TryParsePercentLiteral</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParsePercentLiteral(<span class="kw">float</span> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a percent literal.</p>
+	<div class="description"><p>Percent literal is detected as a set of digits with an optional decimal point, with a '%' suffix. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseStringLiteral" class="member private method">
+	<h4 class="member-name">TryParseStringLiteral</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseStringLiteral(String &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a string literal.</p>
+	<div class="description"><p>String literal is detected as a pair of '&quot;', with an optional text in-between. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseElementSelector" class="member private method">
+	<h4 class="member-name">TryParseElementSelector</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseElementSelector(String &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as an element selector.</p>
+	<div class="description"><p>If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseNone" class="member private method">
+	<h4 class="member-name">TryParseNone</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseNone()</div>
+	<p class="brief">Attempts to parse the next token as 'none' token and returns true if successful.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseColor" class="member private method">
+	<h4 class="member-name">TryParseColor</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseColor(<a class="type-ref" href="b3d__Color.html">Color</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token (or set of tokens) as a color.</p>
+	<div class="description"><p>Can be a hex color (#FFFFFF, rgb(), hsl(), rgba() or hsla() construct). If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseURL" class="member private method">
+	<h4 class="member-name">TryParseURL</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseURL(String &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next tokens as url(&quot;some-url&quot;).</p>
+	<div class="description"><p>If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseIcon" class="member private method">
+	<h4 class="member-name">TryParseIcon</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseIcon(String &amp;outIconName, <span class="kw">float</span> &amp;outIconSize)</div>
+	<p class="brief">Attempts to parse the next tokens as icon(icon-name, icon-size).</p>
+	<div class="description"><p>If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseImage" class="member private method">
+	<h4 class="member-name">TryParseImage</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseImage(HSpriteImage &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as an image based on provided path or icon name.</p>
+	<div class="description"><p>If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseFont" class="member private method">
+	<h4 class="member-name">TryParseFont</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseFont(HFont &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as an image loaded from the resource system based on provided font name.</p>
+	<div class="description"><p>If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseRectOffset" class="member private method">
+	<h4 class="member-name">TryParseRectOffset</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseRectOffset(<a class="type-ref" href="b3d__RectOffset.html">RectOffset</a> &amp;outValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseBorderStyle" class="member private method">
+	<h4 class="member-name">TryParseBorderStyle</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseBorderStyle(<a class="type-ref" href="../enums/b3d__GUIBorderElementStyle.html">GUIBorderElementStyle</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a border style.</p>
+	<div class="description"><p>Token must be one of supported border style identifiers. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseBorderStyle-1" class="member private method">
+	<h4 class="member-name">TryParseBorderStyle</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseBorderStyle(<a class="type-ref" href="../enums/b3d__GUIBorderElementStyle.html">GUIBorderElementStyle</a> &amp;outTop, <a class="type-ref" href="../enums/b3d__GUIBorderElementStyle.html">GUIBorderElementStyle</a> &amp;outRight, <a class="type-ref" href="../enums/b3d__GUIBorderElementStyle.html">GUIBorderElementStyle</a> &amp;outBottom, <a class="type-ref" href="../enums/b3d__GUIBorderElementStyle.html">GUIBorderElementStyle</a> &amp;outLeft)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseBorderWidth" class="member private method">
+	<h4 class="member-name">TryParseBorderWidth</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseBorderWidth(<span class="kw">u32</span> &amp;outTop, <span class="kw">u32</span> &amp;outRight, <span class="kw">u32</span> &amp;outBottom, <span class="kw">u32</span> &amp;outLeft)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseBorderColor" class="member private method">
+	<h4 class="member-name">TryParseBorderColor</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseBorderColor(<a class="type-ref" href="b3d__Color.html">Color</a> &amp;outTop, <a class="type-ref" href="b3d__Color.html">Color</a> &amp;outRight, <a class="type-ref" href="b3d__Color.html">Color</a> &amp;outBottom, <a class="type-ref" href="b3d__Color.html">Color</a> &amp;outLeft)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseTextAlign" class="member private method">
+	<h4 class="member-name">TryParseTextAlign</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseTextAlign(<a class="type-ref" href="../enums/b3d__GUIHorizontalTextAlignment.html">GUIHorizontalTextAlignment</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a text alignment style.</p>
+	<div class="description"><p>Token must be one of supported text alignment identifiers. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseVerticalAlign" class="member private method">
+	<h4 class="member-name">TryParseVerticalAlign</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseVerticalAlign(<a class="type-ref" href="../enums/b3d__GUIVerticalTextAlignment.html">GUIVerticalTextAlignment</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a vertical alignment style.</p>
+	<div class="description"><p>Token must be one of supported vertical alignment identifiers. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseWordWrapMode" class="member private method">
+	<h4 class="member-name">TryParseWordWrapMode</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseWordWrapMode(<a class="type-ref" href="../enums/b3d__GUIWordWrapMode.html">GUIWordWrapMode</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a word wrap mode.</p>
+	<div class="description"><p>Token must be one of supported word wrap mode identifiers. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseVisibility" class="member private method">
+	<h4 class="member-name">TryParseVisibility</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseVisibility(<a class="type-ref" href="../enums/b3d__GUIElementVisibility.html">GUIElementVisibility</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next token as a visibility mode.</p>
+	<div class="description"><p>Token must be one of supported visibility mode identifiers. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseBorderElement" class="member private method">
+	<h4 class="member-name">TryParseBorderElement</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseBorderElement(<a class="type-ref" href="b3d__GUIStyleSheetBorderElement.html">GUIStyleSheetBorderElement</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the next 1 to 3 tokens as style, width and color for the border.</p>
+	<div class="description"><p>Tokens may be provided in any order, but cannot be duplicated. If successful, returns true and outputs the parsed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseBorderRadius" class="member private method">
+	<h4 class="member-name">TryParseBorderRadius</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseBorderRadius(<span class="kw">u32</span> &amp;outTopLeft, <span class="kw">u32</span> &amp;outTopRight, <span class="kw">u32</span> &amp;outBottomLeft, <span class="kw">u32</span> &amp;outBottomRight)</div>
+	<p class="brief">Attempts to parse the next set of 1 to 4 tokens as colors for each corner.</p>
+	<div class="description"><p>If successful, returns true and outputs the parsed values.</p>
+<p>If one value is parsed, all corners are assigned the parsed value.
+If two values are parsed, first value is assigned to top-left/bottom-right and second value to bottom-left/top-right corners.
+If three values are parsed, first value is assigned to top-left, second value to bottom-left/top-right, and third value to bottom-right corner.
+If four values are parsed, first value is assigned to top-left, second value to top-right, third value to bottom-right, and fourth value to bottom-left corner.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseAndLookupVariableValue" class="member private method">
+	<h4 class="member-name">TryParseAndLookupVariableValue</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseAndLookupVariableValue(<a class="type-ref" href="../enums/b3d__GUIStyleSheetParser__ValueType.html">ValueType</a> expectedType, <a class="type-ref" href="b3d__GUIStyleSheetParser__VariableValue.html">VariableValue</a> &amp;outValue)</div>
+	<p class="brief">Attempts to parse the variable value of the specified type.</p>
+	<div class="description"><p>Internally redirects to the correct parsing method depending on the value type.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>expectedType</dt><dd>Variable type to parse.</dd><dt>outValue</dt><dd>Output value.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if parsing is successful, false otherwise.</p>
+	
+</div><div id="mem-private-TryParseProperty" class="member private method">
+	<h4 class="member-name">TryParseProperty</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseProperty(<a class="type-ref" href="b3d__GUIStyleSheetRules.html">GUIStyleSheetRules</a> &amp;inOutValue)</div>
+	<p class="brief">Attempts to parse a property and its value.</p>
+	<div class="description"><p>If successful, returns true and writes the property data in the provided data structure.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseVariable" class="member private method">
+	<h4 class="member-name">TryParseVariable</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseVariable(<a class="type-ref" href="b3d__GUIStyleSheetParser__VariableContext.html">VariableContext</a> &amp;inOutVariableContext)</div>
+	<p class="brief">Attempts to parse a variable declaration and its value.</p>
+	<div class="description"><p>If successful, returns true and appends (or overwrites) the variable in the provided context.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseRuleset" class="member private method">
+	<h4 class="member-name">TryParseRuleset</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseRuleset()</div>
+	<p class="brief">Attempts to parse all properties and/or variable declarations in a particular ruleset.</p>
+	<div class="description"><p>If successful returns true and the rule information is added
+to the local ruleset array.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseSelectorList" class="member private method">
+	<h4 class="member-name">TryParseSelectorList</h4>
+	<div class="member-signature">TOptional&lt;<a class="type-ref" href="b3d__GUIStyleSheetSelectorList.html">GUIStyleSheetSelectorList</a>&gt; TryParseSelectorList()</div>
+	<p class="brief">Parses all selectors and generates a selector list, if any are provided.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseAndLookupVariableValue-1" class="member private method">
+	<h4 class="member-name">TryParseAndLookupVariableValue</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseAndLookupVariableValue(<a class="type-ref" href="../enums/b3d__GUIStyleSheetParser__ValueType.html">ValueType</a> expectedType, String &amp;outValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseAndLookupVariableValue-2" class="member private method">
+	<h4 class="member-name">TryParseAndLookupVariableValue</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseAndLookupVariableValue(<a class="type-ref" href="../enums/b3d__GUIStyleSheetParser__ValueType.html">ValueType</a> expectedType, HSpriteImage &amp;outValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseAndLookupVariableValue-3" class="member private method">
+	<h4 class="member-name">TryParseAndLookupVariableValue</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseAndLookupVariableValue(<a class="type-ref" href="../enums/b3d__GUIStyleSheetParser__ValueType.html">ValueType</a> expectedType, HFont &amp;outValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryParseInteger" class="member private method">
+	<h4 class="member-name">TryParseInteger</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseInteger(<span class="kw">const</span> StringView &amp;toParse, i32 &amp;outValue) <span class="kw">const</span></div>
+	<p class="brief">Attempts to parse an integer from the provided string.</p>
+	<div class="description"><p>Returns true if successful, and outputs the parsed integer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseFloat" class="member private method">
+	<h4 class="member-name">TryParseFloat</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseFloat(<span class="kw">const</span> StringView &amp;toParse, <span class="kw">float</span> &amp;outValue) <span class="kw">const</span></div>
+	<p class="brief">Attempts to parse a float from the provided string.</p>
+	<div class="description"><p>Returns true if successful, and outputs the parsed float.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryParseHexColor" class="member private method">
+	<h4 class="member-name">TryParseHexColor</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryParseHexColor(<span class="kw">const</span> StringView &amp;toParse, <a class="type-ref" href="b3d__Color.html">Color</a> &amp;outValue) <span class="kw">const</span></div>
+	<p class="brief">Attempts to parse a color from the provided hex string (e. #FFFFFF or #FFFFFFAA).</p>
+	<div class="description"><p>Returns true if successful, and outputs the parsed color.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-IsCurrentToken" class="member private method">
+	<h4 class="member-name">IsCurrentToken</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCurrentToken(TokenType type) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the current token is of the specified type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-IsCurrentToken-1" class="member private method">
+	<h4 class="member-name">IsCurrentToken</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCurrentToken(TokenType type, <span class="kw">const</span> String &amp;spelling) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the current token is of the specified type and has the provided spelling.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentTokenType" class="member private method">
+	<h4 class="member-name">GetCurrentTokenType</h4>
+	<div class="member-signature">TokenType GetCurrentTokenType() <span class="kw">const</span></div>
+	<p class="brief">Returns the type of the current token.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentToken" class="member private method">
+	<h4 class="member-name">GetCurrentToken</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; GetCurrentToken() <span class="kw">const</span></div>
+	<p class="brief">Returns the current token.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentTokenAndAdvance" class="member private method">
+	<h4 class="member-name">GetCurrentTokenAndAdvance</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; GetCurrentTokenAndAdvance(<span class="kw">bool</span> skipWhitespace = <span class="kw">true</span>)</div>
+	<p class="brief">Returns the current token and advances to the next token.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentTokenAndAdvance-1" class="member private method">
+	<h4 class="member-name">GetCurrentTokenAndAdvance</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; GetCurrentTokenAndAdvance(TokenType expectedType)</div>
+	<p class="brief">Returns the current token if it matches the provided type, and advances to the next token.</p>
+	<div class="description"><p>If the type is not matching and error is logged and null is returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentTokenAndAdvance-2" class="member private method">
+	<h4 class="member-name">GetCurrentTokenAndAdvance</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; GetCurrentTokenAndAdvance(TokenType expectedType, <span class="kw">const</span> String &amp;spelling)</div>
+	<p class="brief">Returns the current token if it matches the provided type and spelling, and advances to the next token.</p>
+	<div class="description"><p>If the type or spelling is not matching and error is logged and null is returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SkipToken" class="member private method">
+	<h4 class="member-name">SkipToken</h4>
+	<div class="member-signature"><span class="kw">void</span> SkipToken(TokenType type)</div>
+	<p class="brief">Skips the current token if it matches the provided type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Warning" class="member private method">
+	<h4 class="member-name">Warning</h4>
+	<div class="member-signature"><span class="kw">void</span> Warning(<span class="kw">const</span> String &amp;message)</div>
+	<p class="brief">Records a warning message.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Error" class="member private method">
+	<h4 class="member-name">Error</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; Error(<span class="kw">const</span> String &amp;message)</div>
+	<p class="brief">Records an error message and returns null.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ErrorUnexpected" class="member private method">
+	<h4 class="member-name">ErrorUnexpected</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ErrorUnexpected()</div>
+	<p class="brief">Records an error message that the current token is unexpected and returns null.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ErrorUnexpected-1" class="member private method">
+	<h4 class="member-name">ErrorUnexpected</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ErrorUnexpected(TokenType expectedTokenType)</div>
+	<p class="brief">Records an error message that the current token doesn't match
+and returns null.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ErrorUnexpected-2" class="member private method">
+	<h4 class="member-name">ErrorUnexpected</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; ErrorUnexpected(<span class="kw">const</span> String &amp;expectedTokenSpelling)</div>
+	<p class="brief">Records an error message that the current token doesn't match
+and returns null.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ValueTypeToString" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>ValueTypeToString</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *ValueTypeToString(<a class="type-ref" href="../enums/b3d__GUIStyleSheetParser__ValueType.html">ValueType</a> type)</div>
+	<p class="brief">Converts property value type into a human readable string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CanCastValue" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CanCastValue</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CanCastValue(<a class="type-ref" href="../enums/b3d__GUIStyleSheetParser__ValueType.html">ValueType</a> expectedType, <a class="type-ref" href="../enums/b3d__GUIStyleSheetParser__ValueType.html">ValueType</a> receivedType)</div>
+	<p class="brief">Returns true if the values of the provided types can be cast between each other safely.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSourceCode" class="member private field">
+	<h4 class="member-name">mSourceCode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SourceCode.html">SourceCode</a>&gt; mSourceCode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLexer" class="member private field">
+	<h4 class="member-name">mLexer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIStyleSheetLexer.html">GUIStyleSheetLexer</a> mLexer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentToken" class="member private field">
+	<h4 class="member-name">mCurrentToken</h4>
+	<div class="member-signature">TOptional&lt;Token&gt; mCurrentToken</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParsedRulesets" class="member private field">
+	<h4 class="member-name">mParsedRulesets</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__GUIStyleSheetRuleset.html">GUIStyleSheetRuleset</a>&gt; mParsedRulesets</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGlobalVariableContext" class="member private field">
+	<h4 class="member-name">mGlobalVariableContext</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIStyleSheetParser__VariableContext.html">VariableContext</a> mGlobalVariableContext</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLocalVariableContext" class="member private field">
+	<h4 class="member-name">mLocalVariableContext</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIStyleSheetParser__VariableContext.html">VariableContext</a> mLocalVariableContext</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mStringLiterals" class="member private field">
+	<h4 class="member-name">mStringLiterals</h4>
+	<div class="member-signature">Vector&lt;String&gt; mStringLiterals</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mErrors" class="member private field">
+	<h4 class="member-name">mErrors</h4>
+	<div class="member-signature">String mErrors</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWarnings" class="member private field">
+	<h4 class="member-name">mWarnings</h4>
+	<div class="member-signature">StringStream mWarnings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPropertyKeywords" class="member private field">
+	<h4 class="member-name">mPropertyKeywords</h4>
+	<div class="member-signature">UnorderedMap&lt;String, <a class="type-ref" href="b3d__GUIStyleSheetParser__PropertyInformation.html">PropertyInformation</a>&gt; mPropertyKeywords</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

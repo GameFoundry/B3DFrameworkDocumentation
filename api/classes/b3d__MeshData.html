@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::MeshData — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MeshData</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-MeshData">
+		<code>MeshData(<span class="kw">u32</span> vertexCount, <span class="kw">u32</span> indexCount, <span class="kw">const</span> SPtr&lt;VertexDescription&gt; &amp;vertexDescription, IndexType indexType = IT_32BIT)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--MeshData">
+		<code>~MeshData() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVertexData">
+		<code>SetVertexData(VertexElementSemantic semantic, <span class="kw">void</span> *data, <span class="kw">u32</span> size, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVertexData">
+		<code>GetVertexData(VertexElementSemantic semantic, <span class="kw">void</span> *data, <span class="kw">u32</span> size, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVec2DataIter">
+		<code>GetVec2DataIter(VertexElementSemantic semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) -&gt; VertexElemIterator&lt;Vector2&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVec3DataIter">
+		<code>GetVec3DataIter(VertexElementSemantic semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) -&gt; VertexElemIterator&lt;Vector3&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVec4DataIter">
+		<code>GetVec4DataIter(VertexElementSemantic semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) -&gt; VertexElemIterator&lt;Vector4&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDwordDataIter">
+		<code>GetDwordDataIter(VertexElementSemantic semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) -&gt; VertexElemIterator&lt;<span class="kw">u32</span>&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVertexCount">
+		<code>GetVertexCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIndexCount">
+		<code>GetIndexCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIndices16">
+		<code>GetIndices16() <span class="kw">const</span> -&gt; <span class="kw">u16</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIndices32">
+		<code>GetIndices32() <span class="kw">const</span> -&gt; <span class="kw">u32</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIndexElementSize">
+		<code>GetIndexElementSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIndexType">
+		<code>GetIndexType() <span class="kw">const</span> -&gt; IndexType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElementData">
+		<code>GetElementData(VertexElementSemantic semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElementOffset">
+		<code>GetElementOffset(VertexElementSemantic semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIndexData">
+		<code>GetIndexData() <span class="kw">const</span> -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStreamData">
+		<code>GetStreamData(<span class="kw">u32</span> streamIndex) <span class="kw">const</span> -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStreamSize">
+		<code>GetStreamSize(<span class="kw">u32</span> streamIndex) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStreamSize-1">
+		<code>GetStreamSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVertexDescription">
+		<code>GetVertexDescription() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;VertexDescription&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSize">
+		<code>GetSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateBounds">
+		<code>CalculateBounds() <span class="kw">const</span> -&gt; Bounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Combine">
+		<code><span class="kw">static</span> Combine(<span class="kw">const</span> Vector&lt;SPtr&lt;MeshData&gt;&gt; &amp;elements, <span class="kw">const</span> Vector&lt;Vector&lt;SubMesh&gt;&gt; &amp;allSubMeshes, Vector&lt;SubMesh&gt; &amp;subMeshes) -&gt; SPtr&lt;MeshData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">u32</span> vertexCount, <span class="kw">u32</span> indexCount, <span class="kw">const</span> SPtr&lt;VertexDescription&gt; &amp;vertexDescription, IndexType indexType = IT_32BIT) -&gt; SPtr&lt;MeshData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetInternalBufferSize">
+		<code>GetInternalBufferSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-MeshData-1">
+		<code>MeshData()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetIndexBufferOffset">
+		<code>GetIndexBufferOffset() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetStreamOffset">
+		<code>GetStreamOffset(<span class="kw">u32</span> streamIdx = 0) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetIndexBufferSize">
+		<code>GetIndexBufferSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetDataForIterator">
+		<code>GetDataForIterator(VertexElementSemantic semantic, <span class="kw">u32</span> semanticIndex, <span class="kw">u32</span> streamIndex, <span class="kw">u8</span> *&amp;data, <span class="kw">u32</span> &amp;stride) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDescBuilding">
+		<code><span class="kw">u32</span> mDescBuilding</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVertexCount">
+		<code><span class="kw">u32</span> mVertexCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIndexCount">
+		<code><span class="kw">u32</span> mIndexCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIndexType">
+		<code>IndexType mIndexType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVertexDescription">
+		<code>SPtr&lt;VertexDescription&gt; mVertexDescription</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Mesh.html">Mesh</a>
+				
+			
+			/ <span>MeshData</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">MeshData</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GpuResourceData.html">GpuResourceData</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains mesh vertex and index data used for initializing, updating and reading mesh data from <a class="type-ref" href="b3d__render__SceneHandleRenderer__MeshData.html#mem-public-Mesh">Mesh</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-MeshData" class="member public method">
+	<h4 class="member-name">MeshData</h4>
+	<div class="member-signature">MeshData(<span class="kw">u32</span> vertexCount, <span class="kw">u32</span> indexCount, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; &amp;vertexDescription, <a class="type-ref" href="../enums/b3d__IndexType.html">IndexType</a> indexType = IT_32BIT)</div>
+	<p class="brief">Constructs a new object that can hold number of vertices described by the provided vertex data description.</p>
+	<div class="description"><p>As
+well as a number of indices of the provided type.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--MeshData" class="member public method">
+	<h4 class="member-name">~MeshData</h4>
+	<div class="member-signature">~MeshData() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetVertexData" class="member public method">
+	<h4 class="member-name">SetVertexData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetVertexData(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">void</span> *data, <span class="kw">u32</span> size, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0)</div>
+	<p class="brief">Copies data from
+parameter into the internal buffer for the specified semantic.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>semantic</dt><dd>Semantic that allows the engine to connect the data to a shader input slot.</dd><dt>data</dt><dd>Vertex data, containing at least
+bytes.</dd><dt>size</dt><dd>The size of the data. Must be the size of the vertex element type * number of
+vertices.</dd><dt>semanticIndex</dt><dd>(optional) If there are multiple semantics with the same name, use different index
+to differentiate between them.</dd><dt>streamIndex</dt><dd>(optional) Zero-based index of the stream. Each stream will internally be
+represented as a single vertex buffer.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetVertexData" class="member public method">
+	<h4 class="member-name">GetVertexData</h4>
+	<div class="member-signature"><span class="kw">void</span> GetVertexData(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">void</span> *data, <span class="kw">u32</span> size, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0)</div>
+	<p class="brief">Copies data from the internal buffer to the pre-allocated buffer for the specified semantic.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>semantic</dt><dd>Semantic that allows the engine to connect the data to a shader input slot.</dd><dt>data</dt><dd>Buffer that will receive vertex data, of at least
+bytes.</dd><dt>size</dt><dd>The size of the data. Must be the size of the vertex element type * number of
+vertices.</dd><dt>semanticIndex</dt><dd>(optional) If there are multiple semantics with the same name, use different index
+to differentiate between them.</dd><dt>streamIndex</dt><dd>(optional) Zero-based index of the stream. Each stream will internally be
+represented as a single vertex buffer.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetVec2DataIter" class="member public method">
+	<h4 class="member-name">GetVec2DataIter</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__VertexElemIterator.html">VertexElemIterator</a>&lt;Vector2&gt; GetVec2DataIter(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0)</div>
+	<p class="brief">Returns an iterator you can use for easily retrieving or setting Vector2 vertex elements.</p>
+	<div class="description"><p>This is the preferred
+method of assigning or reading vertex data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVec3DataIter" class="member public method">
+	<h4 class="member-name">GetVec3DataIter</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__VertexElemIterator.html">VertexElemIterator</a>&lt;Vector3&gt; GetVec3DataIter(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0)</div>
+	<p class="brief">Returns an iterator you can use for easily retrieving or setting Vector3 vertex elements.</p>
+	<div class="description"><p>This is the preferred
+method of assigning or reading vertex data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVec4DataIter" class="member public method">
+	<h4 class="member-name">GetVec4DataIter</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__VertexElemIterator.html">VertexElemIterator</a>&lt;Vector4&gt; GetVec4DataIter(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0)</div>
+	<p class="brief">Returns an iterator you can use for easily retrieving or setting Vector4 vertex elements.</p>
+	<div class="description"><p>This is the preferred
+method of assigning or reading vertex data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDwordDataIter" class="member public method">
+	<h4 class="member-name">GetDwordDataIter</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__VertexElemIterator.html">VertexElemIterator</a>&lt;<span class="kw">u32</span>&gt; GetDwordDataIter(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0)</div>
+	<p class="brief">Returns an iterator you can use for easily retrieving or setting DWORD vertex elements.</p>
+	<div class="description"><p>This is the preferred
+method of assigning or reading vertex data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVertexCount" class="member public method">
+	<h4 class="member-name">GetVertexCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetVertexCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of vertices this object can hold.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIndexCount" class="member public method">
+	<h4 class="member-name">GetIndexCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetIndexCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of indices this object can hold.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIndices16" class="member public method">
+	<h4 class="member-name">GetIndices16</h4>
+	<div class="member-signature"><span class="kw">u16</span> *GetIndices16() <span class="kw">const</span></div>
+	<p class="brief">Returns a 16-bit pointer to the start of the internal index buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIndices32" class="member public method">
+	<h4 class="member-name">GetIndices32</h4>
+	<div class="member-signature"><span class="kw">u32</span> *GetIndices32() <span class="kw">const</span></div>
+	<p class="brief">Returns a 32-bit pointer to the start of the internal index buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIndexElementSize" class="member public method">
+	<h4 class="member-name">GetIndexElementSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetIndexElementSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of an index element in bytes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIndexType" class="member public method">
+	<h4 class="member-name">GetIndexType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__IndexType.html">IndexType</a> GetIndexType() <span class="kw">const</span></div>
+	<p class="brief">Returns the type of an index element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetElementData" class="member public method">
+	<h4 class="member-name">GetElementData</h4>
+	<div class="member-signature"><span class="kw">u8</span> *GetElementData(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns the pointer to the first element of the specified type.</p>
+	<div class="description"><p>If you want to iterate over all elements you
+need to call getVertexStride() to get the number   of bytes you need to advance between each element.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>semantic</dt><dd>Semantic that allows the engine to connect the data to a shader input slot.</dd><dt>semanticIndex</dt><dd>(optional) If there are multiple semantics with the same name, use different index
+to differentiate between them.</dd><dt>streamIndex</dt><dd>(optional) Zero-based index of the stream. Each stream will internally be
+represented as a single vertex buffer.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> null if it fails, else the element data.</p>
+	
+</div><div id="mem-public-GetElementOffset" class="member public method">
+	<h4 class="member-name">GetElementOffset</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetElementOffset(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">u32</span> semanticIndex = 0, <span class="kw">u32</span> streamIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns an offset into the internal buffer where this element with the provided semantic starts.</p>
+	<div class="description"><p>Offset is
+provided in number of bytes.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>semantic</dt><dd>Semantic that allows the engine to connect the data to a shader input slot.</dd><dt>semanticIndex</dt><dd>(optional) If there are multiple semantics with the same name, use different index
+to differentiate between them.</dd><dt>streamIndex</dt><dd>(optional) Zero-based index of the stream. Each stream will internally be
+represented as a single vertex buffer.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetIndexData" class="member public method">
+	<h4 class="member-name">GetIndexData</h4>
+	<div class="member-signature"><span class="kw">u8</span> *GetIndexData() <span class="kw">const</span></div>
+	<p class="brief">Returns a pointer to the start of the index buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStreamData" class="member public method">
+	<h4 class="member-name">GetStreamData</h4>
+	<div class="member-signature"><span class="kw">u8</span> *GetStreamData(<span class="kw">u32</span> streamIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns a pointer to the start of the specified vertex stream.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStreamSize" class="member public method">
+	<h4 class="member-name">GetStreamSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetStreamSize(<span class="kw">u32</span> streamIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns the size of the specified stream in bytes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStreamSize-1" class="member public method">
+	<h4 class="member-name">GetStreamSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetStreamSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of all the streams in bytes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVertexDescription" class="member public method">
+	<h4 class="member-name">GetVertexDescription</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; &amp;GetVertexDescription() <span class="kw">const</span></div>
+	<p class="brief">Returns an object that describes data contained in a single vertex.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSize" class="member public method">
+	<h4 class="member-name">GetSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSize() <span class="kw">const</span></div>
+	<p class="brief">Return the size (in bytes) of the entire buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CalculateBounds" class="member public method">
+	<h4 class="member-name">CalculateBounds</h4>
+	<div class="member-signature">Bounds CalculateBounds() <span class="kw">const</span></div>
+	<p class="brief">Calculates the bounds of all vertices stored in the internal buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Combine" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Combine</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt; Combine(<span class="kw">const</span> Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt;&gt; &amp;elements, <span class="kw">const</span> Vector&lt;Vector&lt;<a class="type-ref" href="b3d__SubMesh.html">SubMesh</a>&gt;&gt; &amp;allSubMeshes, Vector&lt;<a class="type-ref" href="b3d__SubMesh.html">SubMesh</a>&gt; &amp;subMeshes)</div>
+	<p class="brief">Combines a number of submeshes and their mesh data into one large mesh data buffer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>elements</dt><dd><a class="type-ref" href="b3d__Any__Data.html">Data</a> containing vertices and indices referenced by the submeshes. Number of elements
+must be the same as number of submeshes.</dd><dt>allSubMeshes</dt><dd>Submeshes representing vertex and index range to take from mesh data and combine.
+Number of submeshes must match the number of provided <a class="type-ref" href="b3d__MeshData.html#mem-public-MeshData">MeshData</a> elements.</dd><dt>subMeshes</dt><dd>Outputs all combined sub-meshes with their new index and vertex offsets referencing
+the newly created <a class="type-ref" href="b3d__MeshData.html#mem-public-MeshData">MeshData</a>.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Combined mesh data containing all vertices and indexes references by the provided
+sub-meshes.</p>
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt; Create(<span class="kw">u32</span> vertexCount, <span class="kw">u32</span> indexCount, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; &amp;vertexDescription, <a class="type-ref" href="../enums/b3d__IndexType.html">IndexType</a> indexType = IT_32BIT)</div>
+	<p class="brief">Constructs a new object that can hold number of vertices described by the provided vertex data description.</p>
+	<div class="description"><p>As
+well as a number of indices of the provided type.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="b3d__render__SceneHandleRenderer__MeshData.html#mem-public-Type">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-GetInternalBufferSize" class="member protected method">
+	<h4 class="member-name">GetInternalBufferSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetInternalBufferSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the size of the internal buffer in bytes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-MeshData-1" class="member private method">
+	<h4 class="member-name">MeshData</h4>
+	<div class="member-signature">MeshData()</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetIndexBufferOffset" class="member private method">
+	<h4 class="member-name">GetIndexBufferOffset</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetIndexBufferOffset() <span class="kw">const</span></div>
+	<p class="brief">Returns an offset in bytes to the start of the index buffer from the start of the internal buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetStreamOffset" class="member private method">
+	<h4 class="member-name">GetStreamOffset</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetStreamOffset(<span class="kw">u32</span> streamIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns an offset in bytes to the start of the stream from the start of the internal buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetIndexBufferSize" class="member private method">
+	<h4 class="member-name">GetIndexBufferSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetIndexBufferSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of the index buffer in bytes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetDataForIterator" class="member private method">
+	<h4 class="member-name">GetDataForIterator</h4>
+	<div class="member-signature"><span class="kw">void</span> GetDataForIterator(<a class="type-ref" href="../enums/b3d__VertexElementSemantic.html">VertexElementSemantic</a> semantic, <span class="kw">u32</span> semanticIndex, <span class="kw">u32</span> streamIndex, <span class="kw">u8</span> *&amp;data, <span class="kw">u32</span> &amp;stride) <span class="kw">const</span></div>
+	<p class="brief">Returns the data needed for iterating over the requested vertex element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>semantic</dt><dd>Semantic of the element we are looking for.</dd><dt>semanticIndex</dt><dd>If there are multiple semantics with the same name, use different index to
+differentiate between them.</dd><dt>streamIndex</dt><dd>Zero-based index of the stream the element resides in.</dd><dt>data</dt><dd>Pointer to the start of this elements data.</dd><dt>stride</dt><dd>Number of bytes between vertex elements of this type.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDescBuilding" class="member private field">
+	<h4 class="member-name">mDescBuilding</h4>
+	<div class="member-signature"><span class="kw">u32</span> mDescBuilding</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVertexCount" class="member private field">
+	<h4 class="member-name">mVertexCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mVertexCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIndexCount" class="member private field">
+	<h4 class="member-name">mIndexCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mIndexCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIndexType" class="member private field">
+	<h4 class="member-name">mIndexType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__IndexType.html">IndexType</a> mIndexType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVertexDescription" class="member private field">
+	<h4 class="member-name">mVertexDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mVertexDescription</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

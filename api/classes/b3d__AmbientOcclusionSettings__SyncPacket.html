@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::AmbientOcclusionSettings::SyncPacket — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SyncPacket</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncPacket">
+		<code>SyncPacket(AmbientOcclusionSettings &amp;object, FrameAllocator &amp;allocator, <span class="kw">u32</span> flags = 0)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SyncPacket">
+		<code>~SyncPacket() <span class="kw">noexcept</span> <span class="kw">override</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ApplySyncData">
+		<code>ApplySyncData(<span class="kw">void</span> *object) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--RenderProxySyncPacket">
+		<code><span class="kw">virtual</span> ~RenderProxySyncPacket() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Enabled">
+		<code>TypeEnabled Enabled</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Radius">
+		<code>TypeRadius Radius</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bias">
+		<code>TypeBias Bias</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FadeDistance">
+		<code>TypeFadeDistance FadeDistance</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FadeRange">
+		<code>TypeFadeRange FadeRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Intensity">
+		<code>TypeIntensity Intensity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Power">
+		<code>TypePower Power</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Quality">
+		<code>TypeQuality Quality</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Flags">
+		<code><span class="kw">u32</span> Flags</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAllocator">
+		<code>FrameAllocator &amp; mAllocator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_FirstEntry id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_FirstEntry id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry">
+		<code>META_FreePrevEntry(META_FirstEntry id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-1">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_Enabled id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-1">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_Enabled id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-1">
+		<code>META_FreePrevEntry(META_NextEntry_Enabled id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-2">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_Radius id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-2">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_Radius id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-2">
+		<code>META_FreePrevEntry(META_NextEntry_Radius id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-3">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_Bias id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-3">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_Bias id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-3">
+		<code>META_FreePrevEntry(META_NextEntry_Bias id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-4">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_FadeDistance id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-4">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_FadeDistance id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-4">
+		<code>META_FreePrevEntry(META_NextEntry_FadeDistance id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-5">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_FadeRange id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-5">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_FadeRange id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-5">
+		<code>META_FreePrevEntry(META_NextEntry_FadeRange id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-6">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_Intensity id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-6">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_Intensity id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-6">
+		<code>META_FreePrevEntry(META_NextEntry_Intensity id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-7">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_Power id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-7">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_Power id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-7">
+		<code>META_FreePrevEntry(META_NextEntry_Power id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_PopulateSyncDataPrevEntry-8">
+		<code>META_PopulateSyncDataPrevEntry(_SourceType &amp;object, META_NextEntry_Quality id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_ApplySyncDataPrevEntry-8">
+		<code>META_ApplySyncDataPrevEntry(_DestType &amp;object, META_NextEntry_Quality id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-META_FreePrevEntry-8">
+		<code>META_FreePrevEntry(META_NextEntry_Quality id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PopulateSyncData">
+		<code>PopulateSyncData(_SourceType &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ApplySyncData-1">
+		<code>ApplySyncData(_DestType &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreeEntries">
+		<code>FreeEntries() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Rendering.html">Rendering</a>
+				
+			
+			/ <span>SyncPacket</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">AmbientOcclusionSettings::SyncPacket</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a>
+				
+			</div>
+			
+			
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SyncPacket" class="member public method">
+	<h4 class="member-name">SyncPacket</h4>
+	<div class="member-signature">SyncPacket(<a class="type-ref" href="b3d__AmbientOcclusionSettings.html">AmbientOcclusionSettings</a> &amp;object, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">u32</span> flags = 0)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SyncPacket" class="member public method">
+	<h4 class="member-name">~SyncPacket</h4>
+	<div class="member-signature">~SyncPacket() <span class="kw">noexcept</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ApplySyncData" class="member public method">
+	<h4 class="member-name">ApplySyncData</h4>
+	<div class="member-signature"><span class="kw">void</span> ApplySyncData(<span class="kw">void</span> *object) <span class="kw">override</span></div>
+	<p class="brief">Transfers the data from this object into the provided <a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public--RenderProxySyncPacket" class="member public method">
+	<h4 class="member-name">~RenderProxySyncPacket</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RenderProxySyncPacket() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-Enabled" class="member public field">
+	<h4 class="member-name">Enabled</h4>
+	<div class="member-signature">TypeEnabled Enabled</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Radius" class="member public field">
+	<h4 class="member-name">Radius</h4>
+	<div class="member-signature">TypeRadius Radius</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Bias" class="member public field">
+	<h4 class="member-name">Bias</h4>
+	<div class="member-signature">TypeBias Bias</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-FadeDistance" class="member public field">
+	<h4 class="member-name">FadeDistance</h4>
+	<div class="member-signature">TypeFadeDistance FadeDistance</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-FadeRange" class="member public field">
+	<h4 class="member-name">FadeRange</h4>
+	<div class="member-signature">TypeFadeRange FadeRange</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Intensity" class="member public field">
+	<h4 class="member-name">Intensity</h4>
+	<div class="member-signature">TypeIntensity Intensity</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Power" class="member public field">
+	<h4 class="member-name">Power</h4>
+	<div class="member-signature">TypePower Power</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Quality" class="member public field">
+	<h4 class="member-name">Quality</h4>
+	<div class="member-signature">TypeQuality Quality</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Flags" class="member public field">
+	<h4 class="member-name">Flags</h4>
+	<div class="member-signature"><span class="kw">u32</span> <a class="type-ref" href="b3d__Flags.html">Flags</a></div>
+	<p class="brief">Optional user-specified flags.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mAllocator" class="member protected field">
+	<h4 class="member-name">mAllocator</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp; mAllocator</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-META_PopulateSyncDataPrevEntry" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__render__GUISpriteUniformBufferDefinition__META_FirstEntry.html">META_FirstEntry</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__render__GUISpriteUniformBufferDefinition__META_FirstEntry.html">META_FirstEntry</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__render__GUISpriteUniformBufferDefinition__META_FirstEntry.html">META_FirstEntry</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-1" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-1" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-1" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-2" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Radius.html">META_NextEntry_Radius</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-2" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Radius.html">META_NextEntry_Radius</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-2" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Radius.html">META_NextEntry_Radius</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-3" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Bias.html">META_NextEntry_Bias</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-3" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Bias.html">META_NextEntry_Bias</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-3" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Bias.html">META_NextEntry_Bias</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-4" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeDistance.html">META_NextEntry_FadeDistance</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-4" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeDistance.html">META_NextEntry_FadeDistance</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-4" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeDistance.html">META_NextEntry_FadeDistance</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-5" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeRange.html">META_NextEntry_FadeRange</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-5" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeRange.html">META_NextEntry_FadeRange</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-5" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeRange.html">META_NextEntry_FadeRange</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-6" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Intensity.html">META_NextEntry_Intensity</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-6" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Intensity.html">META_NextEntry_Intensity</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-6" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Intensity.html">META_NextEntry_Intensity</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-7" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Power.html">META_NextEntry_Power</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-7" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Power.html">META_NextEntry_Power</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-7" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Power.html">META_NextEntry_Power</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_PopulateSyncDataPrevEntry-8" class="member private method">
+	<h4 class="member-name">META_PopulateSyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_PopulateSyncDataPrevEntry(_SourceType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Quality.html">META_NextEntry_Quality</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_ApplySyncDataPrevEntry-8" class="member private method">
+	<h4 class="member-name">META_ApplySyncDataPrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_ApplySyncDataPrevEntry(_DestType &amp;object, <a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Quality.html">META_NextEntry_Quality</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-META_FreePrevEntry-8" class="member private method">
+	<h4 class="member-name">META_FreePrevEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> META_FreePrevEntry(<a class="type-ref" href="b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Quality.html">META_NextEntry_Quality</a> id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-PopulateSyncData" class="member private method">
+	<h4 class="member-name">PopulateSyncData</h4>
+	<div class="member-signature"><span class="kw">void</span> PopulateSyncData(_SourceType &amp;object)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-ApplySyncData-1" class="member private method">
+	<h4 class="member-name">ApplySyncData</h4>
+	<div class="member-signature"><span class="kw">void</span> ApplySyncData(_DestType &amp;object)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-FreeEntries" class="member private method">
+	<h4 class="member-name">FreeEntries</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeEntries()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

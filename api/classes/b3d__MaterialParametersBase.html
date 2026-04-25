@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::MaterialParametersBase — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MaterialParametersBase</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-MaterialParametersBase">
+		<code>MaterialParametersBase(<span class="kw">const</span> Map&lt;String, ShaderDataParameterInformation&gt; &amp;dataParams, <span class="kw">const</span> Map&lt;String, ShaderObjectParameterInformation&gt; &amp;textureParams, <span class="kw">const</span> Map&lt;String, ShaderObjectParameterInformation&gt; &amp;bufferParams, <span class="kw">const</span> Map&lt;String, ShaderObjectParameterInformation&gt; &amp;samplerParams, <span class="kw">u64</span> initialParamVersion)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MaterialParametersBase-1">
+		<code>MaterialParametersBase() <span class="kw">noexcept</span>(<span class="kw">false</span>) = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--MaterialParametersBase">
+		<code><span class="kw">virtual</span> ~MaterialParametersBase() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColorGradientParam">
+		<code>GetColorGradientParam(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span> -&gt; <span class="kw">const</span> ColorGradientHDR &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColorGradientParam">
+		<code>SetColorGradientParam(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> ColorGradientHDR &amp;input) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamIndex">
+		<code>GetParamIndex(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamIndex-1">
+		<code>GetParamIndex(<span class="kw">const</span> String &amp;name, ParamType type, GpuDataParameterType dataType, <span class="kw">u32</span> arrayIdx, <span class="kw">u32</span> &amp;output) <span class="kw">const</span> -&gt; GetParamResult</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamData">
+		<code>GetParamData(<span class="kw">const</span> String &amp;name, ParamType type, GpuDataParameterType dataType, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> ParamData **output) <span class="kw">const</span> -&gt; GetParamResult</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamData-1">
+		<code>GetParamData(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; <span class="kw">const</span> ParamData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParameterCount">
+		<code>GetParameterCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReportGetParamError">
+		<code>ReportGetParamError(GetParamResult errorCode, <span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColorGradientParam-1">
+		<code>GetColorGradientParam(<span class="kw">const</span> ParamData &amp;param, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span> -&gt; <span class="kw">const</span> ColorGradientHDR &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColorGradientParam-1">
+		<code>SetColorGradientParam(<span class="kw">const</span> ParamData &amp;param, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> ColorGradientHDR &amp;input) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetData">
+		<code>GetData(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamVersion">
+		<code>GetParamVersion() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParamLookup">
+		<code>UnorderedMap&lt;String, <span class="kw">u32</span>&gt; mParamLookup</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParams">
+		<code>Vector&lt;ParamData&gt; mParams</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDataParameterMetaData">
+		<code>TInlineArray&lt;DataParamInfo, 16&gt; mDataParameterMetaData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStructParameterMetaData">
+		<code>TInlineArray&lt;StructParameterMetaData, 2&gt; mStructParameterMetaData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDataParamsBuffer">
+		<code><span class="kw">u8</span> * mDataParamsBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDataSize">
+		<code><span class="kw">u32</span> mDataSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTextureParameterCount">
+		<code><span class="kw">u32</span> mTextureParameterCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBufferParameterCount">
+		<code><span class="kw">u32</span> mBufferParameterCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSamplerParameterCount">
+		<code><span class="kw">u32</span> mSamplerParameterCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParamVersion">
+		<code><span class="kw">u64</span> mParamVersion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAlloc">
+		<code>StaticAlloc&lt;kStaticBufferSize&gt; mAlloc</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>MaterialParametersBase</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">MaterialParametersBase</code>
+			</h1>
+			
+			
+			<div class="description"><p>Common functionality for <a class="type-ref" href="b3d__MaterialParameters.html">MaterialParameters</a> and <a class="type-ref" href="b3d__render__MaterialParameters.html">render::MaterialParameters</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-MaterialParametersBase" class="member public method">
+	<h4 class="member-name">MaterialParametersBase</h4>
+	<div class="member-signature">MaterialParametersBase(<span class="kw">const</span> Map&lt;String, <a class="type-ref" href="b3d__ShaderDataParameterInformation.html">ShaderDataParameterInformation</a>&gt; &amp;dataParams, <span class="kw">const</span> Map&lt;String, <a class="type-ref" href="b3d__ShaderObjectParameterInformation.html">ShaderObjectParameterInformation</a>&gt; &amp;textureParams, <span class="kw">const</span> Map&lt;String, <a class="type-ref" href="b3d__ShaderObjectParameterInformation.html">ShaderObjectParameterInformation</a>&gt; &amp;bufferParams, <span class="kw">const</span> Map&lt;String, <a class="type-ref" href="b3d__ShaderObjectParameterInformation.html">ShaderObjectParameterInformation</a>&gt; &amp;samplerParams, <span class="kw">u64</span> initialParamVersion)</div>
+	<p class="brief">Creates a new material params object and initializes enough room for parameters from the provided parameter data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MaterialParametersBase-1" class="member public method">
+	<h4 class="member-name">MaterialParametersBase</h4>
+	<div class="member-signature">MaterialParametersBase() <span class="kw">noexcept</span>(<span class="kw">false</span>) = default</div>
+	<p class="brief">Constructor for serialization use only.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--MaterialParametersBase" class="member public method">
+	<h4 class="member-name">~MaterialParametersBase</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~MaterialParametersBase() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetColorGradientParam" class="member public method">
+	<h4 class="member-name">GetColorGradientParam</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ColorGradientHDR.html">ColorGradientHDR</a> &amp;GetColorGradientParam(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span></div>
+	<p class="brief">Returns the color gradient assigned to a shader color parameter with the specified name at the specified array
+index.</p>
+	<div class="description"><p>If the parameter name, index or type is not valid a warning will be logged and output value will not be
+retrieved. If no gradient has been assigned to this parameter then an empty gradient is returned.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>arrayIdx</dt><dd>If the parameter is an array, index of the entry to access.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Color.html">Color</a> gradient assigned to the parameter.</p>
+	
+</div><div id="mem-public-SetColorGradientParam" class="member public method">
+	<h4 class="member-name">SetColorGradientParam</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColorGradientParam(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> <a class="type-ref" href="b3d__ColorGradientHDR.html">ColorGradientHDR</a> &amp;input)</div>
+	<p class="brief">Sets a color gradient to a shader color parameter with the specified name at the specified array index.</p>
+	<div class="description"><p>If the
+parameter name, index or type is not valid a warning will be logged and output value will not be set.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>arrayIdx</dt><dd>If the parameter is an array, index of the entry to access.</dd><dt>input</dt><dd>New value of the parameter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetParamIndex" class="member public method">
+	<h4 class="member-name">GetParamIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetParamIndex(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns an index of the parameter with the specified name.</p>
+	<div class="description"><p>Index can be used in a call to getParamData(u32) to
+get the actual parameter data.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Index of the parameter, or -1 if not found.</p>
+	
+</div><div id="mem-public-GetParamIndex-1" class="member public method">
+	<h4 class="member-name">GetParamIndex</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__MaterialParametersBase__GetParamResult.html">GetParamResult</a> GetParamIndex(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="../enums/b3d__MaterialParametersBase__ParamType.html">ParamType</a> type, <a class="type-ref" href="../enums/b3d__GpuDataParameterType.html">GpuDataParameterType</a> dataType, <span class="kw">u32</span> arrayIdx, <span class="kw">u32</span> &amp;output) <span class="kw">const</span></div>
+	<p class="brief">Returns an index of the parameter with the specified name.</p>
+	<div class="description"><p>Index can be used in a call to getParamData(u32) to
+get the actual parameter data.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the parameter retrieve. Error will be logged if actual type of the parameter
+doesn't match.</dd><dt>dataType</dt><dd>Only relevant if the parameter is a data type. Determines exact data type of the parameter
+to retrieve.</dd><dt>arrayIdx</dt><dd>Array index of the entry to retrieve.</dd><dt>output</dt><dd>Index of the requested parameter, only valid if success is returned.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Success or error state of the request.</p>
+	
+</div><div id="mem-public-GetParamData" class="member public method">
+	<h4 class="member-name">GetParamData</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__MaterialParametersBase__GetParamResult.html">GetParamResult</a> GetParamData(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="../enums/b3d__MaterialParametersBase__ParamType.html">ParamType</a> type, <a class="type-ref" href="../enums/b3d__GpuDataParameterType.html">GpuDataParameterType</a> dataType, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> **output) <span class="kw">const</span></div>
+	<p class="brief">Returns data about a parameter and reports an error if there is a type or size mismatch, or if the parameter
+does exist.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the parameter retrieve. Error will be logged if actual type of the parameter
+doesn't match.</dd><dt>dataType</dt><dd>Only relevant if the parameter is a data type. Determines exact data type of the parameter
+to retrieve.</dd><dt>arrayIdx</dt><dd>Array index of the entry to retrieve.</dd><dt>output</dt><dd>Object describing the parameter with an index to its data. If the parameter was not found
+this value is undefined. This value will still be valid if parameter was found but
+some other error was reported.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Success or error state of the request.</p>
+	
+</div><div id="mem-public-GetParamData-1" class="member public method">
+	<h4 class="member-name">GetParamData</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> *GetParamData(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns information about a parameter at the specified global index, as retrieved by getParamIndex().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParameterCount" class="member public method">
+	<h4 class="member-name">GetParameterCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetParameterCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of parameters managed by this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReportGetParamError" class="member public method">
+	<h4 class="member-name">ReportGetParamError</h4>
+	<div class="member-signature"><span class="kw">void</span> ReportGetParamError(<a class="type-ref" href="../enums/b3d__MaterialParametersBase__GetParamResult.html">GetParamResult</a> errorCode, <span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span></div>
+	<p class="brief">Logs an error that was reported by getParamData().</p>
+	
+	
+	
+	<dl class="params">
+	<dt>errorCode</dt><dd>Information about the error.</dd><dt>name</dt><dd>Name of the shader parameter for which the error occurred.</dd><dt>arrayIdx</dt><dd>Array index for which the error occurred.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetColorGradientParam-1" class="member public method">
+	<h4 class="member-name">GetColorGradientParam</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ColorGradientHDR.html">ColorGradientHDR</a> &amp;GetColorGradientParam(<span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> &amp;param, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span></div>
+	<p class="brief">Equivalent to getColorGradientParam(const String
+
+&amp;
+
+, u32) except it uses the internal parameter reference
+directly, avoiding the name lookup.</p>
+	<div class="description"><p>Caller must guarantee the parameter reference is valid and belongs to this
+object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetColorGradientParam-1" class="member public method">
+	<h4 class="member-name">SetColorGradientParam</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColorGradientParam(<span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> &amp;param, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> <a class="type-ref" href="b3d__ColorGradientHDR.html">ColorGradientHDR</a> &amp;input)</div>
+	<p class="brief">Equivalent to setColorGradientParam(const String
+
+&amp;
+
+, u32, const <a class="type-ref" href="b3d__ColorGradient.html">ColorGradient</a>
+
+&amp;
+
+) except it uses the internal
+parameter reference directly, avoiding the name lookup.</p>
+	<div class="description"><p>Caller must guarantee the parameter reference is valid
+and belongs to this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetData" class="member public method">
+	<h4 class="member-name">GetData</h4>
+	<div class="member-signature"><span class="kw">u8</span> *GetData(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns pointer to the internal data buffer for a data parameter at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParamVersion" class="member public method">
+	<h4 class="member-name">GetParamVersion</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetParamVersion() <span class="kw">const</span></div>
+	<p class="brief">Returns a counter that gets incremented whenever a parameter gets updated.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mParamLookup" class="member protected field">
+	<h4 class="member-name">mParamLookup</h4>
+	<div class="member-signature">UnorderedMap&lt;String, <span class="kw">u32</span>&gt; mParamLookup</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParams" class="member protected field">
+	<h4 class="member-name">mParams</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a>&gt; mParams</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDataParameterMetaData" class="member protected field">
+	<h4 class="member-name">mDataParameterMetaData</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__MaterialParametersBase__DataParamInfo.html">DataParamInfo</a>, 16&gt; mDataParameterMetaData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStructParameterMetaData" class="member protected field">
+	<h4 class="member-name">mStructParameterMetaData</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__MaterialParametersBase__StructParameterMetaData.html">StructParameterMetaData</a>, 2&gt; mStructParameterMetaData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDataParamsBuffer" class="member protected field">
+	<h4 class="member-name">mDataParamsBuffer</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mDataParamsBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDataSize" class="member protected field">
+	<h4 class="member-name">mDataSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> mDataSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTextureParameterCount" class="member protected field">
+	<h4 class="member-name">mTextureParameterCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTextureParameterCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mBufferParameterCount" class="member protected field">
+	<h4 class="member-name">mBufferParameterCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mBufferParameterCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSamplerParameterCount" class="member protected field">
+	<h4 class="member-name">mSamplerParameterCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSamplerParameterCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParamVersion" class="member protected field">
+	<h4 class="member-name">mParamVersion</h4>
+	<div class="member-signature"><span class="kw">u64</span> mParamVersion</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAlloc" class="member protected field">
+	<h4 class="member-name">mAlloc</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__StaticAlloc.html">StaticAlloc</a>&lt;kStaticBufferSize&gt; mAlloc</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

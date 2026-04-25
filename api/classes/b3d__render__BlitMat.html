@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::BlitMat — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">BlitMat</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-BlitMat">
+		<code>BlitMat() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-InitMetaDataInternal">
+		<code><span class="kw">static</span> InitMetaDataInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Prepare">
+		<code>Prepare(<span class="kw">const</span> SPtr&lt;Texture&gt; &amp;source) -&gt; SPtr&lt;GpuParameterSet&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Execute">
+		<code>Execute(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;GpuParameterSet&gt; &amp;gpuParameters, <span class="kw">const</span> Area2 &amp;area, <span class="kw">bool</span> flipUV) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVariation">
+		<code><span class="kw">static</span> GetVariation(<span class="kw">u32</span> msaaCount, <span class="kw">bool</span> isColor, <span class="kw">bool</span> isFiltered, <span class="kw">bool</span> blend = <span class="kw">false</span>, <span class="kw">bool</span> writeAlpha = <span class="kw">false</span>) -&gt; BlitMat *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--RendererMaterial-T-">
+		<code><span class="kw">virtual</span> ~RendererMaterial&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get">
+		<code><span class="kw">static</span> Get() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShaderPath">
+		<code><span class="kw">static</span> GetShaderPath() -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShaderDefines">
+		<code><span class="kw">static</span> GetShaderDefines() -&gt; ShaderDefines</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuParameterSet">
+		<code>CreateGpuParameterSet(<span class="kw">u32</span> set = 0) <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;GpuParameterSet&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitializeInternal">
+		<code>InitializeInternal(<span class="kw">u32</span> variationIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsShaderInitialized">
+		<code><span class="kw">static</span> IsShaderInitialized() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsRendereMaterialVariationCompiled">
+		<code><span class="kw">static</span> IsRendereMaterialVariationCompiled(<span class="kw">u32</span> variationIndex) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitializeShader">
+		<code><span class="kw">static</span> InitializeShader() -&gt; TAsyncOp&lt;SPtr&lt;Shader&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CompileRendererMaterialVariation">
+		<code><span class="kw">static</span> CompileRendererMaterialVariation(<span class="kw">const</span> ShaderVariationParameters &amp;variationParameters) -&gt; TAsyncOp&lt;RendererMaterialBase *&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CompileShaderVariation">
+		<code><span class="kw">static</span> CompileShaderVariation(<span class="kw">u32</span> variationIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsFiltered">
+		<code><span class="kw">bool</span> mIsFiltered</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>BlitMat</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::BlitMat</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__render__RendererMaterial.html">RendererMaterial&lt;BlitMat&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__render__Shader.html">Shader</a> that copies a source texture into a render target, and optionally resolves it.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-BlitMat" class="member public method">
+	<h4 class="member-name">BlitMat</h4>
+	<div class="member-signature">BlitMat() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-InitMetaDataInternal" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InitMetaDataInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InitMetaDataInternal()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes the material.</p>
+	<div class="description"><p>Use this instead of the constructor to perform any one-time setup before using the material.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Prepare" class="member public method">
+	<h4 class="member-name">Prepare</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>&gt; Prepare(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; &amp;source)</div>
+	<p class="brief">Creates a new <a class="type-ref" href="b3d__render__GpuParameterSet.html">GpuParameterSet</a> and assigns the provided texture.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Execute" class="member public method">
+	<h4 class="member-name">Execute</h4>
+	<div class="member-signature"><span class="kw">void</span> Execute(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>&gt; &amp;gpuParameters, <span class="kw">const</span> <a class="type-ref" href="b3d__simd__Area2.html">Area2</a> &amp;area, <span class="kw">bool</span> flipUV)</div>
+	<p class="brief">Executes the blit operation using pre-configured GPU parameters.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to record draw commands into. A render pass must already be active.</dd><dt>gpuParameters</dt><dd>GPU parameters containing the configured source texture. Should be obtained via <a class="type-ref" href="b3d__render__BlitMat.html#mem-public-Prepare">Prepare</a>().</dd><dt>area</dt><dd>Area to use for UV coordinates when drawing the fullscreen quad. For unfiltered blits,
+this controls the sampled region. For filtered blits, normalized (0,1) UVs are used.</dd><dt>flipUV</dt><dd>If true, vertical texture coordinates are flipped.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetVariation" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetVariation</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__render__BlitMat.html">BlitMat</a> *GetVariation(<span class="kw">u32</span> msaaCount, <span class="kw">bool</span> isColor, <span class="kw">bool</span> isFiltered, <span class="kw">bool</span> blend = <span class="kw">false</span>, <span class="kw">bool</span> writeAlpha = <span class="kw">false</span>)</div>
+	<p class="brief">Returns the material variation matching the provided parameters.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>msaaCount</dt><dd>Number of MSAA samples in the input texture. If larger than 1 the texture will be resolved
+before written to the destination.</dd><dt>isColor</dt><dd>If true the input is assumed to be a 4-component color texture. If false it is assumed
+the input is a 1-component depth texture. This controls how is the texture resolve and is
+only relevant if
+
+&gt; 1. <a class="type-ref" href="b3d__Color.html">Color</a> texture MSAA samples will be averaged, while for
+depth textures the minimum of all samples will be used.</dd><dt>isFiltered</dt><dd>True if to apply bilinear filtering to the sampled texture. Only relevant for color
+textures with no multiple samples.</dd><dt>blend</dt><dd>If true blit source will be blended with the target image, rather than overwriting it, using
+the alpha value from the source.</dd><dt>writeAlpha</dt><dd>If true, alpha value from the source will be passed to the destination. Only relevant when
+
+in enabled.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public--RendererMaterial-T-" class="member public method">
+	<h4 class="member-name">~RendererMaterial&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__render__RendererMaterial.html">RendererMaterial</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Get" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Get</h4>
+	<div class="member-signature"><span class="kw">static</span> T *Get()</div>
+	<p class="brief">Retrieves an instance of this renderer material.</p>
+	<div class="description"><p>If material has multiple variations the first available
+variation will be returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetShaderPath" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetShaderPath</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> GetShaderPath()</div>
+	<p class="brief">Returns the path to the built-in (non-overriden) shader used by this material.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShaderDefines" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetShaderDefines</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__ShaderDefines.html">ShaderDefines</a> GetShaderDefines()</div>
+	<p class="brief">Returns a set of dynamically defined defines used when compiling this shader.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateGpuParameterSet" class="member public method">
+	<h4 class="member-name">CreateGpuParameterSet</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>&gt; CreateGpuParameterSet(<span class="kw">u32</span> set = 0) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates a new instance of GPU parameters for this material.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-InitializeInternal" class="member protected method">
+	<h4 class="member-name">InitializeInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> InitializeInternal(<span class="kw">u32</span> variationIndex)</div>
+	<p class="brief">Initializes the renderer material.</p>
+	<div class="description"><p>To be called right after construction.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-IsShaderInitialized" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsShaderInitialized</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsShaderInitialized()</div>
+	<p class="brief">Checks if the <a class="type-ref" href="b3d__render__Shader.html">Shader</a> object has been created.</p>
+	<div class="description"><p>Not variations of the material can be compiled until the shader is created first.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-IsRendereMaterialVariationCompiled" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsRendereMaterialVariationCompiled</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsRendereMaterialVariationCompiled(<span class="kw">u32</span> variationIndex)</div>
+	<p class="brief">Checks if a particular variation has been compiled and initialized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InitializeShader" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InitializeShader</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt;&gt; InitializeShader()</div>
+	<p class="brief">Initializes the <a class="type-ref" href="b3d__render__Shader.html">Shader</a> object.</p>
+	<div class="description"><p>This needs to be done before attempting to compile any instances for the material.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CompileRendererMaterialVariation" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CompileRendererMaterialVariation</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;<a class="type-ref" href="b3d__render__RendererMaterialBase.html">RendererMaterialBase</a> *&gt; CompileRendererMaterialVariation(<span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variationParameters)</div>
+	<p class="brief">Compiles and initializes a particular variation of the renderer material.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CompileShaderVariation" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CompileShaderVariation</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> CompileShaderVariation(<span class="kw">u32</span> variationIndex)</div>
+	<p class="brief">Compiles a particular shader variation.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mIsFiltered" class="member private field">
+	<h4 class="member-name">mIsFiltered</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsFiltered</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

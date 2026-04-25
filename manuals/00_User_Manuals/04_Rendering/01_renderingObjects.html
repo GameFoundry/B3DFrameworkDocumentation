@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renderable object — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="00_cameras.html">Cameras</a></li>
+	<li class="active"><a href="01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="02_importingMeshes.html">Meshes</a></li>
+	<li><a href="03_simpleMaterial.html">Materials</a></li>
+	<li><a href="04_importingTextures.html">Textures</a></li>
+	<li><a href="05_lights.html">Lights</a></li>
+	<li><a href="06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Renderable object</h1>
+		<p>As the name implies, the renderable object allows you to display an object in the scene. It is represented by the <a href="../../../api/classes/b3d__ecs__Renderable.html" class="api-ref"><code>Renderable</code></a> component. The component requires you to assign a <strong>Mesh</strong> to render, as well as a <strong>Material</strong> to render the mesh with. Both of these are resources, and we'll explain them in the following chapters.</p>
+<h1 id="creating-a-renderable">Creating a renderable</h1>
+<p><strong>Renderable</strong> is created as any component, and requires no additional parameters.</p>
+<pre class="code"><code class="language-cpp">HSceneObject renderableSceneObject = SceneObject::Create(&quot;3D object&quot;);
+HRenderable renderable = renderableSceneObject-&gt;AddComponent&lt;Renderable&gt;();
+</code></pre><h1 id="setting-it-up">Setting it up</h1>
+<p>Once created you must assign it a <strong>Mesh</strong> to render, and a <strong>Material</strong> to render it with. Use <a href="../../../api/classes/b3d__Renderable.html#mem-public-SetMesh" class="api-ref"><code>Renderable::SetMesh</code></a> and <a href="../../../api/classes/b3d__Renderable.html#mem-public-SetMaterial" class="api-ref"><code>Renderable::SetMaterial</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Create a standard PBR material
+HShader shader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::Standard);
+HMaterial material = Material::Create(shader);
+
+// Import and assign a texture to the material
+HTexture texture = GetImporter().Import&lt;Texture&gt;(&quot;myTexture.png&quot;);
+material-&gt;SetTexture(&quot;gAlbedoTex&quot;, texture);
+
+// Import a mesh
+HMesh mesh = GetImporter().Import&lt;Mesh&gt;(&quot;myMesh.fbx&quot;);
+
+// Create a renderable
+HSceneObject renderableSceneObject = SceneObject::Create(&quot;3D object&quot;);
+HRenderable renderable = renderableSceneObject-&gt;AddComponent&lt;Renderable&gt;();
+
+// Assign material and mesh to the renderable
+renderable-&gt;SetMesh(mesh);
+renderable-&gt;SetMaterial(material);
+
+// Optionally position the renderable in the scene
+renderableSceneObject-&gt;SetPosition(Vector3(0.0f, 15.0f, 30.0f));
+</code></pre><blockquote>
+<p>Note that even though we always import resources in these examples, in production code you should load previously saved resources instead of importing them every time.</p>
+</blockquote>
+<p>After the renderable has been set up, it will now be displayed in your camera view (if the camera is facing the direction of the renderable object).</p>
+<h1 id="multiple-materials">Multiple materials</h1>
+<p>In the example above we use a single material for a single mesh, but it can sometimes be useful to use different materials for different parts of the mesh.</p>
+<p>It is up to the artist (creator of the mesh) to specify the regions of the mesh that will use separate materials. Upon mesh import those regions will be recognized as sub-meshes.</p>
+<p>You can assign a different material to a sub-mesh by calling a <a href="../../../api/classes/b3d__Renderable.html#mem-public-SetMaterial" class="api-ref"><code>Renderable::SetMaterial</code></a>(u32, HMaterial) overload which accepts an additional index parameter, specifying which sub-mesh to apply the material on.</p>
+<pre class="code"><code class="language-cpp">HMesh mesh = GetImporter().Import&lt;Mesh&gt;(&quot;myMesh.fbx&quot;);
+renderable-&gt;SetMesh(mesh);
+
+// Count the number of sub-meshes
+const auto&amp; meshProperties = mesh-&gt;GetProperties();
+u32 subMeshCount = (u32)meshProperties.SubMeshes.size();
+
+// ... create necessary materials ...
+
+// Assign a different material on every submesh
+for(u32 i = 0; i &lt; subMeshCount; i++)
+    renderable-&gt;SetMaterial(i, materials[i]);
+</code></pre><p>Alternatively, you can set all materials at once using <a href="../../../api/classes/b3d__Renderable.html#mem-public-SetMaterials" class="api-ref"><code>Renderable::SetMaterials</code></a>:</p>
+<pre class="code"><code class="language-cpp">// Set all materials at once
+Vector&lt;HMaterial&gt; allMaterials = { material0, material1, material2 };
+renderable-&gt;SetMaterials(allMaterials);
+
+// Retrieve all assigned materials
+const Vector&lt;HMaterial&gt;&amp; materials = renderable-&gt;GetMaterials();
+</code></pre><h1 id="layer-masks">Layer masks</h1>
+<p>Renderables can be assigned to specific layers, allowing cameras to selectively render them:</p>
+<pre class="code"><code class="language-cpp">// Assign renderable to layer 1 (bit 0)
+renderable-&gt;SetLayer(1 &lt;&lt; 0);
+
+// Assign to multiple layers (layers 0, 1, and 3)
+renderable-&gt;SetLayer((1 &lt;&lt; 0) | (1 &lt;&lt; 1) | (1 &lt;&lt; 3));
+
+// Get current layer
+u64 layer = renderable-&gt;GetLayer();
+</code></pre><p>Make sure the renderable's layer matches the camera's layer mask for the object to be visible. See the <a href="00_cameras.html#layer-masks">Cameras</a> manual for more information.</p>
+<h1 id="bounds-and-culling">Bounds and culling</h1>
+<p>Renderables have bounds that are used for frustum culling and other visibility tests:</p>
+<pre class="code"><code class="language-cpp">// Get the world-space bounds of the renderable
+Bounds bounds = renderable-&gt;GetBounds();
+
+// Override bounds manually (useful for animated or deforming meshes)
+AABox customBounds(Vector3(-10, -10, -10), Vector3(10, 10, 10));
+renderable-&gt;SetOverrideBounds(customBounds);
+renderable-&gt;SetUseOverrideBounds(true);
+
+// Disable override to use mesh bounds again
+renderable-&gt;SetUseOverrideBounds(false);
+</code></pre><p>Override bounds are useful when:</p>
+<ul>
+<li>The mesh bounds don't accurately represent the visible geometry</li>
+<li>The mesh deforms significantly during animation</li>
+<li>You want to force an object to always/never be culled</li>
+</ul>
+<h2 id="cull-distance">Cull distance</h2>
+<p>You can control how distance-based culling affects individual renderables:</p>
+<pre class="code"><code class="language-cpp">// Make this renderable visible from twice the normal distance
+renderable-&gt;SetCullDistanceFactor(2.0f);
+
+// Make it cull earlier (at half the distance)
+renderable-&gt;SetCullDistanceFactor(0.5f);
+
+// Get current factor
+float factor = renderable-&gt;GetCullDistanceFactor();
+</code></pre><p>The cull distance factor is multiplied with the camera's cull distance setting to determine when this specific renderable is culled.</p>
+<h1 id="velocity-writing">Velocity writing</h1>
+<p>Renderables can write per-pixel velocity information, which is required for certain rendering effects:</p>
+<pre class="code"><code class="language-cpp">// Enable velocity writing (enabled by default)
+renderable-&gt;SetWriteVelocity(true);
+
+// Disable for performance if not using motion blur or TAA
+renderable-&gt;SetWriteVelocity(false);
+
+// Check if velocity writing is enabled
+bool writesVelocity = renderable-&gt;GetWriteVelocity();
+</code></pre><p>Velocity writing is required for:</p>
+<ul>
+<li><strong>Temporal anti-aliasing (TAA)</strong> - Reduces aliasing by using previous frames</li>
+<li><strong>Motion blur</strong> - Creates blur based on object movement</li>
+</ul>
+<p>If you're not using these effects, disabling velocity writing can provide a minor performance improvement.</p>
+<h1 id="animation">Animation</h1>
+<p>Renderables can be animated using skeletal animation or morph targets:</p>
+<pre class="code"><code class="language-cpp">// Check if the renderable is animated
+if (renderable-&gt;IsAnimated())
+{
+    // Get the animation component
+    const HAnimation&amp; animation = renderable-&gt;GetAnimation();
+}
+</code></pre><p>Animation is typically set up automatically when you add an <strong>Animation</strong> component to the same scene object. See the <a href="../10_Animation/01_animation.html">Animation</a> manual for details.</p>
+<h1 id="using-builtin-meshes">Using builtin meshes</h1>
+<p>The framework provides several builtin meshes for testing and prototyping:</p>
+<pre class="code"><code class="language-cpp">// Use a builtin mesh instead of importing
+HMesh sphereMesh = GetBuiltinResources().GetBuiltinMesh(BuiltinMesh::Sphere);
+renderable-&gt;SetMesh(sphereMesh);
+
+// Other available builtin meshes
+HMesh boxMesh = GetBuiltinResources().GetBuiltinMesh(BuiltinMesh::Box);
+HMesh coneMesh = GetBuiltinResources().GetBuiltinMesh(BuiltinMesh::Cone);
+HMesh cylinderMesh = GetBuiltinResources().GetBuiltinMesh(BuiltinMesh::Cylinder);
+HMesh quadMesh = GetBuiltinResources().GetBuiltinMesh(BuiltinMesh::Quad);
+HMesh discMesh = GetBuiltinResources().GetBuiltinMesh(BuiltinMesh::Disc);
+</code></pre><h1 id="using-builtin-shaders">Using builtin shaders</h1>
+<p>The framework also provides builtin shaders for common rendering scenarios:</p>
+<pre class="code"><code class="language-cpp">// Standard PBR shader for opaque objects
+HShader standardShader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::Standard);
+HMaterial standardMat = Material::Create(standardShader);
+
+// Transparent shader for glass, water, etc.
+HShader transparentShader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::Transparent);
+HMaterial transparentMat = Material::Create(transparentShader);
+
+// Decal shader for projecting textures onto geometry
+HShader decalShader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::Decal);
+HMaterial decalMat = Material::Create(decalShader);
+</code></pre><p>See the <a href="03_simpleMaterial.html">Materials</a> manual for more information on working with materials and shaders.</p>
+<h1 id="transform-and-world-matrix">Transform and world matrix</h1>
+<p>Renderables use the transform of their parent scene object:</p>
+<pre class="code"><code class="language-cpp">// Position the renderable
+renderableSceneObject-&gt;SetPosition(Vector3(10.0f, 0.0f, 5.0f));
+renderableSceneObject-&gt;SetRotation(Quaternion(Degree(45), Vector3::kUnitY));
+renderableSceneObject-&gt;SetScale(Vector3(2.0f, 2.0f, 2.0f));
+
+// Get the world transform matrix (includes scale)
+Matrix4 worldMatrix = renderable-&gt;GetWorldTransformMatrix();
+
+// Get world transform without scale (useful for normal transformations)
+Matrix4 worldMatrixNoScale = renderable-&gt;GetWorldTransformMatrixWithoutScale();
+</code></pre><p>The transform matrices are cached and updated automatically when the scene object's transform changes.</p>
+<h1 id="complete-example">Complete example</h1>
+<p>Here's a complete example showing how to create a simple rendered scene:</p>
+<pre class="code"><code class="language-cpp">// Create the camera
+HSceneObject cameraSceneObject = SceneObject::Create(&quot;Camera&quot;);
+cameraSceneObject-&gt;SetPosition(Vector3(0.0f, 5.0f, 10.0f));
+cameraSceneObject-&gt;LookAt(Vector3(0.0f, 0.0f, 0.0f));
+
+HCamera camera = cameraSceneObject-&gt;AddComponent&lt;Camera&gt;();
+camera-&gt;SetMain(true);
+
+// Create a material
+HShader shader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::Standard);
+HMaterial material = Material::Create(shader);
+
+// Optional: Set a texture on the material
+HTexture texture = GetImporter().Import&lt;Texture&gt;(&quot;wood.png&quot;);
+material-&gt;SetTexture(&quot;gAlbedoTex&quot;, texture);
+
+// Create a renderable with a builtin sphere mesh
+HSceneObject sphereSceneObject = SceneObject::Create(&quot;Sphere&quot;);
+sphereSceneObject-&gt;SetPosition(Vector3(0.0f, 0.0f, 0.0f));
+
+HRenderable renderable = sphereSceneObject-&gt;AddComponent&lt;Renderable&gt;();
+renderable-&gt;SetMesh(GetBuiltinResources().GetBuiltinMesh(BuiltinMesh::Sphere));
+renderable-&gt;SetMaterial(material);
+
+// Optional: Add a light to see the sphere better
+HSceneObject lightSceneObject = SceneObject::Create(&quot;Light&quot;);
+lightSceneObject-&gt;SetPosition(Vector3(5.0f, 5.0f, 5.0f));
+
+HLight light = lightSceneObject-&gt;AddComponent&lt;Light&gt;();
+light-&gt;SetLightType(LightType::Directional);
+light-&gt;SetColor(Color::White);
+</code></pre><p>This will create a simple scene with a textured sphere, a camera looking at it, and a directional light illuminating it.</p>
+<h1 id="ecs-fragments">ECS fragments</h1>
+<p>The <strong>Renderable</strong> component stores its data internally as ECS fragments rather than as direct member variables. This allows the renderer to efficiently iterate and batch-process all renderables in the scene.</p>
+<h2 id="data-fragment">Data fragment</h2>
+<p>The primary fragment is <a href="../../../api/classes/b3d__ecs__Renderable.html" class="api-ref"><code>ecs::Renderable</code></a>, which stores all the visual data for the renderable:</p>
+<ul>
+<li><strong>Mesh</strong> - The mesh resource to render</li>
+<li><strong>Materials</strong> - Array of materials, one per sub-mesh</li>
+<li><strong>Layer</strong> - Layer bitfield for camera visibility filtering</li>
+<li><strong>OverrideBounds</strong> - Custom bounding box when override bounds are enabled</li>
+<li><strong>UseOverrideBounds</strong> - Whether to use the custom bounding box</li>
+<li><strong>WriteVelocity</strong> - Whether to write per-pixel velocity for TAA/motion blur</li>
+<li><strong>CullDistanceFactor</strong> - Multiplier for the camera's cull distance</li>
+<li><strong>AnimType</strong> - Type of animation applied (none, skinned, morph, or both)</li>
+</ul>
+<p>When you call methods like <a href="../../../api/classes/b3d__Renderable.html#mem-public-SetMesh" class="api-ref"><code>Renderable::SetMesh</code></a> or <a href="../../../api/classes/b3d__Renderable.html#mem-public-SetMaterial" class="api-ref"><code>Renderable::SetMaterial</code></a>, the component modifies this fragment directly and marks the entity as dirty for synchronization with the render thread.</p>
+<h2 id="id-fragment">ID fragment</h2>
+<p>Each renderable also has an <a href="../../../api/classes/b3d__ecs__RenderableId.html" class="api-ref"><code>ecs::RenderableId</code></a> fragment that stores a persistent renderer ID. This ID is used by the <a href="../../../api/classes/b3d__RendererObjectStorage.html" class="api-ref"><code>RendererObjectStorage</code></a> system to map the renderable to its packed render-thread representation. The ID is allocated when the component is created and deallocated when it is destroyed.</p>
+<h2 id="using-raw-ecs-fragments">Using raw ECS fragments</h2>
+<p>For maximum performance you can bypass the <strong>Renderable</strong> component entirely and create <code>ecs::Renderable</code> fragments directly on the ECS registry. This avoids the overhead of <code>SceneObject</code>, <code>Component</code>, and the <code>CoreObject</code> system. Helper functions <a href="../../../api/groups/Rendering.html#fn-CreateRenderable" class="api-ref"><code>ecs::CreateRenderable</code></a> and <a href="../../../api/groups/Rendering.html#fn-DestroyRenderable" class="api-ref"><code>ecs::DestroyRenderable</code></a> handle fragment creation, world transform, renderer ID allocation, and cleanup. Use <code>ecs::RenderableECSUtility</code> to mark dirty after property changes.</p>
+<pre class="code"><code class="language-cpp">// Get the scene&#x27;s ECS registry and renderer scene
+const SPtr&lt;SceneInstance&gt;&amp; scene = SceneManager::Instance().GetMainScene();
+ecs::Registry&amp; registry = scene-&gt;GetECSRegistry();
+const SPtr&lt;RendererScene&gt;&amp; rendererScene = scene-&gt;GetRendererScene();
+
+// Create an entity with all renderable fragments, a world transform, and a renderer ID
+ecs::Entity entity = registry.CreateEntity();
+ecs::Renderable&amp; fragment = ecs::CreateRenderable(registry, entity, rendererScene, myTransform);
+
+// Configure the renderable
+fragment.Mesh = myMesh;
+fragment.Materials = { myMaterial };
+fragment.Layer = 1;
+</code></pre><p>When modifying the fragment after creation, mark it dirty so the change is synced to the render thread:</p>
+<pre class="code"><code class="language-cpp">ecs::Renderable&amp; fragment = registry.GetComponents&lt;ecs::Renderable&gt;(entity);
+fragment.Materials = { newMaterial };
+ecs::RenderableECSUtility::MarkDirty(registry, entity);
+
+// For transform-only changes
+registry.GetComponents&lt;ecs::WorldTransform&gt;(entity) = ecs::WorldTransform(newTransform);
+ecs::RenderableECSUtility::MarkTransformDirty(registry, entity);
+</code></pre><p>When destroying the entity, call <a href="../../../api/groups/Rendering.html#fn-DestroyRenderable" class="api-ref"><code>ecs::DestroyRenderable</code></a> which removes the fragments. Cleanup of the renderer ID and dirty tags is handled by the associated RendererScene:</p>
+<pre class="code"><code class="language-cpp">ecs::DestroyRenderable(registry, entity);
+registry.EraseEntity(entity);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::SchedulerThread::WaitingFibers — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">WaitingFibers</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryPop">
+		<code>TryPop(<span class="kw">const</span> TimePoint &amp;timeout) -&gt; Fiber *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PeekTime">
+		<code>PeekTime() <span class="kw">const</span> -&gt; TimePoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add">
+		<code>Add(<span class="kw">const</span> TimePoint &amp;timeout, Fiber *fiber) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Erase">
+		<code>Erase(Fiber *fiber) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Contains">
+		<code>Contains(Fiber *fiber) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-bool">
+		<code>bool() <span class="kw">const</span> -&gt; <span class="kw">operator</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOrderedFibers">
+		<code>Set&lt;WaitingFiber, std::less&lt;WaitingFiber&gt;&gt; mOrderedFibers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFiberLookup">
+		<code>UnorderedMap&lt;Fiber *, TimePoint&gt; mFiberLookup</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Threading.html">Threading</a>
+				
+			
+			/ <span>WaitingFibers</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">SchedulerThread::WaitingFibers</code>
+			</h1>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__SchedulerThread__WaitingFibers.html#mem-public-Contains">Contains</a> all fibers waiting for a timeout.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-TryPop" class="member public method">
+	<h4 class="member-name">TryPop</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Fiber.html">Fiber</a> *TryPop(<span class="kw">const</span> TimePoint &amp;timeout)</div>
+	<p class="brief">Returns the next fiber that has exceeded its timeout, or null if no such fibers.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PeekTime" class="member public method">
+	<h4 class="member-name">PeekTime</h4>
+	<div class="member-signature">TimePoint PeekTime() <span class="kw">const</span></div>
+	<p class="brief">Returns the time-point of the first fiber that is to execute next.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Add" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<span class="kw">const</span> TimePoint &amp;timeout, <a class="type-ref" href="b3d__Fiber.html">Fiber</a> *fiber)</div>
+	<p class="brief">Adds a new fiber to the list of the waiting fibers.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Erase" class="member public method">
+	<h4 class="member-name">Erase</h4>
+	<div class="member-signature"><span class="kw">void</span> Erase(<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *fiber)</div>
+	<p class="brief">Removes a fiber from the waiting fiber list.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Contains" class="member public method">
+	<h4 class="member-name">Contains</h4>
+	<div class="member-signature"><span class="kw">bool</span> Contains(<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *fiber) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the waiting fiber list contains the provided fiber.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-bool" class="member public method">
+	<h4 class="member-name">operator bool</h4>
+	<div class="member-signature"><span class="kw">operator</span> bool() <span class="kw">const</span></div>
+	<p class="brief">Returns true if there are any waiting fibers.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mOrderedFibers" class="member private field">
+	<h4 class="member-name">mOrderedFibers</h4>
+	<div class="member-signature">Set&lt;<a class="type-ref" href="b3d__SchedulerThread__WaitingFibers__WaitingFiber.html">WaitingFiber</a>, <a class="type-ref" href="std__less.html">std::less</a>&lt;<a class="type-ref" href="b3d__SchedulerThread__WaitingFibers__WaitingFiber.html">WaitingFiber</a>&gt;&gt; mOrderedFibers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFiberLookup" class="member private field">
+	<h4 class="member-name">mFiberLookup</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *, TimePoint&gt; mFiberLookup</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

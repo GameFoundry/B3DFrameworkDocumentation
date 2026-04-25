@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GpuCommandBufferPool — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuCommandBufferPool</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuCommandBufferPool">
+		<code><span class="kw">virtual</span> ~GpuCommandBufferPool() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMessageQueue">
+		<code>GetMessageQueue() -&gt; SingleConsumerQueue &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUsePoolReset">
+		<code>GetUsePoolReset() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">virtual</span> Create(<span class="kw">const</span> GpuCommandBufferCreateInformation &amp;createInformation) = 0 -&gt; SPtr&lt;GpuCommandBuffer&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindOrCreate">
+		<code><span class="kw">virtual</span> FindOrCreate(<span class="kw">const</span> GpuCommandBufferCreateInformation &amp;createInformation) = 0 -&gt; SPtr&lt;GpuCommandBuffer&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reset">
+		<code><span class="kw">virtual</span> Reset() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code><span class="kw">virtual</span> Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GpuCommandBufferPool">
+		<code>GpuCommandBufferPool(GpuDevice &amp;gpuDevice, <span class="kw">const</span> GpuCommandBufferPoolCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-EnsureValidThread">
+		<code>EnsureValidThread() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGpuDevice">
+		<code>GpuDevice &amp; mGpuDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInformation">
+		<code><span class="kw">const</span> GpuCommandBufferPoolInformation mInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMessageQueue">
+		<code>SingleConsumerQueue mMessageQueue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsDestroyed">
+		<code><span class="kw">bool</span> mIsDestroyed</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuCommandBufferPool</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GpuCommandBufferPool</code>
+			</h1>
+			
+			
+			<div class="description"><p>Allows creation of command buffers.</p>
+<p>All allocated command buffers may only be used on the GPU queues that have the subset of usage flags provided by this pool.
+Command buffer and all command buffers allocated from the command buffer may only be used on a single thread. Command buffers may only be used on another thread as part of command buffer submission.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuCommandBufferPool" class="member public method">
+	<h4 class="member-name">~GpuCommandBufferPool</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuCommandBufferPool() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMessageQueue" class="member public method">
+	<h4 class="member-name">GetMessageQueue</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SingleConsumerQueue.html">SingleConsumerQueue</a> &amp;GetMessageQueue()</div>
+	<p class="brief">Returns queue that may be used for posting messages to the command buffer pool (e.g. command buffer completion notifies).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUsePoolReset" class="member public method">
+	<h4 class="member-name">GetUsePoolReset</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetUsePoolReset() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the pool uses pool-level reset instead of individual command buffer reset.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name">Create</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a>&gt; Create(<span class="kw">const</span> <a class="type-ref" href="b3d__render__GpuCommandBufferCreateInformation.html">GpuCommandBufferCreateInformation</a> &amp;createInformation) = 0</div>
+	<p class="brief">Creates a new command buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FindOrCreate" class="member public method">
+	<h4 class="member-name">FindOrCreate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a>&gt; FindOrCreate(<span class="kw">const</span> <a class="type-ref" href="b3d__render__GpuCommandBufferCreateInformation.html">GpuCommandBufferCreateInformation</a> &amp;createInformation) = 0</div>
+	<p class="brief">Attempts to find a free command buffer from the pool, or creates a new one if it cannot be found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Reset" class="member public method">
+	<h4 class="member-name">Reset</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Reset() = 0</div>
+	<p class="brief">Resets the command buffer pool, allowing all previously allocated command buffers to be re-used.</p>
+	<div class="description"><p>Must be called only after all previously allocated command buffers have completed executing.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Destroy()</div>
+	<p class="brief">Destroys the pool.</p>
+	<div class="description"><p>Will be called automatically on destruction, but may be called earlier if desired.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GpuCommandBufferPool" class="member protected method">
+	<h4 class="member-name">GpuCommandBufferPool</h4>
+	<div class="member-signature">GpuCommandBufferPool(<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;gpuDevice, <span class="kw">const</span> <a class="type-ref" href="b3d__render__GpuCommandBufferPoolCreateInformation.html">GpuCommandBufferPoolCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-EnsureValidThread" class="member protected method">
+	<h4 class="member-name">EnsureValidThread</h4>
+	<div class="member-signature"><span class="kw">void</span> EnsureValidThread() <span class="kw">const</span></div>
+	<p class="brief">Reports an error if the current thread is not the thread associated with the object.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mGpuDevice" class="member protected field">
+	<h4 class="member-name">mGpuDevice</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp; mGpuDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInformation" class="member protected field">
+	<h4 class="member-name">mInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__render__GpuCommandBufferPoolInformation.html">GpuCommandBufferPoolInformation</a> mInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMessageQueue" class="member protected field">
+	<h4 class="member-name">mMessageQueue</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SingleConsumerQueue.html">SingleConsumerQueue</a> mMessageQueue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsDestroyed" class="member protected field">
+	<h4 class="member-name">mIsDestroyed</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsDestroyed</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

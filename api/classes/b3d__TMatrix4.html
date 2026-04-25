@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::TMatrix4 — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TMatrix4</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TMatrix4-T-">
+		<code>TMatrix4&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TMatrix4-T--1">
+		<code>TMatrix4&lt;T&gt;(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;) = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TMatrix4-T--2">
+		<code><span class="kw">constexpr</span> TMatrix4&lt;T&gt;(ZeroTag)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TMatrix4-T--3">
+		<code><span class="kw">constexpr</span> TMatrix4&lt;T&gt;(IdentityTag)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TMatrix4-T--4">
+		<code><span class="kw">constexpr</span> TMatrix4&lt;T&gt;(T m00, T m01, T m02, T m03, T m10, T m11, T m12, T m13, T m20, T m21, T m22, T m23, T m30, T m31, T m32, T m33)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TMatrix4-T--5">
+		<code><span class="kw">constexpr</span> <span class="kw">explicit</span> TMatrix4&lt;T&gt;(<span class="kw">const</span> TMatrix3&lt;T&gt; &amp;mat3)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Swap">
+		<code>Swap(TMatrix4&lt;T&gt; &amp;other) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColumn">
+		<code>GetColumn(<span class="kw">u32</span> col) <span class="kw">const</span> -&gt; TVector3&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColumn4D">
+		<code>GetColumn4D(<span class="kw">u32</span> col) <span class="kw">const</span> -&gt; TVector4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Transpose">
+		<code>Transpose() <span class="kw">const</span> -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColumn">
+		<code>SetColumn(<span class="kw">u32</span> idx, <span class="kw">const</span> TVector4&lt;T&gt; &amp;column) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRow">
+		<code>SetRow(<span class="kw">u32</span> idx, <span class="kw">const</span> TVector4&lt;T&gt; &amp;column) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get3x3">
+		<code>Get3x3() <span class="kw">const</span> -&gt; TMatrix3&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Adjoint">
+		<code>Adjoint() <span class="kw">const</span> -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Determinant">
+		<code>Determinant() <span class="kw">const</span> -&gt; T</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Determinant3x3">
+		<code>Determinant3x3() <span class="kw">const</span> -&gt; T</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Inverse">
+		<code>Inverse() <span class="kw">const</span> -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTrs">
+		<code>SetTrs(<span class="kw">const</span> TVector3&lt;T&gt; &amp;translation, <span class="kw">const</span> TQuaternion&lt;T&gt; &amp;rotation, <span class="kw">const</span> TVector3&lt;T&gt; &amp;scale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetInverseTrs">
+		<code>SetInverseTrs(<span class="kw">const</span> TVector3&lt;T&gt; &amp;translation, <span class="kw">const</span> TQuaternion&lt;T&gt; &amp;rotation, <span class="kw">const</span> TVector3&lt;T&gt; &amp;scale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Decomposition">
+		<code>Decomposition(TVector3&lt;T&gt; &amp;position, TQuaternion&lt;T&gt; &amp;rotation, TVector3&lt;T&gt; &amp;scale) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTranslation">
+		<code>GetTranslation() <span class="kw">const</span> -&gt; TVector3&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAffine">
+		<code>IsAffine() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InverseAffine">
+		<code>InverseAffine() <span class="kw">const</span> -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ConcatenateAffine">
+		<code>ConcatenateAffine(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;other) <span class="kw">const</span> -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MultiplyAffine">
+		<code>MultiplyAffine(<span class="kw">const</span> TPlane&lt;T&gt; &amp;p) <span class="kw">const</span> -&gt; TPlane&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MultiplyAffine-1">
+		<code>MultiplyAffine(<span class="kw">const</span> TVector3&lt;T&gt; &amp;v) <span class="kw">const</span> -&gt; TVector3&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MultiplyAffine-2">
+		<code>MultiplyAffine(<span class="kw">const</span> TVector4&lt;T&gt; &amp;v) <span class="kw">const</span> -&gt; TVector4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MultiplyDirection">
+		<code>MultiplyDirection(<span class="kw">const</span> TVector3&lt;T&gt; &amp;v) <span class="kw">const</span> -&gt; TVector3&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Multiply">
+		<code>Multiply(<span class="kw">const</span> TVector3&lt;T&gt; &amp;v) <span class="kw">const</span> -&gt; TVector3&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Multiply-1">
+		<code>Multiply(<span class="kw">const</span> TVector4&lt;T&gt; &amp;v) <span class="kw">const</span> -&gt; TVector4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeView">
+		<code>MakeView(<span class="kw">const</span> TVector3&lt;T&gt; &amp;position, <span class="kw">const</span> TQuaternion&lt;T&gt; &amp;orientation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeProjectionOrtho">
+		<code>MakeProjectionOrtho(T left, T right, T top, T bottom, T near, T far) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Translation">
+		<code><span class="kw">static</span> Translation(<span class="kw">const</span> TVector3&lt;T&gt; &amp;translation) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Scaling">
+		<code><span class="kw">static</span> Scaling(<span class="kw">const</span> TVector3&lt;T&gt; &amp;scale) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Scaling-1">
+		<code><span class="kw">static</span> Scaling(T scale) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rotation">
+		<code><span class="kw">static</span> Rotation(<span class="kw">const</span> TQuaternion&lt;T&gt; &amp;rotation) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProjectionPerspective">
+		<code><span class="kw">static</span> ProjectionPerspective(<span class="kw">const</span> TDegree&lt;T&gt; &amp;horzFOV, T aspect, T near, T far, <span class="kw">bool</span> positiveZ = <span class="kw">false</span>) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProjectionOrthographic">
+		<code><span class="kw">static</span> ProjectionOrthographic(T left, T right, T top, T bottom, T near, T far) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-View">
+		<code><span class="kw">static</span> View(<span class="kw">const</span> TVector3&lt;T&gt; &amp;position, <span class="kw">const</span> TQuaternion&lt;T&gt; &amp;orientation) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TRS">
+		<code><span class="kw">static</span> TRS(<span class="kw">const</span> TVector3&lt;T&gt; &amp;translation, <span class="kw">const</span> TQuaternion&lt;T&gt; &amp;rotation, <span class="kw">const</span> TVector3&lt;T&gt; &amp;scale) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InverseTrs">
+		<code><span class="kw">static</span> InverseTrs(<span class="kw">const</span> TVector3&lt;T&gt; &amp;translation, <span class="kw">const</span> TQuaternion&lt;T&gt; &amp;rotation, <span class="kw">const</span> TVector3&lt;T&gt; &amp;scale) -&gt; TMatrix4&lt;T&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>TMatrix4&lt;T&gt; &amp;operator=(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;) = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>TVector4&lt;T&gt; &amp;operator[](<span class="kw">u32</span> row)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code><span class="kw">const</span> TVector4&lt;T&gt; &amp;operator[](<span class="kw">u32</span> row) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>TMatrix4&lt;T&gt; operator*(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>TMatrix4&lt;T&gt; operator+(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>TMatrix4&lt;T&gt; operator-(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">inline</span> <span class="kw">bool</span> operator==(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">inline</span> <span class="kw">bool</span> operator!=(<span class="kw">const</span> TMatrix4&lt;T&gt; &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>TMatrix4&lt;T&gt; operator*(T rhs) <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-m">
+		<code>T[4][4] m</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Math.html">Math</a>
+				
+			
+			/ <span>TMatrix4</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">TMatrix4</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename T&gt;</code></div>
+			
+			
+			<div class="description"><p>Class representing a 4x4 matrix, in row major format.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-TMatrix4-T-" class="member public method">
+	<h4 class="member-name">TMatrix4&lt;T&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TMatrix4-T--1" class="member public method">
+	<h4 class="member-name">TMatrix4&lt;T&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt;(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;) = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TMatrix4-T--2" class="member public method">
+	<h4 class="member-name">TMatrix4&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt;(<a class="type-ref" href="../enums/b3d__ZeroTag.html">ZeroTag</a>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TMatrix4-T--3" class="member public method">
+	<h4 class="member-name">TMatrix4&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt;(<a class="type-ref" href="../enums/b3d__IdentityTag.html">IdentityTag</a>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TMatrix4-T--4" class="member public method">
+	<h4 class="member-name">TMatrix4&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt;(T m00, T m01, T m02, T m03, T m10, T m11, T m12, T m13, T m20, T m21, T m22, T m23, T m30, T m31, T m32, T m33)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TMatrix4-T--5" class="member public method">
+	<h4 class="member-name">TMatrix4&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> <span class="kw">explicit</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt;(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix3.html">TMatrix3</a>&lt;T&gt; &amp;mat3)</div>
+	<p class="brief">Creates a 4x4 transformation matrix with a zero translation part from a rotation/scaling 3x3 matrix.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Swap" class="member public method">
+	<h4 class="member-name">Swap</h4>
+	<div class="member-signature"><span class="kw">void</span> Swap(<a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;other)</div>
+	<p class="brief">Swaps the contents of this matrix with another.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetColumn" class="member public method">
+	<h4 class="member-name">GetColumn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; GetColumn(<span class="kw">u32</span> col) <span class="kw">const</span></div>
+	<p class="brief">Returns the specified column of the matrix, ignoring the last row.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetColumn4D" class="member public method">
+	<h4 class="member-name">GetColumn4D</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; GetColumn4D(<span class="kw">u32</span> col) <span class="kw">const</span></div>
+	<p class="brief">Returns the specified column of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Transpose" class="member public method">
+	<h4 class="member-name">Transpose</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; Transpose() <span class="kw">const</span></div>
+	<p class="brief">Returns a transpose of the matrix (switched columns and rows).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetColumn" class="member public method">
+	<h4 class="member-name">SetColumn</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColumn(<span class="kw">u32</span> idx, <span class="kw">const</span> <a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; &amp;column)</div>
+	<p class="brief">Assigns the vector to a column of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRow" class="member public method">
+	<h4 class="member-name">SetRow</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRow(<span class="kw">u32</span> idx, <span class="kw">const</span> <a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; &amp;column)</div>
+	<p class="brief">Assigns the vector to a row of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Get3x3" class="member public method">
+	<h4 class="member-name">Get3x3</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix3.html">TMatrix3</a>&lt;T&gt; Get3x3() <span class="kw">const</span></div>
+	<p class="brief">Returns the rotation/scaling part of the matrix as a 3x3 matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Adjoint" class="member public method">
+	<h4 class="member-name">Adjoint</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; Adjoint() <span class="kw">const</span></div>
+	<p class="brief">Calculates the adjoint of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Determinant" class="member public method">
+	<h4 class="member-name">Determinant</h4>
+	<div class="member-signature">T Determinant() <span class="kw">const</span></div>
+	<p class="brief">Calculates the determinant of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Determinant3x3" class="member public method">
+	<h4 class="member-name">Determinant3x3</h4>
+	<div class="member-signature">T Determinant3x3() <span class="kw">const</span></div>
+	<p class="brief">Calculates the determinant of the 3x3 sub-matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Inverse" class="member public method">
+	<h4 class="member-name">Inverse</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; Inverse() <span class="kw">const</span></div>
+	<p class="brief">Calculates the inverse of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTrs" class="member public method">
+	<h4 class="member-name">SetTrs</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTrs(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;translation, <span class="kw">const</span> <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;rotation, <span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;scale)</div>
+	<p class="brief">Creates a matrix from translation, rotation and scale.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetInverseTrs" class="member public method">
+	<h4 class="member-name">SetInverseTrs</h4>
+	<div class="member-signature"><span class="kw">void</span> SetInverseTrs(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;translation, <span class="kw">const</span> <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;rotation, <span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;scale)</div>
+	<p class="brief">Creates a matrix from inverse translation, rotation and scale.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Decomposition" class="member public method">
+	<h4 class="member-name">Decomposition</h4>
+	<div class="member-signature"><span class="kw">void</span> Decomposition(<a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;position, <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;rotation, <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;scale) <span class="kw">const</span></div>
+	<p class="brief">Decompose a Matrix4 to translation, rotation and scale.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTranslation" class="member public method">
+	<h4 class="member-name">GetTranslation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; GetTranslation() <span class="kw">const</span></div>
+	<p class="brief">Extracts the translation (position) part of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsAffine" class="member public method">
+	<h4 class="member-name">IsAffine</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAffine() <span class="kw">const</span></div>
+	<p class="brief">Check whether or not the matrix is affine matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-InverseAffine" class="member public method">
+	<h4 class="member-name">InverseAffine</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; InverseAffine() <span class="kw">const</span></div>
+	<p class="brief">Returns the inverse of the affine matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ConcatenateAffine" class="member public method">
+	<h4 class="member-name">ConcatenateAffine</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; ConcatenateAffine(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">Concatenate two affine matrices.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MultiplyAffine" class="member public method">
+	<h4 class="member-name">MultiplyAffine</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TPlane.html">TPlane</a>&lt;T&gt; MultiplyAffine(<span class="kw">const</span> <a class="type-ref" href="b3d__TPlane.html">TPlane</a>&lt;T&gt; &amp;p) <span class="kw">const</span></div>
+	<p class="brief">Transform a plane by this matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MultiplyAffine-1" class="member public method">
+	<h4 class="member-name">MultiplyAffine</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; MultiplyAffine(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;v) <span class="kw">const</span></div>
+	<p class="brief">Transform a 3D point by this matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MultiplyAffine-2" class="member public method">
+	<h4 class="member-name">MultiplyAffine</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; MultiplyAffine(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; &amp;v) <span class="kw">const</span></div>
+	<p class="brief">Transform a 4D vector by this matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MultiplyDirection" class="member public method">
+	<h4 class="member-name">MultiplyDirection</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; MultiplyDirection(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;v) <span class="kw">const</span></div>
+	<p class="brief">Transform a 3D direction by this matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Multiply" class="member public method">
+	<h4 class="member-name">Multiply</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; Multiply(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;v) <span class="kw">const</span></div>
+	<p class="brief">Transform a 3D point by this matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Multiply-1" class="member public method">
+	<h4 class="member-name">Multiply</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; Multiply(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; &amp;v) <span class="kw">const</span></div>
+	<p class="brief">Transform a 4D vector by this matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MakeView" class="member public method">
+	<h4 class="member-name">MakeView</h4>
+	<div class="member-signature"><span class="kw">void</span> MakeView(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;position, <span class="kw">const</span> <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;orientation)</div>
+	<p class="brief">Creates a view matrix and applies optional reflection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MakeProjectionOrtho" class="member public method">
+	<h4 class="member-name">MakeProjectionOrtho</h4>
+	<div class="member-signature"><span class="kw">void</span> MakeProjectionOrtho(T left, T right, T top, T bottom, T near, T far)</div>
+	<p class="brief">Creates an ortographic projection matrix that scales the part of the view bounded by ,
+,
+
+and
+into [-1, 1] range.</p>
+	<div class="description"><p>If
+is non-zero the matrix will also transform the depth into
+[-1, 1] range, otherwise it will leave it as-is.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Translation" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Translation</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; Translation(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;translation)</div>
+	<p class="brief">Creates a 4x4 transformation matrix that performs translation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Scaling" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Scaling</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; Scaling(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;scale)</div>
+	<p class="brief">Creates a 4x4 transformation matrix that performs scaling.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Scaling-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Scaling</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; Scaling(T scale)</div>
+	<p class="brief">Creates a 4x4 transformation matrix that performs uniform scaling.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rotation" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Rotation</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; Rotation(<span class="kw">const</span> <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;rotation)</div>
+	<p class="brief">Creates a 4x4 transformation matrix that performs rotation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ProjectionPerspective" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ProjectionPerspective</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; ProjectionPerspective(<span class="kw">const</span> <a class="type-ref" href="b3d__TDegree.html">TDegree</a>&lt;T&gt; &amp;horzFOV, T aspect, T near, T far, <span class="kw">bool</span> positiveZ = <span class="kw">false</span>)</div>
+	<p class="brief">Creates a 4x4 perspective projection matrix.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>horzFOV</dt><dd>Horizontal field of view.</dd><dt>aspect</dt><dd>Aspect ratio. Determines the vertical field of view.</dd><dt>near</dt><dd>Distance to the near plane.</dd><dt>far</dt><dd>Distance to the far plane.</dd><dt>positiveZ</dt><dd>If true the matrix will project geometry as if its looking along the positive Z axis.
+Otherwise it projects along the negative Z axis (default).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ProjectionOrthographic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ProjectionOrthographic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; ProjectionOrthographic(T left, T right, T top, T bottom, T near, T far)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-View" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>View</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; View(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;position, <span class="kw">const</span> <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;orientation)</div>
+	<p class="brief">Creates a view matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TRS" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>TRS</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; TRS(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;translation, <span class="kw">const</span> <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;rotation, <span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;scale)</div>
+	<p class="brief">Creates a matrix from translation, rotation and scale.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-InverseTrs" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InverseTrs</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; InverseTrs(<span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;translation, <span class="kw">const</span> <a class="type-ref" href="b3d__TQuaternion.html">TQuaternion</a>&lt;T&gt; &amp;rotation, <span class="kw">const</span> <a class="type-ref" href="b3d__TVector3.html">TVector3</a>&lt;T&gt; &amp;scale)</div>
+	<p class="brief">Creates a matrix from inverse translation, rotation and scale.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;) = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; &amp;operator[](<span class="kw">u32</span> row)</div>
+	<p class="brief">Returns a row of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TVector4.html">TVector4</a>&lt;T&gt; &amp;operator[](<span class="kw">u32</span> row) <span class="kw">const</span></div>
+	<p class="brief">Returns a row of the matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator*</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; operator*(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator+</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; operator+(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator-</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; operator-(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator==</h4>
+	<div class="member-signature"><span class="kw">inline</span> <span class="kw">bool</span> operator==(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator!=</h4>
+	<div class="member-signature"><span class="kw">inline</span> <span class="kw">bool</span> operator!=(<span class="kw">const</span> <a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator*</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMatrix4.html">TMatrix4</a>&lt;T&gt; operator*(T rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-m" class="member private field">
+	<h4 class="member-name">m</h4>
+	<div class="member-signature">T[4][4] m</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct simdpp::arch_avx::detail::expr_eval — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">expr_eval</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval">
+		<code>eval(<span class="kw">const</span> expr_bit_or&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-1">
+		<code>eval(<span class="kw">const</span> expr_bit_and&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-2">
+		<code>eval(<span class="kw">const</span> expr_bit_andnot&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-3">
+		<code>eval(<span class="kw">const</span> expr_iadd&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-4">
+		<code>eval(<span class="kw">const</span> expr_bit_not&lt;E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-5">
+		<code>eval(<span class="kw">const</span> expr_isub&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-6">
+		<code>eval(<span class="kw">const</span> expr_splat2&lt;S, E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-7">
+		<code>eval(<span class="kw">const</span> expr_splat4&lt;S, E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-8">
+		<code>eval(<span class="kw">const</span> expr_splat8&lt;S, E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-9">
+		<code>eval(<span class="kw">const</span> expr_splat16&lt;S, E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-10">
+		<code>eval(<span class="kw">const</span> expr_ineg&lt;E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-11">
+		<code>eval(<span class="kw">const</span> expr_fsub&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-12">
+		<code>eval(<span class="kw">const</span> expr_fadd&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-13">
+		<code>eval(<span class="kw">const</span> expr_fneg&lt;E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-14">
+		<code>eval(<span class="kw">const</span> expr_mull&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-15">
+		<code>eval(<span class="kw">const</span> expr_mul_lo&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-16">
+		<code>eval(<span class="kw">const</span> expr_mul_hi&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-17">
+		<code>eval(<span class="kw">const</span> expr_fabs&lt;E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-18">
+		<code>eval(<span class="kw">const</span> expr_fmul&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-19">
+		<code>eval(<span class="kw">const</span> expr_fmadd&lt;E1, E2, E3&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-20">
+		<code>eval(<span class="kw">const</span> expr_fmsub&lt;E1, E2, E3&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-21">
+		<code>eval(<span class="kw">const</span> expr_iabs&lt;E&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-22">
+		<code>eval(<span class="kw">const</span> expr_iadd_sat&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-23">
+		<code>eval(<span class="kw">const</span> expr_isub_sat&lt;E1, E2&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-24">
+		<code>eval(<span class="kw">const</span> expr_blend&lt;E1, E2, E3&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-25">
+		<code>eval(<span class="kw">const</span> uint8&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-26">
+		<code>eval(<span class="kw">const</span> int8&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-27">
+		<code>eval(<span class="kw">const</span> mask_int8&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-28">
+		<code>eval(<span class="kw">const</span> uint16&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-29">
+		<code>eval(<span class="kw">const</span> int16&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-30">
+		<code>eval(<span class="kw">const</span> mask_int16&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-31">
+		<code>eval(<span class="kw">const</span> uint32&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-32">
+		<code>eval(<span class="kw">const</span> int32&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-33">
+		<code>eval(<span class="kw">const</span> mask_int32&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-34">
+		<code>eval(<span class="kw">const</span> uint64&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-35">
+		<code>eval(<span class="kw">const</span> int64&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-36">
+		<code>eval(<span class="kw">const</span> mask_int64&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-37">
+		<code>eval(<span class="kw">const</span> float32&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-38">
+		<code>eval(<span class="kw">const</span> mask_float32&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-39">
+		<code>eval(<span class="kw">const</span> float64&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-40">
+		<code>eval(<span class="kw">const</span> mask_float64&lt;N&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-41">
+		<code>eval(<span class="kw">const</span> uint8&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-42">
+		<code>eval(<span class="kw">const</span> int8&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-43">
+		<code>eval(<span class="kw">const</span> mask_int8&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-44">
+		<code>eval(<span class="kw">const</span> uint16&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-45">
+		<code>eval(<span class="kw">const</span> int16&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-46">
+		<code>eval(<span class="kw">const</span> mask_int16&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-47">
+		<code>eval(<span class="kw">const</span> uint32&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-48">
+		<code>eval(<span class="kw">const</span> int32&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-49">
+		<code>eval(<span class="kw">const</span> mask_int32&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-50">
+		<code>eval(<span class="kw">const</span> uint64&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-51">
+		<code>eval(<span class="kw">const</span> int64&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-52">
+		<code>eval(<span class="kw">const</span> mask_int64&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-53">
+		<code>eval(<span class="kw">const</span> float32&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-54">
+		<code>eval(<span class="kw">const</span> mask_float32&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-55">
+		<code>eval(<span class="kw">const</span> float64&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-eval-56">
+		<code>eval(<span class="kw">const</span> mask_float64&lt;N, expr_empty&gt; &amp;e) -&gt; __forceinline <span class="kw">static</span> <span class="kw">inline</span> R</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>expr_eval</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">simdpp::arch_avx::detail::expr_eval</code>
+			</h1>
+			
+			
+			
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-eval" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_bit_or.html">expr_bit_or</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_bit_and.html">expr_bit_and</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-2" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_bit_andnot.html">expr_bit_andnot</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-3" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_iadd.html">expr_iadd</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-4" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_bit_not.html">expr_bit_not</a>&lt;E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-5" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_isub.html">expr_isub</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-6" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_splat2.html">expr_splat2</a>&lt;S, E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-7" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_splat4.html">expr_splat4</a>&lt;S, E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-8" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_splat8.html">expr_splat8</a>&lt;S, E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-9" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_splat16.html">expr_splat16</a>&lt;S, E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-10" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_ineg.html">expr_ineg</a>&lt;E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-11" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_fsub.html">expr_fsub</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-12" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_fadd.html">expr_fadd</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-13" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_fneg.html">expr_fneg</a>&lt;E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-14" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_mull.html">expr_mull</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-15" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_mul_lo.html">expr_mul_lo</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-16" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_mul_hi.html">expr_mul_hi</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-17" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_fabs.html">expr_fabs</a>&lt;E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-18" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_fmul.html">expr_fmul</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-19" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_fmadd.html">expr_fmadd</a>&lt;E1, E2, E3&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-20" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_fmsub.html">expr_fmsub</a>&lt;E1, E2, E3&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-21" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_iabs.html">expr_iabs</a>&lt;E&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-22" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_iadd_sat.html">expr_iadd_sat</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-23" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_isub_sat.html">expr_isub_sat</a>&lt;E1, E2&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-24" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__expr_blend.html">expr_blend</a>&lt;E1, E2, E3&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-25" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint8.html">uint8</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-26" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int8.html">int8</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-27" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int8.html">mask_int8</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-28" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint16.html">uint16</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-29" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int16.html">int16</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-30" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int16.html">mask_int16</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-31" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint32.html">uint32</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-32" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int32.html">int32</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-33" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int32.html">mask_int32</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-34" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint64.html">uint64</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-35" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int64.html">int64</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-36" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int64.html">mask_int64</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-37" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__float32.html">float32</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-38" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_float32.html">mask_float32</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-39" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__float64.html">float64</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-40" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_float64.html">mask_float64</a>&lt;N&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-41" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint8.html">uint8</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-42" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int8.html">int8</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-43" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int8.html">mask_int8</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-44" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint16.html">uint16</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-45" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int16.html">int16</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-46" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int16.html">mask_int16</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-47" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint32.html">uint32</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-48" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int32.html">int32</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-49" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int32.html">mask_int32</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-50" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__uint64.html">uint64</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-51" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__int64.html">int64</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-52" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_int64.html">mask_int64</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-53" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__float32.html">float32</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-54" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_float32.html">mask_float32</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-55" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__float64.html">float64</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-eval-56" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>eval</h4>
+	<div class="member-signature">__forceinline <span class="kw">static</span> <span class="kw">inline</span> R eval(<span class="kw">const</span> <a class="type-ref" href="simdpp__arch_avx__mask_float64.html">mask_float64</a>&lt;N, <a class="type-ref" href="simdpp__arch_avx__expr_empty.html">expr_empty</a>&gt; &amp;e)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

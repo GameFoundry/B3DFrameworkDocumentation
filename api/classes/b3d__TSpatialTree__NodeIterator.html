@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TSpatialTree::NodeIterator — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">NodeIterator</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-NodeIterator">
+		<code>NodeIterator(<span class="kw">const</span> TSpatialTree &amp;tree)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NodeIterator-1">
+		<code>NodeIterator(<span class="kw">const</span> Node *node, <span class="kw">const</span> NodeBounds &amp;bounds)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCurrent">
+		<code>GetCurrent() <span class="kw">const</span> -&gt; <span class="kw">const</span> NodeTraversalContext &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MoveNext">
+		<code>MoveNext() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PushChild">
+		<code>PushChild(<span class="kw">const</span> TSpatialTreeChildNodeId&lt;Dimension&gt; &amp;child) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentNodeContext">
+		<code>NodeTraversalContext mCurrentNodeContext</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNodeStack">
+		<code>TInlineArray&lt;NodeTraversalContext, Options::MaximumDepth * kChildNodeCount&gt; mNodeStack</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/DataStructures.html">Data structures</a>
+				
+			
+			/ <span>NodeIterator</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TSpatialTree::NodeIterator</code>
+			</h1>
+			
+			
+			<div class="description"><p>Iterator that iterates over tree nodes.</p>
+<p>By default only the first inserted node will be iterated over and it
+is up the the user to add new ones using <a class="type-ref" href="b3d__TSpatialTree__NodeIterator.html#mem-public-PushChild">PushChild</a>(). The iterator takes care of updating the node bounds
+accordingly.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-NodeIterator" class="member public method">
+	<h4 class="member-name">NodeIterator</h4>
+	<div class="member-signature">NodeIterator(<span class="kw">const</span> <a class="type-ref" href="b3d__TSpatialTree.html">TSpatialTree</a> &amp;tree)</div>
+	<p class="brief">Initializes the iterator, starting with the root tree node.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NodeIterator-1" class="member public method">
+	<h4 class="member-name">NodeIterator</h4>
+	<div class="member-signature">NodeIterator(<span class="kw">const</span> <a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a> *node, <span class="kw">const</span> <a class="type-ref" href="b3d__TSpatialTree__NodeBounds.html">NodeBounds</a> &amp;bounds)</div>
+	<p class="brief">Initializes the iterator using a specific node and its bounds.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetCurrent" class="member public method">
+	<h4 class="member-name">GetCurrent</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TSpatialTree__NodeTraversalContext.html">NodeTraversalContext</a> &amp;GetCurrent() <span class="kw">const</span></div>
+	<p class="brief">Returns information about the current node.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__TSpatialTree__NodeIterator.html#mem-public-MoveNext">MoveNext</a>() must be called at least once and it must return true
+prior to attempting to access this data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MoveNext" class="member public method">
+	<h4 class="member-name">MoveNext</h4>
+	<div class="member-signature"><span class="kw">bool</span> MoveNext()</div>
+	<p class="brief">Moves to the next entry in the iterator.</p>
+	<div class="description"><p>Iterator starts at a position before the first element, therefore
+this method must be called at least once before attempting to access the current node. If the method returns
+false it means the iterator end has been reached and attempting to access data will result in an error.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PushChild" class="member public method">
+	<h4 class="member-name">PushChild</h4>
+	<div class="member-signature"><span class="kw">void</span> PushChild(<span class="kw">const</span> <a class="type-ref" href="b3d__TSpatialTreeChildNodeId.html">TSpatialTreeChildNodeId</a>&lt;Dimension&gt; &amp;child)</div>
+	<p class="brief">Inserts a child of the current node to be iterated over.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCurrentNodeContext" class="member private field">
+	<h4 class="member-name">mCurrentNodeContext</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TSpatialTree__NodeTraversalContext.html">NodeTraversalContext</a> mCurrentNodeContext</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNodeStack" class="member private field">
+	<h4 class="member-name">mNodeStack</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__TSpatialTree__NodeTraversalContext.html">NodeTraversalContext</a>, Options::MaximumDepth * kChildNodeCount&gt; mNodeStack</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

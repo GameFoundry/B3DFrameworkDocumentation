@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::AnimationScene — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">AnimationScene</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-AnimationScene">
+		<code>AnimationScene()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPaused">
+		<code>SetPaused(<span class="kw">bool</span> paused) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUpdateRate">
+		<code>SetUpdateRate(<span class="kw">u32</span> fps) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update(<span class="kw">bool</span> async = <span class="kw">true</span>) -&gt; <span class="kw">const</span> EvaluatedAnimationData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create() -&gt; SPtr&lt;AnimationScene&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetOwner">
+		<code>SetOwner(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-RegisterAnimation">
+		<code>RegisterAnimation(Animation *animation) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UnregisterAnimation">
+		<code>UnregisterAnimation(<span class="kw">u64</span> id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-EvaluateAnimation">
+		<code>EvaluateAnimation(AnimationProxy *anim, <span class="kw">u32</span> &amp;outBoneIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextId">
+		<code><span class="kw">u64</span> mNextId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAnimations">
+		<code>UnorderedMap&lt;<span class="kw">u64</span>, Animation *&gt; mAnimations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUpdateRate">
+		<code><span class="kw">float</span> mUpdateRate</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAnimationTime">
+		<code><span class="kw">float</span> mAnimationTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastAnimationUpdateTime">
+		<code><span class="kw">float</span> mLastAnimationUpdateTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextAnimationUpdateTime">
+		<code><span class="kw">float</span> mNextAnimationUpdateTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastAnimationDeltaTime">
+		<code><span class="kw">float</span> mLastAnimationDeltaTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPaused">
+		<code><span class="kw">bool</span> mPaused</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBlendShapeVertexDescription">
+		<code>SPtr&lt;VertexDescription&gt; mBlendShapeVertexDescription</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mProxies">
+		<code>Vector&lt;SPtr&lt;AnimationProxy&gt;&gt; mProxies</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCullFrustums">
+		<code>Vector&lt;ConvexVolume&gt; mCullFrustums</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAnimData">
+		<code>EvaluatedAnimationData[3] mAnimData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPoseReadBufferIndex">
+		<code><span class="kw">u32</span> mPoseReadBufferIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPoseWriteBufferIndex">
+		<code><span class="kw">u32</span> mPoseWriteBufferIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWorkerWaitGroup">
+		<code>WaitGroup mWorkerWaitGroup</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSwapBuffers">
+		<code><span class="kw">bool</span> mSwapBuffers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOwner">
+		<code>WeakSPtr&lt;SceneInstance&gt; mOwner</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Animation.html">Animation</a>
+				
+			
+			/ <span>AnimationScene</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">AnimationScene</code>
+			</h1>
+			
+			
+			<div class="description"><p>Keeps track of all active animations in a single scene instance.</p>
+<p>Queues animation thread tasks and synchronizes data
+between main, render and animation threads.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-AnimationScene" class="member public method">
+	<h4 class="member-name">AnimationScene</h4>
+	<div class="member-signature">AnimationScene()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetPaused" class="member public method">
+	<h4 class="member-name">SetPaused</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPaused(<span class="kw">bool</span> paused)</div>
+	<p class="brief">Pauses or resumes the animation evaluation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetUpdateRate" class="member public method">
+	<h4 class="member-name">SetUpdateRate</h4>
+	<div class="member-signature"><span class="kw">void</span> SetUpdateRate(<span class="kw">u32</span> fps)</div>
+	<p class="brief">Determines how often to evaluate animations.</p>
+	<div class="description"><p>If rendering is not running at adequate framerate the animation
+could end up being evaluated less times than specified here.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fps</dt><dd>Number of frames per second to evaluate the animation. Default is 60.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__EvaluatedAnimationData.html">EvaluatedAnimationData</a> *Update(<span class="kw">bool</span> async = <span class="kw">true</span>)</div>
+	<p class="brief">Evaluates animations for all animated objects, and returns the evaluated skeleton bone poses and morph shape
+meshes that can be passed along to the renderer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>async</dt><dd>If true the method returns immediately while the animation gets evaluated in the
+background. The returned evaluated data will be the data from the previous frame.
+Therefore note that this introduces a one frame latency on the animation. If the
+latency is not acceptable set this to false, at a potential performance impact.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Evaluated animation data for this frame (if
+is false), or the previous
+frame (if
+is true). Note that the system re-uses the returned buffers,
+and the returned buffer should stop being used after every second call to <a class="type-ref" href="b3d__AnimationScene.html#mem-public-Update">Update</a>().
+This is enough to have one buffer be processed by the render thread, one queued
+for future rendering and one that's being written to.</p>
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__AnimationScene.html">AnimationScene</a>&gt; Create()</div>
+	<p class="brief">Creates a new empty animation scene.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SetOwner" class="member internal method">
+	<h4 class="member-name">SetOwner</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOwner(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Scene.html">Scene</a> instance that owns this animation scene.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-RegisterAnimation" class="member private method">
+	<h4 class="member-name">RegisterAnimation</h4>
+	<div class="member-signature"><span class="kw">u64</span> RegisterAnimation(<a class="type-ref" href="b3d__Animation.html">Animation</a> *animation)</div>
+	<p class="brief">Registers a new animation and returns a unique ID for it.</p>
+	<div class="description"><p>Must be called whenever an <a class="type-ref" href="b3d__Animation.html">Animation</a> is constructed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-UnregisterAnimation" class="member private method">
+	<h4 class="member-name">UnregisterAnimation</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterAnimation(<span class="kw">u64</span> id)</div>
+	<p class="brief">Unregisters an animation with the specified ID.</p>
+	<div class="description"><p>Must be called before an <a class="type-ref" href="b3d__Animation.html">Animation</a> is destroyed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-EvaluateAnimation" class="member private method">
+	<h4 class="member-name">EvaluateAnimation</h4>
+	<div class="member-signature"><span class="kw">void</span> EvaluateAnimation(<a class="type-ref" href="b3d__AnimationProxy.html">AnimationProxy</a> *anim, <span class="kw">u32</span> &amp;outBoneIndex)</div>
+	<p class="brief">Evaluates animation for a single object and writes the result in the currently active write buffer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>anim</dt><dd>Proxy representing the animation to evaluate.</dd><dt>outBoneIndex</dt><dd>Index in the output buffer in which to write evaluated bone information. This will be
+automatically advanced by the number of written bone transforms.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mNextId" class="member private field">
+	<h4 class="member-name">mNextId</h4>
+	<div class="member-signature"><span class="kw">u64</span> mNextId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAnimations" class="member private field">
+	<h4 class="member-name">mAnimations</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u64</span>, <a class="type-ref" href="b3d__Animation.html">Animation</a> *&gt; mAnimations</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUpdateRate" class="member private field">
+	<h4 class="member-name">mUpdateRate</h4>
+	<div class="member-signature"><span class="kw">float</span> mUpdateRate</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAnimationTime" class="member private field">
+	<h4 class="member-name">mAnimationTime</h4>
+	<div class="member-signature"><span class="kw">float</span> mAnimationTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastAnimationUpdateTime" class="member private field">
+	<h4 class="member-name">mLastAnimationUpdateTime</h4>
+	<div class="member-signature"><span class="kw">float</span> mLastAnimationUpdateTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextAnimationUpdateTime" class="member private field">
+	<h4 class="member-name">mNextAnimationUpdateTime</h4>
+	<div class="member-signature"><span class="kw">float</span> mNextAnimationUpdateTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastAnimationDeltaTime" class="member private field">
+	<h4 class="member-name">mLastAnimationDeltaTime</h4>
+	<div class="member-signature"><span class="kw">float</span> mLastAnimationDeltaTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPaused" class="member private field">
+	<h4 class="member-name">mPaused</h4>
+	<div class="member-signature"><span class="kw">bool</span> mPaused</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBlendShapeVertexDescription" class="member private field">
+	<h4 class="member-name">mBlendShapeVertexDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mBlendShapeVertexDescription</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mProxies" class="member private field">
+	<h4 class="member-name">mProxies</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__AnimationProxy.html">AnimationProxy</a>&gt;&gt; mProxies</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCullFrustums" class="member private field">
+	<h4 class="member-name">mCullFrustums</h4>
+	<div class="member-signature">Vector&lt;ConvexVolume&gt; mCullFrustums</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAnimData" class="member private field">
+	<h4 class="member-name">mAnimData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__EvaluatedAnimationData.html">EvaluatedAnimationData</a>[3] mAnimData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPoseReadBufferIndex" class="member private field">
+	<h4 class="member-name">mPoseReadBufferIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mPoseReadBufferIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPoseWriteBufferIndex" class="member private field">
+	<h4 class="member-name">mPoseWriteBufferIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mPoseWriteBufferIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWorkerWaitGroup" class="member private field">
+	<h4 class="member-name">mWorkerWaitGroup</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__WaitGroup.html">WaitGroup</a> mWorkerWaitGroup</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSwapBuffers" class="member private field">
+	<h4 class="member-name">mSwapBuffers</h4>
+	<div class="member-signature"><span class="kw">bool</span> mSwapBuffers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOwner" class="member private field">
+	<h4 class="member-name">mOwner</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; mOwner</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

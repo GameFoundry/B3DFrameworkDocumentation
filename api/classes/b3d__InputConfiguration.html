@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::InputConfiguration — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">InputConfiguration</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-InputConfiguration">
+		<code>InputConfiguration() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterButton">
+		<code>RegisterButton(<span class="kw">const</span> String &amp;name, ButtonCode buttonCode, ButtonModifier modifiers = ButtonModifier::None, <span class="kw">bool</span> repeatable = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterButton">
+		<code>UnregisterButton(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterAxis">
+		<code>RegisterAxis(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> VirtualAxisCreateInformation &amp;createInformation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterAxis">
+		<code>UnregisterAxis(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRepeatInterval">
+		<code>SetRepeatInterval(<span class="kw">u64</span> milliseconds) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRepeatInterval">
+		<code>GetRepeatInterval() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetButtonsInternal">
+		<code>GetButtonsInternal(ButtonCode code, <span class="kw">u32</span> modifiers, Vector&lt;VirtualButton&gt; &amp;buttons, Vector&lt;VirtualButtonInformation&gt; &amp;buttonDescriptions) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetAxisInternal">
+		<code>GetAxisInternal(<span class="kw">const</span> VirtualAxis &amp;axis, VirtualAxisInformation &amp;axisDescription) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mButtons">
+		<code>Vector&lt;VirtualButtonData&gt;[308] mButtons</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAxes">
+		<code>Vector&lt;VirtualAxisData&gt; mAxes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRepeatInterval">
+		<code><span class="kw">u64</span> mRepeatInterval</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Input.html">Input</a>
+				
+			
+			/ <span>InputConfiguration</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">InputConfiguration</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains virtual
+&lt;
+-&gt; physical key mappings.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-InputConfiguration" class="member public method">
+	<h4 class="member-name">InputConfiguration</h4>
+	<div class="member-signature">InputConfiguration() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-RegisterButton" class="member public method">
+	<h4 class="member-name">RegisterButton</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterButton(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> buttonCode, <a class="type-ref" href="../enums/b3d__ButtonModifier.html">ButtonModifier</a> modifiers = <a class="type-ref" href="../enums/b3d__ButtonModifier.html#val-None">ButtonModifier::None</a>, <span class="kw">bool</span> repeatable = <span class="kw">false</span>)</div>
+	<p class="brief">Registers a new virtual button.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name used to access the virtual button.</dd><dt>buttonCode</dt><dd>Physical button the virtual button is triggered by.</dd><dt>modifiers</dt><dd>Modifiers required to be pressed with the physical button to trigger the virtual button.</dd><dt>repeatable</dt><dd>If true, the virtual button events will be sent continually while the physical button
+is being held.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-UnregisterButton" class="member public method">
+	<h4 class="member-name">UnregisterButton</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterButton(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Unregisters a virtual button with the specified name.</p>
+	<div class="description"><p>Events will no longer be generated for that button.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RegisterAxis" class="member public method">
+	<h4 class="member-name">RegisterAxis</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterAxis(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="b3d__VirtualAxisCreateInformation.html">VirtualAxisCreateInformation</a> &amp;createInformation)</div>
+	<p class="brief">Registers a new virtual axis.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name used to access the axis.</dd><dt>createInformation</dt><dd>Descriptor structure containing virtual axis creation parameters.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-UnregisterAxis" class="member public method">
+	<h4 class="member-name">UnregisterAxis</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterAxis(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Unregisters a virtual axis with the specified name.</p>
+	<div class="description"><p>You will no longer be able to retrieve valid values for that
+axis.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetRepeatInterval" class="member public method">
+	<h4 class="member-name">SetRepeatInterval</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRepeatInterval(<span class="kw">u64</span> milliseconds)</div>
+	<p class="brief">Repeat interval for held virtual buttons.</p>
+	<div class="description"><p>Buttons will be continously triggered in interval increments as
+long as they button is being held.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRepeatInterval" class="member public method">
+	<h4 class="member-name">GetRepeatInterval</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetRepeatInterval() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetButtonsInternal" class="member internal method">
+	<h4 class="member-name">GetButtonsInternal</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetButtonsInternal(<a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> code, <span class="kw">u32</span> modifiers, Vector&lt;<a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a>&gt; &amp;buttons, Vector&lt;<a class="type-ref" href="b3d__VirtualButtonInformation.html">VirtualButtonInformation</a>&gt; &amp;buttonDescriptions) <span class="kw">const</span></div>
+	<p class="brief">Returns data about virtual buttons that are triggered by the specified physical button code and modifier flags.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetAxisInternal" class="member internal method">
+	<h4 class="member-name">GetAxisInternal</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetAxisInternal(<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualAxis.html">VirtualAxis</a> &amp;axis, <a class="type-ref" href="b3d__VirtualAxisInformation.html">VirtualAxisInformation</a> &amp;axisDescription) <span class="kw">const</span></div>
+	<p class="brief">Retrieves virtual axis descriptor for the provided axis.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mButtons" class="member private field">
+	<h4 class="member-name">mButtons</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__InputConfiguration__VirtualButtonData.html">VirtualButtonData</a>&gt;[308] mButtons</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAxes" class="member private field">
+	<h4 class="member-name">mAxes</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__InputConfiguration__VirtualAxisData.html">VirtualAxisData</a>&gt; mAxes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRepeatInterval" class="member private field">
+	<h4 class="member-name">mRepeatInterval</h4>
+	<div class="member-signature"><span class="kw">u64</span> mRepeatInterval</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

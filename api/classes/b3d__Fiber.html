@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Fiber — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Fiber</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Fiber">
+		<code>Fiber(UPtr&lt;marl::OSFiber&gt; &amp;&amp;osFiber, <span class="kw">u32</span> id)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSchedulerThread">
+		<code>GetSchedulerThread() <span class="kw">const</span> -&gt; <span class="kw">const</span> SchedulerThread &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Wait">
+		<code>Wait(Lock &amp;lock, <span class="kw">const</span> Function&lt;<span class="kw">bool</span> ()&gt; &amp;predicate) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Wait-1">
+		<code><span class="kw">inline</span> Wait() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryResume">
+		<code>TryResume() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">u32</span> id, <span class="kw">u64</span> stackSize, <span class="kw">const</span> std::function&lt;<span class="kw">void</span> ()&gt; &amp;workerFunction) -&gt; UPtr&lt;Fiber&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateFromCurrentThread">
+		<code><span class="kw">static</span> CreateFromCurrentThread(<span class="kw">u32</span> id) -&gt; UPtr&lt;Fiber&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get">
+		<code><span class="kw">static</span> Get() -&gt; Fiber *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Id">
+		<code><span class="kw">const</span> <span class="kw">u32</span> Id</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SwitchExecutionTo">
+		<code>SwitchExecutionTo(Fiber *other) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOSFiber">
+		<code><span class="kw">const</span> SPtr&lt;marl::OSFiber&gt; mOSFiber</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOwningThread">
+		<code>SchedulerThread *<span class="kw">const</span> mOwningThread</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mState">
+		<code>State mState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveTaskName">
+		<code><span class="kw">const</span> <span class="kw">char</span> * mActiveTaskName</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Threading.html">Threading</a>
+				
+			
+			/ <span>Fiber</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Fiber</code>
+			</h1>
+			
+			
+			<div class="description"><p>Fibers are light-weight alternatives to threads that allow for cooperative multitasking.</p>
+<p>Instead of blocking execution
+fibers can yield and let the other work continue on the same thread - once unblocked the fiber's context is restored
+and execution will continue from the point it yielded. To allow for this behaviour internally the fibers maintain their
+own stack and registers.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Fiber" class="member public method">
+	<h4 class="member-name">Fiber</h4>
+	<div class="member-signature">Fiber(UPtr&lt;marl::OSFiber&gt; &amp;&amp;osFiber, <span class="kw">u32</span> id)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetSchedulerThread" class="member public method">
+	<h4 class="member-name">GetSchedulerThread</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__SchedulerThread.html">SchedulerThread</a> &amp;GetSchedulerThread() <span class="kw">const</span></div>
+	<p class="brief">Returns the thread that the fiber is running on.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Wait" class="member public method">
+	<h4 class="member-name">Wait</h4>
+	<div class="member-signature"><span class="kw">void</span> Wait(Lock &amp;lock, <span class="kw">const</span> Function&lt;<span class="kw">bool</span> ()&gt; &amp;predicate)</div>
+	<p class="brief">Yields execution of the current fiber and continues yielding until the provided predicate returns true.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Fiber.html#mem-public-Fiber">Fiber</a> must be explicitly woken up with a call to <a class="type-ref" href="b3d__Fiber.html#mem-public-TryResume">TryResume</a>() to re-check the predicate, otherwise it will
+yield indefinitely. Must only be called on the active fiber for the current thread.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>lock</dt><dd>Lock to be held while testing the predicate.</dd><dt>predicate</dt><dd>Predicate to check when determining when to resume the fiber. This will be checked when
+<a class="type-ref" href="b3d__Fiber.html#mem-public-TryResume">TryResume</a>() is called, and if it returns false the fiber will continue to be suspended.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Wait-1" class="member public method">
+	<h4 class="member-name">Wait</h4>
+	<div class="member-signature"><span class="kw">inline</span> <span class="kw">void</span> Wait()</div>
+	<p class="brief">Yields execution of the current fiber so other tasks may run.</p>
+	<div class="description"><p>Execution will be resumed after <a class="type-ref" href="b3d__Fiber.html#mem-public-TryResume">TryResume</a>() has been called.
+Must only be called on the active fiber for the current thread.</p>
+<p>Note that this call requires no explicit lock, and therefore you cannot guarantee that a <a class="type-ref" href="b3d__Fiber.html#mem-public-Wait">Wait</a>() and <a class="type-ref" href="b3d__Fiber.html#mem-public-TryResume">TryResume</a>() call from different
+threads will happen in the correct order. Only use if this ordering is not important.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-TryResume" class="member public method">
+	<h4 class="member-name">TryResume</h4>
+	<div class="member-signature"><span class="kw">void</span> TryResume()</div>
+	<p class="brief">Attempts to resume the execution of the fiber that was suspended via one of the <a class="type-ref" href="b3d__Fiber.html#mem-public-Wait">Wait</a>() methods.</p>
+	<div class="description"><p>If the wait provided a predicate, the
+predicate will be re-checked and execution resumed only if the predicate returns true. Otherwise execution is resumed unconditionally.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> UPtr&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a>&gt; Create(<span class="kw">u32</span> id, <span class="kw">u64</span> stackSize, <span class="kw">const</span> std::function&lt;<span class="kw">void</span> ()&gt; &amp;workerFunction)</div>
+	<p class="brief">Creates a new fiber.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>id</dt><dd>Unique id of the fiber within the current thread.</dd><dt>stackSize</dt><dd>Size of the fiber stack, in bytes.</dd><dt>workerFunction</dt><dd>Function to execute when the fiber gets switched to.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Newly allocated fiber.</p>
+	
+</div><div id="mem-public-CreateFromCurrentThread" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateFromCurrentThread</h4>
+	<div class="member-signature"><span class="kw">static</span> UPtr&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a>&gt; CreateFromCurrentThread(<span class="kw">u32</span> id)</div>
+	<p class="brief">Creates a new fiber using the current thread's context.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>id</dt><dd>Unique id of the fiber within the current thread.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Newly allocated fiber.</p>
+	
+</div><div id="mem-public-Get" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Get</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Fiber.html">Fiber</a> *Get()</div>
+	<p class="brief">Returns the currently executing fiber, or null if no scheduler is bound to this thread.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-Id" class="member public field">
+	<h4 class="member-name">Id</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">u32</span> Id</div>
+	<p class="brief">Unique identifier of the fiber within the thread.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SwitchExecutionTo" class="member private method">
+	<h4 class="member-name">SwitchExecutionTo</h4>
+	<div class="member-signature"><span class="kw">void</span> SwitchExecutionTo(<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *other)</div>
+	<p class="brief">Performs a context switch from the current fiber to the provided fiber.</p>
+	<div class="description"><p>This fiber must be the currently executing fiber.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mOSFiber" class="member private field">
+	<h4 class="member-name">mOSFiber</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;marl::OSFiber&gt; mOSFiber</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOwningThread" class="member private field">
+	<h4 class="member-name">mOwningThread</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SchedulerThread.html">SchedulerThread</a> *<span class="kw">const</span> mOwningThread</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mState" class="member private field">
+	<h4 class="member-name">mState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__Fiber__State.html">State</a> mState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveTaskName" class="member private field">
+	<h4 class="member-name">mActiveTaskName</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> * mActiveTaskName</div>
+	<p class="brief">Name of the task currently being executed by this fiber, for debugging.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

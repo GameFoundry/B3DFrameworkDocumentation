@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ShaderVariationParameters — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ShaderVariationParameters</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShaderVariationParameters">
+		<code>ShaderVariationParameters() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShaderVariationParameters-1">
+		<code>ShaderVariationParameters(<span class="kw">const</span> TInlineArray&lt;ShaderVariationParameter, 4&gt; &amp;params)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetI32">
+		<code>GetI32(<span class="kw">const</span> StringID &amp;name) -&gt; i32</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUI32">
+		<code>GetUI32(<span class="kw">const</span> StringID &amp;name) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFloat">
+		<code>GetFloat(<span class="kw">const</span> StringID &amp;name) -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBool">
+		<code>GetBool(<span class="kw">const</span> StringID &amp;name) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetI32">
+		<code>SetI32(<span class="kw">const</span> StringID &amp;name, i32 value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetU32">
+		<code>SetU32(<span class="kw">const</span> StringID &amp;name, <span class="kw">u32</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFloat">
+		<code>SetFloat(<span class="kw">const</span> StringID &amp;name, <span class="kw">float</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetBool">
+		<code>SetBool(<span class="kw">const</span> StringID &amp;name, <span class="kw">bool</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddParameter">
+		<code>AddParameter(<span class="kw">const</span> ShaderVariationParameter &amp;parameter) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveParameter">
+		<code>RemoveParameter(<span class="kw">const</span> StringID &amp;parameter) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasParameter">
+		<code>HasParameter(<span class="kw">const</span> StringID &amp;paramName) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearParameters">
+		<code>ClearParameters() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindParameter">
+		<code>FindParameter(<span class="kw">const</span> StringID &amp;name) <span class="kw">const</span> -&gt; <span class="kw">const</span> ShaderVariationParameter *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParameters">
+		<code>GetParameters() <span class="kw">const</span> -&gt; Vector&lt;String&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateVariationName">
+		<code>CreateVariationName() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Matches">
+		<code>Matches(<span class="kw">const</span> ShaderVariationParameters &amp;other, <span class="kw">bool</span> exact = <span class="kw">true</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParameterList">
+		<code>GetParameterList() <span class="kw">const</span> -&gt; <span class="kw">const</span> TInlineArray&lt;ShaderVariationParameter, 4&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator==(<span class="kw">const</span> ShaderVariationParameters &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator!=(<span class="kw">const</span> ShaderVariationParameters &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetDefines">
+		<code>GetDefines() <span class="kw">const</span> -&gt; ShaderDefines</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetIndex">
+		<code>GetIndex() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetIndex">
+		<code>SetIndex(<span class="kw">u32</span> idx) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-FindParameter-1">
+		<code>FindParameter(<span class="kw">const</span> StringID &amp;name) -&gt; ShaderVariationParameter *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParams">
+		<code>TInlineArray&lt;ShaderVariationParameter, 4&gt; mParams</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIndex">
+		<code><span class="kw">u32</span> mIndex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>ShaderVariationParameters</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ShaderVariationParameters</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains information about a single variation of a <a class="type-ref" href="b3d__Shader.html">Shader</a>.</p>
+<p>Each variation can have a separate set of</p>
+<h1></h1>
+<p>defines that control shader compilation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ShaderVariationParameters" class="member public method">
+	<h4 class="member-name">ShaderVariationParameters</h4>
+	<div class="member-signature">ShaderVariationParameters() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ShaderVariationParameters-1" class="member public method">
+	<h4 class="member-name">ShaderVariationParameters</h4>
+	<div class="member-signature">ShaderVariationParameters(<span class="kw">const</span> TInlineArray&lt;ShaderVariationParameter, 4&gt; &amp;params)</div>
+	<p class="brief">Creates a new shader variation with the specified parameters.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetI32" class="member public method">
+	<h4 class="member-name">GetI32</h4>
+	<div class="member-signature">i32 GetI32(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name)</div>
+	<p class="brief">Returns the value of a signed integer parameter with the specified name.</p>
+	<div class="description"><p>Returns 0 if the parameter cannot be
+found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetUI32" class="member public method">
+	<h4 class="member-name">GetUI32</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetUI32(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name)</div>
+	<p class="brief">Returns the value of a unsigned integer parameter with the specified name.</p>
+	<div class="description"><p>Returns 0 if the parameter cannot be
+found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFloat" class="member public method">
+	<h4 class="member-name">GetFloat</h4>
+	<div class="member-signature"><span class="kw">float</span> GetFloat(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name)</div>
+	<p class="brief">Returns the value of a float parameter with the specified name.</p>
+	<div class="description"><p>Returns 0 if the parameter cannot be found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBool" class="member public method">
+	<h4 class="member-name">GetBool</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetBool(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name)</div>
+	<p class="brief">Returns the value of a boolean parameter with the specified name.</p>
+	<div class="description"><p>Returns false if the parameter cannot be
+found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetI32" class="member public method">
+	<h4 class="member-name">SetI32</h4>
+	<div class="member-signature"><span class="kw">void</span> SetI32(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name, i32 value)</div>
+	<p class="brief">Sets the value of the parameter for the provided name.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> previous value for a parameter with the same name
+will be overwritten.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetU32" class="member public method">
+	<h4 class="member-name">SetU32</h4>
+	<div class="member-signature"><span class="kw">void</span> SetU32(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name, <span class="kw">u32</span> value)</div>
+	<p class="brief">Sets the value of the parameter for the provided name.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> previous value for a parameter with the same name
+will be overwritten.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFloat" class="member public method">
+	<h4 class="member-name">SetFloat</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFloat(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name, <span class="kw">float</span> value)</div>
+	<p class="brief">Sets the value of the parameter for the provided name.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> previous value for a parameter with the same name
+will be overwritten.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetBool" class="member public method">
+	<h4 class="member-name">SetBool</h4>
+	<div class="member-signature"><span class="kw">void</span> SetBool(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name, <span class="kw">bool</span> value)</div>
+	<p class="brief">Sets the value of the parameter for the provided name.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> previous value for a parameter with the same name
+will be overwritten.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddParameter" class="member public method">
+	<h4 class="member-name">AddParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> AddParameter(<span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameter.html">ShaderVariationParameter</a> &amp;parameter)</div>
+	<p class="brief">Registers a new parameter that controls the variation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RemoveParameter" class="member public method">
+	<h4 class="member-name">RemoveParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveParameter(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;parameter)</div>
+	<p class="brief">Removes a parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasParameter" class="member public method">
+	<h4 class="member-name">HasParameter</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasParameter(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;paramName)</div>
+	<p class="brief">Checks if the variation has a parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClearParameters" class="member public method">
+	<h4 class="member-name">ClearParameters</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearParameters()</div>
+	<p class="brief">Removes all parameters.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FindParameter" class="member public method">
+	<h4 class="member-name">FindParameter</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameter.html">ShaderVariationParameter</a> *FindParameter(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a parameter with the provided name, or returns null if not found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParameters" class="member public method">
+	<h4 class="member-name">GetParameters</h4>
+	<div class="member-signature">Vector&lt;String&gt; GetParameters() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of names of all registered parameters.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateVariationName" class="member public method">
+	<h4 class="member-name">CreateVariationName</h4>
+	<div class="member-signature">String CreateVariationName() <span class="kw">const</span></div>
+	<p class="brief">Creates a unique name created from all parameters and their values.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Matches" class="member public method">
+	<h4 class="member-name">Matches</h4>
+	<div class="member-signature"><span class="kw">bool</span> Matches(<span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;other, <span class="kw">bool</span> exact = <span class="kw">true</span>) <span class="kw">const</span></div>
+	<p class="brief">Checks if this variation matches some other variation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>other</dt><dd>Other variation to compare it to.</dd><dt>exact</dt><dd>When true both variations need to have the exact number of parameters with identical
+contents, equivalent to the equals operator. When false, only the subset of
+parameters present in
+
+is used for comparison, while any extra parameters
+present in this object are ignored.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetParameterList" class="member public method">
+	<h4 class="member-name">GetParameterList</h4>
+	<div class="member-signature"><span class="kw">const</span> TInlineArray&lt;<a class="type-ref" href="b3d__ShaderVariationParameter.html">ShaderVariationParameter</a>, 4&gt; &amp;GetParameterList() <span class="kw">const</span></div>
+	<p class="brief">Returns all the variation parameters.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator==</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator==(<span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator!=</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator!=(<span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;rhs) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetDefines" class="member internal method">
+	<h4 class="member-name">GetDefines</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ShaderDefines.html">ShaderDefines</a> GetDefines() <span class="kw">const</span></div>
+	<p class="brief">Converts all the variation parameters in a <a class="type-ref" href="b3d__ShaderDefines.html">ShaderDefines</a> object, that may be consumed by the shader compiler.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetIndex" class="member internal method">
+	<h4 class="member-name">GetIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetIndex() <span class="kw">const</span></div>
+	<p class="brief">Returns a unique index of this variation, relative to all other variations registered in <a class="type-ref" href="b3d__ShaderVariations.html">ShaderVariations</a> object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetIndex" class="member internal method">
+	<h4 class="member-name">SetIndex</h4>
+	<div class="member-signature"><span class="kw">void</span> SetIndex(<span class="kw">u32</span> idx) <span class="kw">const</span></div>
+	<p class="brief">Assigns a unique index to the variation that can later be used for quick lookup.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-FindParameter-1" class="member private method">
+	<h4 class="member-name">FindParameter</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ShaderVariationParameter.html">ShaderVariationParameter</a> *FindParameter(<span class="kw">const</span> <a class="type-ref" href="b3d__StringID.html">StringID</a> &amp;name)</div>
+	<p class="brief">Non-const overload of <a class="type-ref" href="b3d__ShaderVariationParameters.html#mem-public-FindParameter">FindParameter</a>() const.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mParams" class="member private field">
+	<h4 class="member-name">mParams</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__ShaderVariationParameter.html">ShaderVariationParameter</a>, 4&gt; mParams</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIndex" class="member private field">
+	<h4 class="member-name">mIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mIndex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

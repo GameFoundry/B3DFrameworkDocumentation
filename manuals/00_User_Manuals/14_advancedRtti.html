@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced RTTI — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../index.html">Manuals</a>
+		<a href="../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="00_build.html">Setting up a project</a></li>
+	<li><a href="01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li class="active"><a href="14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="15_Utilities/04_events.html">Events</a></li>
+	<li><a href="15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="15_Utilities/06_math.html">Math</a></li>
+	<li><a href="15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Advanced RTTI</h1>
+		<p>This manual is a continuation of the <a href="06_Gameplay/01_serializingObjects.html">Serializing objects</a> manual, focusing on advanced features of the RTTI system.</p>
+<h1 id="manually-defining-fields">Manually defining fields</h1>
+<p>Previously we have shown how to define RTTI member fields using the B3D_RTTI_MEMBER macros. While this approach is recommended for most use cases, sometimes you need more advanced functionality. The macros are limited to referencing class fields directly, but sometimes you might want to access data returned by a method, process data during serialization (e.g., compression), or work with non-standard data structures.</p>
+<p>You can achieve this by manually defining fields using the <code>TRTTIType::AddField</code> method. This method accepts:</p>
+<ul>
+<li>A field name and unique ID</li>
+<li>Getter/setter methods that use RTTI iterators</li>
+<li>Optional field information (<a href="../../api/classes/b3d__RTTIFieldInfo.html" class="api-ref"><code>RTTIFieldInfo</code></a>)</li>
+</ul>
+<h2 id="rtti-iterators">RTTI Iterators</h2>
+<p>The RTTI system uses <a href="../../api/classes/b3d__TRTTIIterator.html" class="api-ref"><code>TRTTIIterator</code></a>&lt;DataType, IsContainer&gt; for accessing field data. Iterators provide a uniform interface for reading and writing both single values and containers.</p>
+<p>The <code>IsContainer</code> template parameter determines the iterator's behavior:</p>
+<ul>
+<li><code>false</code> - Iterator treats the data type as a single value (acts as a faux single-element iterator)</li>
+<li><code>true</code> - Iterator treats the data type as a container with multiple elements</li>
+</ul>
+<h2 id="manual-field-example">Manual field example</h2>
+<p>Here's how to manually define a field with custom getter/setter logic:</p>
+<pre class="code"><code class="language-cpp">class MyComponent : public Component
+{
+public:
+	MyComponent(const HSceneObject&amp; parent)
+		: Component(parent)
+	{}
+
+	u32 myInt;
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	// Getter: Creates an iterator for the field
+	UPtrRTTIIterator&lt;u32, false&gt; GetMyIntIterator(MyComponent&amp; object, FrameAllocator&amp; allocator)
+	{
+		return CreateRTTIIterator&lt;u32, false&gt;(allocator, object.myInt);
+	}
+
+	// Getter: Returns the value at the iterator position
+	const u32&amp; GetMyIntValue(MyComponent&amp; object, FrameAllocator&amp; allocator, TRTTIIterator&lt;u32, false&gt;&amp; iterator)
+	{
+		return *iterator;
+	}
+
+	// Setter: Sets the value at the iterator position
+	void SetMyIntValue(MyComponent&amp; object, FrameAllocator&amp; allocator, TRTTIIterator&lt;u32, false&gt;&amp; iterator, const u32&amp; value)
+	{
+		iterator = value;
+	}
+
+	B3D_RTTI_BEGIN_MEMBERS
+		// Normal macro-based field for comparison
+		// B3D_RTTI_MEMBER(myInt, 0)
+	B3D_RTTI_END_MEMBERS
+
+public:
+	MyComponentRTTI()
+	{
+		// Manually add the field using AddField method
+		AddField&lt;MyComponentRTTI, MyComponent, u32&gt;(
+			&quot;myInt&quot;, 0,
+			&amp;MyComponentRTTI::GetMyIntIterator,
+			&amp;MyComponentRTTI::GetMyIntValue,
+			&amp;MyComponentRTTI::SetMyIntValue);
+	}
+
+	const String&amp; GetRttiName() override
+	{
+		static String name = &quot;MyComponent&quot;;
+		return name;
+	}
+
+	u32 GetRttiId() const override
+	{
+		return TID_MyComponent;
+	}
+
+	SPtr&lt;IReflectable&gt; NewRttiObject() override
+	{
+		return SceneObject::CreateEmptyComponent&lt;MyComponent&gt;();
+	}
+};
+</code></pre><h2 id="manual-container-field-example">Manual container field example</h2>
+<p>For containers, use <code>IsContainer = true</code> to allow iteration over elements:</p>
+<pre class="code"><code class="language-cpp">class MyComponent : public Component
+{
+public:
+	Vector&lt;u32&gt; myInts;
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	UPtrRTTIIterator&lt;Vector&lt;u32&gt;, true&gt; GetMyIntsIterator(MyComponent&amp; object, FrameAllocator&amp; allocator)
+	{
+		return CreateRTTIIterator&lt;Vector&lt;u32&gt;, true&gt;(allocator, object.myInts);
+	}
+
+	const u32&amp; GetMyIntsValue(MyComponent&amp; object, FrameAllocator&amp; allocator, TRTTIIterator&lt;Vector&lt;u32&gt;, true&gt;&amp; iterator)
+	{
+		return *iterator;
+	}
+
+	void SetMyIntsValue(MyComponent&amp; object, FrameAllocator&amp; allocator, TRTTIIterator&lt;Vector&lt;u32&gt;, true&gt;&amp; iterator, const u32&amp; value)
+	{
+		iterator = value;
+	}
+
+	B3D_RTTI_BEGIN_MEMBERS
+	B3D_RTTI_END_MEMBERS
+
+public:
+	MyComponentRTTI()
+	{
+		AddField&lt;MyComponentRTTI, MyComponent, Vector&lt;u32&gt;&gt;(
+			&quot;myInts&quot;, 0,
+			&amp;MyComponentRTTI::GetMyIntsIterator,
+			&amp;MyComponentRTTI::GetMyIntsValue,
+			&amp;MyComponentRTTI::SetMyIntsValue);
+	}
+
+	// ... GetRttiName, GetRttiId, NewRttiObject ...
+};
+</code></pre><h2 id="custom-processing-example">Custom processing example</h2>
+<p>Manual fields allow you to transform data during serialization:</p>
+<pre class="code"><code class="language-cpp">class MyComponent : public Component
+{
+public:
+	String GetCompressedData() const;
+	void SetCompressedData(const String&amp; data);
+
+private:
+	String mInternalData;
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	String mTempData;
+
+	UPtrRTTIIterator&lt;String, false&gt; GetDataIterator(MyComponent&amp; object, FrameAllocator&amp; allocator)
+	{
+		// Store compressed data in temporary field during serialization
+		mTempData = object.GetCompressedData();
+		return CreateRTTIIterator&lt;String, false&gt;(allocator, mTempData);
+	}
+
+	const String&amp; GetDataValue(MyComponent&amp; object, FrameAllocator&amp; allocator, TRTTIIterator&lt;String, false&gt;&amp; iterator)
+	{
+		return *iterator;
+	}
+
+	void SetDataValue(MyComponent&amp; object, FrameAllocator&amp; allocator, TRTTIIterator&lt;String, false&gt;&amp; iterator, const String&amp; value)
+	{
+		// Decompress when setting
+		object.SetCompressedData(value);
+	}
+
+	B3D_RTTI_BEGIN_MEMBERS
+	B3D_RTTI_END_MEMBERS
+
+public:
+	MyComponentRTTI()
+	{
+		AddField&lt;MyComponentRTTI, MyComponent, String&gt;(
+			&quot;compressedData&quot;, 0,
+			&amp;MyComponentRTTI::GetDataIterator,
+			&amp;MyComponentRTTI::GetDataValue,
+			&amp;MyComponentRTTI::SetDataValue);
+	}
+
+	// ... GetRttiName, GetRttiId, NewRttiObject ...
+};
+</code></pre><blockquote>
+<p>By using manual field definitions, you gain full control over how data is accessed and stored during serialization.</p>
+</blockquote>
+<h1 id="plain-types-vs-ireflectable-types">Plain types vs IReflectable types</h1>
+<p>The RTTI system supports two main categories of serializable data: <strong>plain types</strong> and <strong>IReflectable types</strong>. Understanding the differences between them is crucial for choosing the right approach for your data.</p>
+<h2 id="plain-types">Plain types</h2>
+<p>Plain types are simple, value-based types that are serialized directly to a binary stream. They include:</p>
+<ul>
+<li>Built-in types (int, float, bool, etc.)</li>
+<li>POD (Plain Old Data) structs</li>
+<li>Standard containers (Vector, Map, String) containing plain types</li>
+<li>Custom types with RTTIPlainType specialization</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><strong>Faster serialization</strong> - Direct binary encoding without metadata overhead</li>
+<li><strong>Smaller serialized size</strong> - No type information or versioning data</li>
+<li><strong>Simple implementation</strong> - Just implement ToMemory/FromMemory/GetSize methods</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li><strong>No reference tracking</strong> - Shared pointers, resource handles, and game object handles are not properly handled</li>
+<li><strong>Explicit versioning</strong> - Changing the type structure breaks previously serialized data unless explicitly handled</li>
+<li><strong>Plain types only</strong> - Can only contain other plain types, not IReflectable objects</li>
+<li><strong>No polymorphism</strong> - Cannot handle derived types differently</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Plain type - Fast but limited
+struct PlayerStats
+{
+    i32 health;
+    i32 mana;
+    float speed;
+    // Can only contain plain types!
+    Vector&lt;i32&gt; inventory; // OK - Vector of plain type
+};
+
+B3D_ALLOW_MEMCPY_SERIALIZATION(PlayerStats)
+
+// This will NOT work correctly with plain types:
+struct BrokenExample
+{
+    SPtr&lt;Texture&gt; texture; // BROKEN - shared pointer not handled
+    HMesh mesh;            // BROKEN - resource handle not preserved
+    HRenderable component; // BROKEN - component handle not preserved
+};
+</code></pre><h2 id="ireflectable-types">IReflectable types</h2>
+<p>IReflectable types are full RTTI objects that derive from <a href="../../api/classes/b3d__IReflectable.html" class="api-ref"><code>IReflectable</code></a>. They include:</p>
+<ul>
+<li>Components</li>
+<li>Resources</li>
+<li>Scene objects</li>
+<li>Any custom class deriving from IReflectable</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li><strong>Reference tracking</strong> - Shared pointers, resource handles, and game object handles are properly serialized and restored</li>
+<li><strong>Versioning</strong> - Field IDs allow adding/removing fields without breaking old data</li>
+<li><strong>Polymorphism</strong> - Base class pointers correctly deserialize to derived types</li>
+<li><strong>Can contain anything</strong> - Can contain both plain types and other IReflectable objects</li>
+<li><strong>Operation notifications</strong> - OnOperationStarted/OnOperationEnded callbacks for custom logic</li>
+</ul>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li><strong>Slower serialization</strong> - Additional metadata and reference tracking overhead</li>
+<li><strong>Larger serialized size</strong> - Stores type information and field IDs</li>
+<li><strong>More complex</strong> - Requires full RTTI class implementation</li>
+</ul>
+<pre class="code"><code class="language-cpp">// IReflectable type - Full featured
+class GameEntity : public IReflectable
+{
+public:
+    // Can contain plain types
+    String name;
+    Vector3 position;
+
+    // Can contain shared pointers - properly tracked
+    SPtr&lt;Material&gt; material;
+
+    // Can contain resource handles - properly preserved
+    HMesh mesh;
+    HTexture texture;
+
+    // Can contain other IReflectable objects
+    SPtr&lt;PhysicsData&gt; physics;
+
+    // References are maintained after deserialization!
+    static RTTIType* GetRttiStatic();
+    RTTIType* GetRtti() const override;
+};
+</code></pre><h2 id="when-to-use-plain-types">When to use plain types</h2>
+<p>Use plain types when:</p>
+<ul>
+<li>The data is simple and self-contained</li>
+<li>No shared pointers or handles are involved</li>
+<li>Performance is critical (networking, frequent saves)</li>
+<li>The data structure is stable and won't change</li>
+<li>You don't need versioning</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Good use cases for plain types:
+struct Vector3 { float x, y, z; };
+struct Color { u8 r, g, b, a; };
+struct NetworkPacketHeader { u32 id; u16 size; };
+struct ConfigSettings { i32 width; i32 height; bool fullscreen; };
+</code></pre><h2 id="when-to-use-ireflectable-types">When to use IReflectable types</h2>
+<p>Use IReflectable types when:</p>
+<ul>
+<li>The data contains shared pointers or handles</li>
+<li>You need to preserve references between objects</li>
+<li>The data structure may change over time (versioning needed)</li>
+<li>The type is part of the scene hierarchy (components, resources)</li>
+</ul>
+<h2 id="mixing-plain-and-ireflectable-types">Mixing plain and IReflectable types</h2>
+<p>You can use plain types within IReflectable types, but <strong>not</strong> the other way around:</p>
+<pre class="code"><code class="language-cpp">// ✓ OK - IReflectable containing plain types
+class MyComponent : public Component
+{
+    Vector3 position;      // Plain type
+    String name;           // Plain type
+    HMesh mesh;            // Handle (tracked by IReflectable system)
+};
+
+// ✗ BROKEN - Plain type containing IReflectable
+struct BrokenStruct
+{
+    SPtr&lt;MyComponent&gt; component; // Will NOT work - reference lost!
+};
+
+// ✓ OK - Use IReflectable wrapper instead
+class WorkingWrapper : public IReflectable
+{
+    SPtr&lt;MyComponent&gt; component; // Works correctly
+};
+</code></pre><h1 id="specializing-plain-types">Specializing plain types</h1>
+<p>Although plain fields are primarily intended for simple built-in types, sometimes they need to be used for complex types. For example, <strong>std::string</strong> is often used as a field type, but it is not a simple built-in type, nor can we make it derive from <strong>IReflectable</strong>. For these purposes, you can specialize <a href="../../api/classes/b3d__RTTIPlainType.html" class="api-ref"><code>RTTIPlainType</code></a><T>.</p>
+<p>Once you specialize this template for your type, implementing all the required methods, you will be able to use your type in plain fields. Without this specialization, the system will refuse to compile the RTTI type.</p>
+<p>The specialization involves implementing methods for serialization/deserialization and retrieving object size.</p>
+<h2 id="basic-rttiplaintype-specialization">Basic RTTIPlainType specialization</h2>
+<p>For example, if we wanted to serialize a simple struct:</p>
+<pre class="code"><code class="language-cpp">struct MyStruct
+{
+	i32 a;
+	float b;
+	bool c;
+};
+
+template&lt;&gt;
+struct RTTIPlainType&lt;MyStruct&gt;
+{
+	enum { id = 200000 }; // Provide unique ID
+	enum { hasDynamicSize = 0 }; // Flag whether the size is dynamic
+
+	static BitLength ToMemory(const MyStruct&amp; data, Bitstream&amp; stream, const RTTIFieldInfo&amp; info, bool compress)
+	{
+		BitLength size;
+
+		// Serialize only the first two fields
+		size += stream.WriteBytes(data.a);
+		size += stream.WriteBytes(data.b);
+
+		return size;
+	}
+
+	static BitLength FromMemory(MyStruct&amp; data, Bitstream&amp; stream, const RTTIFieldInfo&amp; fieldInfo, bool compress)
+	{
+		BitLength size;
+
+		size += stream.ReadBytes(data.a);
+		size += stream.ReadBytes(data.b);
+
+		return size;
+	}
+
+	static BitLength GetSize(const MyStruct&amp; data, const RTTIFieldInfo&amp; fieldInfo, bool compress)
+	{
+		return sizeof(data.a) + sizeof(data.b);
+	}
+};
+</code></pre><p>Each specialization must implement all three <strong>ToMemory()</strong>, <strong>FromMemory()</strong>, and <strong>GetSize()</strong> methods. It must also provide a unique <strong>id</strong> that identifies the type, as well as a <strong>hasDynamicSize</strong> flag.</p>
+<h3 id="method-parameters">Method parameters</h3>
+<p><strong>ToMemory()</strong> and <strong>FromMemory()</strong> have similar signatures:</p>
+<ul>
+<li><strong>data</strong> - Object to write (<strong>ToMemory()</strong>) or object to receive read results (<strong>FromMemory()</strong>)</li>
+<li><strong>stream</strong> - <a href="../../api/classes/b3d__Bitstream.html" class="api-ref"><code>Bitstream</code></a> object used for reading/writing serialized data</li>
+<li><strong>info</strong> - Optional additional information about the field being serialized (<a href="../../api/classes/b3d__RTTIFieldInfo.html" class="api-ref"><code>RTTIFieldInfo</code></a>)</li>
+<li><strong>compress</strong> - If true, you can provide space-efficient encoding. Used for networking where data size matters. When false, all data sizes must be in multiples of bytes. When true, data can be sub-byte sized (e.g., boolean as 1 bit).</li>
+<li><strong>return</strong> - Total size of data written/read as <a href="../../api/classes/b3d__BitLength.html" class="api-ref"><code>BitLength</code></a> (full bytes + bits in the last byte)</li>
+</ul>
+<p><strong>GetSize()</strong> accepts similar parameters without the <strong>stream</strong> parameter. It should calculate and return the data size as <strong>BitLength</strong>.</p>
+<h3 id="type-id">Type ID</h3>
+<p>You should set <strong>id</strong> to a unique number not used by existing types. Avoid clashing with built-in type IDs which are listed as enum values starting with <strong>TID_</strong> (e.g., <strong>TID_Texture = 1001</strong>). Use values &gt;= 200000 for custom types.</p>
+<p>After the specialization is implemented, you can use the type in plain fields as you would <em>int</em> or <em>float</em>. Note that the framework already provides many such specializations, including ones for strings, vectors, and maps.</p>
+<h2 id="dynamic-size-types">Dynamic size types</h2>
+<p>If your structure has dynamic size or is fixed size larger than 256 bytes, you must set the <strong>hasDynamicSize</strong> flag to 1. The size should be returned from the <strong>GetSize()</strong> method. For dynamic size types, you must also encode the size as a header before all data in <strong>ToMemory()</strong>.</p>
+<p>Fields with dynamic size must write the actual size as a header before encoded data. You can use helper methods:</p>
+<ul>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTIWriteWithSizeHeader" class="api-ref"><code>B3DRTTIWriteWithSizeHeader</code></a> - Write data with a header</li>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTIReadSizeHeader" class="api-ref"><code>B3DRTTIReadSizeHeader</code></a> - Read size from the header</li>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTIAddHeaderSize" class="api-ref"><code>B3DRTTIAddHeaderSize</code></a> - Calculate header size</li>
+</ul>
+<p>For example, serializing a string:</p>
+<pre class="code"><code class="language-cpp">template&lt;&gt;
+struct RTTIPlainType&lt;String&gt;
+{
+	enum { id = TID_String };
+	enum { hasDynamicSize = 1 }; // Dynamic size
+
+	static BitLength ToMemory(const String&amp; data, Bitstream&amp; stream, const RTTIFieldInfo&amp; info, bool compress)
+	{
+		return B3DRTTIWriteWithSizeHeader(stream, data, compress, [&amp;data, &amp;stream]()
+		{
+			stream.WriteBytes((u8*)data.data(), data.size());
+			return data.size();
+		});
+	}
+
+	static BitLength FromMemory(String&amp; data, Bitstream&amp; stream, const RTTIFieldInfo&amp; fieldInfo, bool compress)
+	{
+		BitLength size;
+		BitLength headerSize = B3DRTTIReadSizeHeader(stream, compress, size);
+
+		// &#x27;size&#x27; includes the header, so subtract it
+		BitLength stringSize = size - headerSize;
+		data = String(stream.Cursor(), stringSize.Bytes);
+		stream.Skip(stringSize);
+
+		return size;
+	}
+
+	static BitLength GetSize(const String&amp; data, const RTTIFieldInfo&amp; fieldInfo, bool compress)
+	{
+		BitLength dataSize = data.size();
+		B3DRTTIAddHeaderSize(dataSize, compress);
+		return dataSize;
+	}
+};
+</code></pre><h2 id="rttiplaintypehelper">RTTIPlainTypeHelper</h2>
+<p>For most cases, you should use <a href="../../api/classes/b3d__RTTIPlainTypeHelper.html" class="api-ref"><code>RTTIPlainTypeHelper</code></a> instead of manually implementing RTTIPlainType. This helper simplifies the implementation and provides built-in versioning support.</p>
+<p>RTTIPlainTypeHelper allows you to define plain types by simply enumerating the fields to serialize:</p>
+<pre class="code"><code class="language-cpp">struct PlayerData
+{
+	String name;
+	i32 level;
+	float health;
+	Vector3 position;
+};
+
+template&lt;&gt;
+struct RTTIPlainType&lt;PlayerData&gt; : RTTIPlainTypeHelper&lt;PlayerData, TID_PlayerData&gt;
+{
+	template &lt;class Processor&gt;
+	static void RTTIEnumerateFields(PlayerData&amp; data, Processor&amp; processor)
+	{
+		processor(data.name);
+		processor(data.level);
+		processor(data.health);
+		processor(data.position);
+	}
+};
+</code></pre><p>The helper takes care of:</p>
+<ul>
+<li>Implementing ToMemory/FromMemory/GetSize methods</li>
+<li>Adding size headers for dynamic data</li>
+<li>Handling versioning (optional)</li>
+</ul>
+<h3 id="rttiplaintypehelper-template-parameters">RTTIPlainTypeHelper template parameters</h3>
+<p>The template accepts up to 4 parameters:</p>
+<pre class="code"><code class="language-cpp">RTTIPlainTypeHelper&lt;SerializedObjectType, TypeId, Version, HasDynamicSize&gt;
+</code></pre><ul>
+<li><strong>SerializedObjectType</strong> - Your data type</li>
+<li><strong>TypeId</strong> - Unique ID for the type (required)</li>
+<li><strong>Version</strong> - Current version number (default: 255 = no versioning)</li>
+<li><strong>HasDynamicSize</strong> - 1 for dynamic size, 0 for fixed size (default: 1)</li>
+</ul>
+<h3 id="versioning-with-rttiplaintypehelper">Versioning with RTTIPlainTypeHelper</h3>
+<p>To enable versioning, provide a version number and handle different versions in RTTIEnumerateFields:</p>
+<pre class="code"><code class="language-cpp">struct PlayerData
+{
+	String name;
+	i32 level;
+	float health;
+	Vector3 position;
+	i32 mana; // Added in version 1
+};
+
+template&lt;&gt;
+struct RTTIPlainType&lt;PlayerData&gt; : RTTIPlainTypeHelper&lt;PlayerData, TID_PlayerData, 1&gt;
+{
+	template &lt;class Processor&gt;
+	static void RTTIEnumerateFields(PlayerData&amp; data, Processor&amp; processor, u8 version)
+	{
+		// Fields present in all versions
+		processor(data.name);
+		processor(data.level);
+		processor(data.health);
+		processor(data.position);
+
+		// Field added in version 1
+		if (version &gt;= 1)
+			processor(data.mana);
+	}
+};
+</code></pre><p>When deserializing old data (version 0), the <code>mana</code> field will be skipped and retain its default value. The version is automatically encoded in the stream.</p>
+<h3 id="fixed-size-optimization">Fixed size optimization</h3>
+<p>If your type has a fixed size ≤ 256 bytes and doesn't contain dynamic data, set HasDynamicSize to 0 for better performance:</p>
+<pre class="code"><code class="language-cpp">struct Vector3Data
+{
+	float x, y, z;
+};
+
+template&lt;&gt;
+struct RTTIPlainType&lt;Vector3Data&gt; : RTTIPlainTypeHelper&lt;Vector3Data, TID_Vector3Data, 255, 0&gt;
+{
+	template &lt;class Processor&gt;
+	static void RTTIEnumerateFields(Vector3Data&amp; data, Processor&amp; processor)
+	{
+		processor(data.x);
+		processor(data.y);
+		processor(data.z);
+	}
+};
+</code></pre><blockquote>
+<p><strong>Note:</strong> With <code>HasDynamicSize = 0</code>, no size header is written, saving 4 bytes per instance.</p>
+</blockquote>
+<h2 id="plain-old-data-types">Plain old data types</h2>
+<p>For very simple structures with no dynamic data, you can use the @B3D_ALLOW_MEMCPY_SERIALIZATION macro as a shortcut. It creates a basic <strong>RTTIPlainType<T></strong> specialization that uses <em>memcpy()</em> and <em>sizeof()</em>.</p>
+<pre class="code"><code class="language-cpp">// Simple plain old data type
+struct SimpleData
+{
+	i32 some;
+	float data;
+	float here;
+};
+
+B3D_ALLOW_MEMCPY_SERIALIZATION(SimpleData, TID_SimpleData)
+</code></pre><blockquote>
+<p><strong>Warning:</strong> Only use this macro for trivially copyable types without dynamic data (no strings, vectors, pointers, etc.). For anything more complex, use RTTIPlainTypeHelper instead.</p>
+</blockquote>
+<h2 id="helper-methods">Helper methods</h2>
+<p><strong>RTTIPlainType</strong> specializations can be used as a traditional form of serialization if you find the RTTI system overkill. For example, for network data transfer without advanced versioning. Helper methods make this easy:</p>
+<ul>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTIRead" class="api-ref"><code>B3DRTTIRead</code></a> - Deserialize from stream, advance cursor, return bytes/bits read</li>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTIWrite" class="api-ref"><code>B3DRTTIWrite</code></a> - Serialize to stream, advance cursor, return bytes/bits written</li>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTISize" class="api-ref"><code>B3DRTTISize</code></a> - Return object size as <strong>BitLength</strong></li>
+</ul>
+<pre class="code"><code class="language-cpp">// Assuming Vector has an RTTIPlainType&lt;T&gt; specialization (which it does by default)
+
+Vector&lt;SimpleData&gt; myData;
+// Fill out myData...
+
+// Serialize the entire vector and all of its contents
+BitLength size = B3DRTTISize(myData);
+
+Bitstream stream(size.Bytes);
+B3DRTTIWrite(myData, stream);
+
+// Deserialize the data
+stream.Seek(0); // Reset cursor to beginning
+Vector&lt;SimpleData&gt; myDataCopy;
+B3DRTTIRead(myDataCopy, stream);
+</code></pre><h1 id="file-encoders-and-binary-serializers">File encoders and binary serializers</h1>
+<p>The basic serialization manual showed how to use <a href="../../api/classes/b3d__FileEncoder.html" class="api-ref"><code>FileEncoder</code></a> and <a href="../../api/classes/b3d__BinarySerializer.html" class="api-ref"><code>BinarySerializer</code></a> for simple cases. This section covers advanced usage.</p>
+<h2 id="binaryserializer-options">BinarySerializer options</h2>
+<p><a href="../../api/classes/b3d__BinarySerializer.html" class="api-ref"><code>BinarySerializer</code></a> supports various flags through <code>BinarySerializerFlags</code>:</p>
+<pre class="code"><code class="language-cpp">BinarySerializer bs;
+SPtr&lt;IReflectable&gt; myObject = B3DMakeShared&lt;MyClass&gt;();
+SPtr&lt;MemoryDataStream&gt; stream = B3DMakeShared&lt;MemoryDataStream&gt;();
+
+// Shallow serialization - don&#x27;t encode referenced objects
+// Referenced objects will become null when deserialized
+bs.Encode(myObject.get(), stream, BinarySerializerFlag::Shallow);
+
+// Compressed serialization - use sub-byte encoding for smaller size
+// Suitable for networking. Plain types can use bit-level encoding.
+bs.Encode(myObject.get(), stream, BinarySerializerFlag::Compress);
+
+// No metadata - smaller size but requires identical RTTI types for decoding
+// The decoder must have the exact same RTTI structure (same fields, IDs, types)
+bs.Encode(myObject.get(), stream, BinarySerializerFlag::NoMeta);
+
+// Combine flags
+bs.Encode(myObject.get(), stream,
+	BinarySerializerFlag::Compress | BinarySerializerFlag::NoMeta);
+</code></pre><h3 id="shallow-serialization">Shallow serialization</h3>
+<p>Use <strong>Shallow</strong> when you want to serialize an object without its referenced objects:</p>
+<pre class="code"><code class="language-cpp">class MyClass : public IReflectable
+{
+	SPtr&lt;Texture&gt; texture; // Won&#x27;t be serialized with Shallow flag
+	i32 someValue; // Will be serialized
+};
+
+BinarySerializer bs;
+bs.Encode(myObject.get(), stream, BinarySerializerFlag::Shallow);
+// After deserialization, texture will be null
+</code></pre><h3 id="compressed-serialization">Compressed serialization</h3>
+<p>Use <strong>Compress</strong> for network transmission or to reduce file size:</p>
+<pre class="code"><code class="language-cpp">// Encode with compression
+bs.Encode(myObject.get(), stream, BinarySerializerFlag::Compress);
+
+// Must decode with the same flag
+SPtr&lt;IReflectable&gt; decoded = bs.Decode(stream, stream-&gt;Size(), BinarySerializerFlag::Compress);
+</code></pre><p>When <strong>Compress</strong> is true, the <code>compress</code> parameter in <strong>RTTIPlainType::ToMemory()/FromMemory()</strong> will be true, allowing those types to use bit-level encoding.</p>
+<h3 id="no-metadata-serialization">No metadata serialization</h3>
+<p>Use <strong>NoMeta</strong> when you need minimal serialization size and can guarantee RTTI types are identical:</p>
+<pre class="code"><code class="language-cpp">// Encode without metadata
+bs.Encode(myObject.get(), stream, BinarySerializerFlag::NoMeta);
+
+// Decode without metadata - RTTI types must match exactly
+SPtr&lt;IReflectable&gt; decoded = bs.Decode(stream, stream-&gt;Size(), BinarySerializerFlag::NoMeta);
+</code></pre><blockquote>
+<p><strong>Warning</strong>: NoMeta is fragile. If you add, remove, or reorder fields in the RTTI type, deserialization will fail or produce corrupted data. Only use this for temporary serialization (e.g., networking within the same game version).</p>
+</blockquote>
+<h2 id="using-rtti-schemas">Using RTTI schemas</h2>
+<p>When using <strong>NoMeta</strong>, you can optionally provide a saved <a href="../../api/classes/b3d__RTTISchema.html" class="api-ref"><code>RTTISchema</code></a> that describes the types as they were when data was encoded. This allows decoding even if RTTI types have changed:</p>
+<pre class="code"><code class="language-cpp">BinarySerializer bs;
+
+// Encode without metadata
+bs.Encode(myObject.get(), stream, BinarySerializerFlag::NoMeta);
+
+// Save the current RTTI schema
+SPtr&lt;RTTISchema&gt; schema = myObject-&gt;GetRtti()-&gt;GetSchema();
+
+// Later, decode using the saved schema
+SPtr&lt;IReflectable&gt; decoded = bs.Decode(stream, stream-&gt;Size(),
+	BinarySerializerFlag::NoMeta, nullptr, schema);
+</code></pre><h2 id="serialization-contexts">Serialization contexts</h2>
+<p>You can pass custom context objects to serialization operations to share state between RTTI types:</p>
+<pre class="code"><code class="language-cpp">// Create a custom context
+struct MySerializationContext : RTTIOperationContext
+{
+	bool SomeFlag = true;
+	String SharedData = &quot;test&quot;;
+	UnorderedMap&lt;UUID, SPtr&lt;Resource&gt;&gt; ResourceCache;
+};
+
+MySerializationContext context;
+
+// Pass context to encode
+BinarySerializer bs;
+bs.Encode(myObject.get(), stream, context);
+
+// Access context in RTTI class:
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	void OnOperationStarted(MyComponent&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+	{
+		auto* myContext = context.As&lt;MySerializationContext&gt;();
+		if (myContext &amp;&amp; myContext-&gt;SomeFlag)
+		{
+			// Access shared data, caches, etc.
+			SPtr&lt;Resource&gt; resource = myContext-&gt;ResourceCache[someId];
+		}
+	}
+};
+</code></pre><p>Contexts are useful for:</p>
+<ul>
+<li>Sharing caches between objects during serialization</li>
+<li>Passing configuration flags to control serialization behavior</li>
+<li>Collecting statistics or diagnostic information</li>
+<li>Coordinating between multiple RTTI types</li>
+</ul>
+<h2 id="fileencoder">FileEncoder</h2>
+<p><a href="../../api/classes/b3d__FileEncoder.html" class="api-ref"><code>FileEncoder</code></a>/Decoder work similarly to BinarySerializer but handle file I/O directly:</p>
+<pre class="code"><code class="language-cpp">// Encode to file
+FileEncoder encoder(&quot;Path/To/My/File.asset&quot;);
+encoder.Encode(myObject.get());
+
+// Decode from file
+FileDecoder decoder(&quot;Path/To/My/File.asset&quot;);
+SPtr&lt;IReflectable&gt; myObjectCopy = decoder.Decode();
+</code></pre><p>FileEncoder doesn't support the same flag system as BinarySerializer, but it automatically handles file creation, buffering, and error checking.</p>
+<h1 id="operation-notifications">Operation notifications</h1>
+<p>RTTI types can override notification methods to be called when serialization operations begin and end:</p>
+<pre class="code"><code class="language-cpp">class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	void OnOperationStarted(MyComponent&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+	{
+		// Called before serialization/deserialization
+		if (operationType.IsSet(RTTIOperationType::Serialization))
+		{
+			// Prepare for serialization (e.g., collect data)
+		}
+		else if (operationType.IsSet(RTTIOperationType::Deserialization))
+		{
+			// Prepare for deserialization (e.g., allocate resources)
+		}
+		else if (operationType.IsSet(RTTIOperationType::DeltaGenerate))
+		{
+			// Preparing to generate delta between objects
+		}
+	}
+
+	void OnOperationEnded(MyComponent&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+	{
+		// Called after serialization/deserialization
+		if (operationType.IsSet(RTTIOperationType::Deserialization))
+		{
+			// Finalize deserialization (e.g., register with managers, initialize)
+			object.Initialize();
+		}
+	}
+};
+</code></pre><h2 id="operation-types">Operation types</h2>
+<p><a href="../../api/enums/b3d__RTTIOperationType.html" class="api-ref"><code>RTTIOperationType</code></a> includes:</p>
+<ul>
+<li><strong>Serialization</strong> - Reading object data for encoding</li>
+<li><strong>Deserialization</strong> - Writing data to create/update an object</li>
+<li><strong>DeltaGenerate</strong> - Generating delta between objects</li>
+<li><strong>DeltaApply</strong> - Applying delta to an object</li>
+<li><strong>GatherReferences</strong> - Finding referenced objects</li>
+<li><strong>Patch</strong> - Updating fields on a pre-existing object</li>
+</ul>
+<p>Each operation type has flags:</p>
+<ul>
+<li><strong>ReadBit</strong> - Operation reads from RTTI fields</li>
+<li><strong>WriteBit</strong> - Operation writes to RTTI fields</li>
+<li><strong>PreExistingObjectBit</strong> - Operation targets a pre-existing object (not newly created)</li>
+</ul>
+<pre class="code"><code class="language-cpp">void OnOperationStarted(MyComponent&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+{
+	if (operationType.IsSet(RTTIOperationType::ReadBit))
+	{
+		// Any read operation (Serialization, DeltaGenerate, GatherReferences)
+	}
+
+	if (operationType.IsSet(RTTIOperationType::WriteBit))
+	{
+		// Any write operation (Deserialization, DeltaApply, Patch)
+	}
+
+	if (operationType.IsSet(RTTIOperationType::PreExistingObjectBit))
+	{
+		// Object already exists, don&#x27;t initialize
+	}
+}
+</code></pre><h2 id="temporary-data-storage">Temporary data storage</h2>
+<p>During operation notifications and field getter/setter calls, your <strong>RTTIType</strong> instance is unique to the object being processed. You can use it for temporary data storage:</p>
+<pre class="code"><code class="language-cpp">class TextureRTTI : public TRTTIType&lt;Texture, Resource, TextureRTTI&gt;
+{
+	// Temporary storage
+	SPtr&lt;PixelData&gt; mPixelData;
+
+	UPtrRTTIIterator&lt;SPtr&lt;PixelData&gt;, false&gt; GetPixelDataIterator(Texture&amp; object, FrameAllocator&amp; allocator)
+	{
+		return CreateRTTIIterator&lt;SPtr&lt;PixelData&gt;, false&gt;(allocator, mPixelData);
+	}
+
+	const SPtr&lt;PixelData&gt;&amp; GetPixelDataValue(Texture&amp; object, FrameAllocator&amp; allocator, TRTTIIterator&lt;SPtr&lt;PixelData&gt;, false&gt;&amp; iterator)
+	{
+		// Read from actual texture
+		mPixelData = object.GetPixelData();
+		return mPixelData;
+	}
+
+	void SetPixelDataValue(Texture&amp; obj, FrameAllocator&amp; allocator, TRTTIIterator&lt;SPtr&lt;PixelData&gt;, false&gt;&amp; iterator, const SPtr&lt;PixelData&gt;&amp; value)
+	{
+		// Store in temporary field, not directly in texture
+		mPixelData = value;
+	}
+
+	B3D_RTTI_BEGIN_MEMBERS
+	B3D_RTTI_END_MEMBERS
+
+public:
+	TextureRTTI()
+	{
+		AddField&lt;TextureRTTI, Texture, SPtr&lt;PixelData&gt;&gt;(
+			&quot;mPixelData&quot;, 0,
+			&amp;TextureRTTI::GetPixelDataIterator,
+			&amp;TextureRTTI::GetPixelDataValue,
+			&amp;TextureRTTI::SetPixelDataValue);
+	}
+
+	void OnOperationEnded(Texture&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+	{
+		if (operationType.IsSet(RTTIOperationType::Deserialization))
+		{
+			// Initialize the texture now that all fields are deserialized
+			object.Initialize();
+
+			// Validate and write pixel data from our temporary field
+			if (mPixelData &amp;&amp; mPixelData-&gt;IsValid())
+				object.WriteData(mPixelData);
+		}
+	}
+
+	// ... GetRttiName, GetRttiId, NewRttiObject ...
+};
+</code></pre><h1 id="versioning">Versioning</h1>
+<p>RTTI provides robust versioning through field IDs. When you modify a class structure, follow these rules:</p>
+<h2 id="adding-fields">Adding fields</h2>
+<p>Simply add new fields with new unique IDs:</p>
+<pre class="code"><code class="language-cpp">// Version 1
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER(myInt, 0)
+		B3D_RTTI_MEMBER(myFloat, 1)
+	B3D_RTTI_END_MEMBERS
+	// ...
+};
+
+// Version 2 - Added new field
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER(myInt, 0)
+		B3D_RTTI_MEMBER(myFloat, 1)
+		B3D_RTTI_MEMBER(myString, 2) // New field with new ID
+	B3D_RTTI_END_MEMBERS
+	// ...
+};
+</code></pre><p>When deserializing old data, <code>myString</code> will be initialized to its default value.</p>
+<h2 id="removing-fields">Removing fields</h2>
+<p>Never reuse field IDs of removed fields:</p>
+<pre class="code"><code class="language-cpp">// Version 1
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER(myInt, 0)
+		B3D_RTTI_MEMBER(myFloat, 1)
+		B3D_RTTI_MEMBER(deprecated, 2)
+	B3D_RTTI_END_MEMBERS
+	// ...
+};
+
+// Version 2 - Removed &#x27;deprecated&#x27; field
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER(myInt, 0)
+		B3D_RTTI_MEMBER(myFloat, 1)
+		// ID 2 is retired, never reuse it
+		B3D_RTTI_MEMBER(myNewField, 3) // Use new ID
+	B3D_RTTI_END_MEMBERS
+	// ...
+};
+</code></pre><p>When deserializing old data with the removed field, it will be ignored.</p>
+<h2 id="changing-field-types">Changing field types</h2>
+<p>If you change the type of a field, assign it a new ID:</p>
+<pre class="code"><code class="language-cpp">// Version 1
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER(myValue, 0) // u32
+	B3D_RTTI_END_MEMBERS
+	// ...
+};
+
+// Version 2 - Changed myValue from u32 to float
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		// ID 0 is retired
+		B3D_RTTI_MEMBER(myValue, 1) // Now float, new ID
+	B3D_RTTI_END_MEMBERS
+	// ...
+};
+</code></pre><h2 id="custom-migration">Custom migration</h2>
+<p>For complex migrations, use operation notifications:</p>
+<pre class="code"><code class="language-cpp">class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	// Temporary field to read old data
+	u32 mOldValue;
+
+	B3D_RTTI_BEGIN_MEMBERS
+		// Read old field into temporary storage
+		B3D_RTTI_GENERATED_MEMBER(mOldValue, 0)
+		// New field
+		B3D_RTTI_MEMBER(myNewValue, 1)
+	B3D_RTTI_END_MEMBERS
+
+public:
+	void OnOperationEnded(MyComponent&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+	{
+		if (operationType.IsSet(RTTIOperationType::Deserialization))
+		{
+			// Migrate old value to new format if it was present
+			if (mOldValue != 0)
+			{
+				object.myNewValue = ConvertOldToNew(mOldValue);
+			}
+		}
+	}
+
+	// ... GetRttiName, GetRttiId, NewRttiObject ...
+};
+</code></pre><h1 id="querying-rtti-information">Querying RTTI information</h1>
+<p>You can manually query class hierarchy and fields from the RTTI type object.</p>
+<h2 id="rttitype-queries">RTTIType queries</h2>
+<p><a href="../../api/classes/b3d__RTTIType.html" class="api-ref"><code>RTTIType</code></a> queries:</p>
+<ul>
+<li><a href="../../api/classes/b3d__RTTIType.html#mem-public-GetBaseClass" class="api-ref"><code>RTTIType::GetBaseClass</code></a> - Returns the <strong>RTTIType</strong> object of the base class</li>
+<li><a href="../../api/classes/b3d__RTTIType.html#mem-public-GetDerivedClasses" class="api-ref"><code>RTTIType::GetDerivedClasses</code></a> - Returns a list of <strong>RTTIType</strong> objects for all derived classes</li>
+<li><a href="../../api/classes/b3d__RTTIType.html#mem-public-GetFieldCount" class="api-ref"><code>RTTIType::GetFieldCount</code></a> - Returns the number of member fields</li>
+<li><a href="../../api/classes/b3d__RTTIType.html#mem-public-GetField" class="api-ref"><code>RTTIType::GetField</code></a> - Returns field information from its sequential index (<a href="../../api/classes/b3d__RTTIField.html" class="api-ref"><code>RTTIField</code></a>)</li>
+<li><a href="../../api/classes/b3d__RTTIType.html#mem-public-FindField" class="api-ref"><code>RTTIType::FindField</code></a> - Searches for a field by name and returns <strong>RTTIField</strong></li>
+</ul>
+<pre class="code"><code class="language-cpp">IReflectable* myObject = ...;
+
+RTTIType* rttiType = myObject-&gt;GetRtti();
+
+// Query type hierarchy
+RTTIType* baseType = rttiType-&gt;GetBaseClass();
+Vector&lt;RTTIType*&gt;&amp; derivedTypes = rttiType-&gt;GetDerivedClasses();
+
+// Query fields
+u32 fieldCount = rttiType-&gt;GetFieldCount();
+for (u32 i = 0; i &lt; fieldCount; i++)
+{
+	RTTIField* field = rttiType-&gt;GetField(i);
+	B3D_LOG(Info, LogGeneric, &quot;Field: {0}&quot;, field-&gt;GetName());
+}
+
+// Find specific field
+RTTIField* field = rttiType-&gt;FindField(&quot;myInt&quot;);
+</code></pre><h2 id="rttifield-queries">RTTIField queries</h2>
+<p><a href="../../api/classes/b3d__RTTIField.html" class="api-ref"><code>RTTIField</code></a> queries:</p>
+<ul>
+<li><code>RTTIField::IsPlainType</code> - Checks if field contains plain data</li>
+<li><code>RTTIField::IsReflectableType</code> - Checks if field contains <strong>IReflectable</strong> data</li>
+<li><code>RTTIField::IsReflectablePtrType</code> - Checks if field contains <strong>IReflectable</strong> pointer</li>
+<li><code>RTTIField::IsArray</code> - Checks if the field contains an array or single value</li>
+<li><code>RTTIField::GetFlags</code> - Returns field flags (<code>RTTIFieldFlags</code>)</li>
+</ul>
+<pre class="code"><code class="language-cpp">RTTIField* field = rttiType-&gt;FindField(&quot;myInt&quot;);
+
+if (field-&gt;IsPlainType())
+{
+	// Can cast to RTTIPlainFieldBase for plain operations
+}
+
+if (field-&gt;IsReflectableType())
+{
+	// Can cast to RTTIReflectableFieldBase
+}
+
+if (field-&gt;IsArray())
+{
+	// Field is a container
+}
+
+RTTIFieldFlags flags = field-&gt;GetFlags();
+if (flags.IsSet(RTTIFieldFlag::WeakRef))
+{
+	// Field is a weak reference
+}
+</code></pre><h2 id="global-rtti-queries">Global RTTI queries</h2>
+<p>Global helper functions:</p>
+<ul>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTIIsOfType" class="api-ref"><code>B3DRTTIIsOfType</code></a> - Checks if object is exactly type <em>T</em></li>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTIIsSubclass" class="api-ref"><code>B3DRTTIIsSubclass</code></a> - Checks if object is derived from type <em>T</em></li>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTICreate" class="api-ref"><code>B3DRTTICreate</code></a> - Creates new object from type ID</li>
+<li><a href="../../api/groups/RTTI.html#fn-B3DRTTICast" class="api-ref"><code>B3DRTTICast</code></a> - Casts object to specified type (returns null if invalid)</li>
+</ul>
+<pre class="code"><code class="language-cpp">IReflectable* myObject = ...;
+
+// Type checking
+if (B3DRTTIIsOfType&lt;Texture&gt;(myObject))
+{
+	// Object is exactly a Texture
+}
+
+if (B3DRTTIIsSubclass&lt;Resource&gt;(myObject))
+{
+	// Object is a Resource or derived from Resource
+}
+
+// Create object from type ID
+SPtr&lt;IReflectable&gt; newObject = B3DRTTICreate(TID_Texture);
+
+// Safe casting
+Texture* texture = B3DRTTICast&lt;Texture&gt;(newObject);
+if (texture)
+{
+	// Cast succeeded
+}
+</code></pre><h2 id="ireflectable-queries">IReflectable queries</h2>
+<p><a href="../../api/classes/b3d__IReflectable.html" class="api-ref"><code>IReflectable</code></a> provides direct queries:</p>
+<ul>
+<li><a href="../../api/classes/b3d__IReflectable.html#mem-public-GetTypeName" class="api-ref"><code>IReflectable::GetTypeName</code></a> - Gets type name</li>
+<li><a href="../../api/classes/b3d__IReflectable.html#mem-public-GetTypeId" class="api-ref"><code>IReflectable::GetTypeId</code></a> - Gets type ID</li>
+<li><a href="../../api/classes/b3d__IReflectable.html#mem-public-GetRtti" class="api-ref"><code>IReflectable::GetRtti</code></a> - Gets <strong>RTTIType</strong> object</li>
+<li><a href="../../api/classes/b3d__IReflectable.html#mem-public-IsDerivedFrom" class="api-ref"><code>IReflectable::IsDerivedFrom</code></a> - Checks inheritance</li>
+</ul>
+<pre class="code"><code class="language-cpp">IReflectable* myObject = ...;
+
+String typeName = myObject-&gt;GetTypeName();
+u32 typeId = myObject-&gt;GetTypeId();
+RTTIType* rttiType = myObject-&gt;GetRtti();
+
+if (myObject-&gt;IsDerivedFrom(Texture::GetRttiStatic()))
+{
+	// Object derives from Texture
+}
+</code></pre><h1 id="data-block-fields">Data block fields</h1>
+<p>For raw binary data, use data block fields with <code>TRTTIType::AddDataBlockField</code>. These fields are optimized for large binary blobs and provide streaming capabilities:</p>
+<pre class="code"><code class="language-cpp">class MyComponent : public Component
+{
+public:
+	Vector&lt;u8&gt; RawData;
+	u32 DataSize;
+	u32 DataOffset;
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	SPtr&lt;DataStream&gt; GetRawData(MyComponent* object, u32&amp; size)
+	{
+		size = (u32)object-&gt;RawData.size();
+		return B3DMakeShared&lt;MemoryDataStream&gt;(object-&gt;RawData.data(), size);
+	}
+
+	void SetRawData(MyComponent* object, const SPtr&lt;DataStream&gt;&amp; data, u32 size)
+	{
+		obj-&gt;RawData.resize(size);
+		data-&gt;Read(obj-&gt;RawData.data(), size);
+	}
+
+	B3D_RTTI_BEGIN_MEMBERS
+	B3D_RTTI_END_MEMBERS
+
+public:
+	MyComponentRTTI()
+	{
+		AddDataBlockField(&quot;rawData&quot;, 0,
+			&amp;MyComponentRTTI::GetRawData,
+			&amp;MyComponentRTTI::SetRawData);
+	}
+
+	// ... GetRttiName, GetRttiId, NewRttiObject ...
+};
+</code></pre><p>The setter receives a <a href="../../api/classes/b3d__DataStream.html" class="api-ref"><code>DataStream</code></a> that can be read from or cloned for later use. When deserializing streaming resources (like audio clips), you can store the stream directly instead of reading all data immediately. The stream maintains its read position, allowing you to read incrementally or defer loading:</p>
+<pre class="code"><code class="language-cpp">class AudioClipRTTI : public TRTTIType&lt;AudioClip, Resource, AudioClipRTTI&gt;
+{
+	void SetData(AudioClip* object, const SPtr&lt;DataStream&gt;&amp; stream, u32 size)
+	{
+		// Clone the stream to avoid modifying the deserializer&#x27;s stream
+		object-&gt;StreamData = stream-&gt;Clone();
+		object-&gt;StreamSize = size;
+
+		// Store the current position for later streaming
+		object-&gt;StreamOffset = (u32)stream-&gt;Tell();
+
+		// Data can now be read on-demand during playback
+	}
+};
+</code></pre><p>This approach is particularly useful for resources that don't need all data in memory at once (streaming audio, texture mipmaps, large meshes). The cloned stream can be read from incrementally during runtime without blocking deserialization.</p>
+<h1 id="ecs-fragment-fields">ECS fragment fields</h1>
+<p>The RTTI system supports native serialization of ECS fragments through <code>TRTTIECSField</code>. This field type allows RTTI to read and write ECS component data directly from the registry, without requiring the owning object to store a separate copy.</p>
+<p>The field works with two kinds of ECS data:</p>
+<ul>
+<li><strong>Data fragments</strong> — Regular component structs stored per-entity (e.g., <code>ecs::Renderable</code>, <code>ecs::Light</code>)</li>
+<li><strong>Tag groups</strong> — Compact bitfield types that represent sets of boolean tags on an entity (e.g., mobility tags)</li>
+</ul>
+<p>The distinction is detected at compile time — you use the same field type for both.</p>
+<h2 id="requirements">Requirements</h2>
+<p>The owning RTTI type must implement the <a href="../../api/classes/b3d__ecs__IECSEntityOwner.html" class="api-ref"><code>ecs::IECSEntityOwner</code></a> interface, which provides access to the ECS registry and entity handle:</p>
+<pre class="code"><code class="language-cpp">class MyObject : public IReflectable, public ecs::IECSEntityOwner
+{
+	Registry* GetECSRegistry() const override { return mRegistry; }
+	Entity GetECSEntity() const override { return mEntity; }
+	void CreateECSEntity(Registry* registry) override
+	{
+		mRegistry = registry;
+		mEntity = registry-&gt;CreateEntity();
+		// Add default fragments here
+	}
+
+	// ... other members ...
+
+private:
+	Registry* mRegistry = nullptr;
+	Entity mEntity;
+};
+</code></pre><h2 id="registering-ecs-fields">Registering ECS fields</h2>
+<p>Use the @B3D_RTTI_MEMBER_ECS macro in your RTTI type to register an ECS fragment field:</p>
+<pre class="code"><code class="language-cpp">class MyObjectRTTI : public TRTTIType&lt;MyObject, IReflectable, MyObjectRTTI&gt;
+{
+	B3D_RTTI_MEMBER_ECS(Renderable, 0)
+	B3D_RTTI_MEMBER_ECS(MobilityTags, 1)
+
+	// ... standard RTTI boilerplate ...
+};
+</code></pre><p>The first parameter is the ECS fragment type (looked up in the <code>ecs</code> namespace), and the second is the unique field ID. The framework handles serialization and deserialization automatically — data fragments are serialized in full, while tag groups are serialized as a single integer bitfield.</p>
+<h2 id="entity-creation-during-deserialization">Entity creation during deserialization</h2>
+<p>ECS fragment fields write directly into the registry, so the entity must exist before the fields are deserialized. Your RTTI type must call <a href="../../api/classes/b3d__ecs__IECSEntityOwner.html#mem-public-CreateECSEntity" class="api-ref"><code>ecs::IECSEntityOwner::CreateECSEntity</code></a> in its <code>OnOperationStarted</code> override for the deserialization operation. This ensures the entity and its default fragments are ready before the deserializer writes field data into them.</p>
+<p>This is the same pattern used by <code>SceneObjectRTTI</code>, which creates the ECS entity early so that fragment fields can be populated during deserialization:</p>
+<pre class="code"><code class="language-cpp">class MyObjectRTTI : public TRTTIType&lt;MyObject, IReflectable, MyObjectRTTI&gt;
+{
+	B3D_RTTI_MEMBER_ECS(Renderable, 0)
+	B3D_RTTI_MEMBER_ECS(MobilityTags, 1)
+
+	void OnOperationStarted(MyObject&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+	{
+		if(operationType.IsSet(RTTIOperationType::Deserialize))
+		{
+			if(auto* engineContext = context.As&lt;RTTIOperationEngineContext&gt;())
+			{
+				// Create the ECS entity before fragment fields are deserialized
+				if(engineContext-&gt;GameObjectCollection != nullptr)
+				{
+					ecs::Registry&amp; registry = engineContext-&gt;GameObjectCollection-&gt;GetECSRegistry();
+					object.CreateECSEntity(&amp;registry);
+				}
+			}
+		}
+	}
+
+	// ... standard RTTI boilerplate ...
+};
+</code></pre><p>If the entity is not created before deserialization, the ECS fragment fields will have no valid entity to write to and deserialization will fail.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

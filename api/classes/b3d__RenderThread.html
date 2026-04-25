@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::RenderThread — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RenderThread</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderThread">
+		<code>RenderThread()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RenderThread">
+		<code>~RenderThread() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnStartUp">
+		<code>OnStartUp() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetThreadId">
+		<code>GetThreadId() <span class="kw">const</span> -&gt; ThreadId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PostCommand">
+		<code>PostCommand(std::function&lt;<span class="kw">void</span> ()&gt; &amp;&amp;commandCallback, <span class="kw">const</span> <span class="kw">char</span> *debugName = &quot;Render thread command&quot;, <span class="kw">bool</span> waitUntilComplete = <span class="kw">false</span>, <span class="kw">const</span> String &amp;extraDebugInformation = StringUtility::kBlank) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderThreadStarted">
+		<code><span class="kw">bool</span> mRenderThreadStarted</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScheduler">
+		<code>Scheduler mScheduler</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderThreadId">
+		<code>ThreadId mRenderThreadId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThreadStartedMutex">
+		<code>Mutex mThreadStartedMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThreadStartedCondition">
+		<code>ConditionVariable mThreadStartedCondition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderThread">
+		<code>SPtr&lt;PooledThread&gt; mRenderThread</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandQueue">
+		<code>SingleConsumerQueue mCommandQueue</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/RenderThread.html">Render thread</a>
+				
+			
+			/ <span>RenderThread</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">RenderThread</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;RenderThread&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Manager for the render thread.</p>
+<p>Takes care of starting, running, queuing commands and shutting down the render thread.</p>
+<p>Commands from various threads can be queued for execution on the render thread by calling <a class="type-ref" href="b3d__RenderThread.html#mem-public-PostCommand">PostCommand</a>()</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RenderThread" class="member public method">
+	<h4 class="member-name">RenderThread</h4>
+	<div class="member-signature">RenderThread()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RenderThread" class="member public method">
+	<h4 class="member-name">~RenderThread</h4>
+	<div class="member-signature">~RenderThread() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnStartUp" class="member public method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">void</span> OnStartUp() <span class="kw">override</span></div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetThreadId" class="member public method">
+	<h4 class="member-name">GetThreadId</h4>
+	<div class="member-signature">ThreadId GetThreadId() <span class="kw">const</span></div>
+	<p class="brief">Returns the id of the render thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PostCommand" class="member public method">
+	<h4 class="member-name">PostCommand</h4>
+	<div class="member-signature"><span class="kw">void</span> PostCommand(std::function&lt;<span class="kw">void</span> ()&gt; &amp;&amp;commandCallback, <span class="kw">const</span> <span class="kw">char</span> *debugName = &quot;Render thread command&quot;, <span class="kw">bool</span> waitUntilComplete = <span class="kw">false</span>, <span class="kw">const</span> String &amp;extraDebugInformation = StringUtility::kBlank)</div>
+	<p class="brief">Queues a new command that will be added to the render thread command queue.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandCallback</dt><dd>Command to queue.</dd><dt>debugName</dt><dd>Optional name for identifying the command more easily.</dd><dt>waitUntilComplete</dt><dd>If true, the caller will block until the command finishes executing.</dd><dt>extraDebugInformation</dt><dd>Additional information for debugging (e.g. associated object name).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mRenderThreadStarted" class="member private field">
+	<h4 class="member-name">mRenderThreadStarted</h4>
+	<div class="member-signature"><span class="kw">bool</span> mRenderThreadStarted</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mScheduler" class="member private field">
+	<h4 class="member-name">mScheduler</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> mScheduler</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderThreadId" class="member private field">
+	<h4 class="member-name">mRenderThreadId</h4>
+	<div class="member-signature">ThreadId mRenderThreadId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mThreadStartedMutex" class="member private field">
+	<h4 class="member-name">mThreadStartedMutex</h4>
+	<div class="member-signature">Mutex mThreadStartedMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mThreadStartedCondition" class="member private field">
+	<h4 class="member-name">mThreadStartedCondition</h4>
+	<div class="member-signature">ConditionVariable mThreadStartedCondition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderThread" class="member private field">
+	<h4 class="member-name">mRenderThread</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__PooledThread.html">PooledThread</a>&gt; mRenderThread</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandQueue" class="member private field">
+	<h4 class="member-name">mCommandQueue</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SingleConsumerQueue.html">SingleConsumerQueue</a> mCommandQueue</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

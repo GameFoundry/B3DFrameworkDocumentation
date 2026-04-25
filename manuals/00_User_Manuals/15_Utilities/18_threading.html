@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threading — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="00_containers.html">Containers</a></li>
+	<li><a href="01_strings.html">Strings</a></li>
+	<li><a href="02_memory.html">Memory allocation</a></li>
+	<li><a href="03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="04_events.html">Events</a></li>
+	<li><a href="05_fileSystem.html">File system</a></li>
+	<li><a href="06_math.html">Math</a></li>
+	<li><a href="07_logging.html">Logging messages</a></li>
+	<li><a href="08_time.html">Measuring time</a></li>
+	<li><a href="09_cursors.html">Cursors</a></li>
+	<li><a href="10_profiling.html">Profiling</a></li>
+	<li><a href="11_animCurves.html">Animation curves</a></li>
+	<li><a href="12_colorGradient.html">Color gradient</a></li>
+	<li><a href="13_distributions.html">Distributions</a></li>
+	<li><a href="14_prefabs.html">Prefabs</a></li>
+	<li><a href="15_ecs.html">Entity component system</a></li>
+	<li><a href="16_flags.html">Flags</a></li>
+	<li><a href="17_modules.html">Modules</a></li>
+	<li class="active"><a href="18_threading.html">Threading</a></li>
+	<li><a href="19_uuid.html">UUID</a></li>
+	<li><a href="20_result.html">Result and TResult</a></li>
+	<li><a href="21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="24_commandLine.html">Command line</a></li>
+	<li><a href="25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Threading</h1>
+		<p>The framework provides comprehensive threading support, from basic primitives like mutexes and threads to high-level abstractions like the task scheduler and thread pools. This manual covers how to create threads, synchronize between them, and efficiently distribute work across CPU cores.</p>
+<h1 id="fibers-vs-threads">Fibers vs threads</h1>
+<p>By default, the entire framework operates using fibers rather than traditional threads. Fibers are lightweight threads that can yield execution without blocking the entire OS thread, allowing much better CPU utilization. The <a href="../../../api/classes/b3d__Scheduler.html" class="api-ref"><code>Scheduler</code></a> manages a pool of worker threads (typically one per CPU core) and schedules fibers onto these threads.</p>
+<p>When you use <a href="../../../api/classes/b3d__Signal.html" class="api-ref"><code>Signal</code></a>, <a href="../../../api/classes/b3d__WaitGroup.html" class="api-ref"><code>WaitGroup</code></a>, or other synchronization primitives, they automatically detect whether you're running on a fiber or a thread. If on a fiber, they yield instead of blocking, allowing the thread to continue processing other fibers.</p>
+<h1 id="task-scheduler">Task scheduler</h1>
+<p><a href="../../../api/classes/b3d__Scheduler.html" class="api-ref"><code>Scheduler</code></a> provides fine-grained control over task execution using fibers. It ensures optimal CPU utilization by maintaining only as many threads as there are logical CPU cores, preventing thread contention.</p>
+<p>The scheduler stores work as <a href="../../../api/classes/b3d__SchedulerTask.html" class="api-ref"><code>SchedulerTask</code></a> objects and dispatches them to available threads using a fiber-based system that allows tasks to yield without blocking the entire thread.</p>
+<h2 id="creating-and-posting-tasks">Creating and posting tasks</h2>
+<p>Create a task by constructing a <a href="../../../api/classes/b3d__SchedulerTask.html" class="api-ref"><code>SchedulerTask</code></a> with a worker function:</p>
+<pre class="code"><code class="language-cpp">void WorkerFunction()
+{
+	// This runs on a scheduler fiber
+	B3D_LOG(Info, LogGeneric, &quot;Task executing&quot;);
+}
+
+Scheduler* scheduler = Scheduler::Get();
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;MyTask&quot;));
+</code></pre><h2 id="task-flags">Task flags</h2>
+<p>Tasks can have flags that control their execution behavior:</p>
+<pre class="code"><code class="language-cpp">Scheduler* scheduler = Scheduler::Get();
+
+// Ensure task runs on the same thread it was posted from
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;SameThreadTask&quot;, SchedulerTaskFlag::SameThread));
+
+// Prevent task from being stolen by other threads
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;NoStealTask&quot;, SchedulerTaskFlag::NoStealing));
+
+// Combine multiple flags
+SchedulerTaskFlags flags = SchedulerTaskFlag::SameThread | SchedulerTaskFlag::NoStealing;
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;RestrictedTask&quot;, flags));
+</code></pre><h2 id="waiting-for-tasks">Waiting for tasks</h2>
+<p>You can post a task and wait for it to complete using Signal and WaitGroup:</p>
+<pre class="code"><code class="language-cpp">int result = 0;
+bool isComplete = false;
+Signal signal;
+Mutex mutex;
+
+auto workerFunction = [&amp;result, &amp;isComplete, &amp;signal, &amp;mutex]()
+{
+	result = 42 * 100;
+
+	{
+		Lock lock(mutex);
+		isComplete = true;
+	}
+
+	signal.NotifyOne();
+};
+
+// Post task
+Scheduler* scheduler = Scheduler::Get();
+scheduler-&gt;Post(SchedulerTask(workerFunction, &quot;CalculationTask&quot;));
+
+// Wait for completion
+Lock lock(mutex);
+signal.Wait(lock, [&amp;isComplete] { return isComplete; });
+
+// result is now ready to use
+B3D_LOG(Info, LogGeneric, &quot;Result: {0}&quot;, result);
+</code></pre><h2 id="fiber-yielding">Fiber yielding</h2>
+<p>When running within a scheduler task, you can yield execution to allow other tasks to run:</p>
+<pre class="code"><code class="language-cpp">void LongRunningTask()
+{
+	for(int i = 0; i &lt; 1000; i++)
+	{
+		// Do some work
+		ProcessData(i);
+
+		// Periodically yield to allow other tasks to run
+		if(i % 100 == 0)
+		{
+			Fiber* fiber = Fiber::Get();
+			if(fiber)
+				fiber-&gt;Wait(); // Yield and resume later
+		}
+	}
+}
+</code></pre><h2 id="scheduler-initialization">Scheduler initialization</h2>
+<p>The scheduler must be initialized before use. Typically this is done by the <a href="../../../api/classes/b3d__Application.html" class="api-ref"><code>Application</code></a>, but you can also create a custom scheduler:</p>
+<pre class="code"><code class="language-cpp">SchedulerInformation schedulerInfo;
+schedulerInfo.WorkerThreadCount = B3D_THREAD_HARDWARE_CONCURRENCY;
+schedulerInfo.FiberStackSize = 512 * 1024; // 512 KB per fiber
+
+Scheduler* scheduler = Scheduler::Create(schedulerInfo);
+
+// Use the scheduler
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;MyTask&quot;));
+
+// Later, destroy the scheduler
+Scheduler::Destroy(scheduler);
+</code></pre><h2 id="accessing-from-the-current-thread">Accessing from the current thread</h2>
+<p>Get the scheduler thread bound to the current thread:</p>
+<pre class="code"><code class="language-cpp">const SPtr&lt;SchedulerThread&gt;&amp; schedulerThread = SchedulerThread::Get();
+if(schedulerThread)
+{
+	// Post work directly to this thread
+	schedulerThread-&gt;Post(SchedulerTask(WorkerFunction, &quot;LocalTask&quot;));
+}
+</code></pre><h1 id="basic-primitives">Basic primitives</h1>
+<h2 id="mutex">Mutex</h2>
+<p>Use <code>Mutex</code> and <code>Lock</code> to synchronize access between multiple fibers or threads. <strong>Lock</strong> automatically locks the mutex when constructed, and unlocks it when it goes out of scope.</p>
+<pre class="code"><code class="language-cpp">Vector&lt;int&gt; sharedOutput;
+int startIndex = 0;
+Mutex mutex;
+
+void WorkerFunction()
+{
+	// Lock the mutex before modifying shared data
+	// This ensures only one fiber accesses it at once
+	Lock lock(mutex);
+	sharedOutput.Add(startIndex++);
+}
+
+// Post tasks to the scheduler
+Scheduler* scheduler = Scheduler::Get();
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;TaskA&quot;));
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;TaskB&quot;));
+</code></pre><p>If a mutex can be locked recursively, use <code>RecursiveMutex</code> and <code>RecursiveLock</code> instead.</p>
+<h2 id="signal">Signal</h2>
+<p><a href="../../../api/classes/b3d__Signal.html" class="api-ref"><code>Signal</code></a> is similar to <code>std::condition_variable</code>, but also works with fibers allowing waiting fibers to yield rather than blocking the entire thread.</p>
+<pre class="code"><code class="language-cpp">bool isReady = false;
+int result = 0;
+
+Signal signal;
+Mutex mutex;
+
+void WorkerFunction()
+{
+	for(int i = 0; i &lt; 100000; i++)
+		result += i; // Or some more complex calculation
+
+	// Lock the mutex so we can safely modify isReady
+	{
+		Lock lock(mutex);
+		isReady = true;
+	} // Automatically unlocked when lock goes out of scope
+
+	// Notify everyone waiting that the signal is ready
+	signal.NotifyAll();
+}
+
+// Post task to scheduler
+Scheduler* scheduler = Scheduler::Get();
+scheduler-&gt;Post(SchedulerTask(WorkerFunction, &quot;CalculationTask&quot;));
+
+// Wait until the signal is triggered and isReady is set to true
+// This yields the fiber instead of blocking the thread
+Lock lock(mutex);
+signal.Wait(lock, [&amp;isReady] { return isReady; });
+
+// result is now ready to use
+B3D_LOG(Info, LogGeneric, &quot;Result: {0}&quot;, result);
+</code></pre><p><strong>Signal</strong> provides several notification methods:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__Signal.html#mem-public-NotifyOne" class="api-ref"><code>Signal::NotifyOne</code></a> - Wakes up one waiting thread or fiber</li>
+<li><a href="../../../api/classes/b3d__Signal.html#mem-public-NotifyAll" class="api-ref"><code>Signal::NotifyAll</code></a> - Wakes up all waiting threads and fibers</li>
+</ul>
+<p>And several wait methods:</p>
+<ul>
+<li><code>Signal::Wait</code> - Waits until predicate returns true</li>
+<li><code>Signal::WaitFor</code> - Waits with a timeout duration</li>
+<li><code>Signal::WaitUntil</code> - Waits until a specific time point</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Wait for up to 5 seconds
+Lock lock(mutex);
+bool succeeded = signal.WaitFor(lock, std::chrono::seconds(5), [&amp;isReady] { return isReady; });
+
+if(succeeded)
+{
+	// Work completed within timeout
+}
+else
+{
+	// Timeout expired
+}
+</code></pre><h2 id="waitgroup">WaitGroup</h2>
+<p><a href="../../../api/classes/b3d__WaitGroup.html" class="api-ref"><code>WaitGroup</code></a> provides an easy way to wait for N operations to complete executing. It's particularly useful when you have multiple concurrent operations and need to wait for all of them to finish.</p>
+<pre class="code"><code class="language-cpp">const int operationCount = 10;
+WaitGroup waitGroup(operationCount);
+
+Vector&lt;int&gt; results;
+results.Resize(operationCount);
+Mutex resultsMutex;
+
+Scheduler* scheduler = Scheduler::Get();
+
+for(int i = 0; i &lt; operationCount; i++)
+{
+	auto task = [i, &amp;results, &amp;resultsMutex, &amp;waitGroup]()
+	{
+		// Perform work
+		int result = i * i;
+
+		// Store result
+		{
+			Lock lock(resultsMutex);
+			results[i] = result;
+		}
+
+		// Notify that this operation completed
+		waitGroup.NotifyDone();
+	};
+
+	scheduler-&gt;Post(SchedulerTask(task, &quot;ComputeTask&quot;));
+}
+
+// Wait for all operations to complete
+// This yields the fiber instead of blocking
+waitGroup.Wait();
+
+// All results are now ready
+for(int result : results)
+{
+	B3D_LOG(Info, LogGeneric, &quot;Result: {0}&quot;, result);
+}
+</code></pre><p>You can also increment the operation count dynamically:</p>
+<pre class="code"><code class="language-cpp">WaitGroup waitGroup;
+
+// Start with some operations
+waitGroup.Increment(5);
+
+// Later, add more operations
+waitGroup.Increment(3);
+
+// Each operation calls NotifyDone() when complete
+// Wait() will block until all 8 operations complete
+waitGroup.Wait();
+</code></pre><h2 id="other-utilities">Other utilities</h2>
+<ul>
+<li><code>B3D_THREAD_HARDWARE_CONCURRENCY</code> - Returns number of logical CPU cores</li>
+<li><code>B3D_CURRENT_THREAD_ID</code> - Returns <code>ThreadId</code> of the current thread</li>
+<li><code>B3D_THREAD_SLEEP</code> - Pauses the current thread for a set number of milliseconds</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Get number of CPU cores
+u32 coreCount = B3D_THREAD_HARDWARE_CONCURRENCY;
+B3D_LOG(Info, LogGeneric, &quot;System has {0} CPU cores&quot;, coreCount);
+
+// Get current thread ID
+ThreadId currentThread = B3D_CURRENT_THREAD_ID;
+
+// Sleep for 100 milliseconds
+B3D_THREAD_SLEEP(100);
+</code></pre><h2 id="singleconsumerqueue">SingleConsumerQueue</h2>
+<p><a href="../../../api/classes/b3d__SingleConsumerQueue.html" class="api-ref"><code>SingleConsumerQueue</code></a> allows multiple threads or fibers to safely enqueue commands that are then processed sequentially by a single worker thread or fiber. This ensures commands execute in order without data races.</p>
+<pre class="code"><code class="language-cpp">SingleConsumerQueue commandQueue;
+
+// Start processing commands on a scheduler thread
+Scheduler* scheduler = Scheduler::Get();
+commandQueue.ScheduleRunUntilShutdown(*scheduler, false, 10ms);
+
+// From any thread or fiber, post commands
+commandQueue.PostCommand([]()
+{
+	B3D_LOG(Info, LogGeneric, &quot;Command 1 executed&quot;);
+}, &quot;Command1&quot;);
+
+commandQueue.PostCommand([]()
+{
+	B3D_LOG(Info, LogGeneric, &quot;Command 2 executed&quot;);
+}, &quot;Command2&quot;);
+
+// Commands execute sequentially in the order they were posted
+</code></pre><p>You can wait for a command to complete:</p>
+<pre class="code"><code class="language-cpp">int result = 0;
+
+commandQueue.PostCommand([&amp;result]()
+{
+	result = 42 * 100;
+}, &quot;Calculation&quot;, true); // Wait until complete
+
+B3D_LOG(Info, LogGeneric, &quot;Result: {0}&quot;, result);
+</code></pre><p>Process commands manually using <a href="../../../api/classes/b3d__SingleConsumerQueue.html#mem-public-RunUntilIdle" class="api-ref"><code>SingleConsumerQueue::RunUntilIdle</code></a>:</p>
+<pre class="code"><code class="language-cpp">SingleConsumerQueue manualQueue;
+
+// Post commands from various threads
+commandQueue.PostCommand([]() { ProcessTask1(); }, &quot;Task1&quot;);
+commandQueue.PostCommand([]() { ProcessTask2(); }, &quot;Task2&quot;);
+
+// Process all queued commands
+manualQueue.RunUntilIdle();
+</code></pre><p>Run commands in a loop until shutdown:</p>
+<pre class="code"><code class="language-cpp">SingleConsumerQueue workerQueue;
+
+// On worker thread
+Thread workerThread([&amp;workerQueue]()
+{
+	workerQueue.RunUntilShutdown();
+});
+
+// Post work from main thread
+workerQueue.PostCommand([]() { DoWork(); }, &quot;Work&quot;);
+
+// Request shutdown
+workerQueue.PostRequestShutdownCommand(true);
+</code></pre><p>Check if the queue is empty:</p>
+<pre class="code"><code class="language-cpp">if(commandQueue.IsEmpty())
+{
+	B3D_LOG(Info, LogGeneric, &quot;All commands processed&quot;);
+}
+</code></pre><p>Cancel all pending commands:</p>
+<pre class="code"><code class="language-cpp">commandQueue.CancelAll();
+</code></pre><h1 id="thread-pool">Thread pool</h1>
+<p>Instead of creating threads directly, you can use the <a href="../../../api/classes/b3d__ThreadPool.html" class="api-ref"><code>ThreadPool</code></a> module for running threads. It maintains a pool of idle threads and reuses them, avoiding the cost of thread creation and destruction.</p>
+<pre class="code"><code class="language-cpp">void WorkerFunction()
+{
+	// This runs on a pooled thread
+	B3D_LOG(Info, LogGeneric, &quot;Pooled thread executing&quot;);
+}
+
+// Get the thread pool instance
+ThreadPool&amp; threadPool = ThreadPool::Instance();
+
+// Run work on a pooled thread
+threadPool.Run(&quot;MyThread&quot;, &amp;WorkerFunction);
+</code></pre><p>When a thread completes, it returns to the pool in an idle state and can be reused for future work.</p>
+<h1 id="low-level-threads">Low-level threads</h1>
+<p>While the framework primarily uses fibers, you can create traditional OS threads when necessary using <a href="../../../api/classes/b3d__Thread.html" class="api-ref"><code>Thread</code></a>. This is typically only needed for specialized I/O operations or interfacing with third-party libraries that require dedicated threads.</p>
+<pre class="code"><code class="language-cpp">void IOWorkerFunction()
+{
+	// This runs on a dedicated OS thread
+	// Use for blocking I/O or third-party library integration
+	B3D_LOG(Info, LogGeneric, &quot;Dedicated thread executing&quot;);
+}
+
+Thread ioThread(&amp;IOWorkerFunction);
+</code></pre><p>For most work, prefer using the scheduler or thread pool instead of creating threads directly.</p>
+<h1 id="thread-safety-best-practices">Thread safety best practices</h1>
+<p><strong>Do:</strong></p>
+<ul>
+<li>Always use mutexes to protect shared data</li>
+<li>Use RAII locks (Lock, RecursiveLock) to prevent deadlocks</li>
+<li>Use Signal with predicates to avoid spurious wakeups</li>
+<li>Use WaitGroup for coordinating multiple operations</li>
+<li>Prefer the scheduler for CPU-bound work</li>
+<li>Use thread pools for I/O-bound work</li>
+</ul>
+<p><strong>Don't:</strong></p>
+<ul>
+<li>Access shared data without synchronization</li>
+<li>Hold locks longer than necessary</li>
+<li>Lock mutexes in different orders (causes deadlocks)</li>
+<li>Create more threads than CPU cores for CPU-bound work</li>
+<li>Forget to notify signals after changing conditions</li>
+<li>Use busy-waiting (prefer Signal over polling)</li>
+</ul>
+<h1 id="practical-examples">Practical examples</h1>
+<h2 id="parallel-processing-with-waitgroup">Parallel processing with WaitGroup</h2>
+<pre class="code"><code class="language-cpp">void ProcessDataInParallel(const Vector&lt;DataItem&gt;&amp; items)
+{
+	const u32 workerCount = B3D_THREAD_HARDWARE_CONCURRENCY;
+	const u32 itemsPerWorker = (u32)items.Size() / workerCount;
+
+	WaitGroup waitGroup(workerCount);
+	Scheduler* scheduler = Scheduler::Get();
+
+	for(u32 i = 0; i &lt; workerCount; i++)
+	{
+		const u32 startIndex = i * itemsPerWorker;
+		const u32 endIndex = (i == workerCount - 1) ? items.Size() : (i + 1) * itemsPerWorker;
+
+		auto task = [&amp;items, startIndex, endIndex, &amp;waitGroup]()
+		{
+			for(u32 j = startIndex; j &lt; endIndex; j++)
+			{
+				ProcessItem(items[j]);
+			}
+
+			waitGroup.NotifyDone();
+		};
+
+		scheduler-&gt;Post(SchedulerTask(task, &quot;ProcessData&quot;));
+	}
+
+	// Wait for all tasks to finish (yields fiber instead of blocking)
+	waitGroup.Wait();
+}
+</code></pre><h2 id="producer-consumer-with-signal">Producer-consumer with Signal</h2>
+<pre class="code"><code class="language-cpp">class TaskQueue
+{
+public:
+	void AddTask(const Task&amp; task)
+	{
+		Lock lock(mMutex);
+		mTasks.Add(task);
+		mSignal.NotifyOne();
+	}
+
+	Task WaitForTask()
+	{
+		Lock lock(mMutex);
+		mSignal.Wait(lock, [this] { return !mTasks.Empty(); });
+
+		Task task = mTasks.Front();
+		mTasks.RemoveAt(0);
+		return task;
+	}
+
+private:
+	Mutex mMutex;
+	Signal mSignal;
+	Vector&lt;Task&gt; mTasks;
+};
+
+// Producer task
+void ProducerTask(TaskQueue&amp; queue)
+{
+	for(int i = 0; i &lt; 100; i++)
+	{
+		queue.AddTask(CreateTask(i));
+	}
+}
+
+// Consumer task
+void ConsumerTask(TaskQueue&amp; queue)
+{
+	while(true)
+	{
+		Task task = queue.WaitForTask();
+		ProcessTask(task);
+	}
+}
+
+// Usage
+TaskQueue taskQueue;
+Scheduler* scheduler = Scheduler::Get();
+
+scheduler-&gt;Post(SchedulerTask([&amp;taskQueue]() { ProducerTask(taskQueue); }, &quot;Producer&quot;));
+scheduler-&gt;Post(SchedulerTask([&amp;taskQueue]() { ConsumerTask(taskQueue); }, &quot;Consumer&quot;));
+</code></pre><h2 id="scheduler-based-parallel-work">Scheduler-based parallel work</h2>
+<pre class="code"><code class="language-cpp">void ProcessLargeDataset(const Vector&lt;DataItem&gt;&amp; items)
+{
+	Scheduler* scheduler = Scheduler::Get();
+	WaitGroup waitGroup;
+
+	// Split work into chunks
+	const u32 chunkSize = 1000;
+	const u32 chunkCount = (items.Size() + chunkSize - 1) / chunkSize;
+
+	waitGroup.Increment(chunkCount);
+
+	for(u32 i = 0; i &lt; chunkCount; i++)
+	{
+		const u32 startIndex = i * chunkSize;
+		const u32 endIndex = std::min((i + 1) * chunkSize, (u32)items.Size());
+
+		auto task = [&amp;items, startIndex, endIndex, &amp;waitGroup]()
+		{
+			for(u32 j = startIndex; j &lt; endIndex; j++)
+			{
+				ProcessItem(items[j]);
+			}
+
+			waitGroup.NotifyDone();
+		};
+
+		scheduler-&gt;Post(SchedulerTask(task, &quot;ProcessChunk&quot;));
+	}
+
+	// Wait for all chunks to complete
+	waitGroup.Wait();
+}
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::AnimationClip — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">AnimationClip</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--AnimationClip">
+		<code><span class="kw">virtual</span> ~AnimationClip() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCurves">
+		<code>GetCurves() <span class="kw">const</span> -&gt; SPtr&lt;AnimationCurves&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCurves">
+		<code>SetCurves(<span class="kw">const</span> AnimationCurves &amp;curves) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEvents">
+		<code>GetEvents() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;AnimationEvent&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetEvents">
+		<code>SetEvents(<span class="kw">const</span> Vector&lt;AnimationEvent&gt; &amp;events) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRootMotion">
+		<code>GetRootMotion() <span class="kw">const</span> -&gt; SPtr&lt;RootMotion&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasRootMotion">
+		<code>HasRootMotion() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBoneMapping">
+		<code>GetBoneMapping(<span class="kw">const</span> Skeleton &amp;skeleton, AnimationCurveMapping *outMapping) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCurveMapping">
+		<code>GetCurveMapping(<span class="kw">const</span> String &amp;name, AnimationCurveMapping &amp;outMapping) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMorphMapping">
+		<code>GetMorphMapping(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> &amp;outFrameIndex, <span class="kw">u32</span> &amp;outWeightIndex) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAdditive">
+		<code>IsAdditive() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLength">
+		<code>GetLength() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSampleRate">
+		<code>GetSampleRate() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSampleRate">
+		<code>SetSampleRate(<span class="kw">u32</span> sampleRate) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVersion">
+		<code>GetVersion() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">bool</span> isAdditive = <span class="kw">false</span>) -&gt; HAnimationClip</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create-1">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> SPtr&lt;AnimationCurves&gt; &amp;curves, <span class="kw">bool</span> isAdditive = <span class="kw">false</span>, <span class="kw">u32</span> sampleRate = 1, <span class="kw">const</span> SPtr&lt;RootMotion&gt; &amp;rootMotion = <span class="kw">nullptr</span>) -&gt; HAnimationClip</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateEmpty">
+		<code><span class="kw">static</span> CreateEmpty() -&gt; SPtr&lt;AnimationClip&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreatePtrInternal">
+		<code><span class="kw">static</span> CreatePtrInternal(<span class="kw">const</span> SPtr&lt;AnimationCurves&gt; &amp;curves, <span class="kw">bool</span> isAdditive = <span class="kw">false</span>, <span class="kw">u32</span> sampleRate = 1, <span class="kw">const</span> SPtr&lt;RootMotion&gt; &amp;rootMotion = <span class="kw">nullptr</span>) -&gt; SPtr&lt;AnimationClip&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AnimationClip">
+		<code>AnimationClip()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AnimationClip-1">
+		<code>AnimationClip(<span class="kw">const</span> SPtr&lt;AnimationCurves&gt; &amp;curves, <span class="kw">bool</span> isAdditive, <span class="kw">u32</span> sampleRate, <span class="kw">const</span> SPtr&lt;RootMotion&gt; &amp;rootMotion)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-BuildNameMapping">
+		<code>BuildNameMapping() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CalculateLength">
+		<code>CalculateLength() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mVersion">
+		<code><span class="kw">u64</span> mVersion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCurves">
+		<code>SPtr&lt;AnimationCurves&gt; mCurves</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRootMotion">
+		<code>SPtr&lt;RootMotion&gt; mRootMotion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mNameMapping">
+		<code>UnorderedMap&lt;String, std::array&lt;<span class="kw">u32</span>, (<span class="kw">int</span>)CurveType::Count&gt;&gt; mNameMapping</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mEvents">
+		<code>Vector&lt;AnimationEvent&gt; mEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsAdditive">
+		<code><span class="kw">bool</span> mIsAdditive</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLength">
+		<code><span class="kw">float</span> mLength</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSampleRate">
+		<code><span class="kw">u32</span> mSampleRate</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Animation.html">Animation</a>
+				
+			
+			/ <span>AnimationClip</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">AnimationClip</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Resource.html">Resource</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains animation curves for translation/rotation/scale of scene objects/skeleton bones, as well as curves for
+generic property animation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--AnimationClip" class="member public method">
+	<h4 class="member-name">~AnimationClip</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~AnimationClip() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCurves" class="member public method">
+	<h4 class="member-name">GetCurves</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__AnimationCurves.html">AnimationCurves</a>&gt; GetCurves() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetCurves" class="member public method">
+	<h4 class="member-name">SetCurves</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCurves(<span class="kw">const</span> <a class="type-ref" href="b3d__AnimationCurves.html">AnimationCurves</a> &amp;curves)</div>
+	<p class="brief">A set of all curves stored in the animation.</p>
+	<div class="description"><p>Returned value will not be updated if the animation clip curves are
+added or removed, as it is a copy of clip's internal values.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetEvents" class="member public method">
+	<h4 class="member-name">GetEvents</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__AnimationEvent.html">AnimationEvent</a>&gt; &amp;GetEvents() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetEvents" class="member public method">
+	<h4 class="member-name">SetEvents</h4>
+	<div class="member-signature"><span class="kw">void</span> SetEvents(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__AnimationEvent.html">AnimationEvent</a>&gt; &amp;events)</div>
+	<p class="brief">A set of all events to be triggered as the animation is playing.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRootMotion" class="member public method">
+	<h4 class="member-name">GetRootMotion</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RootMotion.html">RootMotion</a>&gt; GetRootMotion() <span class="kw">const</span></div>
+	<p class="brief">Returns a set of curves containing motion of the root bone.</p>
+	<div class="description"><p>This allows the user to evaluate the root bone
+animation curves manually, instead of through the normal animation process. This property is only available
+if animation clip was imported with root motion import enabled.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-HasRootMotion" class="member public method">
+	<h4 class="member-name">HasRootMotion</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasRootMotion() <span class="kw">const</span></div>
+	<p class="brief">Checks if animation clip has root motion curves separate from the normal animation curves.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBoneMapping" class="member public method">
+	<h4 class="member-name">GetBoneMapping</h4>
+	<div class="member-signature"><span class="kw">void</span> GetBoneMapping(<span class="kw">const</span> <a class="type-ref" href="b3d__Skeleton.html">Skeleton</a> &amp;skeleton, <a class="type-ref" href="b3d__AnimationCurveMapping.html">AnimationCurveMapping</a> *outMapping) <span class="kw">const</span></div>
+	<p class="brief">Maps skeleton bone names to animation curve names, and returns a set of indices that can be easily used for
+locating an animation curve based on the bone index.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>skeleton</dt><dd><a class="type-ref" href="b3d__Skeleton.html">Skeleton</a> to create the mapping for.</dd><dt>outMapping</dt><dd>Pre-allocated array that will receive output animation clip indices. The array must
+be large enough to store an index for every bone in the .
+
+Bones that have
+no related animation curves will be assigned value -1.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetCurveMapping" class="member public method">
+	<h4 class="member-name">GetCurveMapping</h4>
+	<div class="member-signature"><span class="kw">void</span> GetCurveMapping(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="b3d__AnimationCurveMapping.html">AnimationCurveMapping</a> &amp;outMapping) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find translation/rotation/scale curves with the specified name and fills the mapping structure with
+their indices, which can then be used for quick lookup.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the curves to look up.</dd><dt>outMapping</dt><dd>Triple containing the translation/rotation/scale indices of the found curves. Indices
+will be -1 for curves that haven't been found.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetMorphMapping" class="member public method">
+	<h4 class="member-name">GetMorphMapping</h4>
+	<div class="member-signature"><span class="kw">void</span> GetMorphMapping(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> &amp;outFrameIndex, <span class="kw">u32</span> &amp;outWeightIndex) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a generic curve with the specified name and fills output with found index, which can then be
+used for quick lookup.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the curve to look up.</dd><dt>outFrameIndex</dt><dd>Index of the curve animating the morph shape frames, or -1 if not found.</dd><dt>outWeightIndex</dt><dd>Index of the curve animating the channel weight, or -1 if not found.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsAdditive" class="member public method">
+	<h4 class="member-name">IsAdditive</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAdditive() <span class="kw">const</span></div>
+	<p class="brief">Checks are the curves contained within the clip additive.</p>
+	<div class="description"><p>Additive clips are intended to be added on top of
+other clips.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetLength" class="member public method">
+	<h4 class="member-name">GetLength</h4>
+	<div class="member-signature"><span class="kw">float</span> GetLength() <span class="kw">const</span></div>
+	<p class="brief">Returns the length of the animation clip, in seconds.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSampleRate" class="member public method">
+	<h4 class="member-name">GetSampleRate</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSampleRate() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSampleRate" class="member public method">
+	<h4 class="member-name">SetSampleRate</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSampleRate(<span class="kw">u32</span> sampleRate)</div>
+	<p class="brief">Number of samples per second the animation clip curves were sampled at.</p>
+	<div class="description"><p>This value is not used by the animation
+clip or curves directly since unevenly spaced keyframes are supported. But it can be of value when determining
+the original sample rate of an imported animation or similar.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVersion" class="member public method">
+	<h4 class="member-name">GetVersion</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetVersion() <span class="kw">const</span></div>
+	<p class="brief">Returns a version that can be used for detecting modifications on the clip by external systems.</p>
+	<div class="description"><p>Whenever the clip
+is modified the version is increased by one.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> HAnimationClip Create(<span class="kw">bool</span> isAdditive = <span class="kw">false</span>)</div>
+	<p class="brief">Creates an animation clip with no curves.</p>
+	<div class="description"><p>After creation make sure to register some animation curves before
+using it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> HAnimationClip Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__AnimationCurves.html">AnimationCurves</a>&gt; &amp;curves, <span class="kw">bool</span> isAdditive = <span class="kw">false</span>, <span class="kw">u32</span> sampleRate = 1, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RootMotion.html">RootMotion</a>&gt; &amp;rootMotion = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Creates an animation clip with specified curves.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>curves</dt><dd>Curves to initialize the animation with.</dd><dt>isAdditive</dt><dd>Determines does the clip contain additive curve data. This will change the behaviour
+how is the clip blended with other animations.</dd><dt>sampleRate</dt><dd>If animation uses evenly spaced keyframes, number of samples per second. Not relevant
+if keyframes are unevenly spaced.</dd><dt>rootMotion</dt><dd>Optional set of curves that can be used for animating the root bone. Not used by the
+animation system directly but is instead provided to the user for manual evaluation.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateEmpty" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateEmpty</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__AnimationClip.html">AnimationClip</a>&gt; CreateEmpty()</div>
+	<p class="brief">Creates an <a class="type-ref" href="b3d__AnimationClip.html#mem-protected-AnimationClip">AnimationClip</a> with no data.</p>
+	<div class="description"><p>You must populate its data manually followed by a call to <a class="type-ref" href="b3d__AnimationClip.html#mem-protected-Initialize">Initialize</a>().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-CreatePtrInternal" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreatePtrInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__AnimationClip.html">AnimationClip</a>&gt; CreatePtrInternal(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__AnimationCurves.html">AnimationCurves</a>&gt; &amp;curves, <span class="kw">bool</span> isAdditive = <span class="kw">false</span>, <span class="kw">u32</span> sampleRate = 1, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RootMotion.html">RootMotion</a>&gt; &amp;rootMotion = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Creates a new <a class="type-ref" href="b3d__AnimationClip.html#mem-protected-AnimationClip">AnimationClip</a> without initializing it.</p>
+	<div class="description"><p>Use create() for normal use.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-AnimationClip" class="member protected method">
+	<h4 class="member-name">AnimationClip</h4>
+	<div class="member-signature">AnimationClip()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-AnimationClip-1" class="member protected method">
+	<h4 class="member-name">AnimationClip</h4>
+	<div class="member-signature">AnimationClip(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__AnimationCurves.html">AnimationCurves</a>&gt; &amp;curves, <span class="kw">bool</span> isAdditive, <span class="kw">u32</span> sampleRate, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RootMotion.html">RootMotion</a>&gt; &amp;rootMotion)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Initialize" class="member protected method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-BuildNameMapping" class="member protected method">
+	<h4 class="member-name">BuildNameMapping</h4>
+	<div class="member-signature"><span class="kw">void</span> BuildNameMapping()</div>
+	<p class="brief">Creates a name -&gt; curve index mapping for quicker curve lookup by name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CalculateLength" class="member protected method">
+	<h4 class="member-name">CalculateLength</h4>
+	<div class="member-signature"><span class="kw">void</span> CalculateLength()</div>
+	<p class="brief">Calculate the length of the clip based on assigned curves.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mVersion" class="member protected field">
+	<h4 class="member-name">mVersion</h4>
+	<div class="member-signature"><span class="kw">u64</span> mVersion</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCurves" class="member protected field">
+	<h4 class="member-name">mCurves</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__AnimationCurves.html">AnimationCurves</a>&gt; mCurves</div>
+	<p class="brief">Contains all the animation curves in the clip.</p>
+	<div class="description"><p>It's important this field is immutable so it may be used on other
+threads. This means any modifications to the field will require a brand new data structure to be generated and
+all existing data copied (plus the modification).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-mRootMotion" class="member protected field">
+	<h4 class="member-name">mRootMotion</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RootMotion.html">RootMotion</a>&gt; mRootMotion</div>
+	<p class="brief">A set of curves containing motion of the root bone.</p>
+	<div class="description"><p>If this is non-empty it should be true that mCurves does not
+contain animation curves for the root bone. Root motion will not be evaluated through normal animation process
+but is instead provided for the user for manual evaluation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-mNameMapping" class="member protected field">
+	<h4 class="member-name">mNameMapping</h4>
+	<div class="member-signature">UnorderedMap&lt;String, std::array&lt;<span class="kw">u32</span>, (<span class="kw">int</span>)<a class="type-ref" href="../enums/b3d__CurveType.html#val-Count">CurveType::Count</a>&gt;&gt; mNameMapping</div>
+	<p class="brief">Contains a map from curve name to curve index.</p>
+	<div class="description"><p>Indices are stored as specified in <a class="type-ref" href="../enums/b3d__CurveType.html">CurveType</a> enum.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-mEvents" class="member protected field">
+	<h4 class="member-name">mEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__AnimationEvent.html">AnimationEvent</a>&gt; mEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsAdditive" class="member protected field">
+	<h4 class="member-name">mIsAdditive</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsAdditive</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLength" class="member protected field">
+	<h4 class="member-name">mLength</h4>
+	<div class="member-signature"><span class="kw">float</span> mLength</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSampleRate" class="member protected field">
+	<h4 class="member-name">mSampleRate</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSampleRate</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RenderQueue — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RenderQueue</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderQueue">
+		<code>RenderQueue(StateReduction grouping = StateReduction::Distance)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RenderQueue">
+		<code><span class="kw">virtual</span> ~RenderQueue() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add">
+		<code>Add(<span class="kw">const</span> DrawCommand *drawCommand, <span class="kw">float</span> distFromCamera, <span class="kw">u32</span> variationIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Sort">
+		<code><span class="kw">virtual</span> Sort() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSortedEntries">
+		<code>GetSortedEntries() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;RenderQueueEntry&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStateReduction">
+		<code>SetStateReduction(StateReduction mode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CommandSortNoGroup">
+		<code><span class="kw">static</span> CommandSortNoGroup(<span class="kw">u32</span> aIdx, <span class="kw">u32</span> bIdx, <span class="kw">const</span> Vector&lt;SortableElement&gt; &amp;lookup) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CommandSortPreferGroup">
+		<code><span class="kw">static</span> CommandSortPreferGroup(<span class="kw">u32</span> aIdx, <span class="kw">u32</span> bIdx, <span class="kw">const</span> Vector&lt;SortableElement&gt; &amp;lookup) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CommandSortPreferDistance">
+		<code><span class="kw">static</span> CommandSortPreferDistance(<span class="kw">u32</span> aIdx, <span class="kw">u32</span> bIdx, <span class="kw">const</span> Vector&lt;SortableElement&gt; &amp;lookup) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSortableElements">
+		<code>Vector&lt;SortableElement&gt; mSortableElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSortableElementIndex">
+		<code>Vector&lt;<span class="kw">u32</span>&gt; mSortableElementIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCommands">
+		<code>Vector&lt;<span class="kw">const</span> DrawCommand *&gt; mCommands</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSortedEntries">
+		<code>Vector&lt;RenderQueueEntry&gt; mSortedEntries</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStateReductionMode">
+		<code>StateReduction mStateReductionMode</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RenderQueue</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RenderQueue</code>
+			</h1>
+			
+			
+			<div class="description"><p>Render queue determines rendering order of draw commands contained within it.</p>
+<p>Rendering order is determined by draw command
+material, and can influence rendering of transparent or opaque objects, or be used to improve performance by grouping
+similar commands together.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RenderQueue" class="member public method">
+	<h4 class="member-name">RenderQueue</h4>
+	<div class="member-signature">RenderQueue(<a class="type-ref" href="../enums/b3d__render__StateReduction.html">StateReduction</a> grouping = <a class="type-ref" href="../enums/b3d__render__StateReduction.html#val-Distance">StateReduction::Distance</a>)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RenderQueue" class="member public method">
+	<h4 class="member-name">~RenderQueue</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RenderQueue() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Add" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<span class="kw">const</span> <a class="type-ref" href="b3d__render__DrawCommand.html">DrawCommand</a> *drawCommand, <span class="kw">float</span> distFromCamera, <span class="kw">u32</span> variationIndex)</div>
+	<p class="brief">Adds a new draw command to the render queue.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>drawCommand</dt><dd>Draw command to add to the queue.</dd><dt>distFromCamera</dt><dd>Distance of this object from the camera. Used for distance sorting.</dd><dt>variationIndex</dt><dd>Index of the technique within
+material that's to be used to render the element with.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Clears all render operations from the queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Sort" class="member public method">
+	<h4 class="member-name">Sort</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Sort()</div>
+	<p class="brief">Sorts all the render operations using user-defined rules.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSortedEntries" class="member public method">
+	<h4 class="member-name">GetSortedEntries</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__render__RenderQueueEntry.html">RenderQueueEntry</a>&gt; &amp;GetSortedEntries() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of sorted render elements.</p>
+	<div class="description"><p>Caller must ensure <a class="type-ref" href="b3d__render__RenderQueue.html#mem-public-Sort">Sort</a>() is called before this method.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetStateReduction" class="member public method">
+	<h4 class="member-name">SetStateReduction</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStateReduction(<a class="type-ref" href="../enums/b3d__render__StateReduction.html">StateReduction</a> mode)</div>
+	<p class="brief">Controls if and how a render queue groups draw commands by material in order to reduce number of state changes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-CommandSortNoGroup" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CommandSortNoGroup</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CommandSortNoGroup(<span class="kw">u32</span> aIdx, <span class="kw">u32</span> bIdx, <span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__render__RenderQueue__SortableElement.html">SortableElement</a>&gt; &amp;lookup)</div>
+	<p class="brief">Callback used for sorting commands with no material grouping.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CommandSortPreferGroup" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CommandSortPreferGroup</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CommandSortPreferGroup(<span class="kw">u32</span> aIdx, <span class="kw">u32</span> bIdx, <span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__render__RenderQueue__SortableElement.html">SortableElement</a>&gt; &amp;lookup)</div>
+	<p class="brief">Callback used for sorting commands with preferred material grouping.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CommandSortPreferDistance" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CommandSortPreferDistance</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CommandSortPreferDistance(<span class="kw">u32</span> aIdx, <span class="kw">u32</span> bIdx, <span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__render__RenderQueue__SortableElement.html">SortableElement</a>&gt; &amp;lookup)</div>
+	<p class="brief">Callback used for sorting commands with material grouping after sorting.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mSortableElements" class="member protected field">
+	<h4 class="member-name">mSortableElements</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__render__RenderQueue__SortableElement.html">SortableElement</a>&gt; mSortableElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSortableElementIndex" class="member protected field">
+	<h4 class="member-name">mSortableElementIndex</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">u32</span>&gt; mSortableElementIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCommands" class="member protected field">
+	<h4 class="member-name">mCommands</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__render__DrawCommand.html">DrawCommand</a> *&gt; mCommands</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSortedEntries" class="member protected field">
+	<h4 class="member-name">mSortedEntries</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__render__RenderQueueEntry.html">RenderQueueEntry</a>&gt; mSortedEntries</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStateReductionMode" class="member protected field">
+	<h4 class="member-name">mStateReductionMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__render__StateReduction.html">StateReduction</a> mStateReductionMode</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

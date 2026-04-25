@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RendererScene — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RendererScene</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RendererScene">
+		<code><span class="kw">virtual</span> ~RendererScene() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRenderableStorage">
+		<code>GetRenderableStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;RenderableObjectStorageBase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLightStorage">
+		<code>GetLightStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;LightObjectStorageBase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDecalStorage">
+		<code>GetDecalStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;DecalObjectStorageBase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParticleSystemStorage">
+		<code>GetParticleSystemStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;ParticleSystemObjectStorageBase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectionProbeStorage">
+		<code>GetReflectionProbeStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;ReflectionProbeObjectStorageBase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncWrite">
+		<code>SyncWrite(RendererSceneSyncData &amp;batchData, FrameAllocator &amp;allocator) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterCamera">
+		<code><span class="kw">virtual</span> RegisterCamera(Camera *camera) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateCamera">
+		<code><span class="kw">virtual</span> UpdateCamera(Camera *camera, <span class="kw">u32</span> updateFlag) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterCamera">
+		<code><span class="kw">virtual</span> UnregisterCamera(Camera *camera) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterLightProbeVolume">
+		<code><span class="kw">virtual</span> RegisterLightProbeVolume(LightProbeVolume *volume) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateLightProbeVolume">
+		<code><span class="kw">virtual</span> UpdateLightProbeVolume(LightProbeVolume *volume) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterLightProbeVolume">
+		<code><span class="kw">virtual</span> UnregisterLightProbeVolume(LightProbeVolume *volume) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterSkybox">
+		<code><span class="kw">virtual</span> RegisterSkybox(Skybox *skybox) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterSkybox">
+		<code><span class="kw">virtual</span> UnregisterSkybox(Skybox *skybox) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddExtension">
+		<code>AddExtension(RendererExtension *extension) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveExtension">
+		<code>RemoveExtension(RendererExtension *extension) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateCombinedRendererExtensionsIfNeeded">
+		<code>UpdateCombinedRendererExtensionsIfNeeded(<span class="kw">const</span> Set&lt;RendererExtension *, RendererExtension::SortFunction&gt; &amp;globalRendererExtensions, <span class="kw">bool</span> forceUpdate = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCombinedRendererExtensions">
+		<code>GetCombinedRendererExtensions() <span class="kw">const</span> -&gt; <span class="kw">const</span> Set&lt;RendererExtension *, RendererExtension::SortFunction&gt; &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RendererScene">
+		<code>RendererScene() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDecalStorage">
+		<code>SPtr&lt;DecalObjectStorageBase&gt; mDecalStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderableStorage">
+		<code>SPtr&lt;RenderableObjectStorageBase&gt; mRenderableStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLightStorage">
+		<code>SPtr&lt;LightObjectStorageBase&gt; mLightStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParticleSystemStorage">
+		<code>SPtr&lt;ParticleSystemObjectStorageBase&gt; mParticleSystemStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mReflectionProbeStorage">
+		<code>SPtr&lt;ReflectionProbeObjectStorageBase&gt; mReflectionProbeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRendererExtensions">
+		<code>Set&lt;RendererExtension *, RendererExtension::SortFunction&gt; mRendererExtensions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCombinedRendererExtensions">
+		<code>Set&lt;RendererExtension *, RendererExtension::SortFunction&gt; mCombinedRendererExtensions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCombinedRendererExtensionsDirty">
+		<code><span class="kw">bool</span> mCombinedRendererExtensionsDirty</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RendererScene</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RendererScene</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains information about the scene (e.g. renderables, lights, cameras) required by the renderer.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RendererScene" class="member public method">
+	<h4 class="member-name">~RendererScene</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RendererScene() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRenderableStorage" class="member public method">
+	<h4 class="member-name">GetRenderableStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderableObjectStorageBase.html">RenderableObjectStorageBase</a>&gt; &amp;GetRenderableStorage() <span class="kw">const</span></div>
+	<p class="brief">Returns the renderable object storage for this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLightStorage" class="member public method">
+	<h4 class="member-name">GetLightStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__LightObjectStorageBase.html">LightObjectStorageBase</a>&gt; &amp;GetLightStorage() <span class="kw">const</span></div>
+	<p class="brief">Returns the light object storage for this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDecalStorage" class="member public method">
+	<h4 class="member-name">GetDecalStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DecalObjectStorageBase.html">DecalObjectStorageBase</a>&gt; &amp;GetDecalStorage() <span class="kw">const</span></div>
+	<p class="brief">Returns the decal object storage for this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParticleSystemStorage" class="member public method">
+	<h4 class="member-name">GetParticleSystemStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ParticleSystemObjectStorageBase.html">ParticleSystemObjectStorageBase</a>&gt; &amp;GetParticleSystemStorage() <span class="kw">const</span></div>
+	<p class="brief">Returns the particle system object storage for this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectionProbeStorage" class="member public method">
+	<h4 class="member-name">GetReflectionProbeStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html">ReflectionProbeObjectStorageBase</a>&gt; &amp;GetReflectionProbeStorage() <span class="kw">const</span></div>
+	<p class="brief">Returns the reflection probe object storage for this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SyncWrite" class="member public method">
+	<h4 class="member-name">SyncWrite</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncWrite(<a class="type-ref" href="b3d__RendererSceneSyncData.html">RendererSceneSyncData</a> &amp;batchData, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Applies sync data from <a class="type-ref" href="b3d__RendererScene.html#mem-protected-SyncRead">SyncRead</a> to render-thread representations and frees frame-allocated memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterCamera" class="member public method">
+	<h4 class="member-name">RegisterCamera</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RegisterCamera(<a class="type-ref" href="b3d__Camera.html">Camera</a> *camera) = 0</div>
+	<p class="brief">Registers a new camera in the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateCamera" class="member public method">
+	<h4 class="member-name">UpdateCamera</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateCamera(<a class="type-ref" href="b3d__Camera.html">Camera</a> *camera, <span class="kw">u32</span> updateFlag) = 0</div>
+	<p class="brief">Updates information about a previously registered camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterCamera" class="member public method">
+	<h4 class="member-name">UnregisterCamera</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UnregisterCamera(<a class="type-ref" href="b3d__Camera.html">Camera</a> *camera) = 0</div>
+	<p class="brief">Removes a camera from the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterLightProbeVolume" class="member public method">
+	<h4 class="member-name">RegisterLightProbeVolume</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RegisterLightProbeVolume(<a class="type-ref" href="b3d__LightProbeVolume.html">LightProbeVolume</a> *volume) = 0</div>
+	<p class="brief">Registers a new light probe volume in the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateLightProbeVolume" class="member public method">
+	<h4 class="member-name">UpdateLightProbeVolume</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateLightProbeVolume(<a class="type-ref" href="b3d__LightProbeVolume.html">LightProbeVolume</a> *volume) = 0</div>
+	<p class="brief">Updates information about a previously registered light probe volume.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterLightProbeVolume" class="member public method">
+	<h4 class="member-name">UnregisterLightProbeVolume</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UnregisterLightProbeVolume(<a class="type-ref" href="b3d__LightProbeVolume.html">LightProbeVolume</a> *volume) = 0</div>
+	<p class="brief">Removes a light probe volume from the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterSkybox" class="member public method">
+	<h4 class="member-name">RegisterSkybox</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RegisterSkybox(<a class="type-ref" href="b3d__Skybox.html">Skybox</a> *skybox) = 0</div>
+	<p class="brief">Registers a new sky texture in the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterSkybox" class="member public method">
+	<h4 class="member-name">UnregisterSkybox</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UnregisterSkybox(<a class="type-ref" href="b3d__Skybox.html">Skybox</a> *skybox) = 0</div>
+	<p class="brief">Removes a skybox from the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddExtension" class="member public method">
+	<h4 class="member-name">AddExtension</h4>
+	<div class="member-signature"><span class="kw">void</span> AddExtension(<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *extension)</div>
+	<p class="brief">Registers an extension object that will be called every frame, for view in this scene.</p>
+	<div class="description"><p>Allows external code to perform
+custom rendering interleaved with the renderer's output.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RemoveExtension" class="member public method">
+	<h4 class="member-name">RemoveExtension</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveExtension(<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *extension)</div>
+	<p class="brief">Unregisters an extension registered with AddRendererExtension().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateCombinedRendererExtensionsIfNeeded" class="member public method">
+	<h4 class="member-name">UpdateCombinedRendererExtensionsIfNeeded</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateCombinedRendererExtensionsIfNeeded(<span class="kw">const</span> Set&lt;RendererExtension *, <a class="type-ref" href="b3d__RendererExtension__SortFunction.html">RendererExtension::SortFunction</a>&gt; &amp;globalRendererExtensions, <span class="kw">bool</span> forceUpdate = <span class="kw">false</span>)</div>
+	<p class="brief">Updates the combined extension list if required.</p>
+	<div class="description"><p>Combined extension list contains extensions specific to the scene and global renderer ones. This will rebuild
+the internal list if the per-scene extensions have changed since the last call, or if
+is true.
+should be true if
+has changed since the last time this method was called.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetCombinedRendererExtensions" class="member public method">
+	<h4 class="member-name">GetCombinedRendererExtensions</h4>
+	<div class="member-signature"><span class="kw">const</span> Set&lt;<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *, <a class="type-ref" href="b3d__RendererExtension__SortFunction.html">RendererExtension::SortFunction</a>&gt; &amp;GetCombinedRendererExtensions() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of renderer extensions that includes both the global renderer extensions, and the per-scene extensions.</p>
+	<div class="description"><p>Make sure to call <a class="type-ref" href="b3d__render__RendererScene.html#mem-public-UpdateCombinedRendererExtensionsIfNeeded">UpdateCombinedRendererExtensionsIfNeeded</a>() before this method, if extension list has been modified.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-RendererScene" class="member protected method">
+	<h4 class="member-name">RendererScene</h4>
+	<div class="member-signature">RendererScene() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mDecalStorage" class="member protected field">
+	<h4 class="member-name">mDecalStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DecalObjectStorageBase.html">DecalObjectStorageBase</a>&gt; mDecalStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRenderableStorage" class="member protected field">
+	<h4 class="member-name">mRenderableStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderableObjectStorageBase.html">RenderableObjectStorageBase</a>&gt; mRenderableStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLightStorage" class="member protected field">
+	<h4 class="member-name">mLightStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__LightObjectStorageBase.html">LightObjectStorageBase</a>&gt; mLightStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParticleSystemStorage" class="member protected field">
+	<h4 class="member-name">mParticleSystemStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ParticleSystemObjectStorageBase.html">ParticleSystemObjectStorageBase</a>&gt; mParticleSystemStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mReflectionProbeStorage" class="member protected field">
+	<h4 class="member-name">mReflectionProbeStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html">ReflectionProbeObjectStorageBase</a>&gt; mReflectionProbeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRendererExtensions" class="member protected field">
+	<h4 class="member-name">mRendererExtensions</h4>
+	<div class="member-signature">Set&lt;<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *, <a class="type-ref" href="b3d__RendererExtension__SortFunction.html">RendererExtension::SortFunction</a>&gt; mRendererExtensions</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCombinedRendererExtensions" class="member protected field">
+	<h4 class="member-name">mCombinedRendererExtensions</h4>
+	<div class="member-signature">Set&lt;<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *, <a class="type-ref" href="b3d__RendererExtension__SortFunction.html">RendererExtension::SortFunction</a>&gt; mCombinedRendererExtensions</div>
+	<p class="brief">Transient set of per-scene and global renderer extensions.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCombinedRendererExtensionsDirty" class="member protected field">
+	<h4 class="member-name">mCombinedRendererExtensionsDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mCombinedRendererExtensionsDirty</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

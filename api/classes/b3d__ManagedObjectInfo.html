@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ManagedObjectInfo — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ManagedObjectInfo</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ManagedObjectInfo">
+		<code>ManagedObjectInfo() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFullTypeName">
+		<code>GetFullTypeName() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectionType">
+		<code>GetReflectionType() <span class="kw">const</span> -&gt; MonoReflectionType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindMatchingField">
+		<code>FindMatchingField(<span class="kw">const</span> SPtr&lt;ManagedMemberInfo&gt; &amp;fieldInfo, <span class="kw">const</span> SPtr&lt;ManagedTypeInfo&gt; &amp;fieldTypeInfo) <span class="kw">const</span> -&gt; SPtr&lt;ManagedMemberInfo&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TypeInfo">
+		<code>SPtr&lt;ManagedTypeInfoObject&gt; TypeInfo</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScriptClass">
+		<code>MonoClass * ScriptClass</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MemberNameToIndex">
+		<code>UnorderedMap&lt;String, <span class="kw">u32</span>&gt; MemberNameToIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Members">
+		<code>Vector&lt;SPtr&lt;ManagedMemberInfo&gt;&gt; Members</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BaseClass">
+		<code>SPtr&lt;ManagedObjectInfo&gt; BaseClass</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DerivedClasses">
+		<code>Vector&lt;std::weak_ptr&lt;ManagedObjectInfo&gt;&gt; DerivedClasses</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>ManagedObjectInfo</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ManagedObjectInfo</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains data about serializable fields of a managed object, and the object's class hierarchy if it belongs to one.</p>
+<p>All public fields are by default serializable if their type support serialization. <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> is serializable if it has the SerializeObject attribute,
+or is one of the built-in supported serializable types (primitive such as int or bool, game object, resource or resource reference).
+Array/List/Dictionary of serializable types is also considered serializable.
+Public field can be made non-serializable via the DontSerializeField attribute.
+Private/protected/internal field can be made serializable by specifying the SerializeField attribute.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ManagedObjectInfo" class="member public method">
+	<h4 class="member-name">ManagedObjectInfo</h4>
+	<div class="member-signature">ManagedObjectInfo() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetFullTypeName" class="member public method">
+	<h4 class="member-name">GetFullTypeName</h4>
+	<div class="member-signature">String GetFullTypeName() <span class="kw">const</span></div>
+	<p class="brief">Returns the managed type name of the object's type, including the namespace in format &quot;namespace.typename&quot;.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectionType" class="member public method">
+	<h4 class="member-name">GetReflectionType</h4>
+	<div class="member-signature">MonoReflectionType *GetReflectionType() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-FindMatchingField" class="member public method">
+	<h4 class="member-name">FindMatchingField</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedMemberInfo.html">ManagedMemberInfo</a>&gt; FindMatchingField(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedMemberInfo.html">ManagedMemberInfo</a>&gt; &amp;fieldInfo, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfo.html">ManagedTypeInfo</a>&gt; &amp;fieldTypeInfo) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a field part of this object that matches the provided parameters.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fieldInfo</dt><dd>Object describing the managed field. Normally this will be a field that was
+deserialized and you need to ensure it still exists in its parent type, while
+retrieving the new field info.</dd><dt>fieldTypeInfo</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> information about the type containing the object. Used for debug purposes to
+ensure the current object's type matches.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Found field info within this object, or null if not found.</p>
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-TypeInfo" class="member public field">
+	<h4 class="member-name">TypeInfo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfoObject.html">ManagedTypeInfoObject</a>&gt; TypeInfo</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ScriptClass" class="member public field">
+	<h4 class="member-name">ScriptClass</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> * ScriptClass</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MemberNameToIndex" class="member public field">
+	<h4 class="member-name">MemberNameToIndex</h4>
+	<div class="member-signature">UnorderedMap&lt;String, <span class="kw">u32</span>&gt; MemberNameToIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Members" class="member public field">
+	<h4 class="member-name">Members</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ManagedMemberInfo.html">ManagedMemberInfo</a>&gt;&gt; Members</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-BaseClass" class="member public field">
+	<h4 class="member-name">BaseClass</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; BaseClass</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-DerivedClasses" class="member public field">
+	<h4 class="member-name">DerivedClasses</h4>
+	<div class="member-signature">Vector&lt;std::weak_ptr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt;&gt; DerivedClasses</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

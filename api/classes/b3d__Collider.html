@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Collider — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Collider</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Collider">
+		<code>Collider(<span class="kw">const</span> HSceneObject &amp;parent)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Collider">
+		<code><span class="kw">virtual</span> ~Collider() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetIsTrigger">
+		<code>SetIsTrigger(<span class="kw">bool</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIsTrigger">
+		<code>GetIsTrigger() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMass">
+		<code>SetMass(<span class="kw">float</span> mass) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMass">
+		<code>GetMass() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMaterial">
+		<code>SetMaterial(<span class="kw">const</span> HPhysicsMaterial &amp;material) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMaterial">
+		<code>GetMaterial() <span class="kw">const</span> -&gt; HPhysicsMaterial</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetContactOffset">
+		<code>SetContactOffset(<span class="kw">float</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetContactOffset">
+		<code>GetContactOffset() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRestOffset">
+		<code>SetRestOffset(<span class="kw">float</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRestOffset">
+		<code>GetRestOffset() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLayer">
+		<code>SetLayer(<span class="kw">u64</span> layer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLayer">
+		<code>GetLayer() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCollisionReportMode">
+		<code>SetCollisionReportMode(CollisionReportMode mode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCollisionReportMode">
+		<code>GetCollisionReportMode() <span class="kw">const</span> -&gt; CollisionReportMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRigidbody">
+		<code>GetRigidbody() <span class="kw">const</span> -&gt; HRigidbody</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShapes">
+		<code>GetShapes() <span class="kw">const</span> -&gt; TInlineArray&lt;SPtr&lt;ColliderShape&gt;, 1&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RayCast">
+		<code>RayCast(<span class="kw">const</span> Ray &amp;ray, PhysicsQueryHit &amp;outHit, <span class="kw">float</span> maximumDistance = 3.40282347E+38F) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RayCast-1">
+		<code>RayCast(<span class="kw">const</span> Vector3 &amp;origin, <span class="kw">const</span> Vector3 &amp;direction, PhysicsQueryHit &amp;outHit, <span class="kw">float</span> maximumDistance = 3.40282347E+38F) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnCollisionBegin">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> CollisionData &amp;)&gt; OnCollisionBegin</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnCollisionStay">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> CollisionData &amp;)&gt; OnCollisionStay</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnCollisionEnd">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> CollisionData &amp;)&gt; OnCollisionEnd</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetAdjustedPosition">
+		<code>GetAdjustedPosition() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector3 &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetAdjustedRotation">
+		<code>GetAdjustedRotation() <span class="kw">const</span> -&gt; <span class="kw">const</span> Quaternion &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Collider-1">
+		<code>Collider()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnCreated">
+		<code>OnCreated() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDestroyed">
+		<code>OnDestroyed() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDisabled">
+		<code>OnDisabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnEnabled">
+		<code>OnEnabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnTransformChanged">
+		<code>OnTransformChanged(TransformChangedFlags flags) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsValidParent">
+		<code><span class="kw">virtual</span> IsValidParent(<span class="kw">const</span> HRigidbody &amp;parent) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetRigidbody">
+		<code>SetRigidbody(<span class="kw">const</span> HRigidbody &amp;rigidbody) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateTransform">
+		<code>UpdateTransform(<span class="kw">bool</span> updateShapeTransforms = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateCollisionReportMode">
+		<code>UpdateCollisionReportMode() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RefreshParentRigidbody">
+		<code>RefreshParentRigidbody() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mShapes">
+		<code>TInlineArray&lt;SPtr&lt;ColliderShape&gt;, 1&gt; mShapes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mImplementation">
+		<code>UPtr&lt;IColliderImplementation&gt; mImplementation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLayer">
+		<code><span class="kw">u64</span> mLayer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCollisionReportMode">
+		<code>CollisionReportMode mCollisionReportMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRestOffset">
+		<code><span class="kw">float</span> mRestOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mContactOffset">
+		<code><span class="kw">float</span> mContactOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMaterial">
+		<code>HPhysicsMaterial mMaterial</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMass">
+		<code><span class="kw">float</span> mMass</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsTrigger">
+		<code><span class="kw">bool</span> mIsTrigger</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParentRigidbody">
+		<code>HRigidbody mParentRigidbody</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAdjustedPosition">
+		<code>Vector3 mAdjustedPosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAdjustedRotation">
+		<code>Quaternion mAdjustedRotation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Physics.html">Physics</a>
+				
+			
+			/ <span>Collider</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Collider</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Component.html">Component</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Physics.html">Physics</a> object that can be interacted with in the physics world.</p>
+<p>It can either block other physics objects, or act as a trigger. Trigger will report
+collision events, but won't actually prevent other physical objects from going through them.</p>
+<p>This object is intended to remain static in the world. You /can/ move it, but it will not interact with the physics world correctly when moved. For that case
+use <a class="type-ref" href="b3d__Rigidbody.html">Rigidbody</a> instead.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Collider" class="member public method">
+	<h4 class="member-name">Collider</h4>
+	<div class="member-signature">Collider(<span class="kw">const</span> HSceneObject &amp;parent)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Collider" class="member public method">
+	<h4 class="member-name">~Collider</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~Collider() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetIsTrigger" class="member public method">
+	<h4 class="member-name">SetIsTrigger</h4>
+	<div class="member-signature"><span class="kw">void</span> SetIsTrigger(<span class="kw">bool</span> value)</div>
+	<p class="brief">Determines if the collider is a trigger.</p>
+	<div class="description"><p>Trigger collider will not prevent objects from going through its shapes but it will still report collision events.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetIsTrigger" class="member public method">
+	<h4 class="member-name">GetIsTrigger</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetIsTrigger() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetMass" class="member public method">
+	<h4 class="member-name">SetMass</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMass(<span class="kw">float</span> mass)</div>
+	<p class="brief">Determines the mass of the collider shape.</p>
+	<div class="description"><p>Only relevant if the parent collider is part of a rigidbody. Ultimately this will
+determine the total mass, center of mass and inertia tensors of the parent rigidbody (if they're being calculated
+automatically).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMass" class="member public method">
+	<h4 class="member-name">GetMass</h4>
+	<div class="member-signature"><span class="kw">float</span> GetMass() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetMaterial" class="member public method">
+	<h4 class="member-name">SetMaterial</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMaterial(<span class="kw">const</span> HPhysicsMaterial &amp;material)</div>
+	<p class="brief">Determines the physical material of the collider shape.</p>
+	<div class="description"><p>The material determines how objects hitting the collider shape.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMaterial" class="member public method">
+	<h4 class="member-name">GetMaterial</h4>
+	<div class="member-signature">HPhysicsMaterial GetMaterial() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetContactOffset" class="member public method">
+	<h4 class="member-name">SetContactOffset</h4>
+	<div class="member-signature"><span class="kw">void</span> SetContactOffset(<span class="kw">float</span> value)</div>
+	<p class="brief">Determines how far apart do two shapes need to be away from each other before the physics runtime starts
+generating repelling impulse for them.</p>
+	<div class="description"><p>This distance will be the sum of contact offsets of the two interacting
+objects. If objects are moving fast you can increase this value to start generating the impulse earlier and
+potentially prevent the objects from interpenetrating. This value is in meters. Must be positive and greater
+than rest offset.</p>
+<p>Also see <a class="type-ref" href="b3d__Collider.html#mem-public-SetRestOffset">SetRestOffset</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetContactOffset" class="member public method">
+	<h4 class="member-name">GetContactOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> GetContactOffset() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRestOffset" class="member public method">
+	<h4 class="member-name">SetRestOffset</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRestOffset(<span class="kw">float</span> value)</div>
+	<p class="brief">Determines at what distance should two objects resting on one another come to an equilibrium.</p>
+	<div class="description"><p>The value used in
+the runtime will be the sum of rest offsets for both interacting objects. This value is in meters. Cannot be
+larger than contact offset.</p>
+<p>Also see <a class="type-ref" href="b3d__Collider.html#mem-public-SetContactOffset">SetContactOffset</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRestOffset" class="member public method">
+	<h4 class="member-name">GetRestOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> GetRestOffset() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetLayer" class="member public method">
+	<h4 class="member-name">SetLayer</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLayer(<span class="kw">u64</span> layer)</div>
+	<p class="brief">Determines the layer of the collider shape.</p>
+	<div class="description"><p>Layer controls with which shapes will this shape collide.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetLayer" class="member public method">
+	<h4 class="member-name">GetLayer</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetLayer() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetCollisionReportMode" class="member public method">
+	<h4 class="member-name">SetCollisionReportMode</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCollisionReportMode(<a class="type-ref" href="../enums/b3d__CollisionReportMode.html">CollisionReportMode</a> mode)</div>
+	<p class="brief">Determines which (if any) collision events are reported.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCollisionReportMode" class="member public method">
+	<h4 class="member-name">GetCollisionReportMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__CollisionReportMode.html">CollisionReportMode</a> GetCollisionReportMode() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRigidbody" class="member public method">
+	<h4 class="member-name">GetRigidbody</h4>
+	<div class="member-signature">HRigidbody GetRigidbody() <span class="kw">const</span></div>
+	<p class="brief">Determines the <a class="type-ref" href="b3d__Rigidbody.html">Rigidbody</a> that controls this collider (if any).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShapes" class="member public method">
+	<h4 class="member-name">GetShapes</h4>
+	<div class="member-signature">TInlineArray&lt;SPtr&lt;<a class="type-ref" href="b3d__ColliderShape.html">ColliderShape</a>&gt;, 1&gt; GetShapes() <span class="kw">const</span></div>
+	<p class="brief">Returns all the shapes associated with this collider.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RayCast" class="member public method">
+	<h4 class="member-name">RayCast</h4>
+	<div class="member-signature"><span class="kw">bool</span> RayCast(<span class="kw">const</span> Ray &amp;ray, <a class="type-ref" href="b3d__PhysicsQueryHit.html">PhysicsQueryHit</a> &amp;outHit, <span class="kw">float</span> maximumDistance = 3.40282347E+38F) <span class="kw">const</span></div>
+	<p class="brief">Checks does the ray hit this collider.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>ray</dt><dd>Ray to check.</dd><dt>outHit</dt><dd>Information about the hit. Valid only if the method returns true.</dd><dt>maximumDistance</dt><dd>Maximum distance from the ray origin to search for hits.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the ray has hit the collider.</p>
+	
+</div><div id="mem-public-RayCast-1" class="member public method">
+	<h4 class="member-name">RayCast</h4>
+	<div class="member-signature"><span class="kw">bool</span> RayCast(<span class="kw">const</span> Vector3 &amp;origin, <span class="kw">const</span> Vector3 &amp;direction, <a class="type-ref" href="b3d__PhysicsQueryHit.html">PhysicsQueryHit</a> &amp;outHit, <span class="kw">float</span> maximumDistance = 3.40282347E+38F) <span class="kw">const</span></div>
+	<p class="brief">Checks does the ray hit this collider.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>origin</dt><dd>Origin of the ray to check.</dd><dt>direction</dt><dd>Unit direction of the ray to check.</dd><dt>outHit</dt><dd>Information about the hit. Valid only if the method returns true.</dd><dt>maximumDistance</dt><dd>Maximum distance from the ray origin to search for hits.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the ray has hit the collider.</p>
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnCollisionBegin" class="member public field">
+	<h4 class="member-name">OnCollisionBegin</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__CollisionData.html">CollisionData</a> &amp;)&gt; OnCollisionBegin</div>
+	<p class="brief">Triggered when some object starts interacting with the collider.</p>
+	<div class="description"><p>Only triggered if proper collision report mode is turned on.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnCollisionStay" class="member public field">
+	<h4 class="member-name">OnCollisionStay</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__CollisionData.html">CollisionData</a> &amp;)&gt; OnCollisionStay</div>
+	<p class="brief">Triggered for every frame that an object remains interacting with a collider.</p>
+	<div class="description"><p>Only triggered if proper collision report mode is turned on.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnCollisionEnd" class="member public field">
+	<h4 class="member-name">OnCollisionEnd</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__CollisionData.html">CollisionData</a> &amp;)&gt; OnCollisionEnd</div>
+	<p class="brief">Triggered when some object stops interacting with the collider.</p>
+	<div class="description"><p>Only triggered if proper collision report mode is turned on.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetAdjustedPosition" class="member internal method">
+	<h4 class="member-name">GetAdjustedPosition</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector3 &amp;GetAdjustedPosition() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetAdjustedRotation" class="member internal method">
+	<h4 class="member-name">GetAdjustedRotation</h4>
+	<div class="member-signature"><span class="kw">const</span> Quaternion &amp;GetAdjustedRotation() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-Collider-1" class="member protected method">
+	<h4 class="member-name">Collider</h4>
+	<div class="member-signature">Collider()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-OnCreated" class="member protected method">
+	<h4 class="member-name">OnCreated</h4>
+	<div class="member-signature"><span class="kw">void</span> OnCreated() <span class="kw">override</span></div>
+	<p class="brief">Called once when the component has been created.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDestroyed" class="member protected method">
+	<h4 class="member-name">OnDestroyed</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDestroyed() <span class="kw">override</span></div>
+	<p class="brief">Called once just before the component is destroyed.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDisabled" class="member protected method">
+	<h4 class="member-name">OnDisabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDisabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component is placed into the Stopped state.</p>
+	<div class="description"><p>This includes component destruction if component
+wasn't already in Stopped state during destruction. When called during destruction it is called before
+<a class="type-ref" href="b3d__Collider.html#mem-protected-OnDestroyed">OnDestroyed</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnEnabled" class="member protected method">
+	<h4 class="member-name">OnEnabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnEnabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component leaves the Stopped state, if the component is enabled.</p>
+	<div class="description"><p>This includes component creation
+if requirements for leaving the Stopped state are met. When called during creation it is called after OnBeginPlay.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnTransformChanged" class="member protected method">
+	<h4 class="member-name">OnTransformChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> OnTransformChanged(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags) <span class="kw">override</span></div>
+	<p class="brief">Called when the component's parent scene object has changed.</p>
+	<div class="description"><p>Not called if the component is in Stopped state.
+Also only called if necessary notify flags are set via SetNotifyFlagsInternal().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-IsValidParent" class="member protected method">
+	<h4 class="member-name">IsValidParent</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsValidParent(<span class="kw">const</span> HRigidbody &amp;parent) <span class="kw">const</span></div>
+	<p class="brief">Checks is the provided rigidbody a valid parent for this collider.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetRigidbody" class="member protected method">
+	<h4 class="member-name">SetRigidbody</h4>
+	<div class="member-signature"><span class="kw">bool</span> SetRigidbody(<span class="kw">const</span> HRigidbody &amp;rigidbody)</div>
+	<p class="brief">Changes the rigidbody parent of the collider.</p>
+	<div class="description"><p>When set all shapes are parented to this rigidbody instead of the body backed
+by internal collider implementation. Returns true if the provided rigidbody is different from existing one.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateTransform" class="member protected method">
+	<h4 class="member-name">UpdateTransform</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTransform(<span class="kw">bool</span> updateShapeTransforms = <span class="kw">true</span>)</div>
+	<p class="brief">Updates the transform of the internal collider representation from the transform of the component's scene object.</p>
+	<div class="description"><p>Optionally also updates
+all shape transforms as they may have changed if they depend on the parent.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateCollisionReportMode" class="member protected method">
+	<h4 class="member-name">UpdateCollisionReportMode</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateCollisionReportMode()</div>
+	<p class="brief">Applies the collision report mode to the internal collider depending on the current state.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RefreshParentRigidbody" class="member protected method">
+	<h4 class="member-name">RefreshParentRigidbody</h4>
+	<div class="member-signature"><span class="kw">bool</span> RefreshParentRigidbody()</div>
+	<p class="brief">Searches the parent scene object hierarchy to find a parent <a class="type-ref" href="b3d__Rigidbody.html">Rigidbody</a> component, and determines if shapes need to be
+detached/attached if the parent rigidbody changed, was added or removed.</p>
+	<div class="description"><p>Returns true if parent changed.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mShapes" class="member protected field">
+	<h4 class="member-name">mShapes</h4>
+	<div class="member-signature">TInlineArray&lt;SPtr&lt;<a class="type-ref" href="b3d__ColliderShape.html">ColliderShape</a>&gt;, 1&gt; mShapes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mImplementation" class="member protected field">
+	<h4 class="member-name">mImplementation</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__IColliderImplementation.html">IColliderImplementation</a>&gt; mImplementation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLayer" class="member protected field">
+	<h4 class="member-name">mLayer</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLayer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCollisionReportMode" class="member protected field">
+	<h4 class="member-name">mCollisionReportMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__CollisionReportMode.html">CollisionReportMode</a> mCollisionReportMode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRestOffset" class="member protected field">
+	<h4 class="member-name">mRestOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> mRestOffset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mContactOffset" class="member protected field">
+	<h4 class="member-name">mContactOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> mContactOffset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMaterial" class="member protected field">
+	<h4 class="member-name">mMaterial</h4>
+	<div class="member-signature">HPhysicsMaterial mMaterial</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMass" class="member protected field">
+	<h4 class="member-name">mMass</h4>
+	<div class="member-signature"><span class="kw">float</span> mMass</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsTrigger" class="member protected field">
+	<h4 class="member-name">mIsTrigger</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsTrigger</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParentRigidbody" class="member protected field">
+	<h4 class="member-name">mParentRigidbody</h4>
+	<div class="member-signature">HRigidbody mParentRigidbody</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAdjustedPosition" class="member protected field">
+	<h4 class="member-name">mAdjustedPosition</h4>
+	<div class="member-signature">Vector3 mAdjustedPosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAdjustedRotation" class="member protected field">
+	<h4 class="member-name">mAdjustedRotation</h4>
+	<div class="member-signature">Quaternion mAdjustedRotation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

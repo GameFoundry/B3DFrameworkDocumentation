@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PixelUtility — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PixelUtility</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElementByteCount">
+		<code><span class="kw">static</span> GetElementByteCount(PixelFormat format) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBlockSize">
+		<code><span class="kw">static</span> GetBlockSize(PixelFormat format) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBlockDimensions">
+		<code><span class="kw">static</span> GetBlockDimensions(PixelFormat format) -&gt; Vector2I</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElementBitCount">
+		<code><span class="kw">static</span> GetElementBitCount(PixelFormat format) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMemorySize">
+		<code><span class="kw">static</span> GetMemorySize(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, PixelFormat format) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSizeForMipLevel">
+		<code><span class="kw">static</span> GetSizeForMipLevel(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <span class="kw">u32</span> mipLevel, <span class="kw">u32</span> &amp;mipWidth, <span class="kw">u32</span> &amp;mipHeight, <span class="kw">u32</span> &amp;mipDepth) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPitch">
+		<code><span class="kw">static</span> GetPitch(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, PixelFormat format, <span class="kw">u32</span> &amp;rowPitch, <span class="kw">u32</span> &amp;depthPitch) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFlags">
+		<code><span class="kw">static</span> GetFlags(PixelFormat format) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasAlpha">
+		<code><span class="kw">static</span> HasAlpha(PixelFormat format) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsFloatingPoint">
+		<code><span class="kw">static</span> IsFloatingPoint(PixelFormat format) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsCompressed">
+		<code><span class="kw">static</span> IsCompressed(PixelFormat format) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDepth">
+		<code><span class="kw">static</span> IsDepth(PixelFormat format) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsNormalized">
+		<code><span class="kw">static</span> IsNormalized(PixelFormat format) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CheckFormat">
+		<code><span class="kw">static</span> CheckFormat(PixelFormat &amp;format, TextureType textureType, TextureUsageFlags usage) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsValidExtent">
+		<code><span class="kw">static</span> IsValidExtent(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, PixelFormat format) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBitDepths">
+		<code><span class="kw">static</span> GetBitDepths(PixelFormat format, <span class="kw">int</span> (&amp;rgba)[4]) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBitMasks">
+		<code><span class="kw">static</span> GetBitMasks(PixelFormat format, <span class="kw">u32</span> (&amp;rgba)[4]) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBitShifts">
+		<code><span class="kw">static</span> GetBitShifts(PixelFormat format, <span class="kw">u8</span> (&amp;rgba)[4]) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFormatName">
+		<code><span class="kw">static</span> GetFormatName(PixelFormat format) -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAccessible">
+		<code><span class="kw">static</span> IsAccessible(PixelFormat format) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElementType">
+		<code><span class="kw">static</span> GetElementType(PixelFormat format) -&gt; PixelComponentType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElementCount">
+		<code><span class="kw">static</span> GetElementCount(PixelFormat format) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMipmapCount">
+		<code><span class="kw">static</span> GetMipmapCount(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, PixelFormat format) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PackColor">
+		<code><span class="kw">static</span> PackColor(<span class="kw">const</span> Color &amp;color, PixelFormat format, <span class="kw">void</span> *dest) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PackColor-1">
+		<code><span class="kw">static</span> PackColor(<span class="kw">u8</span> r, <span class="kw">u8</span> g, <span class="kw">u8</span> b, <span class="kw">u8</span> a, PixelFormat format, <span class="kw">void</span> *dest) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PackColor-2">
+		<code><span class="kw">static</span> PackColor(<span class="kw">float</span> r, <span class="kw">float</span> g, <span class="kw">float</span> b, <span class="kw">float</span> a, <span class="kw">const</span> PixelFormat format, <span class="kw">void</span> *dest) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnpackColor">
+		<code><span class="kw">static</span> UnpackColor(Color *color, PixelFormat format, <span class="kw">const</span> <span class="kw">void</span> *src) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnpackColor-1">
+		<code><span class="kw">static</span> UnpackColor(<span class="kw">u8</span> *r, <span class="kw">u8</span> *g, <span class="kw">u8</span> *b, <span class="kw">u8</span> *a, PixelFormat format, <span class="kw">const</span> <span class="kw">void</span> *src) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnpackColor-2">
+		<code><span class="kw">static</span> UnpackColor(<span class="kw">float</span> *r, <span class="kw">float</span> *g, <span class="kw">float</span> *b, <span class="kw">float</span> *a, PixelFormat format, <span class="kw">const</span> <span class="kw">void</span> *src) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PackDepth">
+		<code><span class="kw">static</span> PackDepth(<span class="kw">float</span> depth, <span class="kw">const</span> PixelFormat format, <span class="kw">void</span> *dest) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnpackDepth">
+		<code><span class="kw">static</span> UnpackDepth(PixelFormat format, <span class="kw">void</span> *src) -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BulkPixelConversion">
+		<code><span class="kw">static</span> BulkPixelConversion(<span class="kw">const</span> PixelData &amp;source, PixelData &amp;destination) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FlipComponentOrder">
+		<code><span class="kw">static</span> FlipComponentOrder(PixelData &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ConvertFormat">
+		<code><span class="kw">static</span> ConvertFormat(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;source, PixelFormat format) -&gt; SPtr&lt;PixelData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Compress">
+		<code><span class="kw">static</span> Compress(<span class="kw">const</span> PixelData &amp;source, PixelData &amp;destination, <span class="kw">const</span> CompressionOptions &amp;options) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Compress-1">
+		<code><span class="kw">static</span> Compress(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;source, <span class="kw">const</span> CompressionOptions &amp;options) -&gt; SPtr&lt;PixelData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GenerateMipmaps">
+		<code><span class="kw">static</span> GenerateMipmaps(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;source, <span class="kw">const</span> MipMapGenOptions &amp;options) -&gt; Vector&lt;SPtr&lt;PixelData&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Scale">
+		<code><span class="kw">static</span> Scale(<span class="kw">const</span> PixelData &amp;source, PixelData &amp;destination, ScaleFilter filter = ScaleFilter::Linear) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Scale-1">
+		<code><span class="kw">static</span> Scale(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;source, <span class="kw">const</span> Size3UI &amp;size, ScaleFilter filter = ScaleFilter::Linear) -&gt; SPtr&lt;PixelData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Mirror">
+		<code><span class="kw">static</span> Mirror(PixelData &amp;pixelData, MirrorMode mode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Copy">
+		<code><span class="kw">static</span> Copy(<span class="kw">const</span> PixelData &amp;src, PixelData &amp;dst, <span class="kw">u32</span> offsetX = 0, <span class="kw">u32</span> offsetY = 0, <span class="kw">u32</span> offsetZ = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LinearToSrgb">
+		<code><span class="kw">static</span> LinearToSrgb(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;input) -&gt; SPtr&lt;PixelData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SRGBToLinear">
+		<code><span class="kw">static</span> SRGBToLinear(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;input) -&gt; SPtr&lt;PixelData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveImage">
+		<code><span class="kw">static</span> SaveImage(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;pixelData, <span class="kw">const</span> Path &amp;outputPath, ImageFormat format, <span class="kw">bool</span> ignoreAlpha = <span class="kw">false</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Image.html">Image</a>
+				
+			
+			/ <span>PixelUtility</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PixelUtility</code>
+			</h1>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Utility.html">Utility</a> methods for converting and managing pixel data and formats.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetElementByteCount" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetElementByteCount</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetElementByteCount(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the size of a single pixel of the provided pixel format, in bytes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBlockSize" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetBlockSize</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetBlockSize(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the size of a single compressed block, in bytes.</p>
+	<div class="description"><p>Returns pixel size if the format is not block
+compressed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBlockDimensions" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetBlockDimensions</h4>
+	<div class="member-signature"><span class="kw">static</span> Vector2I GetBlockDimensions(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the dimensions of a single compressed block, in number of pixels.</p>
+	<div class="description"><p>Returns 1x1 for non-block-compressed
+formats.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetElementBitCount" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetElementBitCount</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetElementBitCount(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the size of a single pixel of the provided pixel format, in bits.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMemorySize" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetMemorySize</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetMemorySize(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the size of the memory region required to hold pixels of the provided size ana format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSizeForMipLevel" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetSizeForMipLevel</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetSizeForMipLevel(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <span class="kw">u32</span> mipLevel, <span class="kw">u32</span> &amp;mipWidth, <span class="kw">u32</span> &amp;mipHeight, <span class="kw">u32</span> &amp;mipDepth)</div>
+	<p class="brief">Calculates the size of a mip level of a texture with the provided size.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPitch" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetPitch</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetPitch(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">u32</span> &amp;rowPitch, <span class="kw">u32</span> &amp;depthPitch)</div>
+	<p class="brief">Calculates row and depth pitch for a texture surface of the specified size and format.</p>
+	<div class="description"><p>For most formats row
+pitch will equal the number of bytes required for storing &quot;width&quot; pixels, and slice pitch will equal the
+number of bytes required for storing &quot;width*height&quot; pixels. But some texture formats (especially compressed
+ones) might require extra padding. <a class="type-ref" href="b3d__Input.html">Input</a> width/height/depth values are in pixels, while output pitch values
+are in bytes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFlags" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetFlags</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetFlags(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns property flags for this pixel format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasAlpha" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>HasAlpha</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> HasAlpha(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Checks if the provided pixel format has an alpha channel.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsFloatingPoint" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsFloatingPoint</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsFloatingPoint(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Checks is the provided pixel format a floating point format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsCompressed" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsCompressed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsCompressed(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Checks is the provided pixel format compressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsDepth" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsDepth</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsDepth(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Checks is the provided pixel format a depth/stencil buffer format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsNormalized" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsNormalized</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsNormalized(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Checks does the provided format store data in normalized range.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CheckFormat" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CheckFormat</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CheckFormat(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> &amp;format, <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> textureType, TextureUsageFlags usage)</div>
+	<p class="brief">Checks is the provided format valid for the texture type and usage.</p>
+	<div class="description"><p>Caller should still check for platform-specific unsupported formats.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>format</dt><dd>Format to check. If format is not valid the method will update this with the closest
+relevant format.</dd><dt>textureType</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the texture the format will be used for.</dd><dt>usage</dt><dd>A set of TextureUsage flags that define how will a texture be used.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the format is valid, false if not.</p>
+	
+</div><div id="mem-public-IsValidExtent" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsValidExtent</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsValidExtent(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Checks are the provided dimensions valid for the specified pixel format.</p>
+	<div class="description"><p>Some formats (like BC) require
+width/height to be multiples of four and some formats dont allow depth larger than 1.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBitDepths" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetBitDepths</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetBitDepths(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">int</span> (&amp;rgba)[4])</div>
+	<p class="brief">Returns the number of bits per each element in the provided pixel format.</p>
+	<div class="description"><p>This will return all zero for
+compressed and depth/stencil formats.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBitMasks" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetBitMasks</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetBitMasks(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">u32</span> (&amp;rgba)[4])</div>
+	<p class="brief">Returns bit masks that determine in what bit range is each channel stored.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBitShifts" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetBitShifts</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetBitShifts(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">u8</span> (&amp;rgba)[4])</div>
+	<p class="brief">Returns number of bits you need to shift a pixel element in order to move it to the start of the data type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFormatName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetFormatName</h4>
+	<div class="member-signature"><span class="kw">static</span> String GetFormatName(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the name of the pixel format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsAccessible" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsAccessible</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsAccessible(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns true if the pixel data in the format can be directly accessed and read.</p>
+	<div class="description"><p>This is generally not true
+for compressed formats.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetElementType" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetElementType</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="../enums/b3d__PixelComponentType.html">PixelComponentType</a> GetElementType(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the type of an individual pixel element in the provided format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetElementCount" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetElementCount</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetElementCount(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the number of pixel elements in the provided format.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMipmapCount" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetMipmapCount</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetMipmapCount(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">u32</span> depth, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	<p class="brief">Returns the maximum number of mip maps that can be generated until we reach the minimum size possible.</p>
+	<div class="description"><p>This
+does not count the base level.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PackColor" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>PackColor</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> PackColor(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">void</span> *dest)</div>
+	<p class="brief">Writes the color to the provided memory location.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PackColor-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>PackColor</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> PackColor(<span class="kw">u8</span> r, <span class="kw">u8</span> g, <span class="kw">u8</span> b, <span class="kw">u8</span> a, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">void</span> *dest)</div>
+	<p class="brief">Writes the color to the provided memory location.</p>
+	<div class="description"><p>If the destination  format is floating point, the byte values
+will be converted into [0.0, 1.0] range.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PackColor-2" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>PackColor</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> PackColor(<span class="kw">float</span> r, <span class="kw">float</span> g, <span class="kw">float</span> b, <span class="kw">float</span> a, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">void</span> *dest)</div>
+	<p class="brief">Writes the color to the provided memory location.</p>
+	<div class="description"><p>If the destination format in non-floating point, the float
+values will be assumed to be in [0.0, 1.0] which   will be converted to integer range. ([0, 255] in the case of bytes)</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UnpackColor" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>UnpackColor</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UnpackColor(<a class="type-ref" href="b3d__Color.html">Color</a> *color, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">const</span> <span class="kw">void</span> *src)</div>
+	<p class="brief">Reads the color from the provided memory location and stores it into the provided color object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnpackColor-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>UnpackColor</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UnpackColor(<span class="kw">u8</span> *r, <span class="kw">u8</span> *g, <span class="kw">u8</span> *b, <span class="kw">u8</span> *a, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">const</span> <span class="kw">void</span> *src)</div>
+	<p class="brief">Reads the color from the provided memory location and stores it into the provided color elements, as bytes
+clamped to [0, 255] range.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnpackColor-2" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>UnpackColor</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UnpackColor(<span class="kw">float</span> *r, <span class="kw">float</span> *g, <span class="kw">float</span> *b, <span class="kw">float</span> *a, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">const</span> <span class="kw">void</span> *src)</div>
+	<p class="brief">Reads the color from the provided memory location and stores it into the provided color elements.</p>
+	<div class="description"><p>If the format
+is not natively floating point a conversion is done in such a way that returned values range [0.0, 1.0].</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PackDepth" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>PackDepth</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> PackDepth(<span class="kw">float</span> depth, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">void</span> *dest)</div>
+	<p class="brief">Writes a depth value to the provided memory location.</p>
+	<div class="description"><p>Depth should be in range [0, 1].</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UnpackDepth" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>UnpackDepth</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">float</span> UnpackDepth(<a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format, <span class="kw">void</span> *src)</div>
+	<p class="brief">Reads the depth from the provided memory location.</p>
+	<div class="description"><p>Value ranges in [0, 1].</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-BulkPixelConversion" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>BulkPixelConversion</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> BulkPixelConversion(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;source, <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;destination)</div>
+	<p class="brief">Converts pixels from one format to another.</p>
+	<div class="description"><p>Provided pixel data objects must have previously allocated buffers
+of adequate size and their sizes must match.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FlipComponentOrder" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FlipComponentOrder</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> FlipComponentOrder(<a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;data)</div>
+	<p class="brief">Flips the order of components in each individual pixel.</p>
+	<div class="description"><p>For example RGBA -&gt; ABGR.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ConvertFormat" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ConvertFormat</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; ConvertFormat(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;source, <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> format)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Compress" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Compress</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Compress(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;source, <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;destination, <span class="kw">const</span> <a class="type-ref" href="b3d__CompressionOptions.html">CompressionOptions</a> &amp;options)</div>
+	<p class="brief">Compresses the provided data using the specified compression options.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Compress-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Compress</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; Compress(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;source, <span class="kw">const</span> <a class="type-ref" href="b3d__CompressionOptions.html">CompressionOptions</a> &amp;options)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GenerateMipmaps" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GenerateMipmaps</h4>
+	<div class="member-signature"><span class="kw">static</span> Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; GenerateMipmaps(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;source, <span class="kw">const</span> <a class="type-ref" href="b3d__MipMapGenOptions.html">MipMapGenOptions</a> &amp;options)</div>
+	<p class="brief">Generates mip-maps from the provided source data using the specified compression options.</p>
+	<div class="description"><p>Returned list includes
+the base level.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> A list of calculated mip-map data. First entry is the largest mip and other follow in order from
+largest to smallest.</p>
+	
+</div><div id="mem-public-Scale" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Scale</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Scale(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;source, <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;destination, <a class="type-ref" href="../enums/b3d__ScaleFilter.html">ScaleFilter</a> filter = <a class="type-ref" href="../enums/b3d__ScaleFilter.html#val-Linear">ScaleFilter::Linear</a>)</div>
+	<p class="brief">Scales pixel data in the source buffer and stores the scaled data in the destination buffer.</p>
+	<div class="description"><p>Provided pixel data
+objects must have previously allocated buffers of adequate size. You may also provided a filtering method to use
+when scaling.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Scale-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Scale</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; Scale(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;source, <span class="kw">const</span> Size3UI &amp;size, <a class="type-ref" href="../enums/b3d__ScaleFilter.html">ScaleFilter</a> filter = <a class="type-ref" href="../enums/b3d__ScaleFilter.html#val-Linear">ScaleFilter::Linear</a>)</div>
+	<p class="brief">Scales pixel data in the source buffer according to the provided size and filtering method.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Mirror" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Mirror</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Mirror(<a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;pixelData, MirrorMode mode)</div>
+	<p class="brief">Mirrors the contents of the provided object along the X, Y and/or Z axes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Copy" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Copy</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Copy(<span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;src, <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;dst, <span class="kw">u32</span> offsetX = 0, <span class="kw">u32</span> offsetY = 0, <span class="kw">u32</span> offsetZ = 0)</div>
+	<p class="brief">Copies the contents of the
+buffer into the
+buffer.</p>
+	<div class="description"><p>The size of the copied contents is determined
+by the size of the
+buffer. First pixel copied from
+is determined by offset provided in
+,</p>
+<p>and
+parameters.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-LinearToSrgb" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>LinearToSrgb</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; LinearToSrgb(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;input)</div>
+	<p class="brief">Converts pixel data in linear space to one in sRGB space.</p>
+	<div class="description"><p>Only converts the RGB components.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SRGBToLinear" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>SRGBToLinear</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; SRGBToLinear(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;input)</div>
+	<p class="brief">Converts pixel data in sRGB space to one in linear space.</p>
+	<div class="description"><p>Only converts the RGB components.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SaveImage" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>SaveImage</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> SaveImage(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;pixelData, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;outputPath, <a class="type-ref" href="../enums/b3d__ImageFormat.html">ImageFormat</a> format, <span class="kw">bool</span> ignoreAlpha = <span class="kw">false</span>)</div>
+	<p class="brief">Saves pixel data to an image file.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pixelData</dt><dd>Pixel data to save. Must be non-null with valid dimensions.</dd><dt>outputPath</dt><dd>Output file path. Extension will be set based on format.</dd><dt>format</dt><dd>Image format to save as (PNG, JPG, BMP, TGA).</dd><dt>ignoreAlpha</dt><dd>If true, alpha channel will be set to fully opaque (255) in the output.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if save succeeded, false on error (with log message).</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

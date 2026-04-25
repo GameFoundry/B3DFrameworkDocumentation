@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::Texture — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Texture</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Texture">
+		<code>Texture(<span class="kw">const</span> TextureCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Texture">
+		<code><span class="kw">virtual</span> ~Texture() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetName">
+		<code><span class="kw">virtual</span> SetName(<span class="kw">const</span> StringView &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code>GetName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSupportedFormat">
+		<code><span class="kw">virtual</span> GetSupportedFormat() <span class="kw">const</span> -&gt; PixelFormat</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Map">
+		<code><span class="kw">virtual</span> Map(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer, GpuMapOptions options) = 0 -&gt; GpuTextureMappedScope</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDevice">
+		<code><span class="kw">virtual</span> GetDevice() <span class="kw">const</span> = 0 -&gt; GpuDevice &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Flush">
+		<code><span class="kw">virtual</span> Flush(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Invalidate">
+		<code><span class="kw">virtual</span> Invalidate(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RecreateInternalTexture">
+		<code><span class="kw">virtual</span> RecreateInternalTexture() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMappedMemory">
+		<code>GetMappedMemory() <span class="kw">const</span> -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUseMask">
+		<code><span class="kw">virtual</span> GetUseMask(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer, GpuAccessFlags accessFlags = GpuAccessFlag::Read | GpuAccessFlag::Write) <span class="kw">const</span> = 0 -&gt; GpuQueueMask</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBoundCount">
+		<code><span class="kw">virtual</span> GetBoundCount(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLevel) <span class="kw">const</span> = 0 -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUseCount">
+		<code><span class="kw">virtual</span> GetUseCount(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLevel) <span class="kw">const</span> = 0 -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProperties">
+		<code>GetProperties() <span class="kw">const</span> -&gt; <span class="kw">const</span> TextureProperties &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RequestView">
+		<code>RequestView(<span class="kw">const</span> TextureSurface &amp;surface, GpuViewUsage usage) -&gt; SPtr&lt;TextureView&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateView">
+		<code><span class="kw">virtual</span> CreateView(<span class="kw">const</span> TextureViewInformation &amp;desc) -&gt; SPtr&lt;TextureView&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ClearBufferViews">
+		<code>ClearBufferViews() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTextureViews">
+		<code>UnorderedMap&lt;TextureViewInformation, SPtr&lt;TextureView&gt;, TextureView::HashFunction, TextureView::EqualFunction&gt; mTextureViews</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mProperties">
+		<code>TextureProperties mProperties</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInitData">
+		<code>SPtr&lt;PixelData&gt; mInitData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMappedMemory">
+		<code><span class="kw">void</span> * mMappedMemory</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>Texture</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::Texture</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>
+				
+			</div>
+			
+			<div class="description"><p>Render thread counterpart of a <a class="type-ref" href="b3d__Texture.html">Texture</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Texture" class="member public method">
+	<h4 class="member-name">Texture</h4>
+	<div class="member-signature">Texture(<span class="kw">const</span> <a class="type-ref" href="b3d__TextureCreateInformation.html">TextureCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Texture" class="member public method">
+	<h4 class="member-name">~Texture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~Texture() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Called on the render thread when the object is first created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetName" class="member public method">
+	<h4 class="member-name">SetName</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetName(<span class="kw">const</span> StringView &amp;name)</div>
+	<p class="brief">Assigns an name to the image, primarily used for easier debugging.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetName() <span class="kw">const</span></div>
+	<p class="brief">Returns the name of the image.</p>
+	<div class="description"><p>Primarily used for debugging purposes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSupportedFormat" class="member public method">
+	<h4 class="member-name">GetSupportedFormat</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="../enums/b3d__PixelFormat.html">PixelFormat</a> GetSupportedFormat() <span class="kw">const</span></div>
+	<p class="brief">Returns the pixel format this texture is using.</p>
+	<div class="description"><p>This may be different from the requested format in case the device doesn't support it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Map" class="member public method">
+	<h4 class="member-name">Map</h4>
+	<div class="member-signature"><span class="kw">virtual</span> GpuTextureMappedScope Map(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer, GpuMapOptions options) = 0</div>
+	<p class="brief">Maps a texture subresource for CPU access.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>mipLevel</dt><dd>Mipmap level to map.</dd><dt>arrayLayer</dt><dd><a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> array layer (or cubemap face, or depth slice) to map.</dd><dt>options</dt><dd>Specifies read/write intent for the mapping.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> RAII scope containing <a class="type-ref" href="b3d__PixelData.html">PixelData</a> with mapped memory.</p>
+	
+</div><div id="mem-public-GetDevice" class="member public method">
+	<h4 class="member-name">GetDevice</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;GetDevice() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the GPU device this texture belongs to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Flush" class="member public method">
+	<h4 class="member-name">Flush</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Flush(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer)</div>
+	<p class="brief">Flushes CPU writes to the specified subresource to make them visible to the GPU.</p>
+	<div class="description"><p>Only relevant for directly mappable textures with non-coherent memory.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>mipLevel</dt><dd>Mipmap level to flush.</dd><dt>arrayLayer</dt><dd>Array layer (or cubemap face, or depth slice) to flush.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Invalidate" class="member public method">
+	<h4 class="member-name">Invalidate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Invalidate(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer)</div>
+	<p class="brief">Invalidates GPU writes to the specified subresource to make them visible to the CPU.</p>
+	<div class="description"><p>Only relevant for directly mappable textures with non-coherent memory.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>mipLevel</dt><dd>Mipmap level to invalidate.</dd><dt>arrayLayer</dt><dd>Array layer (or cubemap face, or depth slice) to invalidate.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-RecreateInternalTexture" class="member public method">
+	<h4 class="member-name">RecreateInternalTexture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RecreateInternalTexture() = 0</div>
+	<p class="brief">Recreates the underlying texture.</p>
+	<div class="description"><p>Note this will clear all currently written data. Old texture will be released once its done being used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMappedMemory" class="member public method">
+	<h4 class="member-name">GetMappedMemory</h4>
+	<div class="member-signature"><span class="kw">void</span> *GetMappedMemory() <span class="kw">const</span></div>
+	<p class="brief">Returns a pointer to persistently mapped memory, or nullptr if not mappable.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUseMask" class="member public method">
+	<h4 class="member-name">GetUseMask</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a> GetUseMask(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLayer, GpuAccessFlags accessFlags = <a class="type-ref" href="../enums/b3d__GpuAccessFlag.html#val-Read">GpuAccessFlag::Read</a> | <a class="type-ref" href="../enums/b3d__GpuAccessFlag.html#val-Write">GpuAccessFlag::Write</a>) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns which GPU queues are currently using the specified subresource.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>mipLevel</dt><dd>Mipmap level.</dd><dt>arrayLayer</dt><dd><a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> array layer (or cubemap face, or depth slice).</dd><dt>accessFlags</dt><dd>Filter by read/write access type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetBoundCount" class="member public method">
+	<h4 class="member-name">GetBoundCount</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u32</span> GetBoundCount(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLevel) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns how many command buffers the specified subresource is bound to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUseCount" class="member public method">
+	<h4 class="member-name">GetUseCount</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u32</span> GetUseCount(<span class="kw">u32</span> mipLevel, <span class="kw">u32</span> arrayLevel) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns how many submitted command buffers are using the specified subresource.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetProperties" class="member public method">
+	<h4 class="member-name">GetProperties</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TextureProperties.html">TextureProperties</a> &amp;GetProperties() <span class="kw">const</span></div>
+	<p class="brief">Returns properties that contain information about the texture.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RequestView" class="member public method">
+	<h4 class="member-name">RequestView</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__TextureView.html">TextureView</a>&gt; RequestView(<span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface, <a class="type-ref" href="../enums/b3d__GpuViewUsage.html">GpuViewUsage</a> usage)</div>
+	<p class="brief">Requests a texture view for the specified mip and array ranges.</p>
+	<div class="description"><p>Returns an existing view of one for the specified
+ranges already exists, otherwise creates a new one. You must release all views by calling ReleaseView() when done.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>surface</dt><dd><a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> surface to create a view for.</dd><dt>usage</dt><dd>Usage of the texture view.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-CreateView" class="member protected method">
+	<h4 class="member-name">CreateView</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__TextureView.html">TextureView</a>&gt; CreateView(<span class="kw">const</span> <a class="type-ref" href="b3d__render__TextureViewInformation.html">TextureViewInformation</a> &amp;desc)</div>
+	<p class="brief">Creates a view of a specific subresource in a texture.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-ClearBufferViews" class="member protected method">
+	<h4 class="member-name">ClearBufferViews</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearBufferViews()</div>
+	<p class="brief">Releases all internal texture view references.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mTextureViews" class="member protected field">
+	<h4 class="member-name">mTextureViews</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__render__TextureViewInformation.html">TextureViewInformation</a>, SPtr&lt;<a class="type-ref" href="b3d__render__TextureView.html">TextureView</a>&gt;, TextureView::HashFunction, TextureView::EqualFunction&gt; mTextureViews</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mName" class="member protected field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mProperties" class="member protected field">
+	<h4 class="member-name">mProperties</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TextureProperties.html">TextureProperties</a> mProperties</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInitData" class="member protected field">
+	<h4 class="member-name">mInitData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; mInitData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMappedMemory" class="member protected field">
+	<h4 class="member-name">mMappedMemory</h4>
+	<div class="member-signature"><span class="kw">void</span> * mMappedMemory</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

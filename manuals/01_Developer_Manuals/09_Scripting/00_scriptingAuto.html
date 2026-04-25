@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exposing code to script API (automated) — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li class="active"><a href="00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Exposing code to script API (automated)</h1>
+		<p>When you've added a new feature, system or just extended an existing one you might want to expose that functionality to the scripting API. The framework makes this process easier through its automated script binding generator tool. All you need to do is to decorate the C++ types and methods you wish to export and run the tool.</p>
+<p>The script binding generator tool (BansheeCodeGenerator) is a standalone Clang-based tool that parses the decorated C++ headers and generates the corresponding C# script code and C++ interop wrappers.</p>
+<p>Entirety of automated script export is handled through the <strong>B3D_SCRIPT_EXPORT</strong> macro. The macro supports a variety of parameters used for customizing how will the type/method be exported. Parameters use the <code>ParameterName(Value)</code> syntax, separated by commas.</p>
+<h1 id="exporting-classes">Exporting classes</h1>
+<p>In order to export a class to script code you need to decorate the class and one or more methods with <strong>B3D_SCRIPT_EXPORT</strong> macro.</p>
+<pre class="code"><code class="language-cpp">// Decorate the class and the methods with B3D_SCRIPT_EXPORT modifier
+class B3D_SCRIPT_EXPORT() MyClass
+{
+public:
+	B3D_SCRIPT_EXPORT()
+	MyClass(); // Constructor
+
+	B3D_SCRIPT_EXPORT()
+	u32 GetSomeData();
+};
+</code></pre><p>The example above results in the following script interface (C#):</p>
+<pre class="code"><code class="language-csharp">public partial class MyClass : ScriptObject
+{
+	public MyClass() { ... }
+
+	public int GetSomeData() { ... }
+}
+</code></pre><p>There are a few important rules when using <strong>B3D_SCRIPT_EXPORT</strong>:</p>
+<ul>
+<li>It CAN be used on non-templated classes or structs, as well as <strong>Resource</strong>s and <strong>Component</strong>s</li>
+<li>It CANNOT be used on templated classes or structs</li>
+<li>It CAN be used on public constructors and non-templated methods</li>
+<li>It CANNOT be used on destructors, operators, templated methods or private/protected methods of any kind</li>
+</ul>
+<p>If you do not respect these rules the code generation will either fail, or the generated code will be invalid and will fail to compile.</p>
+<p>There are also limitations on the types of parameters and return values the exported methods are allowed to have:</p>
+<ul>
+<li><strong>Resource</strong>%s and <strong>Component</strong>%s must be passed as handles (e.g. <strong>HMesh</strong>, <strong>HRenderable</strong>)</li>
+<li>Other classes must be passed as shared pointers (e.g. <strong>SPtr<MyClass></strong>)</li>
+<li>Plain types such as <strong>int</strong>, <strong>float</strong> or types we'll describe below can be passed directly (e.g. <strong>int</strong>)</li>
+<li>If a parameter is used as input it is beneficial to decorate it as a constant reference or a pointer (e.g. <em>const HMesh&amp;</em>)</li>
+<li>If a parameter is used as output it is beneficial to decorate it as a non-constant reference or a pointer (e.g. <em>HMesh&amp;</em>)</li>
+<li>If a parameter is an array, it must be of type <strong>Vector</strong> (e.g. <em>Vector<HMesh></em> or <em>Vector&lt;SPtr<MyClass>&gt;</em>)</li>
+</ul>
+<pre class="code"><code class="language-cpp">class B3D_SCRIPT_EXPORT() MyOtherClass
+{
+   ...
+};
+
+// Examples of some valid exported methods
+class B3D_SCRIPT_EXPORT() MyClass
+{
+public:
+	B3D_SCRIPT_EXPORT()
+	MyClass(); // Constructor
+
+	B3D_SCRIPT_EXPORT()
+	u32 GetPlainType();
+	
+	B3D_SCRIPT_EXPORT()
+	void GetPlainTypeAsParam(u32&amp; output);	
+	
+	B3D_SCRIPT_EXPORT()
+	void SetPlainType(u32 value);	
+	
+	B3D_SCRIPT_EXPORT()
+	String GetString();
+	
+	B3D_SCRIPT_EXPORT()
+	void SetString(const String&amp; value);	
+	
+	B3D_SCRIPT_EXPORT()
+	HMesh GetResource();
+	
+	B3D_SCRIPT_EXPORT()
+	void SetResource(const HMesh&amp; mesh);
+	
+	B3D_SCRIPT_EXPORT()
+	HRenderable GetComponent();
+	
+	B3D_SCRIPT_EXPORT()
+	void SetComponent(const HRenderable&amp; renderable);
+	
+	B3D_SCRIPT_EXPORT()
+	SPtr&lt;MyOtherClass&gt; GetNormalObject();
+	
+	B3D_SCRIPT_EXPORT()
+	void SetNormalObject(const SPtr&lt;MyOtherClass&gt;&amp; value);
+	
+	B3D_SCRIPT_EXPORT()
+	Vector&lt;HMesh&gt; GetArray(); // HMesh could have also been a normal class or a component
+	
+	B3D_SCRIPT_EXPORT()
+	void SetArray(const Vector&lt;HMesh&gt;&amp; value); // HMesh could have also been a normal class or a component
+};
+</code></pre><h2 id="renaming">Renaming</h2>
+<p><strong>B3D_SCRIPT_EXPORT</strong> accepts a variety of comma separated parameters in the <code>ParameterName(Value)</code> format. The <code>ExportName</code> parameter allows you to specify a different name for a type or a method, so when exported it uses the specified name rather than the same name as in C++.</p>
+<pre class="code"><code class="language-cpp">class B3D_SCRIPT_EXPORT(ExportName(MyRenamedClass)) MyClass
+{
+public:
+	B3D_SCRIPT_EXPORT(ExportName(GetSomeData))
+	u32 GetSomeData();
+};
+</code></pre><p>The example above results in the following script interface (C#):</p>
+<pre class="code"><code class="language-csharp">public partial class MyRenamedClass : ScriptObject
+{
+	public int GetSomeData() { ... }
+}
+</code></pre><h2 id="visibility">Visibility</h2>
+<p>You can make a type or a method <em>public</em>, <em>internal</em> or <em>private</em> by specifying the <code>Visibility</code> parameter. Accepted values are <code>Public</code>, <code>Internal</code> and <code>Private</code>. By default all types and methods are public.</p>
+<pre class="code"><code class="language-cpp">class B3D_SCRIPT_EXPORT() MyClass
+{
+public:
+	// Exported as a private method
+	B3D_SCRIPT_EXPORT(ExportName(GetSomeData), Visibility(Private))
+	u32 GetSomeData();
+};
+</code></pre><p>The example above results in the following script interface (C#):</p>
+<pre class="code"><code class="language-csharp">public partial class MyClass : ScriptObject
+{
+	private int GetSomeData() { ... }
+}
+</code></pre><h2 id="exporting-as-properties">Exporting as properties</h2>
+<p>The <code>Property</code> parameter allows you to specify that a method should be exported as a property. The supported values are <code>Getter</code> or <code>Setter</code>. When exposing a method as a property the <code>ExportName</code> parameter is required and should be the name of the property.</p>
+<pre class="code"><code class="language-cpp">// Decorate the class and the methods with B3D_SCRIPT_EXPORT modifier
+class B3D_SCRIPT_EXPORT() MyClass
+{
+public:
+	B3D_SCRIPT_EXPORT(Property(Getter), ExportName(SomeData))
+	u32 GetSomeData();
+	
+	B3D_SCRIPT_EXPORT(Property(Setter), ExportName(SomeData))
+	void SetSomeData(u32 value);
+};
+</code></pre><p>The example above results in the following script interface (C#):</p>
+<pre class="code"><code class="language-csharp">public partial class MyClass : ScriptObject
+{
+	public int SomeData
+	{
+		get { ... }
+		set { ... }
+	}
+}
+</code></pre><p>You are allowed to provide only getter, only setter, or both. Providing multiple getters or setters for the propery with the same name results in undefined behaviour.</p>
+<p>Getter/setter methods must follow a specific template otherwise they will be ignored during generation:</p>
+<ul>
+<li>Getter method must return a non-void value, and have no parameters</li>
+<li>Setter method must not have a return value and a single parameter</li>
+<li>Getter return value and setter parameter types must match</li>
+</ul>
+<h2 id="extending-script-interface-further">Extending script interface further</h2>
+<p>Sometimes automatic code generation just isn't good enough. For that reason all exported C# classes are marked with the <em>partial</em> keyword, meaning you can extend their interface with manually written code in a separate file, as required.</p>
+<h1 id="exporting-structures">Exporting structures</h1>
+<p>A data type can be exported as a C# <em>struct</em> by using the <code>ExportAsStruct</code> parameter, accepting values <code>true</code> or <code>false</code> (default being false). When exported all of the fields of the data type will be exported as a C# <em>struct</em>. Any constructors will also be exported, but no other methods. This is meant to be used on simple types that will be used for passing data around. Such types are passed by value and will be copied when crossing the C++/C# boundary.</p>
+<pre class="code"><code class="language-cpp">struct B3D_SCRIPT_EXPORT(ExportAsStruct(true)) Volume
+{
+	Volume()
+		: left(0), top(0), right(1), bottom(1), front(0), back(1)
+	{ }
+
+	Volume(u32 left, u32 top, u32 right, u32 bottom):
+		left(left), top(top), right(right), bottom(bottom), front(0), back(1)
+	{ }
+
+	Volume(u32 left, u32 top, u32 front, u32 right, u32 bottom, u32 back):
+		left(left), top(top), right(right), bottom(bottom), front(front), back(back)
+	{ }
+		
+	u32 left, top, right, bottom, front, back;
+};
+</code></pre><p>The example above results in the following script code (C#):</p>
+<pre class="code"><code class="language-csharp">public partial struct Volume
+{
+	// C# doesn&#x27;t support parameterless struct constructors, and therefore a static Default() method is generated instead
+	public static Volume Default()
+	{
+		Volume value = new Volume();
+		value.left = 0;
+		value.top = 0;
+		value.right = 1;
+		value.bottom = 1;
+		value.front = 0;
+		value.back = 1;
+
+		return value;
+	}
+
+	public Volume(int left, int top, int right, int bottom)
+	{
+		this.left = left;
+		this.top = top;
+		this.right = right;
+		this.bottom = bottom;
+		this.front = 0;
+		this.back = 1;
+	}
+
+	public Volume(int left, int top, int front, int right, int bottom, int back)
+	{
+		this.left = left;
+		this.top = top;
+		this.right = right;
+		this.bottom = bottom;
+		this.front = front;
+		this.back = back;
+	}
+
+	public int left;
+	public int top;
+	public int right;
+	public int bottom;
+	public int front;
+	public int back;
+}
+</code></pre><p>Note when generating constructors the system is only able to parse class member initializers and constructor initializers defined in the header file and will ignore any in the .cpp file.</p>
+<p>Structs support <code>ExportName</code> &amp; <code>Visibility</code> parameters same as normal class export.</p>
+<h1 id="exporting-enums">Exporting enums</h1>
+<p>Enums can be exported with no additional parameters, just by specifying <strong>B3D_SCRIPT_EXPORT</strong>.</p>
+<pre class="code"><code class="language-cpp">enum B3D_SCRIPT_EXPORT() class MyEnum
+{
+	Value1 = 1,
+	Value2 = 10,
+	Value3 = 100
+};
+</code></pre><p>The example above results in the following script code (C#):</p>
+<pre class="code"><code class="language-csharp">public enum MyEnum
+{
+	Value1 = 1,
+	Value2 = 10,
+	Value3 = 100
+}
+</code></pre><p>Enums support <code>ExportName</code> &amp; <code>Visibility</code> parameters same as normal class and struct export.</p>
+<h2 id="excluding-enum-entries">Excluding enum entries</h2>
+<p>By default when exporting enums all of their entries will be exported. You can ignore a certain enum entry by using the <code>Exclude</code> parameter. Supported values are <code>true</code> or <code>false</code>.</p>
+<pre class="code"><code class="language-cpp">// Exclude the third enum entry from script code
+enum B3D_SCRIPT_EXPORT() class MyEnum
+{
+	Value1 										= 1,
+	Value2 										= 10,
+	Value3 		B3D_SCRIPT_EXPORT(Exclude(true))	= 100
+};
+</code></pre><p>The example above results in the following script code (C#):</p>
+<pre class="code"><code class="language-csharp">public enum MyEnum
+{
+	Value1 = 1,
+	Value2 = 10,
+}
+</code></pre><h2 id="renaming-enum-entries">Renaming enum entries</h2>
+<p>Individual enum entries can also be renamed using the <code>ExportName</code> parameter.</p>
+<pre class="code"><code class="language-cpp">enum B3D_SCRIPT_EXPORT() MyEnum
+{
+	ME_VAL1 	B3D_SCRIPT_EXPORT(ExportName(Value1)) 		= 1,
+	ME_VAL2 	B3D_SCRIPT_EXPORT(ExportName(Value2)) 		= 10,
+	ME_VAL3 	B3D_SCRIPT_EXPORT(ExportName(Value3)) 		= 100
+};
+</code></pre><p>The example above results in the following script code (C#):</p>
+<pre class="code"><code class="language-csharp">public enum MyEnum
+{
+	Value1 = 1,
+	Value2 = 10,
+	Value3 = 100
+}
+</code></pre><h1 id="exporting-comments">Exporting comments</h1>
+<p>All Javadoc-type comments on exported types and methods will automatically be parsed, converted to XML documentation format and exported to script code.</p>
+<h1 id="external-methods">External methods</h1>
+<p>Sometimes the C++ interface just isn't suitable for export to script code as-is. Sometimes you want to make the script code more streamlined and higher level, without modifying the existing C++ interface. Other times the method parameters or return values don't fit the requirements we stated above.</p>
+<p>External methods allow you to extend functionality of some class, <strong>Resource</strong> or a <strong>Component</strong> by defining static methods which are then exported as if they were part of the original class. Note these types of methods are not relevant for struct or enum export.</p>
+<p>Use the <code>ExtensionMethodForType</code> parameter to mark a method as external. Value of the parameter should be the name of the class it is extending.
+Use the <code>ExtensionConstructorForType</code> parameter to mark a constructor as external. Value of the parameter should be the name of the class it is extending.
+The class containing external methods must be marked with the <code>ExtensionClassForType</code> parameter.</p>
+<pre class="code"><code class="language-cpp">struct MY_CLASS_DESC
+{
+	int val1;
+	float val2;
+}
+
+// Some class we&#x27;re exporting normally
+class B3D_SCRIPT_EXPORT() MyClass
+{
+public:
+	MyClass(const MY_CLASS_DESC&amp; desc);
+
+	u32* GetArrayData(u32&amp; count) const;
+};
+
+// Extension class for MyClass
+class B3D_SCRIPT_EXPORT(ExtensionClassForType(MyClass)) MyClassEx
+{
+public:
+	// External constructor because we don&#x27;t want to expose MY_CLASS_DESC to script code
+	B3D_SCRIPT_EXPORT(ExtensionConstructorForType(MyClass))
+	static SPtr&lt;MyClass&gt; Create(int val1, float val2)
+	{
+		MY_CLASS_DESC desc;
+		desc.val1 = val1;
+		desc.val2 = val2;
+		
+		return B3DMakeShared&lt;MyClass&gt;(desc);
+	}
+
+	// External method because MyClass returns an array in raw form, but we need it in a Vector
+	B3D_SCRIPT_EXPORT(ExtensionMethodForType(MyClass))
+	static Vector&lt;u32&gt; GetArrayData(const SPtr&lt;MyClass&gt;&amp; thisPtr)
+	{
+		u32 numEntries;
+		u32* entries = thisPtr-&gt;GetArrayData(numEntries);
+		
+		Vector&lt;u32&gt; output;
+		for(u32 i = 0; i &lt; numEntries; i++)
+			output.push_back(entries[i]);
+			
+		return output;
+	}
+};
+</code></pre><p>The example above results in the following script interface (C#):</p>
+<pre class="code"><code class="language-csharp">public partial class MyClass : ScriptObject
+{
+	public MyClass(int val1, float val2) { ... }
+
+	public int[] getArrayData() { ... }
+}
+</code></pre><p>External methods must follow these rules:</p>
+<ul>
+<li>They must be part of a class that is also exported and marked with the <code>ExtensionClassForType</code> parameter</li>
+<li>They must be static</li>
+<li>External constructors must return a value of the type they're external to</li>
+<li>External methods must accept the type they're external to as the first parameter</li>
+</ul>
+<h1 id="additional-options">Additional options</h1>
+<h2 id="assembly-targeting">Assembly targeting</h2>
+<p>The <code>API</code> parameter specifies which assembly a type should be exported to. Supported values are <code>Framework</code>, <code>Engine</code> and <code>Editor</code>. Multiple <code>API</code> parameters can be specified to export to multiple assemblies.</p>
+<pre class="code"><code class="language-cpp">// Export to both Framework and Editor assemblies
+class B3D_SCRIPT_EXPORT(API(Framework), API(Editor)) ImportOptions
+{
+	...
+};
+</code></pre><h2 id="documentation-group">Documentation group</h2>
+<p>The <code>DocumentationGroup</code> parameter specifies which module a type belongs to. This determines the documentation group and may also affect the placement in the generated code.</p>
+<pre class="code"><code class="language-cpp">class B3D_SCRIPT_EXPORT(DocumentationGroup(Animation)) AnimationClipState
+{
+	...
+};
+</code></pre><h2 id="output-file">Output file</h2>
+<p>The <code>ExportFile</code> parameter overrides the name of the output file(s) for the generated script object and its wrappers. If not specified the name of the type will be used.</p>
+<h2 id="interop-only-methods">Interop-only methods</h2>
+<p>The <code>InteropOnly</code> parameter causes only the internal interop method to be generated, without a public wrapper method. This is useful when you need to manually implement the public-facing method in C# (e.g. for custom marshalling or additional logic). Set to <code>true</code> to enable.</p>
+<pre class="code"><code class="language-cpp">class B3D_SCRIPT_EXPORT() MyClass
+{
+public:
+	// Only the interop stub is generated; you must write the public C# method manually
+	B3D_SCRIPT_EXPORT(InteropOnly(true))
+	Vector&lt;HMesh&gt; GetComplexData();
+};
+</code></pre><h2 id="singletons">Singletons</h2>
+<p>The <code>Singleton</code> parameter marks a class as a singleton. The value should be the name of the getter function used to retrieve the singleton instance.</p>
+<pre class="code"><code class="language-cpp">class B3D_SCRIPT_EXPORT(Singleton(GetDebug)) Debug
+{
+	...
+};
+</code></pre><h2 id="pass-by-copy">Pass by copy</h2>
+<p>The <code>PassByCopy</code> parameter causes a struct to be passed by copy instead of by reference when crossing the C++/C# boundary. Set to <code>true</code> to enable.</p>
+<pre class="code"><code class="language-cpp">B3D_SCRIPT_EXPORT(Property(Getter), ExportName(Settings), PassByCopy(true))
+const ParticleSystemSettings&amp; GetSettings() const;
+</code></pre><h2 id="inspector-ui-hints">Inspector UI hints</h2>
+<p>Several parameters control how exported fields and properties appear in the editor inspector:</p>
+<ul>
+<li><code>UI(Hide)</code> - Hide the field from the inspector.</li>
+<li><code>UI(Show)</code> - Force show the field in the inspector.</li>
+<li><code>UI(AsSlider)</code> - Render as a slider control.</li>
+<li><code>UI(AsLayerMask)</code> - Render as a layer mask selector.</li>
+<li><code>UI(IsHDRColor)</code> - Mark as an HDR color field.</li>
+<li><code>UI(AsQuaternion)</code> - Display rotation as Euler angles.</li>
+<li><code>UI(Inline)</code> - Inline the struct fields directly in the parent inspector.</li>
+<li><code>UIValueRange([min, max])</code> - Clamp the value to a range.</li>
+<li><code>UIIncrementStep(value)</code> - Set the increment step for the inspector control.</li>
+<li><code>UIOrder(value)</code> - Control the display order in the inspector.</li>
+<li><code>UICategory(name)</code> - Group the field under a collapsible category.</li>
+<li><code>ApplyOnDirty(true)</code> - Apply changes when the property is marked dirty.</li>
+<li><code>LoadOnAssign(true)</code> - Automatically load a resource when it is assigned.</li>
+<li><code>NotNullable(true)</code> - Mark a parameter or field as non-nullable.</li>
+</ul>
+<pre class="code"><code class="language-cpp">class B3D_SCRIPT_EXPORT() MySettings
+{
+public:
+	B3D_SCRIPT_EXPORT(UIValueRange([0, 1]), UI(AsSlider))
+	float Intensity = 0.5f;
+
+	B3D_SCRIPT_EXPORT(UICategory(Advanced), UIOrder(1))
+	bool UseHighQuality = false;
+};
+</code></pre><h1 id="running-the-code-generator">Running the code generator</h1>
+<p>The code generator (BansheeCodeGenerator) is a standalone tool located in <code>Framework/Tools/BansheeCodeGenerator</code>. Once you have decorated the C++ classes with necessary export parameters, build and run the code generator. It will parse all the framework headers and generate the corresponding C# script code and C++ interop wrappers into the <code>Generated</code> folders.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Importer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Importer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Importer">
+		<code>Importer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Importer">
+		<code>~Importer() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Import">
+		<code>Import(<span class="kw">const</span> Path &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions = <span class="kw">nullptr</span>, <span class="kw">const</span> UUID &amp;UUID = UUID::kEmpty) -&gt; HResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ImportAsync">
+		<code>ImportAsync(<span class="kw">const</span> Path &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions = <span class="kw">nullptr</span>, <span class="kw">const</span> UUID &amp;UUID = UUID::kEmpty) -&gt; TAsyncOp&lt;HResource&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ImportAll">
+		<code>ImportAll(<span class="kw">const</span> Path &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions = <span class="kw">nullptr</span>) -&gt; SPtr&lt;MultiResource&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ImportAllAsync">
+		<code>ImportAllAsync(<span class="kw">const</span> Path &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions = <span class="kw">nullptr</span>) -&gt; TAsyncOp&lt;SPtr&lt;MultiResource&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateImportOptions">
+		<code>CreateImportOptions(<span class="kw">const</span> Path &amp;inputFilePath) -&gt; SPtr&lt;ImportOptions&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SupportsFileType">
+		<code>SupportsFileType(<span class="kw">const</span> String &amp;extension) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SupportsFileType-1">
+		<code>SupportsFileType(<span class="kw">const</span> <span class="kw">u8</span> *magicNumber, <span class="kw">u32</span> magicNumberSize) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterAssetImporter">
+		<code>RegisterAssetImporter(SpecificImporter *importer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ImportInternal">
+		<code>ImportInternal(<span class="kw">const</span> Path &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions = <span class="kw">nullptr</span>) -&gt; SPtr&lt;Resource&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ImportAllInternal">
+		<code>ImportAllInternal(<span class="kw">const</span> Path &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions = <span class="kw">nullptr</span>) -&gt; Vector&lt;SubResourceRaw&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ImportAllAsyncInternal">
+		<code>ImportAllAsyncInternal(<span class="kw">const</span> Path &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions = <span class="kw">nullptr</span>) -&gt; TAsyncOp&lt;Vector&lt;SubResourceRaw&gt;&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetImporterForFile">
+		<code>GetImporterForFile(<span class="kw">const</span> Path &amp;inputFilePath) <span class="kw">const</span> -&gt; SpecificImporter *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PrepareForImport">
+		<code>PrepareForImport(<span class="kw">const</span> Path &amp;filePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; &amp;importOptions) <span class="kw">const</span> -&gt; SpecificImporter *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WaitForAsync">
+		<code>WaitForAsync(SpecificImporter *importer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAssetImporters">
+		<code>Vector&lt;SpecificImporter *&gt; mAssetImporters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPerImporterQueues">
+		<code>UnorderedMap&lt;SpecificImporter *, UPtr&lt;SchedulerTicketQueue&gt;&gt; mPerImporterQueues</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPerImporterQueueMutex">
+		<code>Mutex mPerImporterQueueMutex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Importer.html">Importer</a>
+				
+			
+			/ <span>Importer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Importer</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;Importer&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> responsible for importing various asset types and converting them to types usable by the engine.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Importer" class="member public method">
+	<h4 class="member-name">Importer</h4>
+	<div class="member-signature">Importer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Importer" class="member public method">
+	<h4 class="member-name">~Importer</h4>
+	<div class="member-signature">~Importer() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Import" class="member public method">
+	<h4 class="member-name">Import</h4>
+	<div class="member-signature">HResource Import(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions = <span class="kw">nullptr</span>, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;UUID = UUID::kEmpty)</div>
+	<p class="brief">Imports a resource at the specified location, and returns the loaded data.</p>
+	<div class="description"><p>If file contains more than one
+resource only the primary resource is imported (for example an FBX a mesh would be imported, but animations
+ignored).</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>inputFilePath</dt><dd>Pathname of the input file.</dd><dt>importOptions</dt><dd>(optional) Options for controlling the import. Caller must ensure import options
+actually match the type of the importer used for the file type.</dd><dt>UUID</dt><dd>Specific <a class="type-ref" href="b3d__UUID.html">UUID</a> to assign to the resource. If not specified a randomly generated
+<a class="type-ref" href="b3d__UUID.html">UUID</a> will be assigned.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Imported resource.</p>
+	
+</div><div id="mem-public-ImportAsync" class="member public method">
+	<h4 class="member-name">ImportAsync</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;HResource&gt; ImportAsync(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions = <span class="kw">nullptr</span>, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;UUID = UUID::kEmpty)</div>
+	<p class="brief">Same as import(), except it imports a resource without blocking the main thread.</p>
+	<div class="description"><p>The resulting resource will be
+placed in the returned <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a> object when the import ends.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ImportAll" class="member public method">
+	<h4 class="member-name">ImportAll</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__MultiResource.html">MultiResource</a>&gt; ImportAll(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Imports a resource at the specified location, and returns the loaded data.</p>
+	<div class="description"><p>This method returns all imported
+resources, which is relevant for files that can contain multiple resources (for example an FBX which may contain
+both a mesh and animations).</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>inputFilePath</dt><dd>Pathname of the input file.</dd><dt>importOptions</dt><dd>(optional) Options for controlling the import. Caller must ensure import options
+actually match the type of the importer used for the file type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A list of all imported resources. The primary resource is always the first returned
+resource.</p>
+	
+</div><div id="mem-public-ImportAllAsync" class="member public method">
+	<h4 class="member-name">ImportAllAsync</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__MultiResource.html">MultiResource</a>&gt;&gt; ImportAllAsync(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Same as importAll(), except it imports a resource without blocking the main thread.</p>
+	<div class="description"><p>The returned <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a> will
+contain a list of the imported resources, after the import ends.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CreateImportOptions" class="member public method">
+	<h4 class="member-name">CreateImportOptions</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; CreateImportOptions(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath)</div>
+	<p class="brief">Automatically detects the importer needed for the provided file and returns valid type of import options for
+that importer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>inputFilePath</dt><dd>Pathname of the input file.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> The new import options. Null is returned if the file path is not valid, or if a
+valid importer cannot be found for the specified file.</p>
+	
+</div><div id="mem-public-SupportsFileType" class="member public method">
+	<h4 class="member-name">SupportsFileType</h4>
+	<div class="member-signature"><span class="kw">bool</span> SupportsFileType(<span class="kw">const</span> String &amp;extension) <span class="kw">const</span></div>
+	<p class="brief">Checks if we can import a file with the specified extension.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>extension</dt><dd>The extension without the leading dot.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SupportsFileType-1" class="member public method">
+	<h4 class="member-name">SupportsFileType</h4>
+	<div class="member-signature"><span class="kw">bool</span> SupportsFileType(<span class="kw">const</span> <span class="kw">u8</span> *magicNumber, <span class="kw">u32</span> magicNumberSize) <span class="kw">const</span></div>
+	<p class="brief">Checks if we can import a file with the specified magic number.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>magicNumber</dt><dd>The buffer containing the magic number.</dd><dt>magicNumberSize</dt><dd>Size of the magic number buffer.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-RegisterAssetImporter" class="member internal method">
+	<h4 class="member-name">RegisterAssetImporter</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterAssetImporter(<a class="type-ref" href="b3d__SpecificImporter.html">SpecificImporter</a> *importer)</div>
+	<p class="brief">Registers a new asset importer for a specific set of extensions (as determined by the implementation).</p>
+	<div class="description"><p>If an
+asset importer for one or multiple extensions already exists, it is removed and replaced with this one.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>importer</dt><dd>The importer that is able to handle import of certain type of files.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-ImportInternal" class="member internal method">
+	<h4 class="member-name">ImportInternal</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Resource.html">Resource</a>&gt; ImportInternal(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Alternative to import() which doesn't create a resource handle, but instead returns a raw resource pointer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ImportAllInternal" class="member internal method">
+	<h4 class="member-name">ImportAllInternal</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__SubResourceRaw.html">SubResourceRaw</a>&gt; ImportAllInternal(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Alternative to <a class="type-ref" href="b3d__Importer.html#mem-public-ImportAll">ImportAll</a>() which doesn't create resource handles, but instead returns raw resource pointers.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ImportAllAsyncInternal" class="member internal method">
+	<h4 class="member-name">ImportAllAsyncInternal</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;Vector&lt;<a class="type-ref" href="b3d__SubResourceRaw.html">SubResourceRaw</a>&gt;&gt; ImportAllAsyncInternal(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Alternative to <a class="type-ref" href="b3d__Importer.html#mem-public-ImportAllAsync">ImportAllAsync</a>() which doesn't create resource handles, but instead returns raw resource pointers.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetImporterForFile" class="member private method">
+	<h4 class="member-name">GetImporterForFile</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SpecificImporter.html">SpecificImporter</a> *GetImporterForFile(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;inputFilePath) <span class="kw">const</span></div>
+	<p class="brief">Searches available importers and attempts to find one that can import the file of the provided type.</p>
+	<div class="description"><p>Returns null
+if one cannot be found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-PrepareForImport" class="member private method">
+	<h4 class="member-name">PrepareForImport</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SpecificImporter.html">SpecificImporter</a> *PrepareForImport(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;filePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; &amp;importOptions) <span class="kw">const</span></div>
+	<p class="brief">Prepares for import of a file at the specified path.</p>
+	<div class="description"><p>Returns the type of importer the file can be imported with,
+or null if the file isn't valid or is of unsupported type. Also creates the default set of import options unless
+already provided.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-WaitForAsync" class="member private method">
+	<h4 class="member-name">WaitForAsync</h4>
+	<div class="member-signature"><span class="kw">void</span> WaitForAsync(<a class="type-ref" href="b3d__SpecificImporter.html">SpecificImporter</a> *importer)</div>
+	<p class="brief">Checks is the specific importer currently importing something asynchronously.</p>
+	<div class="description"><p>If the importer doesn't support
+multiple threads then the method will wait until async. import completes.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mAssetImporters" class="member private field">
+	<h4 class="member-name">mAssetImporters</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__SpecificImporter.html">SpecificImporter</a> *&gt; mAssetImporters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPerImporterQueues" class="member private field">
+	<h4 class="member-name">mPerImporterQueues</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__SpecificImporter.html">SpecificImporter</a> *, UPtr&lt;<a class="type-ref" href="b3d__SchedulerTicketQueue.html">SchedulerTicketQueue</a>&gt;&gt; mPerImporterQueues</div>
+	<p class="brief">Queues for importers having to run sequential tasks.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPerImporterQueueMutex" class="member private field">
+	<h4 class="member-name">mPerImporterQueueMutex</h4>
+	<div class="member-signature">Mutex mPerImporterQueueMutex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

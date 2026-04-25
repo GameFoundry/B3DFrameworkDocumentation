@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SingleConsumerQueue — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SingleConsumerQueue</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SingleConsumerQueue">
+		<code>SingleConsumerQueue()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SingleConsumerQueue">
+		<code>~SingleConsumerQueue() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetThreadId">
+		<code>GetThreadId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSchedulerThread">
+		<code>GetSchedulerThread() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;SchedulerThread&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PostCommand">
+		<code>PostCommand(Function&lt;<span class="kw">void</span> ()&gt; &amp;&amp;callback, <span class="kw">const</span> <span class="kw">char</span> *debugName = <span class="kw">nullptr</span>, <span class="kw">bool</span> waitUntilComplete = <span class="kw">false</span>, <span class="kw">const</span> String &amp;extraInformation = StringUtility::kBlank) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PostRequestShutdownCommand">
+		<code>PostRequestShutdownCommand(<span class="kw">bool</span> waitUntilComplete) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RunUntilIdle">
+		<code>RunUntilIdle(TimePoint startTime = Clock::now(), Milliseconds timeout = 10ms) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RunUntilShutdown">
+		<code>RunUntilShutdown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScheduleRunUntilShutdown">
+		<code>ScheduleRunUntilShutdown(Scheduler &amp;scheduler, <span class="kw">bool</span> runOnCallingThread, Milliseconds yieldInterval = 10ms, <span class="kw">bool</span> blockUntilDone = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CancelAll">
+		<code>CancelAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEmpty">
+		<code>IsEmpty() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThreadId">
+		<code><span class="kw">u32</span> mThreadId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSchedulerThread">
+		<code>SPtr&lt;SchedulerThread&gt; mSchedulerThread</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandQueue">
+		<code>Queue&lt;QueuedCommand&gt; * mCommandQueue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEmptyCommandQueues">
+		<code>Stack&lt;Queue&lt;QueuedCommand&gt; *&gt; mEmptyCommandQueues</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsShutdownRequested">
+		<code><span class="kw">bool</span> mIsShutdownRequested</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandQueueMutex">
+		<code>Mutex mCommandQueueMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandAddedSignal">
+		<code>Signal mCommandAddedSignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandCompletedSignalEvent">
+		<code>SignalEvent mCommandCompletedSignalEvent</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Uncategorized.html">Uncategorized</a>
+				
+			
+			/ <span>SingleConsumerQueue</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SingleConsumerQueue</code>
+			</h1>
+			
+			
+			<div class="description"><p>Allows you to queue sequential commands safely from any thread/fiber, which are then processed by a single worker thread/fiber.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SingleConsumerQueue" class="member public method">
+	<h4 class="member-name">SingleConsumerQueue</h4>
+	<div class="member-signature">SingleConsumerQueue()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SingleConsumerQueue" class="member public method">
+	<h4 class="member-name">~SingleConsumerQueue</h4>
+	<div class="member-signature">~SingleConsumerQueue() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetThreadId" class="member public method">
+	<h4 class="member-name">GetThreadId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetThreadId() <span class="kw">const</span></div>
+	<p class="brief">Returns the thread id on which the queue commands are being processed on.</p>
+	<div class="description"><p>Only valid after <a class="type-ref" href="b3d__SingleConsumerQueue.html#mem-public-RunUntilShutdown">RunUntilShutdown</a>() is called.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSchedulerThread" class="member public method">
+	<h4 class="member-name">GetSchedulerThread</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SchedulerThread.html">SchedulerThread</a>&gt; &amp;GetSchedulerThread() <span class="kw">const</span></div>
+	<p class="brief">Returns the scheduler thread that the queue is executing commands on.</p>
+	<div class="description"><p>May be null if not scheduler is associated with the thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PostCommand" class="member public method">
+	<h4 class="member-name">PostCommand</h4>
+	<div class="member-signature"><span class="kw">void</span> PostCommand(Function&lt;<span class="kw">void</span> ()&gt; &amp;&amp;callback, <span class="kw">const</span> <span class="kw">char</span> *debugName = <span class="kw">nullptr</span>, <span class="kw">bool</span> waitUntilComplete = <span class="kw">false</span>, <span class="kw">const</span> String &amp;extraInformation = StringUtility::kBlank)</div>
+	<p class="brief">Posts a command for execution on the queue.</p>
+	<div class="description"><p>Optionally blocks the calling fiber/thread until the command completes. <a class="type-ref" href="b3d__Thread.html">Thread</a> safe.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PostRequestShutdownCommand" class="member public method">
+	<h4 class="member-name">PostRequestShutdownCommand</h4>
+	<div class="member-signature"><span class="kw">void</span> PostRequestShutdownCommand(<span class="kw">bool</span> waitUntilComplete)</div>
+	<p class="brief">Posts a special command that requests shutdown.</p>
+	<div class="description"><p>Optionally blocks the calling fiber/thread until the command completes. <a class="type-ref" href="b3d__Thread.html">Thread</a> safe.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RunUntilIdle" class="member public method">
+	<h4 class="member-name">RunUntilIdle</h4>
+	<div class="member-signature"><span class="kw">bool</span> RunUntilIdle(TimePoint startTime = Clock::now(), Milliseconds timeout = 10ms)</div>
+	<p class="brief">Processes all currently queued commands and then returns.</p>
+	<div class="description"><p>Optionally if timeout is specified, it returns if the duration is reached even if not all commands have been processed.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>startTime</dt><dd>Start time used for checking when the timeout happens compared to current time. Only relevant if timeout is specified.</dd><dt>timeout</dt><dd>If non-zero, the method will return even if not all commands have been processed, but the timeout was reached.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if timeout was reached, false if all commands were processed.</p>
+	
+</div><div id="mem-public-RunUntilShutdown" class="member public method">
+	<h4 class="member-name">RunUntilShutdown</h4>
+	<div class="member-signature"><span class="kw">void</span> RunUntilShutdown()</div>
+	<p class="brief">Runs an infinite loop that processes commands until shutdown is requested via RequestShutdown().</p>
+	<div class="description"><p>You must call this method or the other overload
+once on a thread or fiber that will be processing the commands. Note that if running this on the fiber, a busy queue can completely block other
+tasks from running on the fiber thread - consider using <a class="type-ref" href="b3d__SingleConsumerQueue.html#mem-public-ScheduleRunUntilShutdown">ScheduleRunUntilShutdown</a>() instead.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ScheduleRunUntilShutdown" class="member public method">
+	<h4 class="member-name">ScheduleRunUntilShutdown</h4>
+	<div class="member-signature"><span class="kw">void</span> ScheduleRunUntilShutdown(<a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> &amp;scheduler, <span class="kw">bool</span> runOnCallingThread, Milliseconds yieldInterval = 10ms, <span class="kw">bool</span> blockUntilDone = <span class="kw">false</span>)</div>
+	<p class="brief">Schedules a task that processes commands until shutdown is requested via RequestShutdown().</p>
+	<div class="description"><p>Optionally yields the fiber at specified intervals, allowing other tasks
+on the thread to execute.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>scheduler</dt><dd><a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> on which to post the task on.</dd><dt>runOnCallingThread</dt><dd>If true, the task will run on the calling thread, otherwise an arbitrary thread assigned by the scheduler.</dd><dt>yieldInterval</dt><dd>If non-zero, the scheduler task will end after this interval is reached, and it will be re-queued with the scheduler. This puts it back in the scheduler's task queue, allowing other tasks to run.</dd><dt>blockUntilDone</dt><dd>If true, the calling fiber will be blocked until shutdown is requested.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CancelAll" class="member public method">
+	<h4 class="member-name">CancelAll</h4>
+	<div class="member-signature"><span class="kw">void</span> CancelAll()</div>
+	<p class="brief">Cancels all currently queued commands.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Thread.html">Thread</a> safe.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsEmpty" class="member public method">
+	<h4 class="member-name">IsEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEmpty()</div>
+	<p class="brief">Returns true if no commands are queued.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Thread.html">Thread</a> safe.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mThreadId" class="member private field">
+	<h4 class="member-name">mThreadId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mThreadId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSchedulerThread" class="member private field">
+	<h4 class="member-name">mSchedulerThread</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SchedulerThread.html">SchedulerThread</a>&gt; mSchedulerThread</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandQueue" class="member private field">
+	<h4 class="member-name">mCommandQueue</h4>
+	<div class="member-signature">Queue&lt;<a class="type-ref" href="b3d__SingleConsumerQueue__QueuedCommand.html">QueuedCommand</a>&gt; * mCommandQueue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mEmptyCommandQueues" class="member private field">
+	<h4 class="member-name">mEmptyCommandQueues</h4>
+	<div class="member-signature">Stack&lt;Queue&lt;<a class="type-ref" href="b3d__SingleConsumerQueue__QueuedCommand.html">QueuedCommand</a>&gt; *&gt; mEmptyCommandQueues</div>
+	<p class="brief">List of empty queues for reuse.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsShutdownRequested" class="member private field">
+	<h4 class="member-name">mIsShutdownRequested</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsShutdownRequested</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandQueueMutex" class="member private field">
+	<h4 class="member-name">mCommandQueueMutex</h4>
+	<div class="member-signature">Mutex mCommandQueueMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandAddedSignal" class="member private field">
+	<h4 class="member-name">mCommandAddedSignal</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Signal.html">Signal</a> mCommandAddedSignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandCompletedSignalEvent" class="member private field">
+	<h4 class="member-name">mCommandCompletedSignalEvent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SignalEvent.html">SignalEvent</a> mCommandCompletedSignalEvent</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

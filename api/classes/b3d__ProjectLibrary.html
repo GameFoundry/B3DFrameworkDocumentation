@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ProjectLibrary — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ProjectLibrary</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProjectLibrary">
+		<code>ProjectLibrary()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ProjectLibrary">
+		<code>~ProjectLibrary() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveResourceAs">
+		<code>SaveResourceAs(<span class="kw">const</span> HResource &amp;resource, <span class="kw">const</span> Path &amp;relativePath) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveResource">
+		<code>SaveResource(<span class="kw">const</span> HResource &amp;resource) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Import">
+		<code>Import(<span class="kw">const</span> Path &amp;sourceResourcePath, <span class="kw">const</span> Path &amp;destinationFolderRelativePath, <span class="kw">const</span> SPtr&lt;ImportOptions&gt; &amp;importOptions = <span class="kw">nullptr</span>) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ImportSynchronized">
+		<code>ImportSynchronized(<span class="kw">const</span> Path &amp;sourceResourcePath, <span class="kw">const</span> Path &amp;destinationFolderRelativePath, <span class="kw">const</span> SPtr&lt;ImportOptions&gt; &amp;importOptions = <span class="kw">nullptr</span>) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reimport">
+		<code>Reimport(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">const</span> SPtr&lt;ImportOptions&gt; &amp;importOptions = <span class="kw">nullptr</span>) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReimportSynchronized">
+		<code>ReimportSynchronized(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">const</span> SPtr&lt;ImportOptions&gt; &amp;importOptions = <span class="kw">nullptr</span>) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Move">
+		<code>Move(<span class="kw">const</span> Path &amp;sourceRelativePath, <span class="kw">const</span> Path &amp;destinationRelativePath) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Copy">
+		<code>Copy(<span class="kw">const</span> Path &amp;sourceRelativePath, <span class="kw">const</span> Path &amp;destinationRelativePath) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Delete">
+		<code>Delete(<span class="kw">const</span> Path &amp;relativePath) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateFolder">
+		<code>CreateFolder(<span class="kw">const</span> Path &amp;folderRelativePath) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMetaData">
+		<code>SetMetaData(<span class="kw">const</span> UUID &amp;resourceId, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;metaData) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetIncludeInBuild">
+		<code>SetIncludeInBuild(<span class="kw">const</span> UUID &amp;resourceId, <span class="kw">bool</span> includeInBuild) -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindEntry">
+		<code>FindEntry(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">const</span> -&gt; SPtr&lt;ProjectLibraryEntry&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindEntry-1">
+		<code>FindEntry(<span class="kw">const</span> UUID &amp;resourceId) <span class="kw">const</span> -&gt; SPtr&lt;ProjectLibraryResourceEntry&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Search">
+		<code>Search(<span class="kw">const</span> String &amp;pattern) <span class="kw">const</span> -&gt; Vector&lt;SPtr&lt;ProjectLibraryEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Search-1">
+		<code>Search(<span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds) <span class="kw">const</span> -&gt; Vector&lt;SPtr&lt;ProjectLibraryEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Search-2">
+		<code>Search(<span class="kw">const</span> Path &amp;relativePath, <span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds, <span class="kw">bool</span> recurse) <span class="kw">const</span> -&gt; Vector&lt;SPtr&lt;ProjectLibraryEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetResourcesIncludedInBuild">
+		<code>GetResourcesIncludedInBuild() <span class="kw">const</span> -&gt; Vector&lt;SPtr&lt;ProjectLibraryResourceEntry&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Exists">
+		<code>Exists(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Exists-1">
+		<code>Exists(<span class="kw">const</span> UUID &amp;resourceId) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CheckSourceResourceFolderForChanges">
+		<code>CheckSourceResourceFolderForChanges(<span class="kw">const</span> Path &amp;relativePath = Path::kBlank) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BlockUntilWorkerIdle">
+		<code>BlockUntilWorkerIdle() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsImportInProgress">
+		<code>IsImportInProgress(<span class="kw">const</span> Path &amp;sourceResourcePath) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsImportInProgress-1">
+		<code>IsImportInProgress() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetActiveWorkerOperationCount">
+		<code>GetActiveWorkerOperationCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveLibrary">
+		<code>SaveLibrary() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LoadLibrary">
+		<code>LoadLibrary(<span class="kw">const</span> Path &amp;projectFolder) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnloadLibrary">
+		<code>UnloadLibrary() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProjectFolder">
+		<code>GetProjectFolder() <span class="kw">const</span> -&gt; <span class="kw">const</span> Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetImportedResourceFolder">
+		<code>GetImportedResourceFolder() <span class="kw">const</span> -&gt; <span class="kw">const</span> Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSourceResourceFolder">
+		<code>GetSourceResourceFolder() <span class="kw">const</span> -&gt; <span class="kw">const</span> Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateOperationContext">
+		<code>CreateOperationContext() -&gt; ProjectLibraryOperationContext</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDatabase">
+		<code>GetDatabase() <span class="kw">const</span> -&gt; <span class="kw">const</span> ProjectLibraryDatabase &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnEntryAdded">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Path &amp;)&gt; OnEntryAdded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnEntryRemoved">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Path &amp;)&gt; OnEntryRemoved</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnEntryUpdated">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Path &amp;)&gt; OnEntryUpdated</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyEntryAdded">
+		<code>NotifyEntryAdded(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyEntryRemoved">
+		<code>NotifyEntryRemoved(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyEntryUpdated">
+		<code>NotifyEntryUpdated(<span class="kw">const</span> Path &amp;relativePath) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnOperationFinished">
+		<code>DoOnOperationFinished(<span class="kw">u32</span> operationId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RegisterInProgressImportOperation">
+		<code>RegisterInProgressImportOperation(<span class="kw">u32</span> operationId, <span class="kw">const</span> SPtr&lt;ProjectLibraryImportOperation&gt; &amp;operation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetResourceMetaData">
+		<code>GetResourceMetaData(<span class="kw">const</span> UUID &amp;resourceId) <span class="kw">const</span> -&gt; TResult&lt;SPtr&lt;ProjectLibraryResourceMetaData&gt;&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDatabase">
+		<code>SPtr&lt;ProjectLibraryDatabase&gt; mDatabase</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWorker">
+		<code>ProjectLibraryWorker mWorker</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mProjectFolder">
+		<code>Path mProjectFolder</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mImportedResourcesFolder">
+		<code>Path mImportedResourcesFolder</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSourceResourcesFolder">
+		<code>Path mSourceResourcesFolder</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInProgressImportOperationsById">
+		<code>UnorderedMap&lt;<span class="kw">u32</span>, SPtr&lt;ProjectLibraryImportOperation&gt;&gt; mInProgressImportOperationsById</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInProgressImportOperationsByPath">
+		<code>UnorderedMap&lt;Path, InProgressImportOperationInformation&gt; mInProgressImportOperationsByPath</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Library.html">Library</a>
+				
+			
+			/ <span>ProjectLibrary</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ProjectLibrary</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;ProjectLibrary&gt;</a>, 
+				
+					<a class="type-ref" href="b3d__IProjectLibraryEventNotifier.html">IProjectLibraryEventNotifier</a>
+				
+			</div>
+			
+			<div class="description"><p>Project library is the primary location for interacting with all the resources in the current project.</p>
+<p>A complete
+hierarchy of resources is provided which can be interacted with by importing new ones, deleting them, moving,
+renaming and similar.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ProjectLibrary" class="member public method">
+	<h4 class="member-name">ProjectLibrary</h4>
+	<div class="member-signature">ProjectLibrary()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ProjectLibrary" class="member public method">
+	<h4 class="member-name">~ProjectLibrary</h4>
+	<div class="member-signature">~ProjectLibrary() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SaveResourceAs" class="member public method">
+	<h4 class="member-name">SaveResourceAs</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> SaveResourceAs(<span class="kw">const</span> HResource &amp;resource, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath)</div>
+	<p class="brief">Registers a new resource in the library.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resource</dt><dd><a class="type-ref" href="b3d__Resource.html">Resource</a> instance to add to the library. A copy of the resource will be saved at the provided path.</dd><dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> where where to store the resource, relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-SaveResource" class="member public method">
+	<h4 class="member-name">SaveResource</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> SaveResource(<span class="kw">const</span> HResource &amp;resource)</div>
+	<p class="brief">Re-saves an existing resource in the library.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resource</dt><dd><a class="type-ref" href="b3d__Resource.html">Resource</a> which to re-save. <a class="type-ref" href="b3d__Resource.html">Resource</a> must have been previously saved in the library.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-Import" class="member public method">
+	<h4 class="member-name">Import</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> Import(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;sourceResourcePath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;destinationFolderRelativePath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; &amp;importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Imports a new resource from the provided path.</p>
+	<div class="description"><p>Destination path must not contain a file or import will fail.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sourceResourcePath</dt><dd>Absolute path to the source resource to import.</dd><dt>destinationFolderRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the folder where the imported resources will be stored. Relative to the project library imported resources folder.</dd><dt>importOptions</dt><dd>Options used to control the import. Must match the imported file type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-ImportSynchronized" class="member public method">
+	<h4 class="member-name">ImportSynchronized</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> ImportSynchronized(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;sourceResourcePath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;destinationFolderRelativePath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; &amp;importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Similar to <a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-Import">Import</a>(), but also copies the source resource into the project library '<a class="type-ref" href="b3d__Resources.html">Resources</a>/Source/' folder.</p>
+	<div class="description"><p>Imported packages will be linked with
+the source resource.</p>
+<p>Performing move, rename, copy or delete operation on such entries will also apply the same operation to the source resource in
+the '<a class="type-ref" href="b3d__Resources.html">Resources</a>/Source/' folder. Both the source and imported asset will be placed at the same relative path in '<a class="type-ref" href="b3d__Resources.html">Resources</a>/Source/' and
+'<a class="type-ref" href="b3d__Resources.html">Resources</a>/Imported' folders, respectively. You will not be able to edit, move, rename or delete synchronized sub-resources individually.
+You will only be able to reimport the entirety of the source resource.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sourceResourcePath</dt><dd>Absolute path to the source resource to import.</dd><dt>destinationFolderRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the folder where the imported resources will be stored. Relative to the project library imported resources folder.</dd><dt>importOptions</dt><dd>Options used to control the import. Must match the imported file type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-Reimport" class="member public method">
+	<h4 class="member-name">Reimport</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> Reimport(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; &amp;importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Re-imports the resource at the provided path.</p>
+	<div class="description"><p>Source file to reimport from will be looked up from the existing resource
+meta-data. Note that if the resource was imported using <a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-ImportSynchronized">ImportSynchronized</a>(), you should call <a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-ReimportSynchronized">ReimportSynchronized</a>() instead, otherwise
+the operation will fail and individual sub-resources cannot be updated when they are synchronized with their source asset.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> where the existing resource is stored, relative to the project library imported resource folder.</dd><dt>importOptions</dt><dd><a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-Import">Import</a> options to import the source resource with. Can be null, in which case previously used import options will be used.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-ReimportSynchronized" class="member public method">
+	<h4 class="member-name">ReimportSynchronized</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> ReimportSynchronized(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; &amp;importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Re-imports the synchronized source resource associated with the provided path.</p>
+	<div class="description"><p>The operation will fail if the resource at the
+provided path was not imported via <a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-ImportSynchronized">ImportSynchronized</a>(). All imported resources from the source resource will be overwritten
+from the newly imported data, and resources that not longer exist in the source resource will be deleted.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the synchronized package entry, relative to the project library imported resource folder.</dd><dt>importOptions</dt><dd><a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-Import">Import</a> options to import the source resource with. Can be null, in which case previously used import options will be used.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-Move" class="member public method">
+	<h4 class="member-name">Move</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> Move(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;sourceRelativePath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;destinationRelativePath)</div>
+	<p class="brief">Moves a file or folder from one location to another.</p>
+	<div class="description"><p>If the entry is a folder, all the children will be moved as well. If destination already contains an entry with the
+same name, the move operation will be skipped for that source entry - except if both source and destination is a folder, in which case their contents will be merged.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sourceRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> of the file or folder to move. Relative to the project library imported resources folder.</dd><dt>destinationRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the new location of the source file or folder. Relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-Copy" class="member public method">
+	<h4 class="member-name">Copy</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> Copy(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;sourceRelativePath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;destinationRelativePath)</div>
+	<p class="brief">Copies a file or folder from one location to another.</p>
+	<div class="description"><p>If the entry is a folder, all the children will be copied as well. If destination already contains an entry with the
+same name, the copy operation will be skipped for that source entry - except if both source and destination is a folder, in which case their contents will be merged.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sourceRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> of the file or folder to copy. Relative to the project library imported resources folder.</dd><dt>destinationRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the location where to place the copied file or folder. Relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-Delete" class="member public method">
+	<h4 class="member-name">Delete</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> Delete(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath)</div>
+	<p class="brief">Deletes a file or a folder at the specified path.</p>
+	<div class="description"><p>If the entry is a folder, all the children will be deleted as well.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the file or folder to delete. relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-CreateFolder" class="member public method">
+	<h4 class="member-name">CreateFolder</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> CreateFolder(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;folderRelativePath)</div>
+	<p class="brief">Creates a folder at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>folderRelativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the folder to create, relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-SetMetaData" class="member public method">
+	<h4 class="member-name">SetMetaData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> SetMetaData(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;metaData)</div>
+	<p class="brief">Associates meta-data with the specified resource.</p>
+	<div class="description"><p>Meta-data can be anything, but should be kept small.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>resourceId</dt><dd>ID of the resource whose meta-data to update.</dd><dt>metaData</dt><dd>Meta-data to set.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetIncludeInBuild" class="member public method">
+	<h4 class="member-name">SetIncludeInBuild</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> SetIncludeInBuild(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId, <span class="kw">bool</span> includeInBuild)</div>
+	<p class="brief">Updates the include-in-build flag on the specified resource.</p>
+	<div class="description"><p>When enabled, the resource is guaranteed
+to be included in the build, even if not referenced by anything. If false, only resources that are referenced
+by other resources and the default scene list will be included in the build.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>resourceId</dt><dd>ID of the resource whose flag to update.</dd><dt>includeInBuild</dt><dd>Value to set.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-FindEntry" class="member public method">
+	<h4 class="member-name">FindEntry</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt; FindEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">const</span></div>
+	<p class="brief">Attempts to a find a library entry at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry to search. Relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Found entry, or null if not found.</p>
+	
+</div><div id="mem-public-FindEntry-1" class="member public method">
+	<h4 class="member-name">FindEntry</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryResourceEntry.html">ProjectLibraryResourceEntry</a>&gt; FindEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a library resource entry from the resource ID.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resourceId</dt><dd>ID of the resource to find.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Found entry, or null if not found.</p>
+	
+</div><div id="mem-public-Search" class="member public method">
+	<h4 class="member-name">Search</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt;&gt; Search(<span class="kw">const</span> String &amp;pattern) <span class="kw">const</span></div>
+	<p class="brief">Searches the library for a pattern and returns all entries matching it.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pattern</dt><dd>Pattern to search for. Use wildcard * to match any character(s).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A list of entries matching the pattern.</p>
+	
+</div><div id="mem-public-Search-1" class="member public method">
+	<h4 class="member-name">Search</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt;&gt; Search(<span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds) <span class="kw">const</span></div>
+	<p class="brief">Searches the library for a pattern, but only among specific resource types.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pattern</dt><dd>Pattern to search for. Use wildcard * to match any character(s).</dd><dt>typeIds</dt><dd>RTTI type IDs of the resource types to limit the search for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A list of entries matching the pattern.</p>
+	
+</div><div id="mem-public-Search-2" class="member public method">
+	<h4 class="member-name">Search</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryEntry.html">ProjectLibraryEntry</a>&gt;&gt; Search(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">const</span> String &amp;pattern, <span class="kw">const</span> Vector&lt;<span class="kw">u32</span>&gt; &amp;typeIds, <span class="kw">bool</span> recurse) <span class="kw">const</span></div>
+	<p class="brief">Searches a particular folder or package for a pattern, but only among specific resource types.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the folder or package to search.</dd><dt>pattern</dt><dd>Pattern to search for. Use wildcard * to match any character(s).</dd><dt>typeIds</dt><dd>RTTI type IDs of the resource types to limit the search for.</dd><dt>recurse</dt><dd>If true, child folders or packages of the current folder will also be searched.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A list of entries matching the pattern.</p>
+	
+</div><div id="mem-public-GetResourcesIncludedInBuild" class="member public method">
+	<h4 class="member-name">GetResourcesIncludedInBuild</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryResourceEntry.html">ProjectLibraryResourceEntry</a>&gt;&gt; GetResourcesIncludedInBuild() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of all resources with IncludedInBuild property set to true.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Exists" class="member public method">
+	<h4 class="member-name">Exists</h4>
+	<div class="member-signature"><span class="kw">bool</span> Exists(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">const</span></div>
+	<p class="brief">Checks if the specified path exists in the library.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry to look up. Relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if found an existing entry, false otherwise.</p>
+	
+</div><div id="mem-public-Exists-1" class="member public method">
+	<h4 class="member-name">Exists</h4>
+	<div class="member-signature"><span class="kw">bool</span> Exists(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId) <span class="kw">const</span></div>
+	<p class="brief">Checks if resource with the specified ID exists in the library.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resourceId</dt><dd>ID to the entry to look up.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if found an existing entry, false otherwise.</p>
+	
+</div><div id="mem-public-CheckSourceResourceFolderForChanges" class="member public method">
+	<h4 class="member-name">CheckSourceResourceFolderForChanges</h4>
+	<div class="member-signature"><span class="kw">void</span> CheckSourceResourceFolderForChanges(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath = Path::kBlank)</div>
+	<p class="brief">Scans the <a class="type-ref" href="b3d__Resources.html">Resources</a>/Source folder for any changes and automatically triggers import, reimport or delete operations depending on the change:
+- If a source resource file is found that is not present in the database, import operation is triggered
+- If a source resource file is found that is present in the database, but has a newer timestamp than the imported package, reimport operation is triggered
+- If an entry is found in the database and its source resource cannot be found, delete operation is triggered</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> which to scan, relative to the source resource folder. If empty, entire source resource folder
+will be checked.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-BlockUntilWorkerIdle" class="member public method">
+	<h4 class="member-name">BlockUntilWorkerIdle</h4>
+	<div class="member-signature"><span class="kw">void</span> BlockUntilWorkerIdle()</div>
+	<p class="brief">Blocks the calling thread until the worker has completed all operations.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsImportInProgress" class="member public method">
+	<h4 class="member-name">IsImportInProgress</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsImportInProgress(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;sourceResourcePath) <span class="kw">const</span></div>
+	<p class="brief">Checks is an import operation currently in progress for the specified source resource.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>sourceResourcePath</dt><dd>Absolute path to the source resource that is potentially being imported.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if import is in progress, false otherwise.</p>
+	
+</div><div id="mem-public-IsImportInProgress-1" class="member public method">
+	<h4 class="member-name">IsImportInProgress</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsImportInProgress() <span class="kw">const</span></div>
+	<p class="brief">Returns true if there is any import operation in progress.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetActiveWorkerOperationCount" class="member public method">
+	<h4 class="member-name">GetActiveWorkerOperationCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetActiveWorkerOperationCount() <span class="kw">const</span></div>
+	<p class="brief">Returns number of operations that are currently in progress.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SaveLibrary" class="member public method">
+	<h4 class="member-name">SaveLibrary</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveLibrary()</div>
+	<p class="brief">Saves all the project library data so it may be restored later, at the default save location in the project folder.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-LoadLibrary" class="member public method">
+	<h4 class="member-name">LoadLibrary</h4>
+	<div class="member-signature"><span class="kw">void</span> LoadLibrary(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;projectFolder)</div>
+	<p class="brief">Loads previously saved project library data from the default save location in the project folder.</p>
+	<div class="description"><p>Nothing is loaded if it doesn't exist.
+This must be called before using the project library.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>projectFolder</dt><dd>Project folder in which to initialize the library.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-UnloadLibrary" class="member public method">
+	<h4 class="member-name">UnloadLibrary</h4>
+	<div class="member-signature"><span class="kw">void</span> UnloadLibrary()</div>
+	<p class="brief">Clears all library data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetProjectFolder" class="member public method">
+	<h4 class="member-name">GetProjectFolder</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;GetProjectFolder() <span class="kw">const</span></div>
+	<p class="brief">Returns the project folder that the library was initialized with during <a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-LoadLibrary">LoadLibrary</a> call.</p>
+	<div class="description"><p>Returned path is absolute.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetImportedResourceFolder" class="member public method">
+	<h4 class="member-name">GetImportedResourceFolder</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;GetImportedResourceFolder() <span class="kw">const</span></div>
+	<p class="brief">Returns the root folder in which all imported resources are stored in.</p>
+	<div class="description"><p>Returned path is absolute.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSourceResourceFolder" class="member public method">
+	<h4 class="member-name">GetSourceResourceFolder</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;GetSourceResourceFolder() <span class="kw">const</span></div>
+	<p class="brief">Returns the root folder from which source resources are stored.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Resources.html">Resources</a> in this folder will be automatically imported and
+kept in sync with their counterparts in the imported resource folder.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CreateOperationContext" class="member public method">
+	<h4 class="member-name">CreateOperationContext</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ProjectLibraryOperationContext.html">ProjectLibraryOperationContext</a> CreateOperationContext()</div>
+	<p class="brief">Creates context used for running project library operations from the currently loaded library.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDatabase" class="member public method">
+	<h4 class="member-name">GetDatabase</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ProjectLibraryDatabase.html">ProjectLibraryDatabase</a> &amp;GetDatabase() <span class="kw">const</span></div>
+	<p class="brief">Returns the database that can be used for searching and manipulating library entries directly.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnEntryAdded" class="member public field">
+	<h4 class="member-name">OnEntryAdded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; OnEntryAdded</div>
+	<p class="brief">Triggered whenever an entry is added to the library.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Path.html">Path</a> provided is relative to the project library imported resources folder.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnEntryRemoved" class="member public field">
+	<h4 class="member-name">OnEntryRemoved</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; OnEntryRemoved</div>
+	<p class="brief">Triggered whenever an entry is removed from the library.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Path.html">Path</a> provided is relative to the project library imported resources folder.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnEntryUpdated" class="member public field">
+	<h4 class="member-name">OnEntryUpdated</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; OnEntryUpdated</div>
+	<p class="brief">Triggered whenever an entry in the library is updated.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Path.html">Path</a> provided is relative to the project library imported resources folder.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-NotifyEntryAdded" class="member private method">
+	<h4 class="member-name">NotifyEntryAdded</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyEntryAdded(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">override</span></div>
+	<p class="brief">Notifies the event listeners that an entry was added to the library.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> provided is relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-NotifyEntryRemoved" class="member private method">
+	<h4 class="member-name">NotifyEntryRemoved</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyEntryRemoved(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">override</span></div>
+	<p class="brief">Notifies the event listeners that an entry was removed from the library.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> provided is relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-NotifyEntryUpdated" class="member private method">
+	<h4 class="member-name">NotifyEntryUpdated</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyEntryUpdated(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath) <span class="kw">override</span></div>
+	<p class="brief">Notifies the event listeners that an entry in the library was updated.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> provided is relative to the project library imported resources folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-DoOnOperationFinished" class="member private method">
+	<h4 class="member-name">DoOnOperationFinished</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnOperationFinished(<span class="kw">u32</span> operationId)</div>
+	<p class="brief">Callback triggered when a worker has finished executing an operation.</p>
+	<div class="description"><p>Always called on the main thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-RegisterInProgressImportOperation" class="member private method">
+	<h4 class="member-name">RegisterInProgressImportOperation</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterInProgressImportOperation(<span class="kw">u32</span> operationId, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryImportOperation.html">ProjectLibraryImportOperation</a>&gt; &amp;operation)</div>
+	<p class="brief">Registers a new in-progress import operation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>operationId</dt><dd>ID of the operation, as returned by the worker.</dd><dt>operation</dt><dd><a class="type-ref" href="b3d__ProjectLibrary.html#mem-public-Import">Import</a> operation being executed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-GetResourceMetaData" class="member private method">
+	<h4 class="member-name">GetResourceMetaData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryResourceMetaData.html">ProjectLibraryResourceMetaData</a>&gt;&gt; GetResourceMetaData(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId) <span class="kw">const</span></div>
+	<p class="brief">Attempts to retrieve the project library resource meta-data for a resource with the specified ID.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDatabase" class="member private field">
+	<h4 class="member-name">mDatabase</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryDatabase.html">ProjectLibraryDatabase</a>&gt; mDatabase</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWorker" class="member private field">
+	<h4 class="member-name">mWorker</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ProjectLibraryWorker.html">ProjectLibraryWorker</a> mWorker</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mProjectFolder" class="member private field">
+	<h4 class="member-name">mProjectFolder</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> mProjectFolder</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mImportedResourcesFolder" class="member private field">
+	<h4 class="member-name">mImportedResourcesFolder</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> mImportedResourcesFolder</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSourceResourcesFolder" class="member private field">
+	<h4 class="member-name">mSourceResourcesFolder</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> mSourceResourcesFolder</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInProgressImportOperationsById" class="member private field">
+	<h4 class="member-name">mInProgressImportOperationsById</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u32</span>, SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryImportOperation.html">ProjectLibraryImportOperation</a>&gt;&gt; mInProgressImportOperationsById</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInProgressImportOperationsByPath" class="member private field">
+	<h4 class="member-name">mInProgressImportOperationsByPath</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__Path.html">Path</a>, <a class="type-ref" href="b3d__ProjectLibrary__InProgressImportOperationInformation.html">InProgressImportOperationInformation</a>&gt; mInProgressImportOperationsByPath</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

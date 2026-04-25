@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ProfilerCPU — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ProfilerCPU</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProfilerCPU">
+		<code>ProfilerCPU()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ProfilerCPU">
+		<code>~ProfilerCPU() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginThread">
+		<code>BeginThread(<span class="kw">const</span> <span class="kw">char</span> *name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndThread">
+		<code>EndThread() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginSample">
+		<code>BeginSample(<span class="kw">const</span> <span class="kw">char</span> *name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndSample">
+		<code>EndSample(<span class="kw">const</span> <span class="kw">char</span> *name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginSamplePrecise">
+		<code>BeginSamplePrecise(<span class="kw">const</span> <span class="kw">char</span> *name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndSamplePrecise">
+		<code>EndSamplePrecise(<span class="kw">const</span> <span class="kw">char</span> *name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reset">
+		<code>Reset() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GenerateReport">
+		<code>GenerateReport() -&gt; CPUProfilerReport</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-EstimateTimerOverhead">
+		<code>EstimateTimerOverhead() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBasicTimerOverhead">
+		<code><span class="kw">double</span> mBasicTimerOverhead</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPreciseTimerOverhead">
+		<code><span class="kw">u64</span> mPreciseTimerOverhead</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBasicSamplingOverheadMs">
+		<code><span class="kw">double</span> mBasicSamplingOverheadMs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPreciseSamplingOverheadMs">
+		<code><span class="kw">double</span> mPreciseSamplingOverheadMs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBasicSamplingOverheadCycles">
+		<code><span class="kw">u64</span> mBasicSamplingOverheadCycles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPreciseSamplingOverheadCycles">
+		<code><span class="kw">u64</span> mPreciseSamplingOverheadCycles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveThreads">
+		<code>ProfilerVector&lt;ThreadInfo *&gt; mActiveThreads</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThreadSync">
+		<code>Mutex mThreadSync</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Profiling.html">Profiling</a>
+				
+			
+			/ <span>ProfilerCPU</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ProfilerCPU</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;ProfilerCPU&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Provides various performance measuring methods.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ProfilerCPU" class="member public method">
+	<h4 class="member-name">ProfilerCPU</h4>
+	<div class="member-signature">ProfilerCPU()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ProfilerCPU" class="member public method">
+	<h4 class="member-name">~ProfilerCPU</h4>
+	<div class="member-signature">~ProfilerCPU() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-BeginThread" class="member public method">
+	<h4 class="member-name">BeginThread</h4>
+	<div class="member-signature"><span class="kw">void</span> BeginThread(<span class="kw">const</span> <span class="kw">char</span> *name)</div>
+	<p class="brief">Registers a new thread we will be doing sampling in.</p>
+	<div class="description"><p>This needs to be called before any beginSample*</p>
+<p><br />
+endSample*
+calls are made in that thread.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name that will allow you to more easily identify the thread.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-EndThread" class="member public method">
+	<h4 class="member-name">EndThread</h4>
+	<div class="member-signature"><span class="kw">void</span> EndThread()</div>
+	<p class="brief">Ends sampling for the current thread.</p>
+	<div class="description"><p>No beginSample*</p>
+<p><br />
+endSample* calls after this point.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-BeginSample" class="member public method">
+	<h4 class="member-name">BeginSample</h4>
+	<div class="member-signature"><span class="kw">void</span> BeginSample(<span class="kw">const</span> <span class="kw">char</span> *name)</div>
+	<p class="brief">Begins sample measurement.</p>
+	<div class="description"><p>Must be followed by endSample().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name for the sample you can later use to find the sampling data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-EndSample" class="member public method">
+	<h4 class="member-name">EndSample</h4>
+	<div class="member-signature"><span class="kw">void</span> EndSample(<span class="kw">const</span> <span class="kw">char</span> *name)</div>
+	<p class="brief">Ends sample measurement.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name for the sample.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-BeginSamplePrecise" class="member public method">
+	<h4 class="member-name">BeginSamplePrecise</h4>
+	<div class="member-signature"><span class="kw">void</span> BeginSamplePrecise(<span class="kw">const</span> <span class="kw">char</span> *name)</div>
+	<p class="brief">Begins precise sample measurement.</p>
+	<div class="description"><p>Must be followed by endSamplePrecise().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name for the sample you can later use to find the sampling data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-EndSamplePrecise" class="member public method">
+	<h4 class="member-name">EndSamplePrecise</h4>
+	<div class="member-signature"><span class="kw">void</span> EndSamplePrecise(<span class="kw">const</span> <span class="kw">char</span> *name)</div>
+	<p class="brief">Ends precise sample measurement.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name for the sample.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Reset" class="member public method">
+	<h4 class="member-name">Reset</h4>
+	<div class="member-signature"><span class="kw">void</span> Reset()</div>
+	<p class="brief">Clears all sampling data, and ends any unfinished sampling blocks.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GenerateReport" class="member public method">
+	<h4 class="member-name">GenerateReport</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__CPUProfilerReport.html">CPUProfilerReport</a> GenerateReport()</div>
+	<p class="brief">Generates a report from all previously sampled data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-EstimateTimerOverhead" class="member private method">
+	<h4 class="member-name">EstimateTimerOverhead</h4>
+	<div class="member-signature"><span class="kw">void</span> EstimateTimerOverhead()</div>
+	<p class="brief">Calculates overhead that the timing and sampling methods themselves introduce so we might get more accurate
+measurements when creating reports.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mBasicTimerOverhead" class="member private field">
+	<h4 class="member-name">mBasicTimerOverhead</h4>
+	<div class="member-signature"><span class="kw">double</span> mBasicTimerOverhead</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPreciseTimerOverhead" class="member private field">
+	<h4 class="member-name">mPreciseTimerOverhead</h4>
+	<div class="member-signature"><span class="kw">u64</span> mPreciseTimerOverhead</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBasicSamplingOverheadMs" class="member private field">
+	<h4 class="member-name">mBasicSamplingOverheadMs</h4>
+	<div class="member-signature"><span class="kw">double</span> mBasicSamplingOverheadMs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPreciseSamplingOverheadMs" class="member private field">
+	<h4 class="member-name">mPreciseSamplingOverheadMs</h4>
+	<div class="member-signature"><span class="kw">double</span> mPreciseSamplingOverheadMs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBasicSamplingOverheadCycles" class="member private field">
+	<h4 class="member-name">mBasicSamplingOverheadCycles</h4>
+	<div class="member-signature"><span class="kw">u64</span> mBasicSamplingOverheadCycles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPreciseSamplingOverheadCycles" class="member private field">
+	<h4 class="member-name">mPreciseSamplingOverheadCycles</h4>
+	<div class="member-signature"><span class="kw">u64</span> mPreciseSamplingOverheadCycles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveThreads" class="member private field">
+	<h4 class="member-name">mActiveThreads</h4>
+	<div class="member-signature">ProfilerVector&lt;<a class="type-ref" href="b3d__ProfilerCPU__ThreadInfo.html">ThreadInfo</a> *&gt; mActiveThreads</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mThreadSync" class="member private field">
+	<h4 class="member-name">mThreadSync</h4>
+	<div class="member-signature">Mutex mThreadSync</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

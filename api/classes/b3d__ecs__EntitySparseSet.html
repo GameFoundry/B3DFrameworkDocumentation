@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ecs::EntitySparseSet — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">EntitySparseSet</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-EntitySparseSet">
+		<code>EntitySparseSet()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--EntitySparseSet">
+		<code>~EntitySparseSet() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code>Create() -&gt; Entity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create-1">
+		<code>Create(Entity hint) -&gt; Entity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Each">
+		<code>Each() -&gt; IteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Each-1">
+		<code>Each() <span class="kw">const</span> -&gt; ConstIteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReverseEach">
+		<code>ReverseEach() -&gt; ReverseIteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReverseEach-1">
+		<code>ReverseEach() <span class="kw">const</span> -&gt; ConstReverseIteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TSparseSet-DeletePolicy-">
+		<code>~TSparseSet&lt;DeletePolicy&gt;() <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearInvalid">
+		<code>ClearInvalid() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Swap">
+		<code>Swap(Entity lhs, Entity rhs) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDeletePolicy">
+		<code>GetDeletePolicy() <span class="kw">const</span> <span class="kw">override</span> -&gt; SparseSetDeletePolicy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFirstFreeElementPackedIndex">
+		<code>GetFirstFreeElementPackedIndex() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-EraseInternal">
+		<code>EraseInternal(Entity entity) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ClearInternal">
+		<code>ClearInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddInternal">
+		<code>AddInternal(Entity hint, <span class="kw">bool</span> forceAddAtEnd) <span class="kw">override</span> -&gt; UnderlyingIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateEntity">
+		<code>CreateEntity() -&gt; Entity</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextEntityId">
+		<code>Entity::IdentifierType mNextEntityId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ECS.html">ECS</a>
+				
+			
+			/ <span>EntitySparseSet</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ecs::EntitySparseSet</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__ecs__TSparseSet.html">TSparseSet&lt;SparseSetDeletePolicy::SwapOnly&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Storage used for storing only entities.</p>
+<p>Provides helper functionality to create new unique entities.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-EntitySparseSet" class="member public method">
+	<h4 class="member-name">EntitySparseSet</h4>
+	<div class="member-signature">EntitySparseSet()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--EntitySparseSet" class="member public method">
+	<h4 class="member-name">~EntitySparseSet</h4>
+	<div class="member-signature">~EntitySparseSet() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name">Create</h4>
+	<div class="member-signature">Entity Create()</div>
+	<p class="brief">Creates a brand new entity with a unique identifier.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create-1" class="member public method">
+	<h4 class="member-name">Create</h4>
+	<div class="member-signature">Entity Create(Entity hint)</div>
+	<p class="brief">Creates a new entity while attempting to re-use an invalid entity identifier as provided by .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear() <span class="kw">override</span></div>
+	<p class="brief">Removes everything from the set and clears the internal arrays.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Each" class="member public method">
+	<h4 class="member-name">Each</h4>
+	<div class="member-signature">IteratorRange Each()</div>
+	<p class="brief">Allows easy iteration over all components using a range for loop.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Each-1" class="member public method">
+	<h4 class="member-name">Each</h4>
+	<div class="member-signature">ConstIteratorRange Each() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReverseEach" class="member public method">
+	<h4 class="member-name">ReverseEach</h4>
+	<div class="member-signature">ReverseIteratorRange ReverseEach()</div>
+	<p class="brief">Allows easy iteration over all components using a range for loop, in reverse order.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReverseEach-1" class="member public method">
+	<h4 class="member-name">ReverseEach</h4>
+	<div class="member-signature">ConstReverseIteratorRange ReverseEach() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public--TSparseSet-DeletePolicy-" class="member public method">
+	<h4 class="member-name">~TSparseSet&lt;DeletePolicy&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__ecs__TSparseSet.html">TSparseSet</a>&lt;DeletePolicy&gt;() <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClearInvalid" class="member public method">
+	<h4 class="member-name">ClearInvalid</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearInvalid() <span class="kw">override</span></div>
+	<p class="brief">Removes all invalid entities from the set.</p>
+	<div class="description"><p>Only relevant for sets using in-place deletion policy.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Swap" class="member public method">
+	<h4 class="member-name">Swap</h4>
+	<div class="member-signature"><span class="kw">void</span> Swap(Entity lhs, Entity rhs) <span class="kw">override</span></div>
+	<p class="brief">Swaps the location of the provided entities in the packed array, as well as the relevant payload (data associated with the entities), if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDeletePolicy" class="member public method">
+	<h4 class="member-name">GetDeletePolicy</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html">SparseSetDeletePolicy</a> GetDeletePolicy() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the current delete policy.</p>
+	<div class="description"><p>See <a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html">SparseSetDeletePolicy</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFirstFreeElementPackedIndex" class="member public method">
+	<h4 class="member-name">GetFirstFreeElementPackedIndex</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetFirstFreeElementPackedIndex() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">When using in-place deletion policy returns the packed index to the first invalid element.</p>
+	<div class="description"><p>When using swap-only deletion policy returns the number of valid entities in the set.
+Not relevant if using swap-and-erase deletion policy.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-EraseInternal" class="member protected method">
+	<h4 class="member-name">EraseInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> EraseInternal(Entity entity) <span class="kw">override</span></div>
+	<p class="brief">Removed an entity from the sparse set.</p>
+	<div class="description"><p>Entity must be a part of the sparse set.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-ClearInternal" class="member protected method">
+	<h4 class="member-name">ClearInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearInternal()</div>
+	<p class="brief">Same as <a class="type-ref" href="b3d__ecs__SparseSet.html#mem-protected-ClearInternal">SparseSet::ClearInternal</a> but also resets the free list head.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-AddInternal" class="member private method">
+	<h4 class="member-name">AddInternal</h4>
+	<div class="member-signature">UnderlyingIterator AddInternal(Entity hint, <span class="kw">bool</span> forceAddAtEnd) <span class="kw">override</span></div>
+	<p class="brief">Adds a new entity to the set.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>hint</dt><dd>Entity to add.</dd><dt>forceAddAtEnd</dt><dd>Only relevant when using in-place deletion policy. When true it will add an entity at the end of the packaged data array,
+rather than re-using the first available invalid entity entry.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Iterator to the added entity.</p>
+	
+</div><div id="mem-private-CreateEntity" class="member private method">
+	<h4 class="member-name">CreateEntity</h4>
+	<div class="member-signature">Entity CreateEntity()</div>
+	<p class="brief">Creates a new entity with a unique index, and increments the next index to assign.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mNextEntityId" class="member private field">
+	<h4 class="member-name">mNextEntityId</h4>
+	<div class="member-signature">Entity::IdentifierType mNextEntityId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

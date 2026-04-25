@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ScriptObjectManager — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ScriptObjectManager</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScriptObjectManager">
+		<code>ScriptObjectManager() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ScriptObjectManager">
+		<code>~ScriptObjectManager() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterScriptObjectWrapper">
+		<code>RegisterScriptObjectWrapper(ScriptObjectWrapper *scriptObjectWrapper) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterScriptObjectWrapper">
+		<code>UnregisterScriptObjectWrapper(ScriptObjectWrapper *scriptObjectWrapper) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RefreshAssemblies">
+		<code>RefreshAssemblies(<span class="kw">const</span> Vector&lt;AssemblyRefreshInfo&gt; &amp;assemblies) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyObjectFinalized">
+		<code>NotifyObjectFinalized(ScriptObjectWrapper *instance) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProcessFinalizedObjects">
+		<code>ProcessFinalizedObjects(<span class="kw">bool</span> assemblyRefresh = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnRefreshStarted">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnRefreshStarted</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnWillUnloadAssemblies">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnWillUnloadAssemblies</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnRefreshAssembliesLoaded">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnRefreshAssembliesLoaded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnRefreshComplete">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnRefreshComplete</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-PerformGarbageCollection">
+		<code>PerformGarbageCollection() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScriptObjectWrappers">
+		<code>UnorderedSet&lt;ScriptObjectWrapper *&gt; mScriptObjectWrappers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFinalizedScriptObjectWrappers">
+		<code>Vector&lt;ScriptObjectWrapper *&gt;[2] mFinalizedScriptObjectWrappers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFinalizedQueueIdx">
+		<code><span class="kw">u32</span> mFinalizedQueueIdx</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGarbageCollectionIntervalMs">
+		<code><span class="kw">float</span> mGarbageCollectionIntervalMs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastGarbageCollectionTimeMs">
+		<code><span class="kw">float</span> mLastGarbageCollectionTimeMs</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>ScriptObjectManager</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ScriptObjectManager</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;ScriptObjectManager&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Keeps track of all script interop objects and handles assembly refresh.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ScriptObjectManager" class="member public method">
+	<h4 class="member-name">ScriptObjectManager</h4>
+	<div class="member-signature">ScriptObjectManager() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ScriptObjectManager" class="member public method">
+	<h4 class="member-name">~ScriptObjectManager</h4>
+	<div class="member-signature">~ScriptObjectManager() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterScriptObjectWrapper" class="member public method">
+	<h4 class="member-name">RegisterScriptObjectWrapper</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterScriptObjectWrapper(<a class="type-ref" href="b3d__ScriptObjectWrapper.html">ScriptObjectWrapper</a> *scriptObjectWrapper)</div>
+	<p class="brief">Registers a newly created script object wrapper.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterScriptObjectWrapper" class="member public method">
+	<h4 class="member-name">UnregisterScriptObjectWrapper</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterScriptObjectWrapper(<a class="type-ref" href="b3d__ScriptObjectWrapper.html">ScriptObjectWrapper</a> *scriptObjectWrapper)</div>
+	<p class="brief">Unregisters a script object wrapper that is no longer valid.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RefreshAssemblies" class="member public method">
+	<h4 class="member-name">RefreshAssemblies</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshAssemblies(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__AssemblyRefreshInfo.html">AssemblyRefreshInfo</a>&gt; &amp;assemblies)</div>
+	<p class="brief">Refreshes the list of active assemblies.</p>
+	<div class="description"><p>Unloads all current assemblies and loads the newly provided set. This
+involves backup up managed object data, destroying all managed objects and restoring the objects after reload.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>assemblies</dt><dd>A list of assembly names and paths to load. First value represents the assembly name,
+and second a path its the assembly .dll. Assemblies will be loaded in order specified.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Triggers garbage collection and queued finalizer callbacks.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-NotifyObjectFinalized" class="member public method">
+	<h4 class="member-name">NotifyObjectFinalized</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyObjectFinalized(<a class="type-ref" href="b3d__ScriptObjectWrapper.html">ScriptObjectWrapper</a> *instance)</div>
+	<p class="brief">Call this when object finalizer is triggered.</p>
+	<div class="description"><p>At the end of the frame all objects queued with this method will
+have their NotifyScriptObjectDestroyed() methods triggered.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ProcessFinalizedObjects" class="member public method">
+	<h4 class="member-name">ProcessFinalizedObjects</h4>
+	<div class="member-signature"><span class="kw">void</span> ProcessFinalizedObjects(<span class="kw">bool</span> assemblyRefresh = <span class="kw">false</span>)</div>
+	<p class="brief">Triggers _onManagedInstanceDeleted deleted callbacks on all objects that were finalized this frame.</p>
+	<div class="description"><p>This allows
+the native portions of those objects to properly clean up any resources.
+lets the
+script objects know if finalization is happening due to assembly refresh.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnRefreshStarted" class="member public field">
+	<h4 class="member-name">OnRefreshStarted</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnRefreshStarted</div>
+	<p class="brief">Triggered just before the assembly refresh starts.</p>
+	<div class="description"><p>At this point all managed objects are still valid, but are
+about to be destroyed. You should release any relevant object references at this point.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnWillUnloadAssemblies" class="member public field">
+	<h4 class="member-name">OnWillUnloadAssemblies</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnWillUnloadAssemblies</div>
+	<p class="brief">Triggered when all non-persistent objects were destroyed during assembly refresh, just before managed assemblies will be unloaded.</p>
+	<div class="description"><p>You should clear any assembly information at this point.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnRefreshAssembliesLoaded" class="member public field">
+	<h4 class="member-name">OnRefreshAssembliesLoaded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnRefreshAssembliesLoaded</div>
+	<p class="brief">Triggered right after a domain was reloaded.</p>
+	<div class="description"><p>This signals the outside world that they should update any kept Mono
+references as the old ones will no longer be valid. You should reload assembly information at this point.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnRefreshComplete" class="member public field">
+	<h4 class="member-name">OnRefreshComplete</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnRefreshComplete</div>
+	<p class="brief">Triggered after the assembly refresh ends.</p>
+	<div class="description"><p>Persistent objects will be restored at this point. Use this to create new object handles if necessary.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-PerformGarbageCollection" class="member private method">
+	<h4 class="member-name">PerformGarbageCollection</h4>
+	<div class="member-signature"><span class="kw">void</span> PerformGarbageCollection()</div>
+	<p class="brief">Iterates over all active script object wrappers and finds wrappers that contain native objects referenced purely by script object (reference count == 1).</p>
+	<div class="description"><p>Strong handles on such script objects are released so they may be freed when the last script object goes out of scope.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mScriptObjectWrappers" class="member private field">
+	<h4 class="member-name">mScriptObjectWrappers</h4>
+	<div class="member-signature">UnorderedSet&lt;<a class="type-ref" href="b3d__ScriptObjectWrapper.html">ScriptObjectWrapper</a> *&gt; mScriptObjectWrappers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFinalizedScriptObjectWrappers" class="member private field">
+	<h4 class="member-name">mFinalizedScriptObjectWrappers</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ScriptObjectWrapper.html">ScriptObjectWrapper</a> *&gt;[2] mFinalizedScriptObjectWrappers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFinalizedQueueIdx" class="member private field">
+	<h4 class="member-name">mFinalizedQueueIdx</h4>
+	<div class="member-signature"><span class="kw">u32</span> mFinalizedQueueIdx</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGarbageCollectionIntervalMs" class="member private field">
+	<h4 class="member-name">mGarbageCollectionIntervalMs</h4>
+	<div class="member-signature"><span class="kw">float</span> mGarbageCollectionIntervalMs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastGarbageCollectionTimeMs" class="member private field">
+	<h4 class="member-name">mLastGarbageCollectionTimeMs</h4>
+	<div class="member-signature"><span class="kw">float</span> mLastGarbageCollectionTimeMs</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

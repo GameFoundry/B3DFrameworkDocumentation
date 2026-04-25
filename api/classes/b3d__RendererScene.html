@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::RendererScene — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RendererScene</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RendererScene">
+		<code>~RendererScene() <span class="kw">noexcept</span> <span class="kw">override</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create() -&gt; SPtr&lt;RendererScene&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateRenderableId">
+		<code>AllocateRenderableId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; RendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeallocateRenderableId">
+		<code>DeallocateRenderableId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateLightId">
+		<code>AllocateLightId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; RendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeallocateLightId">
+		<code>DeallocateLightId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateDecalId">
+		<code>AllocateDecalId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; RendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeallocateDecalId">
+		<code>DeallocateDecalId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateParticleSystemId">
+		<code>AllocateParticleSystemId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; RendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeallocateParticleSystemId">
+		<code>DeallocateParticleSystemId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateReflectionProbeId">
+		<code>AllocateReflectionProbeId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; RendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeallocateReflectionProbeId">
+		<code>DeallocateReflectionProbeId(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectionProbeStorage">
+		<code>GetReflectionProbeStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;ReflectionProbeObjectStorageBase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetOwner">
+		<code>SetOwner(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncToRenderThread">
+		<code>SyncToRenderThread(ecs::Registry &amp;registry, FrameAllocator &amp;allocator) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxy">
+		<code>CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;render::RenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncRead">
+		<code>SyncRead(ecs::Registry &amp;registry, FrameAllocator &amp;allocator) -&gt; RendererSceneSyncData *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOwner">
+		<code>WeakSPtr&lt;SceneInstance&gt; mOwner</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDecalStorage">
+		<code>SPtr&lt;DecalObjectStorageBase&gt; mDecalStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderableStorage">
+		<code>SPtr&lt;RenderableObjectStorageBase&gt; mRenderableStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLightStorage">
+		<code>SPtr&lt;LightObjectStorageBase&gt; mLightStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParticleSystemStorage">
+		<code>SPtr&lt;ParticleSystemObjectStorageBase&gt; mParticleSystemStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mReflectionProbeStorage">
+		<code>SPtr&lt;ReflectionProbeObjectStorageBase&gt; mReflectionProbeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLightRemovedHandle">
+		<code>THEvent&lt;ThreadUnsafe&gt; mLightRemovedHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderableRemovedHandle">
+		<code>THEvent&lt;ThreadUnsafe&gt; mRenderableRemovedHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDecalRemovedHandle">
+		<code>THEvent&lt;ThreadUnsafe&gt; mDecalRemovedHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParticleSystemRemovedHandle">
+		<code>THEvent&lt;ThreadUnsafe&gt; mParticleSystemRemovedHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mReflectionProbeRemovedHandle">
+		<code>THEvent&lt;ThreadUnsafe&gt; mReflectionProbeRemovedHandle</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RendererScene</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">RendererScene</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains information about the scene (e.g. renderables, lights, cameras) required by the renderer.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RendererScene" class="member public method">
+	<h4 class="member-name">~RendererScene</h4>
+	<div class="member-signature">~RendererScene() <span class="kw">noexcept</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>&gt; Create()</div>
+	<p class="brief">Creates a new renderer scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AllocateRenderableId" class="member public method">
+	<h4 class="member-name">AllocateRenderableId</h4>
+	<div class="member-signature">RendererId AllocateRenderableId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Allocates a persistent render object ID for a renderable and adds the <a class="type-ref" href="b3d__ecs__RenderableId.html">ecs::RenderableId</a> fragment.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeallocateRenderableId" class="member public method">
+	<h4 class="member-name">DeallocateRenderableId</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocateRenderableId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Removes the <a class="type-ref" href="b3d__ecs__RenderableId.html">ecs::RenderableId</a> fragment and deallocates the persistent render object ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AllocateLightId" class="member public method">
+	<h4 class="member-name">AllocateLightId</h4>
+	<div class="member-signature">RendererId AllocateLightId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Allocates a persistent render object ID for a light and adds the <a class="type-ref" href="b3d__ecs__LightId.html">ecs::LightId</a> fragment.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeallocateLightId" class="member public method">
+	<h4 class="member-name">DeallocateLightId</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocateLightId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Removes the <a class="type-ref" href="b3d__ecs__LightId.html">ecs::LightId</a> fragment and deallocates the persistent render object ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AllocateDecalId" class="member public method">
+	<h4 class="member-name">AllocateDecalId</h4>
+	<div class="member-signature">RendererId AllocateDecalId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Allocates a persistent render object ID for a decal and adds the <a class="type-ref" href="b3d__ecs__DecalId.html">ecs::DecalId</a> fragment.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeallocateDecalId" class="member public method">
+	<h4 class="member-name">DeallocateDecalId</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocateDecalId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Removes the <a class="type-ref" href="b3d__ecs__DecalId.html">ecs::DecalId</a> fragment and deallocates the persistent render object ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AllocateParticleSystemId" class="member public method">
+	<h4 class="member-name">AllocateParticleSystemId</h4>
+	<div class="member-signature">RendererId AllocateParticleSystemId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Allocates a persistent render object ID for a particle system and adds the <a class="type-ref" href="b3d__ecs__ParticleSystemId.html">ecs::ParticleSystemId</a> fragment.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeallocateParticleSystemId" class="member public method">
+	<h4 class="member-name">DeallocateParticleSystemId</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocateParticleSystemId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Removes the <a class="type-ref" href="b3d__ecs__ParticleSystemId.html">ecs::ParticleSystemId</a> fragment and deallocates the persistent render object ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AllocateReflectionProbeId" class="member public method">
+	<h4 class="member-name">AllocateReflectionProbeId</h4>
+	<div class="member-signature">RendererId AllocateReflectionProbeId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Allocates a persistent render object ID for a reflection probe and adds the <a class="type-ref" href="b3d__ecs__ReflectionProbeId.html">ecs::ReflectionProbeId</a> fragment.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeallocateReflectionProbeId" class="member public method">
+	<h4 class="member-name">DeallocateReflectionProbeId</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocateReflectionProbeId(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Removes the <a class="type-ref" href="b3d__ecs__ReflectionProbeId.html">ecs::ReflectionProbeId</a> fragment and deallocates the persistent render object ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectionProbeStorage" class="member public method">
+	<h4 class="member-name">GetReflectionProbeStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html">ReflectionProbeObjectStorageBase</a>&gt; &amp;GetReflectionProbeStorage() <span class="kw">const</span></div>
+	<p class="brief">Returns the reflection probe object storage for this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetOwner" class="member public method">
+	<h4 class="member-name">SetOwner</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOwner(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene)</div>
+	<p class="brief">Sets the owning <a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a> and subscribes to OnWillRemove events for automatic cleanup
+of renderer IDs and dirty tags when data fragments are removed from entities.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SyncToRenderThread" class="member public method">
+	<h4 class="member-name">SyncToRenderThread</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncToRenderThread(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Reads dirty ECS data on the main thread and posts a command to write the changes to the render thread,
+for all RenderableObjectStorage objects.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Initialize" class="member protected method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderProxy" class="member protected method">
+	<h4 class="member-name">CreateRenderProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates an object that contains render thread specific data and methods for this object.</p>
+	<div class="description"><p>Can be null if such
+object is not required.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-SyncRead" class="member protected method">
+	<h4 class="member-name">SyncRead</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RendererSceneSyncData.html">RendererSceneSyncData</a> *SyncRead(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Reads dirty ECS data for all sync handlers in this scene into a frame-allocated <a class="type-ref" href="b3d__RendererSceneSyncData.html">RendererSceneSyncData</a>.</p>
+	<div class="description"><p>Returns nullptr if no data is dirty.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mOwner" class="member private field">
+	<h4 class="member-name">mOwner</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; mOwner</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDecalStorage" class="member private field">
+	<h4 class="member-name">mDecalStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DecalObjectStorageBase.html">DecalObjectStorageBase</a>&gt; mDecalStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderableStorage" class="member private field">
+	<h4 class="member-name">mRenderableStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderableObjectStorageBase.html">RenderableObjectStorageBase</a>&gt; mRenderableStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLightStorage" class="member private field">
+	<h4 class="member-name">mLightStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__LightObjectStorageBase.html">LightObjectStorageBase</a>&gt; mLightStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParticleSystemStorage" class="member private field">
+	<h4 class="member-name">mParticleSystemStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ParticleSystemObjectStorageBase.html">ParticleSystemObjectStorageBase</a>&gt; mParticleSystemStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mReflectionProbeStorage" class="member private field">
+	<h4 class="member-name">mReflectionProbeStorage</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html">ReflectionProbeObjectStorageBase</a>&gt; mReflectionProbeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLightRemovedHandle" class="member private field">
+	<h4 class="member-name">mLightRemovedHandle</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__THEvent.html">THEvent</a>&lt;ThreadUnsafe&gt; mLightRemovedHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderableRemovedHandle" class="member private field">
+	<h4 class="member-name">mRenderableRemovedHandle</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__THEvent.html">THEvent</a>&lt;ThreadUnsafe&gt; mRenderableRemovedHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDecalRemovedHandle" class="member private field">
+	<h4 class="member-name">mDecalRemovedHandle</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__THEvent.html">THEvent</a>&lt;ThreadUnsafe&gt; mDecalRemovedHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParticleSystemRemovedHandle" class="member private field">
+	<h4 class="member-name">mParticleSystemRemovedHandle</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__THEvent.html">THEvent</a>&lt;ThreadUnsafe&gt; mParticleSystemRemovedHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mReflectionProbeRemovedHandle" class="member private field">
+	<h4 class="member-name">mReflectionProbeRemovedHandle</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__THEvent.html">THEvent</a>&lt;ThreadUnsafe&gt; mReflectionProbeRemovedHandle</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

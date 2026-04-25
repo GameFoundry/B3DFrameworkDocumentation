@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::invalid_iterator — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">invalid_iterator</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-create">
+		<code><span class="kw">static</span> create(<span class="kw">int</span> id_, <span class="kw">const</span> std::string &amp;what_arg) -&gt; invalid_iterator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-invalid_iterator">
+		<code>invalid_iterator(<span class="kw">int</span> id_, <span class="kw">const</span> <span class="kw">char</span> *what_arg)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>invalid_iterator</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::invalid_iterator</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="nlohmann__detail__exception.html">exception</a>
+				
+			</div>
+			
+			<div class="description"><p>exception indicating errors with iterators</p>
+<p>This exception is thrown if iterators passed to a library function do not match</p>
+<p>the expected semantics.</p>
+<p>Exceptions have ids 2xx.</p>
+<p>name / id                           | example message | description</p>
+<p>----------------------------------- | --------------- | -------------------------</p>
+<p>json.exception.invalid_iterator.201 | iterators are not compatible | The iterators passed to constructor
+first, InputIT last) are not compatible, meaning they do not belong to the same container. Therefore, the range (</p>
+<p>is invalid.</p>
+<p>json.exception.invalid_iterator.202 | iterator does not fit current value | In an erase or insert function, the passed iterator
+does not belong to the JSON value for which the function was called. It hence does not define a valid position for the deletion/insertion.</p>
+<p>json.exception.invalid_iterator.203 | iterators do not fit current value | Either iterator passed to function
+first, IteratorType last) does not belong to the JSON value from which values shall be erased. It hence does not define a valid range to delete values from.</p>
+<p>json.exception.invalid_iterator.204 | iterators out of range | When an iterator range for a primitive type (number, boolean, or string) is passed to a constructor or an erase function, this range has to be exactly (</p>
+<p>because this is the only way the single stored value is expressed. All other ranges are invalid.</p>
+<p>json.exception.invalid_iterator.205 | iterator out of range | When an iterator for a primitive type (number, boolean, or string) is passed to an erase function, the iterator has to be the
+iterator, because it is the only way to address the stored value. All other iterators are invalid.</p>
+<p>json.exception.invalid_iterator.206 | cannot construct with iterators from null | The iterators passed to constructor
+first, InputIT last) belong to a JSON null value and hence to not define a valid range.</p>
+<p>json.exception.invalid_iterator.207 | cannot use key() for non-object iterators | The key() member function can only be used on iterators belonging to a JSON object, because other types do not have a concept of a key.</p>
+<p>json.exception.invalid_iterator.208 | cannot use operator[] for object iterators | The operator[] to specify a concrete offset cannot be used on iterators belonging to a JSON object, because JSON objects are unordered.</p>
+<p>json.exception.invalid_iterator.209 | cannot use offsets with object iterators | The offset operators (+, -, +=, -=) cannot be used on iterators belonging to a JSON object, because JSON objects are unordered.</p>
+<p>json.exception.invalid_iterator.210 | iterators do not fit | The iterator range passed to the insert function are not compatible, meaning they do not belong to the same container. Therefore, the range (</p>
+<p>is invalid.</p>
+<p>json.exception.invalid_iterator.211 | passed iterators may not belong to container | The iterator range passed to the insert function must not be a subrange of the container to insert to.</p>
+<p>json.exception.invalid_iterator.212 | cannot compare iterators of different containers | When two iterators are compared, they must belong to the same container.</p>
+<p>json.exception.invalid_iterator.213 | cannot compare order of object iterators | The order of object iterators cannot be compared, because JSON objects are unordered.</p>
+<p>json.exception.invalid_iterator.214 | cannot get value | Cannot get value for iterator: Either the iterator belongs to a null value or it is an iterator to a primitive type (number, boolean, or string), but the iterator is different to</p>
+<p>{The following code shows how an <code><a class="type-ref" href="nlohmann__detail__invalid_iterator.html#mem-private-invalid_iterator">invalid_iterator</a></code> exception can be</p>
+<p>caught.,invalid_iterator}</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="nlohmann__detail__invalid_iterator.html">invalid_iterator</a> create(<span class="kw">int</span> id_, <span class="kw">const</span> std::string &amp;what_arg)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-invalid_iterator" class="member private method">
+	<h4 class="member-name">invalid_iterator</h4>
+	<div class="member-signature">invalid_iterator(<span class="kw">int</span> id_, <span class="kw">const</span> <span class="kw">char</span> *what_arg)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

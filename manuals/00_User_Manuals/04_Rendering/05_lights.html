@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lights — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="00_cameras.html">Cameras</a></li>
+	<li><a href="01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="02_importingMeshes.html">Meshes</a></li>
+	<li><a href="03_simpleMaterial.html">Materials</a></li>
+	<li><a href="04_importingTextures.html">Textures</a></li>
+	<li class="active"><a href="05_lights.html">Lights</a></li>
+	<li><a href="06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Lights</h1>
+		<p>Lights control the rendering of the nearby <strong>Renderable</strong> objects, by attempting to simulate how a real light would affect them. They are represented by the <a href="../../../api/classes/b3d__ecs__Light.html" class="api-ref"><code>Light</code></a> component. They are essential for creating a realistic 3D scene.</p>
+<h1 id="creating-a-light">Creating a light</h1>
+<p><strong>Light</strong> is created as any component, and requires no additional parameters.</p>
+<pre class="code"><code class="language-cpp">HSceneObject lightSceneObject = SceneObject::Create(&quot;Light&quot;);
+HLight light = lightSceneObject-&gt;AddComponent&lt;Light&gt;();
+</code></pre><p>Once created light can be positioned and oriented normally using its <strong>SceneObject</strong>.</p>
+<h1 id="light-types">Light types</h1>
+<p>Lights have three variants that determine how light affects surrounding objects: radial, spot and directional. You can change between light variants with <a href="../../../api/classes/b3d__Light.html#mem-public-SetType" class="api-ref"><code>Light::SetType</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Make a radial light
+light-&gt;SetType(LightType::Radial);
+</code></pre><h2 id="radial-light">Radial light</h2>
+<p>Radial light affects everything within a certain radius from the light (i.e. its sphere of influence). It is the most basic type of light.</p>
+<pre class="code"><code class="language-cpp">light-&gt;SetType(LightType::Radial);
+light-&gt;SetAttenuationRadius(10.0f); // 10 meter radius
+</code></pre><h2 id="spot-light">Spot light</h2>
+<p>Spot lights only illuminate a certain direction (i.e. like a flash-light). The user can specify the angle of illumination.</p>
+<pre class="code"><code class="language-cpp">light-&gt;SetType(LightType::Spot);
+light-&gt;SetSpotAngle(Degree(45)); // 45 degree cone
+light-&gt;SetSpotFalloffAngle(Degree(35)); // Smooth falloff starts at 35 degrees
+</code></pre><h2 id="directional-light">Directional light</h2>
+<p>Directional lights are a special type of light primarily used for simulating sun-light, or otherwise far-away objects. Unlike radial or spot lights they cannot be positioned. Only their orientation matters and they equally affect every object in the scene.</p>
+<pre class="code"><code class="language-cpp">light-&gt;SetType(LightType::Directional);
+lightSceneObject-&gt;SetRotation(Quaternion(Degree(-45), Vector3::kUnitX)); // Angle sunlight
+</code></pre><h1 id="light-properties">Light properties</h1>
+<p>Each light has a set of properties you can adjust (aside from position/orientation, which are handled by the <strong>SceneObject</strong>). Most of the properties are common for all light types but some are only relevant for specific types. We'll go over all of the properties below.</p>
+<h2 id="color">Color</h2>
+<p>As the name implies, this controls what color light is being emitted from the source. It can be set by calling <a href="../../../api/classes/b3d__Light.html#mem-public-SetColor" class="api-ref"><code>Light::SetColor</code></a> and it is valid for all light types.</p>
+<pre class="code"><code class="language-cpp">// Set light to warm white color
+light-&gt;SetColor(Color(1.0f, 0.9f, 0.8f));
+
+// Set light to red
+light-&gt;SetColor(Color::Red);
+</code></pre><h2 id="attenuation-radius">Attenuation radius</h2>
+<p>Attenuation radius determines how far away does the light's influence reach. For radial lights this is the radius of the sphere of influence, and for spot lights this is the distance from the origin in the direction of the light. This property is not relevant for directional lights as their range is infinite. Use <a href="../../../api/classes/b3d__Light.html#mem-public-SetAttenuationRadius" class="api-ref"><code>Light::SetAttenuationRadius</code></a> to set the range.</p>
+<pre class="code"><code class="language-cpp">// Set light radius to 20 meters
+light-&gt;SetAttenuationRadius(20.0f);
+</code></pre><p>Note that the manually set radius will only be used if automatic attenuation is disabled. You can toggle this by calling <a href="../../../api/classes/b3d__Light.html#mem-public-SetUseAutoAttenuation" class="api-ref"><code>Light::SetUseAutoAttenuation</code></a>. When automatic attenuation is enabled the maximum range is calculated automatically based on the light intensity (described below). This automatic attenuation will smoothly cut off the light influence when it reaches roughly 10% of its intensity, but can result in very large attenuation radius, which can affect performance.</p>
+<pre class="code"><code class="language-cpp">// Enable automatic attenuation (default is false)
+light-&gt;SetUseAutoAttenuation(true);
+
+// Disable to use manual radius
+light-&gt;SetUseAutoAttenuation(false);
+light-&gt;SetAttenuationRadius(15.0f);
+</code></pre><h2 id="intensity">Intensity</h2>
+<p>This controls how strong is the light. Although you could technically control light intensity using the color property (by using a lighter or darker color), using the intensity allows the engine to simulate high-dynamic range.</p>
+<p>In nature the range of light intensities varies highly - standing outside at a sunlit day may be hundreds or thousands of times brighter than standing indoors illuminated by a lightbulb. We won't perceive such a large difference because our eyes are able to adjust to different intensities.</p>
+<p>The framework uses a HDR algorithm to try to approximate this adjustment, which results in more realistic and higher quality lighting. Therefore it can be important for realism to set up the light intensities similar to what they would be in nature.</p>
+<p>Use <a href="../../../api/classes/b3d__Light.html#mem-public-SetIntensity" class="api-ref"><code>Light::SetIntensity</code></a> to change the light intensity.</p>
+<p>The specific units used for intensity (in case you want to look them up for actual light sources) are <em>luminous flux</em> for radial/spot lights, and <em>luminance</em> for directional lights. Generally this means directional light intensity should be much lower than for radial/spot lights.</p>
+<h2 id="source-radius">Source radius</h2>
+<p>By default all lights are considered point (punctual) lights, meaning they have no surface area. In case you want to make an area light set the source radius of the light by calling <a href="../../../api/classes/b3d__Light.html#mem-public-SetSourceRadius" class="api-ref"><code>Light::SetSourceRadius</code></a>. The value of this property is interpreted differently depending on light type:</p>
+<ul>
+<li>Radial - Light represents a spherical area light and source radius is the sphere's radius</li>
+<li>Spot - Light represents a disc area light (oriented toward spot direction) and the source radius is the disc radius</li>
+<li>Directional - Light represents a disc area light projected on the sky, and the source radius represents the angular radius (in degrees) of the light. For example, Sun's angular radius is roughly 0.25°</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Create a spherical area light with 0.5 meter radius
+light-&gt;SetType(LightType::Radial);
+light-&gt;SetSourceRadius(0.5f);
+
+// Create a sun-like directional light
+light-&gt;SetType(LightType::Directional);
+light-&gt;SetSourceRadius(0.25f); // Angular radius in degrees
+</code></pre><p>Area light types are particularly important for physically based rendering, as they can produce realistic looking specular reflections, which is not the case for point lights.</p>
+<h2 id="shadows">Shadows</h2>
+<p>Lights may or may not cast shadows. For realism all lights should cast shadows, but that is not feasible due to the high performance costs of using shadows. Therefore you should enable shadows only for one, or a few important lights. Use <a href="../../../api/classes/b3d__Light.html#mem-public-SetCastsShadow" class="api-ref"><code>Light::SetCastsShadow</code></a> to enable or disable shadow casting.</p>
+<pre class="code"><code class="language-cpp">// Enable shadow casting
+light-&gt;SetCastsShadow(true);
+
+// Disable shadow casting (default)
+light-&gt;SetCastsShadow(false);
+</code></pre><p>Casting shadows can cause artifacts called &quot;shadow acne&quot; in the scene. These artifacts occur due to an object casting a shadow on itself, caused by limited precision of the calculations used. To combat this effect you can tweak the shadow bias property. Shadow bias moves the distance from which the shadow is cast, ensuring incorrect self-shadowing is avoided. Shadow bias can be tweaked by calling <a href="../../../api/classes/b3d__Light.html#mem-public-SetShadowBias" class="api-ref"><code>Light::SetShadowBias</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Increase shadow bias to reduce shadow acne
+light-&gt;SetShadowBias(1.0f);
+
+// Default value
+light-&gt;SetShadowBias(0.5f);
+
+// Negative values can fix both acne and Peter Panning (if geometry has thickness)
+light-&gt;SetShadowBias(-0.5f);
+</code></pre><p>Valid shadow bias values are from -1 to 1. When value is 0 no shadow bias will be applied, while positive shadow bias values will offset the shadow distance as described above. However offsetting the shadow distance may cause the objects to appear like they are floating even if they are in contact with a surface.</p>
+<p>By setting the shadow bias to a negative value you move the shadow backwards, resolving both the shadow acne and the floating object issue. However this only works if your geometry has thickness, otherwise elements behind the object will be incorrectly shadowed. This is generally the best option as long as you can set up your geometry correctly.</p>
+<h2 id="spot-angles">Spot angles</h2>
+<p>Spot lights have a property that defines at how wide an angle do they cast light in. Narrower angle means a more focused light beam, while wider angle means a weaker light covering a larger area.</p>
+<p>You can set the spot light angle (also known as total angle) with <a href="../../../api/classes/b3d__Light.html#mem-public-SetSpotAngle" class="api-ref"><code>Light::SetSpotAngle</code></a>. Note that light intensity will be spread out over the range, so when increasing the angle, you might also want to increase the intensity to keep the perceived brightness the same.</p>
+<pre class="code"><code class="language-cpp">light-&gt;SetType(LightType::Spot);
+
+// Set a narrow focused beam (flashlight)
+light-&gt;SetSpotAngle(Degree(30));
+
+// Set a wider area light
+light-&gt;SetSpotAngle(Degree(90));
+</code></pre><p>You can also call <a href="../../../api/classes/b3d__Light.html#mem-public-SetSpotFalloffAngle" class="api-ref"><code>Light::SetSpotFalloffAngle</code></a> to set an angle that allows a smooth falloff at the edge of the light's radius. This must be an angle smaller than the total spot angle. Within this angle the light intensity will be uniform, but as the angle increases past the falloff angle and towards the total angle, intensity will slowly reduce, resulting in a smooth falloff curve. If you don't want the smooth falloff, set this angle to the same value as the total angle.</p>
+<pre class="code"><code class="language-cpp">// Set spot angle with smooth falloff
+light-&gt;SetSpotAngle(Degree(45));        // Total angle
+light-&gt;SetSpotFalloffAngle(Degree(35)); // Falloff starts at 35 degrees
+
+// Hard edge (no falloff)
+light-&gt;SetSpotAngle(Degree(45));
+light-&gt;SetSpotFalloffAngle(Degree(45)); // Same as total angle
+</code></pre><h1 id="retrieving-light-properties">Retrieving light properties</h1>
+<p>You can retrieve the current values of all light properties:</p>
+<pre class="code"><code class="language-cpp">// Get light type
+LightType type = light-&gt;GetType();
+
+// Get color
+Color color = light-&gt;GetColor();
+
+// Get intensity
+float intensity = light-&gt;GetIntensity();
+
+// Get attenuation radius
+float radius = light-&gt;GetAttenuationRadius();
+
+// Get source radius
+float sourceRadius = light-&gt;GetSourceRadius();
+
+// Check if shadows are enabled
+bool castsShadows = light-&gt;GetCastsShadow();
+
+// Get shadow bias
+float shadowBias = light-&gt;GetShadowBias();
+
+// Check if auto attenuation is enabled
+bool autoAtten = light-&gt;GetUseAutoAttenuation();
+
+// Get spot angles
+Degree spotAngle = light-&gt;GetSpotAngle();
+Degree falloffAngle = light-&gt;GetSpotFalloffAngle();
+</code></pre><h1 id="light-bounds">Light bounds</h1>
+<p>You can retrieve the world-space bounding sphere that encompasses the light's area of influence:</p>
+<pre class="code"><code class="language-cpp">// Get light bounds
+Sphere bounds = light-&gt;GetBounds();
+
+Vector3 center = bounds.GetCenter();
+float radius = bounds.GetRadius();
+
+// Check if a point is within light influence
+Vector3 point(10.0f, 5.0f, 0.0f);
+if (bounds.Contains(point))
+{
+    // Point is lit by this light
+}
+</code></pre><h1 id="ecs-fragments">ECS fragments</h1>
+<p>The <strong>Light</strong> component stores its data internally as ECS fragments, enabling the renderer to batch-process all lights in the scene efficiently.</p>
+<h2 id="data-fragment">Data fragment</h2>
+<p>The primary fragment is <a href="../../../api/classes/b3d__ecs__Light.html" class="api-ref"><code>ecs::Light</code></a>, which stores all the light's visual properties:</p>
+<ul>
+<li><strong>Type</strong> - Light type (directional, radial, or spot)</li>
+<li><strong>CastsShadows</strong> - Whether the light casts shadows</li>
+<li><strong>LightColor</strong> - Color emitted by the light</li>
+<li><strong>AttRadius</strong> - Attenuation radius (range of influence)</li>
+<li><strong>SourceRadius</strong> - Radius of the light source for area lights</li>
+<li><strong>Intensity</strong> - Power of the light source</li>
+<li><strong>SpotAngle</strong> - Total angle covered by a spot light</li>
+<li><strong>SpotFalloffAngle</strong> - Angle at which spot light falloff begins</li>
+<li><strong>AutoAttenuation</strong> - Whether attenuation radius is computed automatically</li>
+<li><strong>Bounds</strong> - World-space bounding sphere of the light's influence</li>
+<li><strong>ShadowBias</strong> - Shadow rendering offset to reduce artifacts</li>
+</ul>
+<p>When you call setter methods like <a href="../../../api/classes/b3d__Light.html#mem-public-SetColor" class="api-ref"><code>Light::SetColor</code></a> or <a href="../../../api/classes/b3d__Light.html#mem-public-SetIntensity" class="api-ref"><code>Light::SetIntensity</code></a>, the component modifies this fragment and marks the entity as dirty for synchronization with the render thread.</p>
+<h2 id="id-fragment">ID fragment</h2>
+<p>Each light also has an <a href="../../../api/classes/b3d__ecs__LightId.html" class="api-ref"><code>ecs::LightId</code></a> fragment that stores a persistent renderer ID used by the <a href="../../../api/classes/b3d__RendererObjectStorage.html" class="api-ref"><code>RendererObjectStorage</code></a> system for mapping to the packed render-thread representation.</p>
+<h2 id="using-raw-ecs-fragments">Using raw ECS fragments</h2>
+<p>You can bypass the <strong>Light</strong> component and create <code>ecs::Light</code> fragments directly for maximum performance. Helper functions <a href="../../../api/groups/Rendering.html#fn-CreateLight" class="api-ref"><code>ecs::CreateLight</code></a> and <a href="../../../api/groups/Rendering.html#fn-DestroyLight" class="api-ref"><code>ecs::DestroyLight</code></a> handle fragment creation, world transform, renderer ID allocation, and cleanup. Use <code>ecs::LightECSUtility</code> to mark dirty after property changes.</p>
+<pre class="code"><code class="language-cpp">const SPtr&lt;SceneInstance&gt;&amp; scene = SceneManager::Instance().GetMainScene();
+ecs::Registry&amp; registry = scene-&gt;GetECSRegistry();
+const SPtr&lt;RendererScene&gt;&amp; rendererScene = scene-&gt;GetRendererScene();
+
+// Create an entity with all light fragments, a world transform, and a renderer ID
+ecs::Entity entity = registry.CreateEntity();
+ecs::Light&amp; fragment = ecs::CreateLight(registry, entity, rendererScene, myTransform);
+
+// Configure the light
+fragment.Type = LightType::Radial;
+fragment.LightColor = Color::kWhite;
+fragment.Intensity = 100.0f;
+fragment.AttRadius = 10.0f;
+</code></pre><p>When modifying the fragment after creation, mark it dirty so the change is synced to the render thread:</p>
+<pre class="code"><code class="language-cpp">ecs::Light&amp; fragment = registry.GetComponents&lt;ecs::Light&gt;(entity);
+fragment.Intensity = 200.0f;
+ecs::LightECSUtility::MarkDirty(registry, entity);
+
+// For transform-only changes
+registry.GetComponents&lt;ecs::WorldTransform&gt;(entity) = ecs::WorldTransform(newTransform);
+ecs::LightECSUtility::MarkTransformDirty(registry, entity);
+</code></pre><p>When destroying the entity, call <code>ecs::DestroyLight</code> which removes fragments. Cleanup of the renderer ID and dirty tags is handled by the associated RendererScene:</p>
+<pre class="code"><code class="language-cpp">ecs::DestroyLight(registry, entity);
+registry.EraseEntity(entity);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

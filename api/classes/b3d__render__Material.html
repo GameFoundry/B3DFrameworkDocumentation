@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::Material — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Material</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Material">
+		<code>~Material() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetShader">
+		<code>SetShader(<span class="kw">const</span> SPtr&lt;Shader&gt; &amp;shader) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVariation">
+		<code>SetVariation(<span class="kw">const</span> ShaderVariationParameters &amp;variation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> SPtr&lt;Shader&gt; &amp;shader) -&gt; SPtr&lt;Material&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TMaterial-IsRenderProxy-">
+		<code><span class="kw">virtual</span> ~TMaterial&lt;IsRenderProxy&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShader">
+		<code>GetShader() <span class="kw">const</span> -&gt; ShaderType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVariationParameters">
+		<code>GetVariationParameters() <span class="kw">const</span> -&gt; <span class="kw">const</span> ShaderVariationParameters &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVariationCount">
+		<code>GetVariationCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVariation">
+		<code>GetVariation(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;VariationType&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindVariation">
+		<code>FindVariation(<span class="kw">const</span> FindVariationInformation &amp;information) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultVariation">
+		<code>GetDefaultVariation() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPassCount">
+		<code>GetPassCount(<span class="kw">u32</span> variationIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPass">
+		<code>GetPass(<span class="kw">u32</span> passIndex = 0, <span class="kw">u32</span> variationIndex = 0) <span class="kw">const</span> -&gt; SPtr&lt;PassType&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateParameterAdapter">
+		<code>CreateParameterAdapter(<span class="kw">u32</span> variationIndex = 0) -&gt; SPtr&lt;MaterialParameterAdapterType&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFloat">
+		<code>SetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFloatCurve">
+		<code>SetFloatCurve(<span class="kw">const</span> String &amp;name, TAnimationCurve&lt;<span class="kw">float</span>&gt; value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColor">
+		<code>SetColor(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Color &amp;value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColorGradient">
+		<code>SetColorGradient(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> ColorGradientHDR &amp;value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVec2">
+		<code>SetVec2(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector2 &amp;value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVec3">
+		<code>SetVec3(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector3 &amp;value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVec4">
+		<code>SetVec4(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector4 &amp;value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMat3">
+		<code>SetMat3(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Matrix3 &amp;value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMat4">
+		<code>SetMat4(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Matrix4 &amp;value, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStructData">
+		<code>SetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">void</span> *value, <span class="kw">u32</span> size, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTexture">
+		<code>SetTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> TextureType &amp;value, <span class="kw">const</span> TextureSurface &amp;surface = TextureSurface::kComplete) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSpriteImage">
+		<code>SetSpriteImage(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SpriteImageType &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLoadStoreTexture">
+		<code>SetLoadStoreTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> TextureType &amp;value, <span class="kw">const</span> TextureSurface &amp;surface) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetBuffer">
+		<code>SetBuffer(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> BufferType &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSamplerState">
+		<code>SetSamplerState(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SPtr&lt;SamplerState&gt; &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFloat">
+		<code>GetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFloatCurve">
+		<code>GetFloatCurve(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; <span class="kw">const</span> TAnimationCurve&lt;<span class="kw">float</span>&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColor">
+		<code>GetColor(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColorGradient">
+		<code>GetColorGradient(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; <span class="kw">const</span> ColorGradientHDR &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVec2">
+		<code>GetVec2(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; Vector2</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVec3">
+		<code>GetVec3(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; Vector3</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVec4">
+		<code>GetVec4(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; Vector4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMat3">
+		<code>GetMat3(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; Matrix3</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMat4">
+		<code>GetMat4(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAnimated">
+		<code>IsAnimated(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTexture">
+		<code>GetTexture(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TextureType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSpriteImage">
+		<code>GetSpriteImage(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; SpriteImageType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSamplerState">
+		<code>GetSamplerState(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; SPtr&lt;SamplerState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStructData">
+		<code>GetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span> -&gt; MaterialBase::StructData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamFloat">
+		<code>GetParamFloat(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterPrimitive&lt;<span class="kw">float</span>, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamFloatCurve">
+		<code>GetParamFloatCurve(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterCurve&lt;<span class="kw">float</span>, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamColor">
+		<code>GetParamColor(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterPrimitive&lt;Color, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamColorGradient">
+		<code>GetParamColorGradient(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterColorGradient&lt;IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamVec2">
+		<code>GetParamVec2(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterPrimitive&lt;Vector2, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamVec3">
+		<code>GetParamVec3(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterPrimitive&lt;Vector3, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamVec4">
+		<code>GetParamVec4(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterPrimitive&lt;Vector4, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamMat3">
+		<code>GetParamMat3(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterPrimitive&lt;Matrix3, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamMat4">
+		<code>GetParamMat4(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterPrimitive&lt;Matrix4, IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamStruct">
+		<code>GetParamStruct(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterStruct&lt;IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamTexture">
+		<code>GetParamTexture(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterSampledTexture&lt;IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamSpriteImage">
+		<code>GetParamSpriteImage(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParamSpriteImage&lt;IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamLoadStoreTexture">
+		<code>GetParamLoadStoreTexture(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterStorageTexture&lt;IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamBuffer">
+		<code>GetParamBuffer(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterBuffer&lt;IsRenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParamSamplerState">
+		<code>GetParamSamplerState(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; TMaterialParameterSampler&lt;IsRenderProxy&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetMaterialParameters">
+		<code>GetMaterialParameters() <span class="kw">const</span> -&gt; SPtr&lt;MaterialParametersType&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitializeVariations">
+		<code>InitializeVariations() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitializeDefaultParameters">
+		<code>InitializeDefaultParameters() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ReportIfNotInitialized">
+		<code>ReportIfNotInitialized() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mShader">
+		<code>ShaderType mShader</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParameters">
+		<code>SPtr&lt;MaterialParametersType&gt; mParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mVariations">
+		<code>Vector&lt;SPtr&lt;VariationType&gt;&gt; mVariations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mVariationParameters">
+		<code>ShaderVariationParameters mVariationParameters</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Material">
+		<code>Material() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Material-1">
+		<code>Material(<span class="kw">const</span> SPtr&lt;Shader&gt; &amp;shader, <span class="kw">const</span> ShaderVariationParameters &amp;variation)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Material-2">
+		<code>Material(<span class="kw">const</span> SPtr&lt;Shader&gt; &amp;shader, <span class="kw">const</span> Vector&lt;SPtr&lt;Variation&gt;&gt; &amp;variations, <span class="kw">const</span> SPtr&lt;MaterialParameters&gt; &amp;materialParameters, <span class="kw">const</span> ShaderVariationParameters &amp;variation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SyncFromCoreObject">
+		<code>SyncFromCoreObject(<span class="kw">const</span> CoreSyncData &amp;data, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>Material</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::Material</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>, 
+				
+					<a class="type-ref" href="b3d__TMaterial.html">TMaterial&lt;true&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Material.html#mem-private-Material">Material</a> that controls how objects are rendered.</p>
+<p>It is represented by a shader and parameters used to set up that
+shader. It provides a simple interface for manipulating the parameters.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Material" class="member public method">
+	<h4 class="member-name">~Material</h4>
+	<div class="member-signature">~Material() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Called on the render thread when the object is first created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetShader" class="member public method">
+	<h4 class="member-name">SetShader</h4>
+	<div class="member-signature"><span class="kw">void</span> SetShader(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;shader)</div>
+	<p class="brief">Sets a shader that will be used by the material.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Material.html#mem-private-Material">Material</a> will be initialized using all compatible variations
+from the shader. <a class="type-ref" href="b3d__render__Shader.html">Shader</a> must be set before doing any other operations with the material.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetVariation" class="member public method">
+	<h4 class="member-name">SetVariation</h4>
+	<div class="member-signature"><span class="kw">void</span> SetVariation(<span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variation)</div>
+	<p class="brief">Set of parameters that determine which subset of variations in the assigned shader should be used.</p>
+	<div class="description"><p>Only the
+variations that have the provided parameters with the provided values will match. This will control which
+variation is considered the default variation and which subset of variations are searched during a call to
+FindVariation().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt; Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;shader)</div>
+	<p class="brief">Creates a new material with the specified shader.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public--TMaterial-IsRenderProxy-" class="member public method">
+	<h4 class="member-name">~TMaterial&lt;IsRenderProxy&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__TMaterial.html">TMaterial</a>&lt;IsRenderProxy&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShader" class="member public method">
+	<h4 class="member-name">GetShader</h4>
+	<div class="member-signature">ShaderType GetShader() <span class="kw">const</span></div>
+	<p class="brief">Returns the currently active shader.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVariationParameters" class="member public method">
+	<h4 class="member-name">GetVariationParameters</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;GetVariationParameters() <span class="kw">const</span></div>
+	<p class="brief">Set of parameters that determine which subset of variations in the assigned shader should be used.</p>
+	<div class="description"><p>Only the
+variations that have the provided parameters with the provided values will match. This will control which
+variation is considered the default variation and which subset of variations are searched during a call to
+FindVariation().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVariationCount" class="member public method">
+	<h4 class="member-name">GetVariationCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetVariationCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of variations supported by this material.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVariation" class="member public method">
+	<h4 class="member-name">GetVariation</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;VariationType&gt; &amp;GetVariation(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns the variation at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FindVariation" class="member public method">
+	<h4 class="member-name">FindVariation</h4>
+	<div class="member-signature"><span class="kw">u32</span> FindVariation(<span class="kw">const</span> <a class="type-ref" href="b3d__FindVariationInformation.html">FindVariationInformation</a> &amp;information) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a variation matching the specified variation and tags among the supported variations.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>information</dt><dd>Object containing an optional set of tags and a set of variation parameters to look for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> First variation that matches the variation parameters specified in .</p>
+	
+</div><div id="mem-public-GetDefaultVariation" class="member public method">
+	<h4 class="member-name">GetDefaultVariation</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDefaultVariation() <span class="kw">const</span></div>
+	<p class="brief">Finds the index of the default (primary) variation to use.</p>
+	<div class="description"><p>This will be the first variation that matches the
+currently set variation parameters (if any).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetPassCount" class="member public method">
+	<h4 class="member-name">GetPassCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetPassCount(<span class="kw">u32</span> variationIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns the number of passes that are used by the variation at the specified index.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>variationIndex</dt><dd>Index of the variation to retrieve the number of passes for. 0 is always guaranteed to be the default variation.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of passes used by the variation.</p>
+	
+</div><div id="mem-public-GetPass" class="member public method">
+	<h4 class="member-name">GetPass</h4>
+	<div class="member-signature">SPtr&lt;PassType&gt; GetPass(<span class="kw">u32</span> passIndex = 0, <span class="kw">u32</span> variationIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Retrieves a specific shader pass from the provided variation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>passIndex</dt><dd>Sequential index of the pass to retrieve.</dd><dt>variationIndex</dt><dd>Index of the variation to retrieve the pass for. 0 is always guaranteed to be the default variation.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__render__Pass.html">Pass</a> if found, null otherwise.</p>
+	
+</div><div id="mem-public-CreateParameterAdapter" class="member public method">
+	<h4 class="member-name">CreateParameterAdapter</h4>
+	<div class="member-signature">SPtr&lt;MaterialParameterAdapterType&gt; CreateParameterAdapter(<span class="kw">u32</span> variationIndex = 0)</div>
+	<p class="brief">Creates an adapter that can be used for transferring parameters from the material to <a class="type-ref" href="b3d__render__GpuParameterSet.html">GpuParameterSet</a> objects.</p>
+	<div class="description"><p>The adapter will take care of tracking when material parameters change and can be used to update the underlying
+<a class="type-ref" href="b3d__render__GpuParameterSet.html">GpuParameterSet</a> objects. Adapter is only valid for a particular material variation, you will need to create a
+different adapter for each variation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFloat" class="member public method">
+	<h4 class="member-name">SetFloat</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a float value to the shader parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFloatCurve" class="member public method">
+	<h4 class="member-name">SetFloatCurve</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFloatCurve(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="b3d__TAnimationCurve.html">TAnimationCurve</a>&lt;<span class="kw">float</span>&gt; value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetColor" class="member public method">
+	<h4 class="member-name">SetColor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColor(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a color to the shader parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetColorGradient" class="member public method">
+	<h4 class="member-name">SetColorGradient</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColorGradient(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="b3d__ColorGradientHDR.html">ColorGradientHDR</a> &amp;value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a color gradient to the shader parameter with the specified name.</p>
+	<div class="description"><p>The system will automatically
+evaluate the gradient with the passage of time and apply the evaluated value to the parameter.</p>
+<p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetVec2" class="member public method">
+	<h4 class="member-name">SetVec2</h4>
+	<div class="member-signature"><span class="kw">void</span> SetVec2(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector2 &amp;value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a 2D vector to the shader parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetVec3" class="member public method">
+	<h4 class="member-name">SetVec3</h4>
+	<div class="member-signature"><span class="kw">void</span> SetVec3(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector3 &amp;value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a 3D vector to the shader parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetVec4" class="member public method">
+	<h4 class="member-name">SetVec4</h4>
+	<div class="member-signature"><span class="kw">void</span> SetVec4(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector4 &amp;value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a 4D vector to the shader parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetMat3" class="member public method">
+	<h4 class="member-name">SetMat3</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMat3(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Matrix3 &amp;value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a 3x3 matrix to the shader parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetMat4" class="member public method">
+	<h4 class="member-name">SetMat4</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMat4(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Matrix4 &amp;value, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a 4x4 matrix to the shader parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetStructData" class="member public method">
+	<h4 class="member-name">SetStructData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">void</span> *value, <span class="kw">u32</span> size, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Assigns a structure to the shader parameter with the specified name.</p>
+	<div class="description"><p>Structure is provided as a raw buffer and caller must ensure structure in buffer matches what the shader expects.</p>
+<p>Optionally if the parameter is an array you may provide an array index to assign the value to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetTexture" class="member public method">
+	<h4 class="member-name">SetTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;value, <span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface = TextureSurface::kComplete)</div>
+	<p class="brief">Assigns a texture to the shader parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSpriteImage" class="member public method">
+	<h4 class="member-name">SetSpriteImage</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSpriteImage(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SpriteImageType &amp;value)</div>
+	<p class="brief">Assigns a sprite image to the shader parameter with the specified name.</p>
+	<div class="description"><p>If the sprite image contains
+animation it will be automatically evaluated every frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetLoadStoreTexture" class="member public method">
+	<h4 class="member-name">SetLoadStoreTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLoadStoreTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;value, <span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface)</div>
+	<p class="brief">Assigns a texture to be used for random load/store operations to the shader parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetBuffer" class="member public method">
+	<h4 class="member-name">SetBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> SetBuffer(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> BufferType &amp;value)</div>
+	<p class="brief">Assigns a buffer to the shader parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSamplerState" class="member public method">
+	<h4 class="member-name">SetSamplerState</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSamplerState(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; &amp;value)</div>
+	<p class="brief">Assigns a sampler state to the shader parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFloat" class="member public method">
+	<h4 class="member-name">GetFloat</h4>
+	<div class="member-signature"><span class="kw">float</span> GetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a float value assigned with the parameter with the specified name.</p>
+	<div class="description"><p>If a curve is assigned to this
+parameter, returns the curve value evaluated at time 0. Use getBoundParamType() to determine
+the type of the parameter.</p>
+<p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFloatCurve" class="member public method">
+	<h4 class="member-name">GetFloatCurve</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TAnimationCurve.html">TAnimationCurve</a>&lt;<span class="kw">float</span>&gt; &amp;GetFloatCurve(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a curve value assigned to the parameter with the specified name.</p>
+	<div class="description"><p>If the parameter has a constant
+value bound instead of a curve then this method returns an empty curve. Use getBoundParamType() to determine
+the type of the parameter.</p>
+<p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetColor" class="member public method">
+	<h4 class="member-name">GetColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> GetColor(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a color assigned with the parameter with the specified name.</p>
+	<div class="description"><p>If a color gradient is assigned to this
+parameter, returns the gradient color evaluated at time 0. Use getBoundParamType() to determine
+the type of the parameter.</p>
+<p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetColorGradient" class="member public method">
+	<h4 class="member-name">GetColorGradient</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ColorGradientHDR.html">ColorGradientHDR</a> &amp;GetColorGradient(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a color gradient assigned with the parameter with the specified name.</p>
+	<div class="description"><p>If the parameter has a constant
+value bound instead of a gradient then this method returns an empty gradient. Use getBoundParamType() to
+determine the type of the parameter.</p>
+<p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVec2" class="member public method">
+	<h4 class="member-name">GetVec2</h4>
+	<div class="member-signature">Vector2 GetVec2(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a 2D vector assigned with the parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVec3" class="member public method">
+	<h4 class="member-name">GetVec3</h4>
+	<div class="member-signature">Vector3 GetVec3(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a 3D vector assigned with the parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVec4" class="member public method">
+	<h4 class="member-name">GetVec4</h4>
+	<div class="member-signature">Vector4 GetVec4(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a 4D vector assigned with the parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMat3" class="member public method">
+	<h4 class="member-name">GetMat3</h4>
+	<div class="member-signature">Matrix3 GetMat3(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a 3x3 matrix assigned with the parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMat4" class="member public method">
+	<h4 class="member-name">GetMat4</h4>
+	<div class="member-signature">Matrix4 GetMat4(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a 4x4 matrix assigned with the parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsAnimated" class="member public method">
+	<h4 class="member-name">IsAnimated</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAnimated(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Checks does the data parameter with the specified name currently contains animated data.</p>
+	<div class="description"><p>This could be
+an animation curve or a color gradient.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTexture" class="member public method">
+	<h4 class="member-name">GetTexture</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> GetTexture(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a texture assigned with the parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSpriteImage" class="member public method">
+	<h4 class="member-name">GetSpriteImage</h4>
+	<div class="member-signature">SpriteImageType GetSpriteImage(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a sprite image assigned to the parameter with the specified name.</p>
+	<div class="description"><p>If the parameter has a regular
+texture attached instead of a sprite image, null will be returned. Use getBoundParamType() to determine
+the type of the parameter.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSamplerState" class="member public method">
+	<h4 class="member-name">GetSamplerState</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; GetSamplerState(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a sampler state assigned with the parameter with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStructData" class="member public method">
+	<h4 class="member-name">GetStructData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MaterialBase__StructData.html">MaterialBase::StructData</a> GetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns a buffer representing a structure assigned to the parameter with the specified name.</p>
+	<div class="description"><p>Optionally if the parameter is an array you may provide an array index you which to retrieve.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamFloat" class="member public method">
+	<h4 class="member-name">GetParamFloat</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterPrimitive.html">TMaterialParameterPrimitive</a>&lt;<span class="kw">float</span>, IsRenderProxy&gt; GetParamFloat(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a constant value to a floating point parameter.</p>
+	<div class="description"><p>This handle
+may be used for more efficiently getting/setting GPU parameter values than calling
+Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamFloatCurve" class="member public method">
+	<h4 class="member-name">GetParamFloatCurve</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterCurve.html">TMaterialParameterCurve</a>&lt;<span class="kw">float</span>, IsRenderProxy&gt; GetParamFloatCurve(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a time-varying curve to a floating point parameter.</p>
+	<div class="description"><p>This
+handle may be used for more efficiently getting/setting GPU parameter values than calling
+Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamColor" class="member public method">
+	<h4 class="member-name">GetParamColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterPrimitive.html">TMaterialParameterPrimitive</a>&lt;<a class="type-ref" href="b3d__Color.html">Color</a>, IsRenderProxy&gt; GetParamColor(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a constant value to a color parameter.</p>
+	<div class="description"><p>This handle may be
+used for more efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set*
+methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamColorGradient" class="member public method">
+	<h4 class="member-name">GetParamColorGradient</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterColorGradient.html">TMaterialParameterColorGradient</a>&lt;IsRenderProxy&gt; GetParamColorGradient(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a time-varying gradient to a color parameter.</p>
+	<div class="description"><p>This handle
+may be used for more efficiently getting/setting GPU parameter values than calling
+Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamVec2" class="member public method">
+	<h4 class="member-name">GetParamVec2</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterPrimitive.html">TMaterialParameterPrimitive</a>&lt;Vector2, IsRenderProxy&gt; GetParamVec2(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a constant value to a 2D vector parameter.</p>
+	<div class="description"><p>This handle may be
+used for more efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set*
+methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamVec3" class="member public method">
+	<h4 class="member-name">GetParamVec3</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterPrimitive.html">TMaterialParameterPrimitive</a>&lt;Vector3, IsRenderProxy&gt; GetParamVec3(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a constant value to a 3D vector parameter.</p>
+	<div class="description"><p>This handle may be
+used for more efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set*
+methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamVec4" class="member public method">
+	<h4 class="member-name">GetParamVec4</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterPrimitive.html">TMaterialParameterPrimitive</a>&lt;Vector4, IsRenderProxy&gt; GetParamVec4(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a constant value to a 4D vector parameter.</p>
+	<div class="description"><p>This handle may be
+used for more efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set*
+methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamMat3" class="member public method">
+	<h4 class="member-name">GetParamMat3</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterPrimitive.html">TMaterialParameterPrimitive</a>&lt;Matrix3, IsRenderProxy&gt; GetParamMat3(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a constant value to a 3x3 matrix parameter.</p>
+	<div class="description"><p>This handle may be
+used for more efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set*
+methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamMat4" class="member public method">
+	<h4 class="member-name">GetParamMat4</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterPrimitive.html">TMaterialParameterPrimitive</a>&lt;Matrix4, IsRenderProxy&gt; GetParamMat4(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a constant value to a 4x4 matrix parameter.</p>
+	<div class="description"><p>This handle may be
+used for more efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set*
+methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamStruct" class="member public method">
+	<h4 class="member-name">GetParamStruct</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterStruct.html">TMaterialParameterStruct</a>&lt;IsRenderProxy&gt; GetParamStruct(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a structure GPU parameter.</p>
+	<div class="description"><p>This handle may be used for more
+efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamTexture" class="member public method">
+	<h4 class="member-name">GetParamTexture</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterSampledTexture.html">TMaterialParameterSampledTexture</a>&lt;IsRenderProxy&gt; GetParamTexture(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a texture GPU parameter.</p>
+	<div class="description"><p>This handle may be used for more
+efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamSpriteImage" class="member public method">
+	<h4 class="member-name">GetParamSpriteImage</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParamSpriteImage.html">TMaterialParamSpriteImage</a>&lt;IsRenderProxy&gt; GetParamSpriteImage(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a sprite texture GPU parameter.</p>
+	<div class="description"><p>This handle may be used for more
+efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamLoadStoreTexture" class="member public method">
+	<h4 class="member-name">GetParamLoadStoreTexture</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterStorageTexture.html">TMaterialParameterStorageTexture</a>&lt;IsRenderProxy&gt; GetParamLoadStoreTexture(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a load-store texture GPU parameter.</p>
+	<div class="description"><p>This handle may be used for more
+efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamBuffer" class="member public method">
+	<h4 class="member-name">GetParamBuffer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterBuffer.html">TMaterialParameterBuffer</a>&lt;IsRenderProxy&gt; GetParamBuffer(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a buffer GPU parameter.</p>
+	<div class="description"><p>This handle may be used for more
+efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetParamSamplerState" class="member public method">
+	<h4 class="member-name">GetParamSamplerState</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterSampler.html">TMaterialParameterSampler</a>&lt;IsRenderProxy&gt; GetParamSamplerState(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns a handle that allows you to assign a sampler state GPU parameter.</p>
+	<div class="description"><p>This handle may be used for more
+efficiently getting/setting GPU parameter values than calling Material::Get* / Material::Set* methods.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetMaterialParameters" class="member internal method">
+	<h4 class="member-name">GetMaterialParameters</h4>
+	<div class="member-signature">SPtr&lt;MaterialParametersType&gt; GetMaterialParameters() <span class="kw">const</span></div>
+	<p class="brief">Returns an object containg all of material's parameters.</p>
+	<div class="description"><p>Allows the caller to manipulate the parameters more
+directly.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-InitializeVariations" class="member protected method">
+	<h4 class="member-name">InitializeVariations</h4>
+	<div class="member-signature"><span class="kw">void</span> InitializeVariations()</div>
+	<p class="brief">Initializes the material by using the compatible variations from the currently set shader.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__render__Shader.html">Shader</a> must contain
+the variations that matches the current renderer and GPU backend.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-InitializeDefaultParameters" class="member protected method">
+	<h4 class="member-name">InitializeDefaultParameters</h4>
+	<div class="member-signature"><span class="kw">void</span> InitializeDefaultParameters()</div>
+	<p class="brief">Assigns all the default parameters specified in the shader to the material.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-ReportIfNotInitialized" class="member protected method">
+	<h4 class="member-name">ReportIfNotInitialized</h4>
+	<div class="member-signature"><span class="kw">void</span> ReportIfNotInitialized() <span class="kw">const</span></div>
+	<p class="brief">Reports an error if no shader is set, or no acceptable variation was found.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mShader" class="member protected field">
+	<h4 class="member-name">mShader</h4>
+	<div class="member-signature">ShaderType mShader</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParameters" class="member protected field">
+	<h4 class="member-name">mParameters</h4>
+	<div class="member-signature">SPtr&lt;MaterialParametersType&gt; mParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mVariations" class="member protected field">
+	<h4 class="member-name">mVariations</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;VariationType&gt;&gt; mVariations</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mVariationParameters" class="member protected field">
+	<h4 class="member-name">mVariationParameters</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> mVariationParameters</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-Material" class="member private method">
+	<h4 class="member-name">Material</h4>
+	<div class="member-signature">Material() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-Material-1" class="member private method">
+	<h4 class="member-name">Material</h4>
+	<div class="member-signature">Material(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;shader, <span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variation)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-Material-2" class="member private method">
+	<h4 class="member-name">Material</h4>
+	<div class="member-signature">Material(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;shader, <span class="kw">const</span> Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__Variation.html">Variation</a>&gt;&gt; &amp;variations, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MaterialParameters.html">MaterialParameters</a>&gt; &amp;materialParameters, <span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SyncFromCoreObject" class="member private method">
+	<h4 class="member-name">SyncFromCoreObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncFromCoreObject(<span class="kw">const</span> <a class="type-ref" href="b3d__CoreSyncData.html">CoreSyncData</a> &amp;data, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Update internal data from provided memory buffer that was populated with data from the owning <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

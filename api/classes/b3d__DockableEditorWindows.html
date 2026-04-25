@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::DockableEditorWindows — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">DockableEditorWindows</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-DockableEditorWindows">
+		<code>DockableEditorWindows()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--DockableEditorWindows">
+		<code>~DockableEditorWindows() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterWindow">
+		<code>RegisterWindow(<span class="kw">const</span> String &amp;name, Function&lt;SPtr&lt;DockableEditorWindow&gt; (EditorWindowTabGroup &amp;)&gt; createCallback) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterWindow">
+		<code>UnregisterWindow(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Open">
+		<code>Open(<span class="kw">const</span> String &amp;name) -&gt; SPtr&lt;DockableEditorWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code>Create(<span class="kw">const</span> String &amp;name, EditorWindowTabGroup &amp;parentContainer) -&gt; SPtr&lt;DockableEditorWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsValidWindow">
+		<code>IsValidWindow(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Close">
+		<code>Close(DockableEditorWindow *window) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CloseAll">
+		<code>CloseAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLayout">
+		<code>GetLayout() <span class="kw">const</span> -&gt; SPtr&lt;EditorWindowLayout&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLayout">
+		<code>SetLayout(<span class="kw">const</span> SPtr&lt;EditorWindowLayout&gt; &amp;layout) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PreRegisterWindow">
+		<code><span class="kw">static</span> PreRegisterWindow(<span class="kw">const</span> String &amp;name, Function&lt;SPtr&lt;DockableEditorWindow&gt; (EditorWindowTabGroup &amp;)&gt; createCallback) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnFocusGained">
+		<code>DoOnFocusGained(<span class="kw">const</span> RenderWindow &amp;renderWindow) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnFocusLost">
+		<code>DoOnFocusLost(<span class="kw">const</span> RenderWindow &amp;renderWindow) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveWindows">
+		<code>UnorderedMap&lt;String, SPtr&lt;DockableEditorWindow&gt;&gt; mActiveWindows</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSavedFocusedWindows">
+		<code>UnorderedMap&lt;<span class="kw">const</span> RenderWindow *, DockableEditorWindow *&gt; mSavedFocusedWindows</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCreateCallbacks">
+		<code>UnorderedMap&lt;String, std::function&lt;SPtr&lt;DockableEditorWindow&gt; (EditorWindowTabGroup &amp;)&gt;&gt; mCreateCallbacks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnFocusLostConnection">
+		<code>HEvent mOnFocusLostConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnFocusGainedConnection">
+		<code>HEvent mOnFocusGainedConnection</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorWindow.html">EditorWindow</a>
+				
+			
+			/ <span>DockableEditorWindows</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">DockableEditorWindows</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;DockableEditorWindows&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles opening and closing of dockable editor windows.</p>
+<p>Its primary purpose is to keep track of all types of windows so they
+can be saved and restored upon program shutdown/startup, as well as being able to change docked window layout on the fly.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-DockableEditorWindows" class="member public method">
+	<h4 class="member-name">DockableEditorWindows</h4>
+	<div class="member-signature">DockableEditorWindows()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--DockableEditorWindows" class="member public method">
+	<h4 class="member-name">~DockableEditorWindows</h4>
+	<div class="member-signature">~DockableEditorWindows() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called every frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterWindow" class="member public method">
+	<h4 class="member-name">RegisterWindow</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterWindow(<span class="kw">const</span> String &amp;name, Function&lt;SPtr&lt;<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>&gt; (<a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> &amp;)&gt; createCallback)</div>
+	<p class="brief">Registers a window that can then be opened by calling <a class="type-ref" href="b3d__DockableEditorWindows.html#mem-public-Open">Open</a>().</p>
+	<div class="description"><p>When loading a window layout this name and callback
+will be used to attempt creating the window.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name for the window.</dd><dt>createCallback</dt><dd>Callback that returns a new instance of the window.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-UnregisterWindow" class="member public method">
+	<h4 class="member-name">UnregisterWindow</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterWindow(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Unregisters a window so it may no longer be opened using this manager.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Open" class="member public method">
+	<h4 class="member-name">Open</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>&gt; Open(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Creates a window with the given name.</p>
+	<div class="description"><p>If a window is already created it returns the existing instance. Window is
+opened in a new key window.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>The name of the window.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Created window, or null if it failed.</p>
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name">Create</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>&gt; Create(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> &amp;parentContainer)</div>
+	<p class="brief">Creates a new window an inserts it into the specified tab group.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsValidWindow" class="member public method">
+	<h4 class="member-name">IsValidWindow</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsValidWindow(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Checks if the provided name represents a window that can be created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Close" class="member public method">
+	<h4 class="member-name">Close</h4>
+	<div class="member-signature"><span class="kw">void</span> Close(<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *window)</div>
+	<p class="brief">Closes the given window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CloseAll" class="member public method">
+	<h4 class="member-name">CloseAll</h4>
+	<div class="member-signature"><span class="kw">void</span> CloseAll()</div>
+	<p class="brief">Closes all open dockable editor windows.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLayout" class="member public method">
+	<h4 class="member-name">GetLayout</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorWindowLayout.html">EditorWindowLayout</a>&gt; GetLayout() <span class="kw">const</span></div>
+	<p class="brief">Retrieves the layout of all currently docked windows.</p>
+	<div class="description"><p>You may later use this layout to restore exact position of
+the windows.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetLayout" class="member public method">
+	<h4 class="member-name">SetLayout</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLayout(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorWindowLayout.html">EditorWindowLayout</a>&gt; &amp;layout)</div>
+	<p class="brief">Positions all windows according to the provided layout.</p>
+	<div class="description"><p>It will open new windows or close current ones if needed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-PreRegisterWindow" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>PreRegisterWindow</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> PreRegisterWindow(<span class="kw">const</span> String &amp;name, Function&lt;SPtr&lt;<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>&gt; (<a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> &amp;)&gt; createCallback)</div>
+	<p class="brief">Allows you to queue up windows that will be registered as soon as an instance of <a class="type-ref" href="b3d__DockableEditorWindows.html#mem-public-DockableEditorWindows">DockableEditorWindows</a> is created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-DoOnFocusGained" class="member private method">
+	<h4 class="member-name">DoOnFocusGained</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnFocusGained(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> &amp;renderWindow)</div>
+	<p class="brief">Triggered whenever a window gains focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DoOnFocusLost" class="member private method">
+	<h4 class="member-name">DoOnFocusLost</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnFocusLost(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> &amp;renderWindow)</div>
+	<p class="brief">Triggered whenever a window loses focus.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mActiveWindows" class="member private field">
+	<h4 class="member-name">mActiveWindows</h4>
+	<div class="member-signature">UnorderedMap&lt;String, SPtr&lt;<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>&gt;&gt; mActiveWindows</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSavedFocusedWindows" class="member private field">
+	<h4 class="member-name">mSavedFocusedWindows</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> *, <a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *&gt; mSavedFocusedWindows</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCreateCallbacks" class="member private field">
+	<h4 class="member-name">mCreateCallbacks</h4>
+	<div class="member-signature">UnorderedMap&lt;String, std::function&lt;SPtr&lt;<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a>&gt; (<a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> &amp;)&gt;&gt; mCreateCallbacks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnFocusLostConnection" class="member private field">
+	<h4 class="member-name">mOnFocusLostConnection</h4>
+	<div class="member-signature">HEvent mOnFocusLostConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnFocusGainedConnection" class="member private field">
+	<h4 class="member-name">mOnFocusGainedConnection</h4>
+	<div class="member-signature">HEvent mOnFocusGainedConnection</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

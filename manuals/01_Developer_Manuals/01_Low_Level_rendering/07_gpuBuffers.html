@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU Buffers — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="00_renderThread.html">Render Thread</a></li>
+	<li><a href="01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="04_renderTargets.html">Render targets</a></li>
+	<li><a href="05_geometry.html">Geometry</a></li>
+	<li><a href="06_drawing.html">Drawing</a></li>
+	<li class="active"><a href="07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="09_compute.html">Compute</a></li>
+	<li><a href="10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>GPU Buffers</h1>
+		<p>GPU buffers allow you to provide data to a <strong>GpuProgram</strong> similar to a texture, but without the size limitations of textures, and with the ability to store complex data types. They are used for everything from vertex and index data to uniform parameters and arbitrary storage. The framework provides two levels of GPU buffer access:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__GpuBuffer.html" class="api-ref"><code>GpuBuffer</code></a> - Main-thread type that maintains a CPU-side cache. Writes are synced to the render thread automatically.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html" class="api-ref"><code>render::GpuBuffer</code></a> - Render-thread type that represents the actual GPU-side buffer. Provides direct mapped memory access, flushing, and invalidation.</li>
+</ul>
+<p>For most use cases you work with the main-thread <strong>GpuBuffer</strong>, which handles synchronization transparently. The render-thread variant is used inside renderer implementations and when working directly with command buffers.</p>
+<h1 id="creation">Creation</h1>
+<p>To create a <strong>GpuBuffer</strong> you fill out a <a href="../../../api/classes/b3d__GpuBufferCreateInformation.html" class="api-ref"><code>GpuBufferCreateInformation</code></a> structure and call <a href="../../../api/classes/b3d__GpuDevice.html#mem-public-CreateGpuBuffer" class="api-ref"><code>GpuDevice::CreateGpuBuffer</code></a>. The create information provides factory methods for the different buffer types:</p>
+<table>
+<thead>
+<tr>
+<th>Factory</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../api/classes/b3d__GpuBufferCreateInformation.html#mem-public-CreateVertex" class="api-ref"><code>GpuBufferCreateInformation::CreateVertex</code></a></td>
+<td>Vertex buffers</td>
+</tr>
+<tr>
+<td><a href="../../../api/classes/b3d__GpuBufferCreateInformation.html#mem-public-CreateIndex" class="api-ref"><code>GpuBufferCreateInformation::CreateIndex</code></a></td>
+<td>Index buffers</td>
+</tr>
+<tr>
+<td><a href="../../../api/classes/b3d__GpuBufferCreateInformation.html#mem-public-CreateUniform" class="api-ref"><code>GpuBufferCreateInformation::CreateUniform</code></a></td>
+<td>Uniform/constant buffers</td>
+</tr>
+<tr>
+<td><a href="../../../api/classes/b3d__GpuBufferCreateInformation.html#mem-public-CreateSimpleStorage" class="api-ref"><code>GpuBufferCreateInformation::CreateSimpleStorage</code></a></td>
+<td>Storage buffers with primitive element format</td>
+</tr>
+<tr>
+<td><a href="../../../api/classes/b3d__GpuBufferCreateInformation.html#mem-public-CreateStructuredStorage" class="api-ref"><code>GpuBufferCreateInformation::CreateStructuredStorage</code></a></td>
+<td>Storage buffers with arbitrary element size</td>
+</tr>
+<tr>
+<td><a href="../../../api/classes/b3d__GpuBufferCreateInformation.html#mem-public-CreateStagingWrite" class="api-ref"><code>GpuBufferCreateInformation::CreateStagingWrite</code></a></td>
+<td>CPU-writable staging buffers (copy source)</td>
+</tr>
+<tr>
+<td><a href="../../../api/classes/b3d__GpuBufferCreateInformation.html#mem-public-CreateStagingRead" class="api-ref"><code>GpuBufferCreateInformation::CreateStagingRead</code></a></td>
+<td>CPU-readable staging buffers (copy destination)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="storage-buffers">Storage buffers</h2>
+<p>Simple storage buffers contain primitive elements (of <strong>GpuBufferFormat</strong> format), such as floats or ints, each with up to 4 components. In HLSL these buffers are represented using <strong>Buffer</strong> or <strong>RWBuffer</strong> types. In GLSL they are represented using <strong>samplerBuffer</strong> or <strong>imageBuffer</strong> types.</p>
+<pre class="code"><code class="language-cpp">// Creates a simple storage buffer with 32 elements, each a 4-component float
+GpuBufferCreateInformation createInformation = GpuBufferCreateInformation::CreateSimpleStorage(BF_32X4F, 32);
+
+SPtr&lt;render::GpuBuffer&gt; buffer = gpuDevice-&gt;CreateGpuBuffer(createInformation);
+</code></pre><p>Structured storage buffers contain elements of arbitrary size and are usually used for storing structures of more complex data. In HLSL these buffers are represented using <strong>StructuredBuffer</strong> or <strong>RWStructuredBuffer</strong> types. In GLSL they are represented using the <strong>buffer</strong> block, also known as shared storage buffer object.</p>
+<pre class="code"><code class="language-cpp">struct MyData
+{
+	float a;
+	int b;
+};
+
+// Creates a structured storage buffer with 32 elements, each with enough size to store the MyData struct
+GpuBufferCreateInformation createInformation = GpuBufferCreateInformation::CreateStructuredStorage(sizeof(MyData), 32);
+
+SPtr&lt;render::GpuBuffer&gt; buffer = gpuDevice-&gt;CreateGpuBuffer(createInformation);
+</code></pre><h2 id="memory-placement-flags">Memory placement flags</h2>
+<p>The <a href="../../../api/enums/b3d__GpuBufferFlag.html" class="api-ref"><code>GpuBufferFlag</code></a> flags control where the buffer memory is stored:</p>
+<ul>
+<li><a href="../../../api/enums/b3d__GpuBufferFlag.html#val-StoreOnGPU" class="api-ref"><code>GpuBufferFlag::StoreOnGPU</code></a> - Buffer is placed in device memory. Fast GPU access, but CPU reads/writes require staging buffers. This is the default for most buffer types.</li>
+<li><a href="../../../api/enums/b3d__GpuBufferFlag.html#val-StoreOnCPUWithGPUAccess" class="api-ref"><code>GpuBufferFlag::StoreOnCPUWithGPUAccess</code></a> - Buffer is placed in CPU-visible memory accessible to the GPU. Faster CPU updates (no staging needed), but slower GPU access through the PCI Express bus. This is the default for uniform and staging buffers.</li>
+</ul>
+<h2 id="suballocations">Suballocations</h2>
+<p>Buffers can contain multiple suballocations — logically separate regions within one physical buffer. This is more efficient than creating a separate <strong>GpuBuffer</strong> for each entry, because suballocated buffers can be bound using dynamic offsets on the command buffer. To create a buffer with suballocations, pass a <code>suballocationCount</code> when creating a uniform buffer:</p>
+<pre class="code"><code class="language-cpp">// Creates a uniform buffer with space for 64 suballocations
+GpuBufferCreateInformation createInformation = GpuBufferCreateInformation::CreateUniform(uniformSize, GpuBufferFlag::StoreOnCPUWithGPUAccess, 64);
+SPtr&lt;render::GpuBuffer&gt; buffer = gpuDevice-&gt;CreateGpuBuffer(createInformation);
+</code></pre><p>Each suballocation may be larger than the requested size due to GPU alignment requirements (typically 256 bytes for uniform buffers). Use <a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-GetSuballocationSize" class="api-ref"><code>render::GpuBuffer::GetSuballocationSize</code></a> to query the actual aligned size.</p>
+<p>A <code>render::GpuBufferSuballocation</code> is a lightweight handle referencing a specific suballocation within a buffer. It provides the buffer pointer, the byte offset, and the suballocation size.</p>
+<h1 id="reading-and-writing">Reading and writing</h1>
+<h2 id="main-thread-gpubuffer">Main-thread GpuBuffer</h2>
+<p>The main-thread <a href="../../../api/classes/b3d__GpuBuffer.html" class="api-ref"><code>GpuBuffer</code></a> maintains a CPU-side cache. All reads and writes operate on this cache, and changes are automatically synced to the render proxy:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__GpuBuffer.html#mem-public-Write" class="api-ref"><code>GpuBuffer::Write</code></a> - Copies data from CPU memory into the cache.</li>
+<li><a href="../../../api/classes/b3d__GpuBuffer.html#mem-public-WriteTyped" class="api-ref"><code>GpuBuffer::WriteTyped</code></a> - Writes data with proper padding/alignment for GPU types (e.g. pads each row of a 3x3 matrix to 16 bytes).</li>
+<li><a href="../../../api/classes/b3d__GpuBuffer.html#mem-public-ZeroOut" class="api-ref"><code>GpuBuffer::ZeroOut</code></a> - Clears a region of the cache.</li>
+<li><a href="../../../api/classes/b3d__GpuBuffer.html#mem-public-Read" class="api-ref"><code>GpuBuffer::Read</code></a> - Reads from the cache. Only reflects CPU-written data, not GPU writes.</li>
+<li><a href="../../../api/classes/b3d__GpuBuffer.html#mem-public-Map" class="api-ref"><code>GpuBuffer::Map</code></a> - Maps a region for direct pointer access. Returns a <code>GpuBufferMappedScope</code> RAII wrapper that marks the data dirty on destruction, triggering a sync.</li>
+</ul>
+<pre class="code"><code class="language-cpp">SPtr&lt;GpuBuffer&gt; buffer = ...;
+
+// Write data directly
+MyData data[32];
+// ... populate data
+buffer-&gt;Write(0, sizeof(data), data);
+
+// Or map for direct access
+{
+	GpuBufferMappedScope mappedScope = buffer-&gt;Map(0, sizeof(data), GpuMapOption::Write);
+	memcpy(mappedScope.GetMappedMemory(), data, sizeof(data));
+} // Automatically marks dirty on scope exit, triggering render proxy sync
+</code></pre><h2 id="render-thread-gpubuffer">Render-thread GpuBuffer</h2>
+<p>The render-thread <a href="../../../api/classes/b3d__render__GpuBuffer.html" class="api-ref"><code>render::GpuBuffer</code></a> provides direct access to GPU memory. Unlike the main-thread variant, you must manage flushing and invalidation manually:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-Write" class="api-ref"><code>render::GpuBuffer::Write</code></a> - Writes data directly to mapped GPU memory. Requires the buffer to be CPU-accessible (<code>StoreOnCPUWithGPUAccess</code>).</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-WriteTyped" class="api-ref"><code>render::GpuBuffer::WriteTyped</code></a> - Writes with padding/alignment for GPU types.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-ZeroOut" class="api-ref"><code>render::GpuBuffer::ZeroOut</code></a> - Clears a region of the buffer.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-Read" class="api-ref"><code>render::GpuBuffer::Read</code></a> - Reads directly from mapped GPU memory. If the GPU wrote to the buffer, you must issue execution and memory barriers, then call <a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-Invalidate" class="api-ref"><code>render::GpuBuffer::Invalidate</code></a> before reading.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-GetMappedMemory" class="api-ref"><code>render::GpuBuffer::GetMappedMemory</code></a> - Returns the raw persistently-mapped memory pointer, or <code>nullptr</code> if not mappable.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-Flush" class="api-ref"><code>render::GpuBuffer::Flush</code></a> - Makes CPU writes visible to the GPU. Only needed for non-coherent memory.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-Invalidate" class="api-ref"><code>render::GpuBuffer::Invalidate</code></a> - Makes GPU writes visible to the CPU. Only needed for non-coherent memory.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBuffer.html#mem-public-Map" class="api-ref"><code>render::GpuBuffer::Map</code></a> - Maps a region and returns a <code>render::GpuBufferMappedScope</code> that automatically invalidates on read mappings and flushes on write mappings when the scope exits.</li>
+</ul>
+<pre class="code"><code class="language-cpp">SPtr&lt;render::GpuBuffer&gt; buffer = ...;
+
+// Map, write, and auto-flush
+{
+	render::GpuBufferMappedScope mappedScope = buffer-&gt;Map(0, dataSize, GpuMapOption::Write);
+	memcpy(mappedScope.GetMappedMemory(), data, dataSize);
+} // Automatically flushes on scope exit
+
+// You can also map a suballocation directly
+render::GpuBufferSuballocation suballocation = ...;
+{
+	render::GpuBufferMappedScope mappedScope = suballocation.Map(GpuMapOption::Write);
+	memcpy(mappedScope.GetMappedMemory(), data, suballocation.GetSize());
+}
+</code></pre><h1 id="gpubufferutility">GpuBufferUtility</h1>
+<p><a href="../../../api/classes/b3d__render__GpuBufferUtility.html" class="api-ref"><code>render::GpuBufferUtility</code></a> provides high-level render-thread operations that handle staging buffers internally. This is the preferred way to write to GPU-only buffers from the render thread, as it transparently creates staging buffers and copy commands when needed:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__render__GpuBufferUtility.html#mem-public-Write" class="api-ref"><code>render::GpuBufferUtility::Write</code></a> - Writes data into a buffer. If the buffer is not CPU-writable or is currently used by the GPU, it internally creates a staging buffer and issues a copy command via the provided command buffer (or an internal transfer buffer if none is provided).</li>
+<li><a href="../../../api/classes/b3d__render__GpuBufferUtility.html#mem-public-Read" class="api-ref"><code>render::GpuBufferUtility::Read</code></a> - Reads data from a buffer, staging if needed. Blocks if the buffer is in GPU use.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBufferUtility.html#mem-public-ReadAsync" class="api-ref"><code>render::GpuBufferUtility::ReadAsync</code></a> - Non-blocking read via a command buffer. Returns a <a href="../../../api/classes/b3d__TAsyncOp.html" class="api-ref"><code>TAsyncOp</code></a> that is signaled when the data is ready.</li>
+<li><a href="../../../api/classes/b3d__render__GpuBufferUtility.html#mem-public-CreateStaging" class="api-ref"><code>render::GpuBufferUtility::CreateStaging</code></a> - Creates a staging buffer matching the size of a given buffer.</li>
+</ul>
+<pre class="code"><code class="language-cpp">SPtr&lt;render::GpuBuffer&gt; gpuOnlyBuffer = ...; // Created with StoreOnGPU
+
+// GpuBufferUtility handles staging internally
+GpuBufferUtility::Write(gpuOnlyBuffer, 0, dataSize, sourceData);
+
+// Read with blocking
+Vector&lt;u8&gt; readBack(dataSize);
+GpuBufferUtility::Read(gpuOnlyBuffer, 0, dataSize, readBack.data());
+
+// Non-blocking read via command buffer
+TAsyncOp&lt;SPtr&lt;MemoryDataStream&gt;&gt; asyncRead = GpuBufferUtility::ReadAsync(gpuOnlyBuffer, 0, dataSize, commandBuffer);
+// ... later, when the command buffer completes, the async op is signaled
+</code></pre><p>The <a href="../../../api/enums/b3d__render__GpuBufferWriteFlag.html" class="api-ref"><code>render::GpuBufferWriteFlag</code></a> flags control behavior when writing to a buffer in GPU use:</p>
+<ul>
+<li><a href="../../../api/enums/b3d__render__GpuBufferWriteFlag.html#val-Normal" class="api-ref"><code>render::GpuBufferWriteFlag::Normal</code></a> - Default. Expects the buffer is not in GPU use.</li>
+<li><a href="../../../api/enums/b3d__render__GpuBufferWriteFlag.html#val-Discard" class="api-ref"><code>render::GpuBufferWriteFlag::Discard</code></a> - Internally reallocates buffer memory so previous GPU operations are not disturbed. Anything not written is undefined.</li>
+<li><a href="../../../api/enums/b3d__render__GpuBufferWriteFlag.html#val-NoOverwrite" class="api-ref"><code>render::GpuBufferWriteFlag::NoOverwrite</code></a> - Allows writing while the GPU is using the buffer. The caller is responsible for not writing to regions the GPU is operating on.</li>
+</ul>
+<h1 id="binding">Binding</h1>
+<p>Once created, a buffer can be bound to a GPU program through <strong>GpuParameterSet</strong> by calling <code>GpuParameterSet::SetStorageBuffer</code>.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;render::GpuParameterSet&gt; parameterSet = ...;
+parameterSet-&gt;SetStorageBuffer(&quot;myBuffer&quot;, buffer);
+</code></pre><h1 id="load-store-buffers">Load-store buffers</h1>
+<p>Same as with textures, buffers can also be used for GPU program load-store operations. You simply need to set the <a href="../../../api/enums/b3d__GpuBufferFlag.html#val-AllowUnorderedAccessOnTheGPU" class="api-ref"><code>GpuBufferFlag::AllowUnorderedAccessOnTheGPU</code></a> flag in the create information before creating the buffer.</p>
+<pre class="code"><code class="language-cpp">GpuBufferCreateInformation createInformation = GpuBufferCreateInformation::CreateStructuredStorage(sizeof(MyData), 32);
+createInformation.Flags |= GpuBufferFlag::AllowUnorderedAccessOnTheGPU;
+
+SPtr&lt;render::GpuBuffer&gt; buffer = commandBuffer-&gt;GetGpuDevice().CreateGpuBuffer(createInformation);
+</code></pre><p>After that the buffer can be bound as normal, as shown above. This is different from load-store textures which have a separate set of methods for binding in <strong>GpuParameterSet</strong>.</p>
+<h1 id="buffer-pools">Buffer pools</h1>
+<p>When you need many small buffer allocations of the same type, creating a separate <strong>GpuBuffer</strong> for each is wasteful. Buffer pools suballocate from larger backing buffers, reducing GPU resource overhead. Two pool types are provided:</p>
+<h2 id="transientgpubufferpool">TransientGpuBufferPool</h2>
+<p><a href="../../../api/classes/b3d__render__TransientGpuBufferPool.html" class="api-ref"><code>render::TransientGpuBufferPool</code></a> is a per-frame allocator where suballocations are automatically recycled after all in-flight frames complete (typically 3 frames). No manual release is needed — just call <a href="../../../api/classes/b3d__render__TransientGpuBufferPool.html#mem-public-AdvanceFrame" class="api-ref"><code>render::TransientGpuBufferPool::AdvanceFrame</code></a> once per frame after submitting all command buffers.</p>
+<pre class="code"><code class="language-cpp">TransientGpuBufferPool stagingPool;
+stagingPool.Initialize(gpuDevice, GpuBufferCreateInformation::CreateUniform(bufferSize), 256);
+
+// Each frame:
+render::GpuBufferSuballocation suballocation = stagingPool.Allocate();
+{
+	render::GpuBufferMappedScope mappedScope = suballocation.Map(GpuMapOption::Write);
+	memcpy(mappedScope.GetMappedMemory(), data, suballocation.GetSize());
+}
+
+// At the end of the frame, after submitting command buffers:
+stagingPool.AdvanceFrame(); // Recycles allocations from 3 frames ago
+</code></pre><h2 id="gpubufferpool">GpuBufferPool</h2>
+<p><a href="../../../api/classes/b3d__render__GpuBufferPool.html" class="api-ref"><code>render::GpuBufferPool</code></a> is a persistent allocator where allocations must be explicitly released. It supports two lifetime modes:</p>
+<ul>
+<li>Manual: call <a href="../../../api/classes/b3d__render__GpuBufferPool.html#mem-public-Allocate" class="api-ref"><code>render::GpuBufferPool::Allocate</code></a> to get a <code>render::GpuBufferSuballocation</code> and <a href="../../../api/classes/b3d__render__GpuBufferPool.html#mem-public-Release" class="api-ref"><code>render::GpuBufferPool::Release</code></a> when done.</li>
+<li>Tracked: call <a href="../../../api/classes/b3d__render__GpuBufferPool.html#mem-public-AllocateTracked" class="api-ref"><code>render::GpuBufferPool::AllocateTracked</code></a> to get a <a href="../../../api/classes/b3d__render__TrackedGpuBufferSuballocation.html" class="api-ref"><code>render::TrackedGpuBufferSuballocation</code></a> that automatically releases when destroyed (RAII).</li>
+</ul>
+<pre class="code"><code class="language-cpp">GpuBufferPool uniformPool;
+uniformPool.Initialize(gpuDevice, GpuBufferCreateInformation::CreateUniform(bufferSize), 1024);
+
+// Manual lifetime
+render::GpuBufferSuballocation suballocation = uniformPool.Allocate();
+// ... use suballocation ...
+uniformPool.Release(suballocation);
+
+// Or tracked lifetime (auto-releases on destruction)
+UPtr&lt;TrackedGpuBufferSuballocation&gt; tracked = uniformPool.AllocateTracked();
+// ... use tracked (it inherits from GpuBufferSuballocation) ...
+// Released automatically when tracked goes out of scope
+</code></pre><p>Both pool types automatically grow by allocating new backing <strong>GpuBuffer</strong> objects when all existing suballocations are in use. Call <a href="../../../api/classes/b3d__render__GpuBufferPool.html#mem-public-Destroy" class="api-ref"><code>render::GpuBufferPool::Destroy</code></a> or <a href="../../../api/classes/b3d__render__TransientGpuBufferPool.html#mem-public-Destroy" class="api-ref"><code>render::TransientGpuBufferPool::Destroy</code></a> to release all GPU resources when shutting down.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

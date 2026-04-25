@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RenderProxy — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RenderProxy</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderProxy">
+		<code>RenderProxy()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RenderProxy">
+		<code><span class="kw">virtual</span> ~RenderProxy() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code><span class="kw">virtual</span> Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code><span class="kw">virtual</span> Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsInitialized">
+		<code>IsInitialized() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDestroyed">
+		<code>IsDestroyed() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShared">
+		<code>GetShared() <span class="kw">const</span> -&gt; SPtr&lt;RenderProxy&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetShared">
+		<code>SetShared(SPtr&lt;RenderProxy&gt; sharedToThis) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncFromCoreObject">
+		<code><span class="kw">virtual</span> SyncFromCoreObject(<span class="kw">const</span> CoreSyncData &amp;data, FrameAllocator &amp;allocator) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-BlockUntilInitialized">
+		<code>BlockUntilInitialized() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFlags">
+		<code>RenderProxyFlags mFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mThis">
+		<code>std::weak_ptr&lt;RenderProxy&gt; mThis</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/RenderThread.html">Render thread</a>
+				
+			
+			/ <span>RenderProxy</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RenderProxy</code>
+			</h1>
+			
+			
+			<div class="description"><p>Represents a partial copy of a <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>,  meant to be used specifically on the render thread.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RenderProxy" class="member public method">
+	<h4 class="member-name">RenderProxy</h4>
+	<div class="member-signature">RenderProxy()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RenderProxy" class="member public method">
+	<h4 class="member-name">~RenderProxy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RenderProxy() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Initialize()</div>
+	<p class="brief">Called on the render thread when the object is first created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Destroy()</div>
+	<p class="brief">Called on the render thread before the object is destroyed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsInitialized" class="member public method">
+	<h4 class="member-name">IsInitialized</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsInitialized() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the object has been initialized.</p>
+	<div class="description"><p>Non-initialized object should not be used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsDestroyed" class="member public method">
+	<h4 class="member-name">IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDestroyed() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the object has been destroyed.</p>
+	<div class="description"><p>Destroyed object should not be used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetShared" class="member public method">
+	<h4 class="member-name">GetShared</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>&gt; GetShared() <span class="kw">const</span></div>
+	<p class="brief">Returns a shared pointer version of &quot;this&quot; pointer.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SetShared" class="member internal method">
+	<h4 class="member-name">SetShared</h4>
+	<div class="member-signature"><span class="kw">void</span> SetShared(SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>&gt; sharedToThis)</div>
+	<p class="brief">Sets a shared this pointer to this object.</p>
+	<div class="description"><p>This MUST be called immediately after construction.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-SyncFromCoreObject" class="member protected method">
+	<h4 class="member-name">SyncFromCoreObject</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SyncFromCoreObject(<span class="kw">const</span> <a class="type-ref" href="b3d__CoreSyncData.html">CoreSyncData</a> &amp;data, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Update internal data from provided memory buffer that was populated with data from the owning <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-BlockUntilInitialized" class="member protected method">
+	<h4 class="member-name">BlockUntilInitialized</h4>
+	<div class="member-signature"><span class="kw">void</span> BlockUntilInitialized()</div>
+	<p class="brief">Blocks the current thread until the resource is fully initialized.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mFlags" class="member protected field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">RenderProxyFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mThis" class="member protected field">
+	<h4 class="member-name">mThis</h4>
+	<div class="member-signature">std::weak_ptr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>&gt; mThis</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

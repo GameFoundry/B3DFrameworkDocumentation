@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced scene management — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="00_customComponents.html">Creating components</a></li>
+	<li><a href="01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li class="active"><a href="03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Advanced scene management</h1>
+		<p>This manual covers advanced topics related to scene and component management, including component states, scene instances, and scene object flags.</p>
+<h1 id="component-states">Component States</h1>
+<p>Scene instances control the state of all components within them. Components can be in one of three states:</p>
+<ul>
+<li><strong>Running</strong> - All component callbacks (Update, FixedUpdate, etc.) are triggered</li>
+<li><strong>Paused</strong> - All callbacks except Update/FixedUpdate are triggered</li>
+<li><strong>Stopped</strong> - No callbacks are triggered (except OnCreated/OnDestroyed)</li>
+</ul>
+<pre class="code"><code class="language-cpp">SPtr&lt;SceneInstance&gt; sceneInstance = SceneInstance::Create(&quot;MyScene&quot;);
+
+// Change the component state for all components in the scene
+sceneInstance-&gt;SetComponentState(ComponentState::Paused);
+
+// Check if components are running
+bool isRunning = sceneInstance-&gt;IsRunning();
+</code></pre><p>Components can override the global state using the <strong>ComponentFlag::AlwaysRun</strong> flag, which ensures they always run regardless of the scene state. This flag must be set in the component's constructor:</p>
+<pre class="code"><code class="language-cpp">class MyAlwaysRunningComponent : public Component
+{
+public:
+    MyAlwaysRunningComponent(const HSceneObject&amp; parent)
+        : Component(parent)
+    {
+        SetFlags(ComponentFlag::AlwaysRun);
+    }
+
+    void Update() override
+    {
+        // This will be called even when the scene is paused or stopped
+    }
+};
+</code></pre><p>Note that if a component's parent SceneObject is inactive (via SetActive(false)), the component will be in Stopped state regardless of the AlwaysRun flag or scene state.</p>
+<h1 id="finding-components-in-a-scene">Finding components in a scene</h1>
+<p>You can find all components of a specific type in a scene instance using <code>SceneInstance::FindComponents</code>:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;SceneInstance&gt; sceneInstance = SceneInstance::Create(&quot;MyScene&quot;);
+
+// Find all Camera components in the scene
+Vector&lt;HCamera&gt; cameras = sceneInstance-&gt;FindComponents&lt;Camera&gt;();
+
+// Find only active components
+Vector&lt;HRenderable&gt; activeRenderables = sceneInstance-&gt;FindComponents&lt;Renderable&gt;(true);
+
+// Find all components (including inactive ones)
+Vector&lt;HRenderable&gt; allRenderables = sceneInstance-&gt;FindComponents&lt;Renderable&gt;(false);
+</code></pre><p>This is useful for:</p>
+<ul>
+<li>Finding all lights to adjust lighting settings</li>
+<li>Implementing gameplay systems that need to interact with all instances of a component type</li>
+</ul>
+<h1 id="clearing-scenes">Clearing scenes</h1>
+<p>You can remove all objects from a scene instance using <a href="../../../api/classes/b3d__SceneInstance.html#mem-public-Clear" class="api-ref"><code>SceneInstance::Clear</code></a>:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;SceneInstance&gt; sceneInstance = SceneInstance::Create(&quot;MyScene&quot;);
+
+// Clear all non-persistent objects
+sceneInstance-&gt;Clear();
+
+// Clear all objects (including persistent ones)
+sceneInstance-&gt;Clear(true);
+</code></pre><p>Note that objects marked with the <strong>SceneObjectFlag::RuntimePersistent</strong> flag will not be removed unless you pass <code>true</code> to Clear().</p>
+<p>This is useful for:</p>
+<ul>
+<li>Resetting a level while keeping persistent UI or system objects</li>
+<li>Implementing a &quot;restart level&quot; feature</li>
+<li>Cleaning up before loading a new scene</li>
+</ul>
+<p>Example:</p>
+<pre class="code"><code class="language-cpp">// Create a persistent UI object that survives scene clears
+HSceneObject uiRoot = SceneObject::Create(&quot;UI&quot;,
+    (u32)SceneObjectFlag::RuntimePersistent);
+
+// Create regular game objects
+HSceneObject player = SceneObject::Create(&quot;Player&quot;);
+HSceneObject enemy = SceneObject::Create(&quot;Enemy&quot;);
+
+// Clear non-persistent objects (UI remains)
+sceneInstance-&gt;Clear();
+
+// UI object is still present, player and enemy are destroyed
+</code></pre><h1 id="scene-instance-time">Scene instance time</h1>
+<p>Each scene instance has its own time management through the <a href="../../../api/classes/b3d__SceneTime.html" class="api-ref"><code>SceneTime</code></a> object. This allows you to control time independently for different scenes, enabling features like pause, slow motion, and time scaling.</p>
+<p>For detailed information about using scene time, including time scaling, pausing, fixed timesteps, and practical examples, see the <a href="../15_Utilities/08_time.html#scene-time">Time utilities</a> manual.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;SceneInstance&gt; sceneInstance = SceneInstance::Create(&quot;MyScene&quot;);
+SceneTime&amp; time = sceneInstance-&gt;GetTime();
+
+// Get simulation time since scene started (affected by time scale)
+float timeSinceStart = time.GetTimeInSeconds();
+
+// Control time scale
+time.SetScale(0.5f); // Slow motion
+time.SetPaused(true); // Pause simulation
+</code></pre><h1 id="main-camera">Main camera</h1>
+<p>Scene instances track the main camera, which is used for rendering the primary viewport. You can access the main camera using <a href="../../../api/classes/b3d__SceneInstance.html#mem-public-GetMainCamera" class="api-ref"><code>SceneInstance::GetMainCamera</code></a>:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;SceneInstance&gt; sceneInstance = SceneInstance::Create(&quot;MyScene&quot;);
+
+// Get the main camera in the scene
+HCamera mainCamera = sceneInstance-&gt;GetMainCamera();
+
+if (mainCamera != nullptr)
+{
+    // Configure the main camera
+    mainCamera-&gt;SetNearClipDistance(0.1f);
+    mainCamera-&gt;SetFarClipDistance(1000.0f);
+}
+
+// Get all cameras in the scene
+const UnorderedMap&lt;UUID, HCamera&gt;&amp; allCameras = sceneInstance-&gt;GetAllCameras();
+
+// Iterate through all cameras
+for (const auto&amp; cameraEntry : allCameras)
+{
+    const HCamera&amp; camera = cameraEntry.second;
+    // Do something with each camera
+}
+</code></pre><p>The main camera is determined by the camera's viewport target. Typically, the camera that renders to the primary window or game viewport is considered the main camera.</p>
+<p>You can set a camera's render target using:</p>
+<pre class="code"><code class="language-cpp">HSceneObject cameraObject = SceneObject::Create(&quot;MainCamera&quot;);
+HCamera camera = cameraObject-&gt;AddComponent&lt;Camera&gt;();
+
+// Get the primary window and set it as the camera&#x27;s target
+SPtr&lt;RenderWindow&gt; window = GetApplication().GetPrimaryWindow();
+camera-&gt;GetViewport()-&gt;SetTarget(window);
+</code></pre><h1 id="scene-object-flags">Scene object flags</h1>
+<p>Scene objects can have flags that control their behavior. These flags are set when creating the scene object and affect how it's handled by the scene system.</p>
+<pre class="code"><code class="language-cpp">// Create an object that won&#x27;t be saved
+HSceneObject temporaryObject = SceneObject::Create(&quot;TempObject&quot;,
+    (u32)SceneObjectFlag::DontSave);
+
+// Create a persistent object that survives scene clear
+HSceneObject persistentObject = SceneObject::Create(&quot;Persistent&quot;,
+    (u32)SceneObjectFlag::RuntimePersistent);
+
+// Create an internal object (used by engine systems)
+HSceneObject internalObject = SceneObject::Create(&quot;Internal&quot;,
+    (u32)SceneObjectFlag::Internal);
+
+// Check if an object has a specific flag
+bool isDontSave = temporaryObject-&gt;HasFlag(SceneObjectFlag::DontSave);
+</code></pre><p>Available flags:</p>
+<h2 id="dontsave">DontSave</h2>
+<p>Objects marked with this flag will not be saved when saving the scene or prefab. This is useful for:</p>
+<ul>
+<li>Temporary debug visualization objects</li>
+<li>Runtime-generated objects that shouldn't persist</li>
+<li>Editor-only helpers</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Create a debug visualization that won&#x27;t be saved
+HSceneObject debugVisualization = SceneObject::Create(&quot;DebugViz&quot;,
+    (u32)SceneObjectFlag::DontSave);
+</code></pre><h2 id="runtimepersistent">RuntimePersistent</h2>
+<p>Objects marked with this flag survive calls to SceneInstance::Clear() (unless <code>forceAll</code> is true). This is useful for:</p>
+<ul>
+<li>UI elements that should persist across level reloads</li>
+<li>Game manager objects</li>
+<li>Audio systems</li>
+<li>Player controllers in certain game architectures</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Create a persistent game manager
+HSceneObject gameManager = SceneObject::Create(&quot;GameManager&quot;,
+    (u32)SceneObjectFlag::RuntimePersistent);
+
+// This object will survive scene clears
+sceneInstance-&gt;Clear(); // gameManager remains
+</code></pre><p>Important notes:</p>
+<ul>
+<li>RuntimePersistent only works with top-level objects (objects directly parented to scene root)</li>
+<li>RuntimePersistent objects cannot be saved to scenes or prefabs</li>
+<li>Combining RuntimePersistent with DontSave is recommended for clarity</li>
+</ul>
+<h2 id="internal">Internal</h2>
+<p>This flag marks objects as used by engine internals. External systems (like editors) might use this to:</p>
+<ul>
+<li>Hide these objects from scene hierarchies</li>
+<li>Prevent user modification</li>
+<li>Apply special handling</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Create an internal rendering helper
+HSceneObject renderHelper = SceneObject::Create(&quot;RenderHelper&quot;,
+    (u32)SceneObjectFlag::Internal);
+</code></pre><h2 id="combining-flags">Combining flags</h2>
+<p>You can combine multiple flags using the bitwise OR operator:</p>
+<pre class="code"><code class="language-cpp">// Create a persistent object that won&#x27;t be saved
+HSceneObject persistentUI = SceneObject::Create(&quot;PersistentUI&quot;,
+    (u32)(SceneObjectFlag::RuntimePersistent | SceneObjectFlag::DontSave));
+
+// Create an internal object that won&#x27;t be saved
+HSceneObject internalHelper = SceneObject::Create(&quot;Helper&quot;,
+    (u32)(SceneObjectFlag::Internal | SceneObjectFlag::DontSave));
+</code></pre><h2 id="setting-flags-after-creation">Setting flags after creation</h2>
+<p>Flags can also be set or unset after object creation:</p>
+<pre class="code"><code class="language-cpp">HSceneObject sceneObject = SceneObject::Create(&quot;MyObject&quot;);
+
+// Set flags (recursively applies to all children)
+sceneObject-&gt;SetFlags(SceneObjectFlag::DontSave);
+
+// Unset flags (recursively removes from all children)
+sceneObject-&gt;UnsetFlags(SceneObjectFlag::DontSave);
+</code></pre><p>Note that SetFlags and UnsetFlags affect the object and all its children recursively.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

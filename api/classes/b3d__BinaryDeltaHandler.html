@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::BinaryDeltaHandler — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">BinaryDeltaHandler</h3>
+			
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GenerateDeltaRecursive">
+		<code>GenerateDeltaRecursive(IReflectable *original, IReflectable *modified, ObjectMap &amp;objectMap, RTTIOperationContext &amp;context, <span class="kw">bool</span> replicableOnly) <span class="kw">override</span> -&gt; SPtr&lt;SerializedObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GenerateDeltaApplyCommands">
+		<code>GenerateDeltaApplyCommands(<span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object, <span class="kw">const</span> SPtr&lt;SerializedObject&gt; &amp;delta, FrameAllocator &amp;allocator, DeltaObjectMap &amp;objectMap, FrameVector&lt;DeltaCommand&gt; &amp;inOutDeltaCommands, RTTIOperationContext &amp;context) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GenerateDeltaCommandForFieldEntry">
+		<code>GenerateDeltaCommandForFieldEntry(RTTIType *rttiInstance, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object, RTTIIteratorField &amp;field, <span class="kw">const</span> SPtr&lt;ISerialized&gt; &amp;entryDelta, <span class="kw">u32</span> arrayIndex, <span class="kw">void</span> *mapKey, DeltaObjectMap &amp;inOutObjectMap, FrameVector&lt;DeltaCommand&gt; &amp;outCommands, RTTIOperationContext &amp;context, FrameAllocator &amp;allocator) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GenerateDeltaCommandForDataBlockField">
+		<code>GenerateDeltaCommandForDataBlockField(RTTIField &amp;field, <span class="kw">const</span> SPtr&lt;ISerialized&gt; &amp;entryDelta, FrameVector&lt;DeltaCommand&gt; &amp;outCommands) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>BinaryDeltaHandler</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">BinaryDeltaHandler</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IDeltaHandler.html">IDeltaHandler</a>
+				
+			</div>
+			
+			<div class="description"><p>Generates and applies delta (differences) between two objects.</p>
+<p>This handler is to be used for all native types, while a separate <a class="type-ref" href="b3d__IDeltaHandler.html">IDeltaHandler</a> is to be provided
+for script types.</p>
+<p>Provided object may be any <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object, and special handling is done to also natively support delta between <a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a> types.</p>
+</div>
+			
+		</header>
+
+		
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-GenerateDeltaRecursive" class="member protected method">
+	<h4 class="member-name">GenerateDeltaRecursive</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; GenerateDeltaRecursive(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *original, <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *modified, ObjectMap &amp;objectMap, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, <span class="kw">bool</span> replicableOnly) <span class="kw">override</span></div>
+	<p class="brief">Recursive version of GenerateDelta(const SPtr
+&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+&gt;
+&amp;
+, const SPtr
+&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+&gt;
+&amp;
+, bool).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GenerateDeltaApplyCommands" class="member protected method">
+	<h4 class="member-name">GenerateDeltaApplyCommands</h4>
+	<div class="member-signature"><span class="kw">void</span> GenerateDeltaApplyCommands(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; &amp;delta, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, DeltaObjectMap &amp;objectMap, FrameVector&lt;<a class="type-ref" href="b3d__IDeltaHandler__DeltaCommand.html">DeltaCommand</a>&gt; &amp;inOutDeltaCommands, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context) <span class="kw">override</span></div>
+	<p class="brief">Generates a set of commands that determine operations that need to be performed on
+in order to apply all the changes from .</p>
+	<div class="description"><p>Commands
+are output in .</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GenerateDeltaCommandForFieldEntry" class="member protected method">
+	<h4 class="member-name">GenerateDeltaCommandForFieldEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> GenerateDeltaCommandForFieldEntry(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rttiInstance, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object, <a class="type-ref" href="b3d__RTTIIteratorField.html">RTTIIteratorField</a> &amp;field, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; &amp;entryDelta, <span class="kw">u32</span> arrayIndex, <span class="kw">void</span> *mapKey, DeltaObjectMap &amp;inOutObjectMap, FrameVector&lt;<a class="type-ref" href="b3d__IDeltaHandler__DeltaCommand.html">DeltaCommand</a>&gt; &amp;outCommands, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Generates delta commands for a single field entry (e.g. a single array or map entry, or the entire field if not a container).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>rttiInstance</dt><dd><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> instance for the current object.</dd><dt>object</dt><dd>Object that contains the field we're applying the delta to.</dd><dt>field</dt><dd>Field to which to apply the delta to.</dd><dt>entryDelta</dt><dd>Object containing the delta value to apply.</dd><dt>arrayIndex</dt><dd>Optional array index, if the entry we're applying the value to is part of an array. Set to ~0u if not an array.</dd><dt>mapKey</dt><dd>Optional map key, if the entry we're applying the value to is part of a map. Set to null if not a map.</dd><dt>inOutObjectMap</dt><dd>Map that contains any deserialized objects so far, and into which new deserialized objects will be inserted.</dd><dt>outCommands</dt><dd>List of generated commands into which to output the commands.</dd><dt>context</dt><dd>Serialization context.</dd><dt>allocator</dt><dd>Allocator to perform temporary allocations with.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-GenerateDeltaCommandForDataBlockField" class="member protected method">
+	<h4 class="member-name">GenerateDeltaCommandForDataBlockField</h4>
+	<div class="member-signature"><span class="kw">void</span> GenerateDeltaCommandForDataBlockField(<a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> &amp;field, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; &amp;entryDelta, FrameVector&lt;<a class="type-ref" href="b3d__IDeltaHandler__DeltaCommand.html">DeltaCommand</a>&gt; &amp;outCommands)</div>
+	<p class="brief">Generates delta commands for a data block field.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>field</dt><dd>Field to which to apply the delta to.</dd><dt>entryDelta</dt><dd>Object containing the delta value to apply.</dd><dt>outCommands</dt><dd>List of generated commands into which to output the commands.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

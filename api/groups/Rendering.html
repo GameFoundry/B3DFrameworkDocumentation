@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rendering — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<article class="group-page">
+	<nav class="crumbs">
+		<a href="../index.html">API</a> / <span>Rendering</span>
+	</nav>
+	<h1>Rendering</h1>
+	<p class="group-desc">Components and related functionality for rendering scene objects.</p>
+
+	
+
+	
+
+	
+
+	
+	<section>
+		<h2>Classes</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__GpuResourceData.html">GpuResourceData</a></code>
+				<span class="brief">— You can use this class as a storage for reading and writing from/to various GPU resources.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Viewport.html">Viewport</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Viewport.html#mem-protected-Viewport">Viewport</a> determines to which <a class="type-ref" href="../classes/b3d__RenderTarget.html">RenderTarget</a> should rendering be performed.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Camera.html">Camera</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Camera.html#mem-public-Camera">Camera</a> determines how is world geometry projected onto a 2D surface.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Decal.html">Decal</a></code>
+				<span class="brief">— Wraps <a class="type-ref" href="../classes/b3d__Decal.html#mem-public-Decal">Decal</a> as a <a class="type-ref" href="../classes/b3d__Component.html">Component</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Light.html">Light</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__LightProbeVolume.html">LightProbeVolume</a></code>
+				<span class="brief">— Allows you to define a volume of light probes that will be used for indirect lighting.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ReflectionProbe.html">ReflectionProbe</a></code>
+				<span class="brief">— Specifies a location at which a pre-computed texture containing scene radiance will be generated.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Renderable.html">Renderable</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Renderable.html#mem-protected-Renderable">Renderable</a> represents any visible object in the scene.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Skybox.html">Skybox</a></code>
+				<span class="brief">— Allows you to specify an environment map to use for sampling radiance of the sky.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Structs</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__AutoExposureSettings.html">AutoExposureSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control automatic exposure (eye adaptation) post-process.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TonemappingSettings.html">TonemappingSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control tonemap post-process.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__WhiteBalanceSettings.html">WhiteBalanceSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control white balance post-process.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ColorGradingSettings.html">ColorGradingSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control color grading post-process.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__AmbientOcclusionSettings.html">AmbientOcclusionSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control screen space ambient occlusion.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__DepthOfFieldSettingsBase.html">DepthOfFieldSettingsBase</a></code>
+				<span class="brief">— Base class for both main and render thread variants of <a class="type-ref" href="../classes/b3d__DepthOfFieldSettings.html">DepthOfFieldSettings</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TDepthOfFieldSettings.html">TDepthOfFieldSettings</a></code>
+				<span class="brief">— Template version of <a class="type-ref" href="../classes/b3d__DepthOfFieldSettings.html">DepthOfFieldSettings</a> that can be specialized for either render or main thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__DepthOfFieldSettings.html">DepthOfFieldSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control the depth-of-field effect.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__MotionBlurSettings.html">MotionBlurSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control the motion blur effect.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TemporalAASettings.html">TemporalAASettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control temporal anti-aliasing.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ScreenSpaceReflectionsSettings.html">ScreenSpaceReflectionsSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control the screen space reflections effect.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__BloomSettings.html">BloomSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control the bloom effect.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ScreenSpaceLensFlareSettings.html">ScreenSpaceLensFlareSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control the screen-space lens flare effect.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ChromaticAberrationSettingsBase.html">ChromaticAberrationSettingsBase</a></code>
+				<span class="brief">— Base class used for both main and render thread variants of <a class="type-ref" href="../classes/b3d__ChromaticAberrationSettings.html">ChromaticAberrationSettings</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TChromaticAberrationSettings.html">TChromaticAberrationSettings</a></code>
+				<span class="brief">— Template version of <a class="type-ref" href="../classes/b3d__ChromaticAberrationSettings.html">ChromaticAberrationSettings</a> that can be specialized for either render or main thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ChromaticAberrationSettings.html">ChromaticAberrationSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control the chromatic aberration effect.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RenderSettings.html">RenderSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control rendering for a specific camera (view).</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Enums</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__ProjectionType.html">ProjectionType</a></code>
+				<span class="brief">— Projection type to use by the camera.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__CameraFlag.html">CameraFlag</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Flags.html">Flags</a> for controlling <a class="type-ref" href="../classes/b3d__Camera.html">Camera</a> options.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__LightType.html">LightType</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Light.html">Light</a> type that determines how is light information parsed by the renderer and other systems.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__ReflectionProbeType.html">ReflectionProbeType</a></code>
+				<span class="brief">— Probe type that determines the shape of the probe and how is it interpreted by the renderer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__DepthOfFieldType.html">DepthOfFieldType</a></code>
+				<span class="brief">— Types of available depth of field effects.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__MotionBlurDomain.html">MotionBlurDomain</a></code>
+				<span class="brief">— Determines which parts of the scene will trigger motion blur.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__MotionBlurFilter.html">MotionBlurFilter</a></code>
+				<span class="brief">— <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of filter to use when filtering samples contributing to a blurred pixel.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__MotionBlurQuality.html">MotionBlurQuality</a></code>
+				<span class="brief">— Determines the number of samples to take during motion blur filtering.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__ChromaticAberrationType.html">ChromaticAberrationType</a></code>
+				<span class="brief">— Types of available chromatic aberration effects.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+
+	
+	<section class="internal-section">
+		<h2>Internal</h2>
+		<p class="group-desc">Symbols intended for engine-internal use. Not part of the public API.</p>
+		
+		<section>
+			<h3>Classes</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__ViewportBase.html">ViewportBase</a></code>
+				<span class="brief">— Common base type used for both main and render thread variants of <a class="type-ref" href="../classes/b3d__Viewport.html">Viewport</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TViewport.html">TViewport</a></code>
+				<span class="brief">— Templated common base type used for both main and render thread variants of <a class="type-ref" href="../classes/b3d__Viewport.html">Viewport</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TCamera.html">TCamera</a></code>
+				<span class="brief">— Templated common base class for both main and render thread implementations of <a class="type-ref" href="../classes/b3d__Camera.html">Camera</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TDecalGetters.html">TDecalGetters</a></code>
+				<span class="brief">— CRTP getter interface providing shared read access for decal data to both <a class="type-ref" href="../classes/b3d__Decal.html">Decal</a> and <a class="type-ref" href="../classes/b3d__render__DecalProxy.html">render::DecalProxy</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TLightGetters.html">TLightGetters</a></code>
+				<span class="brief">— CRTP getter interface providing shared read access for light data to both <a class="type-ref" href="../classes/b3d__Light.html">Light</a> and <a class="type-ref" href="../classes/b3d__render__LightProxy.html">render::LightProxy</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TReflectionProbeGetters.html">TReflectionProbeGetters</a></code>
+				<span class="brief">— CRTP getter interface providing shared read access for reflection probe data to both <a class="type-ref" href="../classes/b3d__ReflectionProbe.html">ReflectionProbe</a> and <a class="type-ref" href="../classes/b3d__render__ReflectionProbeProxy.html">render::ReflectionProbeProxy</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__ReflectionProbeUtility.html">ReflectionProbeUtility</a></code>
+				<span class="brief">— Free utility functions for managing reflection probe capture and filtering without requiring a <a class="type-ref" href="../classes/b3d__Component.html">Component</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRenderableGetters.html">TRenderableGetters</a></code>
+				<span class="brief">— CRTP getter interface providing shared read access for both <a class="type-ref" href="../classes/b3d__Renderable.html">Renderable</a> and <a class="type-ref" href="../classes/b3d__render__RenderableProxy.html">RenderableProxy</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TSkybox.html">TSkybox</a></code>
+				<span class="brief">— Templated base class for both render and main thread implementations of a skybox.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Structs</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">LightProbeVolume::</span><a href="../classes/b3d__LightProbeVolume__ProbeInfo.html">ProbeInfo</a></code>
+				<span class="brief">— Internal information about a single light probe.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">LightProbeVolume::</span><a href="../classes/b3d__LightProbeVolume__DirtyProbeInfo.html">DirtyProbeInfo</a></code>
+				<span class="brief">— Information about a dirty probe to be synced to the render thread counterpart.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TDecalData.html">TDecalData</a></code>
+				<span class="brief">— Shared decal property data used by both main and render thread variants.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__Decal.html">Decal</a></code>
+				<span class="brief">— ECS fragment storing decal visual data (material, size, layer, etc.).</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__DecalId.html">DecalId</a></code>
+				<span class="brief">— ECS fragment storing the persistent render object ID for a decal.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__DecalDirty.html">DecalDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__Decal.html">Decal</a> needs to sync all of its properties to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__DecalTransformDirty.html">DecalTransformDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__Decal.html">Decal</a> needs to sync transform to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TLightData.html">TLightData</a></code>
+				<span class="brief">— Common data used by both main and render thread variants of <a class="type-ref" href="../classes/b3d__Light.html">Light</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__Light.html">Light</a></code>
+				<span class="brief">— ECS fragment storing light visual data (type, color, intensity, bounds, etc.).</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__LightId.html">LightId</a></code>
+				<span class="brief">— ECS fragment storing the persistent render object ID for a light.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__LightDirty.html">LightDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__Light.html">Light</a> needs to sync all of its properties to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__LightTransformDirty.html">LightTransformDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__Light.html">Light</a> needs to sync transform to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__LightProbeSHCoefficients.html">LightProbeSHCoefficients</a></code>
+				<span class="brief">— Vector representing spherical harmonic coefficients for a light probe.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__LightProbeCoefficientInfo.html">LightProbeCoefficientInfo</a></code>
+				<span class="brief">— SH coefficients for a specific light probe, and its handle.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__LightProbeInfo.html">LightProbeInfo</a></code>
+				<span class="brief">— Information about a single probe in the light probe volume.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TReflectionProbeData.html">TReflectionProbeData</a></code>
+				<span class="brief">— Common data used by both main and render thread variants of <a class="type-ref" href="../classes/b3d__ReflectionProbe.html">ReflectionProbe</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__ReflectionProbe.html">ReflectionProbe</a></code>
+				<span class="brief">— ECS fragment storing reflection probe visual data (type, radius, extents, etc.).</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__ReflectionProbeId.html">ReflectionProbeId</a></code>
+				<span class="brief">— ECS fragment storing the persistent render object ID for a reflection probe.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__ReflectionProbeDirty.html">ReflectionProbeDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__ReflectionProbe.html">ReflectionProbe</a> needs to sync all of its properties to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__ReflectionProbeTransformDirty.html">ReflectionProbeTransformDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__ReflectionProbe.html">ReflectionProbe</a> needs to sync transform to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRenderableData.html">TRenderableData</a></code>
+				<span class="brief">— Common data used by both main and render thread variants of <a class="type-ref" href="../classes/b3d__Renderable.html">Renderable</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__RenderableId.html">RenderableId</a></code>
+				<span class="brief">— ECS fragment storing the persistent render object ID for a renderable.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__Renderable.html">Renderable</a></code>
+				<span class="brief">— ECS fragment storing renderable visual data (mesh, materials, layer, etc.).</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__RenderableDirty.html">RenderableDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__Renderable.html">Renderable</a> needs to sync all of its properties to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ecs::</span><a href="../classes/b3d__ecs__RenderableTransformDirty.html">RenderableTransformDirty</a></code>
+				<span class="brief">— Tag indicating a <a class="type-ref" href="../classes/b3d__ecs__Renderable.html">Renderable</a> needs to sync transform to its render proxy.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__DepthOfFieldSettings.html">DepthOfFieldSettings</a></code>
+				<span class="brief">— Render thread variant of <a class="type-ref" href="../classes/b3d__DepthOfFieldSettings.html#mem-public-DepthOfFieldSettings">DepthOfFieldSettings</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__ChromaticAberrationSettings.html">ChromaticAberrationSettings</a></code>
+				<span class="brief">— Render thread variant of <a class="type-ref" href="../classes/b3d__ChromaticAberrationSettings.html#mem-public-ChromaticAberrationSettings">ChromaticAberrationSettings</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RenderSettingsBase.html">RenderSettingsBase</a></code>
+				<span class="brief">— Base class for both main and render thread variants of <a class="type-ref" href="../classes/b3d__RenderSettings.html">RenderSettings</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRenderSettings.html">TRenderSettings</a></code>
+				<span class="brief">— Template version of <a class="type-ref" href="../classes/b3d__RenderSettings.html">RenderSettings</a> that can be specialized for either render or main thread.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RenderSettings.html">RenderSettings</a></code>
+				<span class="brief">— Render thread variant of <a class="type-ref" href="../classes/b3d__RenderSettings.html#mem-public-RenderSettings">RenderSettings</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_HistogramLog2Min.html">META_NextEntry_HistogramLog2Min</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_HistogramLog2Max.html">META_NextEntry_HistogramLog2Max</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_HistogramPctLow.html">META_NextEntry_HistogramPctLow</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_HistogramPctHigh.html">META_NextEntry_HistogramPctHigh</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_MinEyeAdaptation.html">META_NextEntry_MinEyeAdaptation</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_MaxEyeAdaptation.html">META_NextEntry_MaxEyeAdaptation</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_EyeAdaptationSpeedUp.html">META_NextEntry_EyeAdaptationSpeedUp</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AutoExposureSettings::SyncPacket::</span><a href="../classes/b3d__AutoExposureSettings__SyncPacket__META_NextEntry_EyeAdaptationSpeedDown.html">META_NextEntry_EyeAdaptationSpeedDown</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_NextEntry_FilmicCurveShoulderStrength.html">META_NextEntry_FilmicCurveShoulderStrength</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_NextEntry_FilmicCurveLinearStrength.html">META_NextEntry_FilmicCurveLinearStrength</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_NextEntry_FilmicCurveLinearAngle.html">META_NextEntry_FilmicCurveLinearAngle</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_NextEntry_FilmicCurveToeStrength.html">META_NextEntry_FilmicCurveToeStrength</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_NextEntry_FilmicCurveToeNumerator.html">META_NextEntry_FilmicCurveToeNumerator</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_NextEntry_FilmicCurveToeDenominator.html">META_NextEntry_FilmicCurveToeDenominator</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TonemappingSettings::SyncPacket::</span><a href="../classes/b3d__TonemappingSettings__SyncPacket__META_NextEntry_FilmicCurveLinearWhitePoint.html">META_NextEntry_FilmicCurveLinearWhitePoint</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">WhiteBalanceSettings::</span><a href="../classes/b3d__WhiteBalanceSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">WhiteBalanceSettings::SyncPacket::</span><a href="../classes/b3d__WhiteBalanceSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">WhiteBalanceSettings::SyncPacket::</span><a href="../classes/b3d__WhiteBalanceSettings__SyncPacket__META_NextEntry_Temperature.html">META_NextEntry_Temperature</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">WhiteBalanceSettings::SyncPacket::</span><a href="../classes/b3d__WhiteBalanceSettings__SyncPacket__META_NextEntry_Tint.html">META_NextEntry_Tint</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ColorGradingSettings::</span><a href="../classes/b3d__ColorGradingSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ColorGradingSettings::SyncPacket::</span><a href="../classes/b3d__ColorGradingSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ColorGradingSettings::SyncPacket::</span><a href="../classes/b3d__ColorGradingSettings__SyncPacket__META_NextEntry_Saturation.html">META_NextEntry_Saturation</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ColorGradingSettings::SyncPacket::</span><a href="../classes/b3d__ColorGradingSettings__SyncPacket__META_NextEntry_Gain.html">META_NextEntry_Gain</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ColorGradingSettings::SyncPacket::</span><a href="../classes/b3d__ColorGradingSettings__SyncPacket__META_NextEntry_Contrast.html">META_NextEntry_Contrast</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ColorGradingSettings::SyncPacket::</span><a href="../classes/b3d__ColorGradingSettings__SyncPacket__META_NextEntry_Offset.html">META_NextEntry_Offset</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Radius.html">META_NextEntry_Radius</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Bias.html">META_NextEntry_Bias</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeDistance.html">META_NextEntry_FadeDistance</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_FadeRange.html">META_NextEntry_FadeRange</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Intensity.html">META_NextEntry_Intensity</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Power.html">META_NextEntry_Power</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">AmbientOcclusionSettings::SyncPacket::</span><a href="../classes/b3d__AmbientOcclusionSettings__SyncPacket__META_NextEntry_Quality.html">META_NextEntry_Quality</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_FocalDistance.html">META_NextEntry_FocalDistance</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_FocalRange.html">META_NextEntry_FocalRange</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_NearTransitionRange.html">META_NextEntry_NearTransitionRange</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_FarTransitionRange.html">META_NextEntry_FarTransitionRange</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_NearBlurAmount.html">META_NextEntry_NearBlurAmount</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_FarBlurAmount.html">META_NextEntry_FarBlurAmount</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_Type.html">META_NextEntry_Type</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_MaxBokehSize.html">META_NextEntry_MaxBokehSize</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_BokehShape.html">META_NextEntry_BokehShape</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_AdaptiveColorThreshold.html">META_NextEntry_AdaptiveColorThreshold</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_AdaptiveRadiusThreshold.html">META_NextEntry_AdaptiveRadiusThreshold</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_FocalLength.html">META_NextEntry_FocalLength</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_ApertureSize.html">META_NextEntry_ApertureSize</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_SensorSize.html">META_NextEntry_SensorSize</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_BokehOcclusion.html">META_NextEntry_BokehOcclusion</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DepthOfFieldSettings::SyncPacket::</span><a href="../classes/b3d__DepthOfFieldSettings__SyncPacket__META_NextEntry_OcclusionDepthRange.html">META_NextEntry_OcclusionDepthRange</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceReflectionsSettings::</span><a href="../classes/b3d__ScreenSpaceReflectionsSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceReflectionsSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceReflectionsSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceReflectionsSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceReflectionsSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceReflectionsSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceReflectionsSettings__SyncPacket__META_NextEntry_Quality.html">META_NextEntry_Quality</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceReflectionsSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceReflectionsSettings__SyncPacket__META_NextEntry_Intensity.html">META_NextEntry_Intensity</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceReflectionsSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceReflectionsSettings__SyncPacket__META_NextEntry_MaxRoughness.html">META_NextEntry_MaxRoughness</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::</span><a href="../classes/b3d__BloomSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::SyncPacket::</span><a href="../classes/b3d__BloomSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::SyncPacket::</span><a href="../classes/b3d__BloomSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::SyncPacket::</span><a href="../classes/b3d__BloomSettings__SyncPacket__META_NextEntry_Quality.html">META_NextEntry_Quality</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::SyncPacket::</span><a href="../classes/b3d__BloomSettings__SyncPacket__META_NextEntry_Threshold.html">META_NextEntry_Threshold</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::SyncPacket::</span><a href="../classes/b3d__BloomSettings__SyncPacket__META_NextEntry_Intensity.html">META_NextEntry_Intensity</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::SyncPacket::</span><a href="../classes/b3d__BloomSettings__SyncPacket__META_NextEntry_Tint.html">META_NextEntry_Tint</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">BloomSettings::SyncPacket::</span><a href="../classes/b3d__BloomSettings__SyncPacket__META_NextEntry_FilterSize.html">META_NextEntry_FilterSize</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_DownsampleCount.html">META_NextEntry_DownsampleCount</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_Threshold.html">META_NextEntry_Threshold</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_GhostCount.html">META_NextEntry_GhostCount</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_GhostSpacing.html">META_NextEntry_GhostSpacing</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_Brightness.html">META_NextEntry_Brightness</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_FilterSize.html">META_NextEntry_FilterSize</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_Halo.html">META_NextEntry_Halo</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_HaloRadius.html">META_NextEntry_HaloRadius</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_HaloThickness.html">META_NextEntry_HaloThickness</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_HaloThreshold.html">META_NextEntry_HaloThreshold</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_HaloAspectRatio.html">META_NextEntry_HaloAspectRatio</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_ChromaticAberration.html">META_NextEntry_ChromaticAberration</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_ChromaticAberrationOffset.html">META_NextEntry_ChromaticAberrationOffset</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ScreenSpaceLensFlareSettings::SyncPacket::</span><a href="../classes/b3d__ScreenSpaceLensFlareSettings__SyncPacket__META_NextEntry_BicubicUpsampling.html">META_NextEntry_BicubicUpsampling</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MotionBlurSettings::</span><a href="../classes/b3d__MotionBlurSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MotionBlurSettings::SyncPacket::</span><a href="../classes/b3d__MotionBlurSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MotionBlurSettings::SyncPacket::</span><a href="../classes/b3d__MotionBlurSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MotionBlurSettings::SyncPacket::</span><a href="../classes/b3d__MotionBlurSettings__SyncPacket__META_NextEntry_Domain.html">META_NextEntry_Domain</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MotionBlurSettings::SyncPacket::</span><a href="../classes/b3d__MotionBlurSettings__SyncPacket__META_NextEntry_Filter.html">META_NextEntry_Filter</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MotionBlurSettings::SyncPacket::</span><a href="../classes/b3d__MotionBlurSettings__SyncPacket__META_NextEntry_Quality.html">META_NextEntry_Quality</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MotionBlurSettings::SyncPacket::</span><a href="../classes/b3d__MotionBlurSettings__SyncPacket__META_NextEntry_MaximumRadius.html">META_NextEntry_MaximumRadius</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TemporalAASettings::</span><a href="../classes/b3d__TemporalAASettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TemporalAASettings::SyncPacket::</span><a href="../classes/b3d__TemporalAASettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TemporalAASettings::SyncPacket::</span><a href="../classes/b3d__TemporalAASettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TemporalAASettings::SyncPacket::</span><a href="../classes/b3d__TemporalAASettings__SyncPacket__META_NextEntry_JitteredPositionCount.html">META_NextEntry_JitteredPositionCount</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TemporalAASettings::SyncPacket::</span><a href="../classes/b3d__TemporalAASettings__SyncPacket__META_NextEntry_Sharpness.html">META_NextEntry_Sharpness</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ChromaticAberrationSettings::</span><a href="../classes/b3d__ChromaticAberrationSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ChromaticAberrationSettings::SyncPacket::</span><a href="../classes/b3d__ChromaticAberrationSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ChromaticAberrationSettings::SyncPacket::</span><a href="../classes/b3d__ChromaticAberrationSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ChromaticAberrationSettings::SyncPacket::</span><a href="../classes/b3d__ChromaticAberrationSettings__SyncPacket__META_NextEntry_Type.html">META_NextEntry_Type</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ChromaticAberrationSettings::SyncPacket::</span><a href="../classes/b3d__ChromaticAberrationSettings__SyncPacket__META_NextEntry_ShiftAmount.html">META_NextEntry_ShiftAmount</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ChromaticAberrationSettings::SyncPacket::</span><a href="../classes/b3d__ChromaticAberrationSettings__SyncPacket__META_NextEntry_FringeTexture.html">META_NextEntry_FringeTexture</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">FilmGrainSettings::</span><a href="../classes/b3d__FilmGrainSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">FilmGrainSettings::SyncPacket::</span><a href="../classes/b3d__FilmGrainSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">FilmGrainSettings::SyncPacket::</span><a href="../classes/b3d__FilmGrainSettings__SyncPacket__META_NextEntry_Enabled.html">META_NextEntry_Enabled</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">FilmGrainSettings::SyncPacket::</span><a href="../classes/b3d__FilmGrainSettings__SyncPacket__META_NextEntry_Intensity.html">META_NextEntry_Intensity</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">FilmGrainSettings::SyncPacket::</span><a href="../classes/b3d__FilmGrainSettings__SyncPacket__META_NextEntry_Speed.html">META_NextEntry_Speed</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ShadowSettings::</span><a href="../classes/b3d__ShadowSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ShadowSettings::SyncPacket::</span><a href="../classes/b3d__ShadowSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ShadowSettings::SyncPacket::</span><a href="../classes/b3d__ShadowSettings__SyncPacket__META_NextEntry_DirectionalShadowDistance.html">META_NextEntry_DirectionalShadowDistance</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ShadowSettings::SyncPacket::</span><a href="../classes/b3d__ShadowSettings__SyncPacket__META_NextEntry_NumCascades.html">META_NextEntry_NumCascades</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ShadowSettings::SyncPacket::</span><a href="../classes/b3d__ShadowSettings__SyncPacket__META_NextEntry_CascadeDistributionExponent.html">META_NextEntry_CascadeDistributionExponent</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">ShadowSettings::SyncPacket::</span><a href="../classes/b3d__ShadowSettings__SyncPacket__META_NextEntry_ShadowFilteringQuality.html">META_NextEntry_ShadowFilteringQuality</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::</span><a href="../classes/b3d__RenderSettings__SyncPacket.html">SyncPacket</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableAutoExposure.html">META_NextEntry_EnableAutoExposure</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_AutoExposure.html">META_NextEntry_AutoExposure</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableTonemapping.html">META_NextEntry_EnableTonemapping</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_Tonemapping.html">META_NextEntry_Tonemapping</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_WhiteBalance.html">META_NextEntry_WhiteBalance</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_ColorGrading.html">META_NextEntry_ColorGrading</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_DepthOfField.html">META_NextEntry_DepthOfField</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_AmbientOcclusion.html">META_NextEntry_AmbientOcclusion</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_ScreenSpaceReflections.html">META_NextEntry_ScreenSpaceReflections</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_Bloom.html">META_NextEntry_Bloom</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_ScreenSpaceLensFlare.html">META_NextEntry_ScreenSpaceLensFlare</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_ExposureScale.html">META_NextEntry_ExposureScale</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_Gamma.html">META_NextEntry_Gamma</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableFxaa.html">META_NextEntry_EnableFxaa</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableHdr.html">META_NextEntry_EnableHdr</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableLighting.html">META_NextEntry_EnableLighting</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableShadows.html">META_NextEntry_EnableShadows</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableIndirectLighting.html">META_NextEntry_EnableIndirectLighting</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_OverlayOnly.html">META_NextEntry_OverlayOnly</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableSkybox.html">META_NextEntry_EnableSkybox</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_CullDistance.html">META_NextEntry_CullDistance</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_MotionBlur.html">META_NextEntry_MotionBlur</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_FilmGrain.html">META_NextEntry_FilmGrain</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_ChromaticAberration.html">META_NextEntry_ChromaticAberration</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_TemporalAa.html">META_NextEntry_TemporalAa</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RenderSettings::SyncPacket::</span><a href="../classes/b3d__RenderSettings__SyncPacket__META_NextEntry_EnableVelocityBuffer.html">META_NextEntry_EnableVelocityBuffer</a></code>
+				
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Enums</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../enums/b3d__ClearFlagBits.html">ClearFlagBits</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Flags.html">Flags</a> that determine which portion of the viewport to clear.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../enums/b3d__CameraDirtyFlag.html">CameraDirtyFlag</a></code>
+				<span class="brief">— Signals which portion of a <a class="type-ref" href="../classes/b3d__Camera.html">Camera</a> is dirty.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../enums/b3d__LightProbeFlags.html">LightProbeFlags</a></code>
+				<span class="brief">— Potential states the light probe can be in.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../enums/b3d__RenderableAnimType.html">RenderableAnimType</a></code>
+				<span class="brief">— <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of animation that can be applied to a renderable object.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Free functions</h3>
+			
+		
+		<div id="fn-ComputeDecalBounds" class="member free-function internal">
+			<h3>ComputeDecalBounds</h3>
+			<pre class="signature"><code>Bounds ComputeDecalBounds(const Vector2 &amp;size, float maxDistance, const Transform &amp;transform)</code></pre>
+			<p class="brief">Computes world-space bounds for a decal.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-CreateDecal" class="member free-function internal">
+			<h3>CreateDecal</h3>
+			<pre class="signature"><code>Decal &amp;CreateDecal(Registry &amp;registry, Entity entity, const SPtr&lt;RendererScene&gt; &amp;rendererScene, const Transform &amp;transform = Transform::kIdentity)</code></pre>
+			<p class="brief">Creates all <a class="type-ref" href="../classes/b3d__ecs__Decal.html">Decal</a> data fragments, a world transform, and allocates a renderer ID.</p>
+			<div class="description"><p>Entity is ready for rendering after this call. Returns the <a class="type-ref" href="../classes/b3d__ecs__Decal.html">Decal</a> data fragment.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-DestroyDecal" class="member free-function internal">
+			<h3>DestroyDecal</h3>
+			<pre class="signature"><code>void DestroyDecal(Registry &amp;registry, Entity entity)</code></pre>
+			<p class="brief">Removes all <a class="type-ref" href="../classes/b3d__ecs__Decal.html">Decal</a> fragments.</p>
+			<div class="description"><p>Cleanup (ID deallocation, dirty tags) is handled by the associated <a class="type-ref" href="../classes/b3d__RendererScene.html">RendererScene</a> when it is notified the fragment has been removed.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-CreateLight" class="member free-function internal">
+			<h3>CreateLight</h3>
+			<pre class="signature"><code>Light &amp;CreateLight(Registry &amp;registry, Entity entity, const SPtr&lt;RendererScene&gt; &amp;rendererScene, const Transform &amp;transform = Transform::kIdentity)</code></pre>
+			<p class="brief">Creates all <a class="type-ref" href="../classes/b3d__ecs__Light.html">Light</a> data fragments, a world transform, and allocates a renderer ID.</p>
+			<div class="description"><p>Entity is ready for rendering after this call. Returns the <a class="type-ref" href="../classes/b3d__ecs__Light.html">Light</a> data fragment.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-DestroyLight" class="member free-function internal">
+			<h3>DestroyLight</h3>
+			<pre class="signature"><code>void DestroyLight(Registry &amp;registry, Entity entity)</code></pre>
+			<p class="brief">Removes all <a class="type-ref" href="../classes/b3d__ecs__Light.html">Light</a> fragments.</p>
+			<div class="description"><p>Cleanup (ID deallocation, dirty tags) is handled by the associated <a class="type-ref" href="../classes/b3d__RendererScene.html">RendererScene</a> when it is notified the fragment has been removed.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-CreateReflectionProbe" class="member free-function internal">
+			<h3>CreateReflectionProbe</h3>
+			<pre class="signature"><code>ReflectionProbe &amp;CreateReflectionProbe(Registry &amp;registry, Entity entity, const SPtr&lt;RendererScene&gt; &amp;rendererScene, const Transform &amp;transform = Transform::kIdentity)</code></pre>
+			<p class="brief">Creates all <a class="type-ref" href="../classes/b3d__ecs__ReflectionProbe.html">ReflectionProbe</a> data fragments, a world transform, and allocates a renderer ID.</p>
+			<div class="description"><p>Entity is ready for rendering after this call. Returns the <a class="type-ref" href="../classes/b3d__ecs__ReflectionProbe.html">ReflectionProbe</a> data fragment.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-DestroyReflectionProbe" class="member free-function internal">
+			<h3>DestroyReflectionProbe</h3>
+			<pre class="signature"><code>void DestroyReflectionProbe(Registry &amp;registry, Entity entity)</code></pre>
+			<p class="brief">Removes all <a class="type-ref" href="../classes/b3d__ecs__ReflectionProbe.html">ReflectionProbe</a> fragments.</p>
+			<div class="description"><p>Cleanup (ID deallocation, dirty tags, task cancellation) is handled by the associated <a class="type-ref" href="../classes/b3d__RendererScene.html">RendererScene</a> when it is notified the fragment has been removed.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-CreateRenderable" class="member free-function internal">
+			<h3>CreateRenderable</h3>
+			<pre class="signature"><code>Renderable &amp;CreateRenderable(Registry &amp;registry, Entity entity, const SPtr&lt;RendererScene&gt; &amp;rendererScene, const Transform &amp;transform = Transform::kIdentity)</code></pre>
+			<p class="brief">Creates all <a class="type-ref" href="../classes/b3d__ecs__Renderable.html">Renderable</a> data fragments, a world transform, and allocates a renderer ID.</p>
+			<div class="description"><p>Entity is ready for rendering after this call. Returns the <a class="type-ref" href="../classes/b3d__ecs__Renderable.html">Renderable</a> data fragment.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-DestroyRenderable" class="member free-function internal">
+			<h3>DestroyRenderable</h3>
+			<pre class="signature"><code>void DestroyRenderable(Registry &amp;registry, Entity entity)</code></pre>
+			<p class="brief">Removes all <a class="type-ref" href="../classes/b3d__ecs__Renderable.html">Renderable</a> fragments.</p>
+			<div class="description"><p>Cleanup (ID deallocation, dirty tags) is handled by the associated <a class="type-ref" href="../classes/b3d__RendererScene.html">RendererScene</a> when it is notified the fragment has been removed.</p>
+</div>
+			
+			
+			
+		</div>
+		
+	
+		</section>
+		
+	</section>
+	
+</article>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

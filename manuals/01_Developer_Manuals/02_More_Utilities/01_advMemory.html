@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced memory allocation — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li class="active"><a href="01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="02_crashHandling.html">Crash handling</a></li>
+	<li><a href="03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="05_any.html">Any</a></li>
+	<li><a href="06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Advanced memory allocation</h1>
+		<p>The framework allows you to allocate memory in various ways, so you can have fast memory allocations for many situations. We have already shown how to allocate memory for the general case, using <strong>B3DNew</strong> / <strong>B3DDelete</strong>, <strong>B3DAllocate</strong>, <strong>B3DFree</strong> and shown how to use shared pointers. But allocating memory using these general purpose allocators can be expensive. Therefore it is beneficial to have more specialized allocator types that have certain restrictions, but allocate memory with almost no overhead.</p>
+<h1 id="stack-allocator">Stack allocator</h1>
+<p>Stack allocator allows you to allocate memory quickly and with zero fragmentation. It comes with a restriction that it can only deallocate memory in the opposite order it was allocated. This usually only makes it suitable for temporary allocations within a single method, where you can guarantee the proper order.</p>
+<p>Use <a href="../../../api/groups/Memory.html#fn-B3DStackAllocate" class="api-ref"><code>B3DStackAllocate</code></a> / <a href="../../../api/groups/Memory.html#fn-B3DStackFree" class="api-ref"><code>B3DStackFree</code></a> or <a href="../../../api/groups/Memory.html#fn-B3DStackNew" class="api-ref"><code>B3DStackNew</code></a> / <a href="../../../api/groups/Memory.html#fn-B3DStackDelete" class="api-ref"><code>B3DStackDelete</code></a> to allocate/free memory using the stack allocator.</p>
+<pre class="code"><code class="language-cpp">u8* buffer = B3DStackAllocate(1024);
+... do something with buffer ...
+u8* buffer2 = B3DStackAllocate(512);
+... do something with buffer2 ...
+B3DStackFree(buffer2); // Must free buffer2 first!
+B3DStackFree(buffer);
+</code></pre><h1 id="frame-allocator">Frame allocator</h1>
+<p>Frame allocator segments all allocated memory into <em>frames</em>. These frames are stored in a stack-like fashion, and must be deallocated in the opposite order they were allocated, similar to how the stack allocator works. However there are no restrictions on memory deallocation within a single frame, which makes this type of allocator usable in many more situations than the stack allocator. Its downside is that it doesn't deallocate memory until the whole frame is freed - which means it usually uses up more memory than it would otherwise need to.</p>
+<p>Use <a href="../../../api/groups/Memory.html#fn-B3DMarkAllocatorFrame" class="api-ref"><code>B3DMarkAllocatorFrame</code></a> to start a new frame, and use <a href="../../../api/groups/Memory.html#fn-B3DClearAllocatorFrame" class="api-ref"><code>B3DClearAllocatorFrame</code></a> to free all of the memory in a single frame. The frames have to be released in opposite order they were created.</p>
+<p>Once you have started a frame use <a href="../../../api/groups/Memory.html#fn-B3DFrameAllocate" class="api-ref"><code>B3DFrameAllocate</code></a> / <a href="../../../api/groups/Memory.html#fn-B3DFrameFree" class="api-ref"><code>B3DFrameFree</code></a> or <a href="../../../api/groups/Memory.html#fn-B3DFrameNew" class="api-ref"><code>B3DFrameNew</code></a> / <a href="../../../api/groups/Memory.html#fn-B3DFrameDelete" class="api-ref"><code>B3DFrameDelete</code></a> to allocate/free memory using the frame allocator. Calls to <strong>B3DFrameFree()</strong> / <strong>B3DFrameDelete()</strong> are required even through the frame allocator doesn't process individual deallocations, and this is used primarily for debug purposes.</p>
+<pre class="code"><code class="language-cpp">// Mark a new frame
+B3DMarkAllocatorFrame();
+u8* buffer = B3DFrameAllocate(1024);
+... do something with buffer ...
+u8* buffer2 = B3DFrameAllocate(512);
+... do something with buffer2 ...
+B3DFrameFree(buffer); // Only does some checks in debug mode, doesn&#x27;t actually free anything
+B3DFrameFree(buffer2); // Only does some checks in debug mode, doesn&#x27;t actually free anything
+B3DClearAllocatorFrame(); // Frees memory for both buffers
+</code></pre><h2 id="local-frame-allocators">Local frame allocators</h2>
+<p>You can also create your own frame allocators by constructing a <a href="../../../api/classes/b3d__FrameAllocator.html" class="api-ref"><code>FrameAllocator</code></a> object and calling memory management methods on it directly. While the global frame allocator methods are mostly useful for temporary allocations within a single method, creating your own frame allocator allows you to share frame allocated memory between different objects and persist it for a longer period of time.</p>
+<p>For example if you are running some complex algorithm involving multiple classes you might create a frame allocator to be used throughout the algorithm, and then just free all the memory at once when the algorithm finishes.</p>
+<pre class="code"><code class="language-cpp">FrameAllocator alloc;
+alloc.MarkFrame();
+u8* buffer = alloc.Allocate(1024);
+... do something with buffer ...
+u8* buffer2 = alloc.Allocate(512);
+... do something with buffer2 ...
+alloc.Free(buffer);
+alloc.Free(buffer2);
+alloc.Clear();
+</code></pre><h2 id="container-allocators">Container allocators</h2>
+<p>You may also use frame allocator to allocate containers like <strong>String</strong>, <strong>Vector</strong> or <strong>Map</strong>. Simply mark the frame as in the above example, and then use the following container alternatives: <code>String</code>, <code>FrameVector</code> or <code>FrameMap</code> (most other containers also have a <em>Frame</em> version). For example:</p>
+<pre class="code"><code class="language-cpp">// Mark a new frame
+B3DMarkAllocatorFrame();
+{
+	FrameVector&lt;u8&gt; vector;
+	... populate the vector ... // No dynamic memory allocation cost as with a normal Vector
+} // Block making sure the vector is deallocated before calling B3DClearAllocatorFrame
+B3DClearAllocatorFrame(); // Frees memory for the vector
+</code></pre><h1 id="pool-allocator">Pool allocator</h1>
+<p><a href="../../../api/classes/b3d__PoolAlloc.html" class="api-ref"><code>PoolAlloc</code></a>&lt;ElemSize, ElemsPerBlock, Alignment&gt; is a specialized type of allocator that can be used for permanent allocations. It performs fast allocations with very low fragmentation. Its downside is that it is only able to allocate memory in chunks of specific size, making it suitable for creation of many instances of the same object.</p>
+<p>When creating it you need to specify the size of the object you need to allocate, as well as the default number of objects it can contain. If the allocator exceeds the number of objects it can contain it will dynamically allocate another block capable of handling more objects.</p>
+<pre class="code"><code class="language-cpp">struct MyData
+{
+	int foo;
+	float bar;
+};
+
+// Pool allocator capable of holding 128 objects of type MyData
+PoolAlloc&lt;sizeof(MyData), 128&gt; allocator;
+
+// Allocate a single object from the pool
+MyData* obj = (MyData*)allocator.Allocate();
+
+// ... do something with the data ...
+
+// When done return the memory back to the pool
+allocator.Free(obj);
+</code></pre><h1 id="static-allocator">Static allocator</h1>
+<p><a href="../../../api/classes/b3d__StaticAlloc.html" class="api-ref"><code>StaticAlloc</code></a>&lt;BlockSize, MaxDynamicMemory&gt; is a specialized type of allocator that can be used for permanent allocations. It works by pre-allocating a user-defined number of bytes. It then tries to use this pre-allocated buffer for any allocations requested from it. As long as the number of allocated bytes doesn't exceed the size of the pre-allocated buffer, allocations are basically free. If you exceed the size of the pre-allocated buffer the allocator will fall back on dynamic allocations.</p>
+<p>The downside of this allocator is that the pre-allocated buffer will be using up memory, whether that memory is is actually required or not. Therefore it is important to predict a good static buffer size so that not much memory is wasted, and that most objects don't exceed the static buffer size. This kind of allocator is mostly useful when you have many relatively small objects, each of which requires dynamic allocation of a different size.</p>
+<pre class="code"><code class="language-cpp">class MyObj
+{
+	StaticAlloc&lt;512&gt; mAlloc; // Ensures that every instance of this object has 512 bytes pre-allocated
+	u8* mData = nullptr;
+	
+	MyObj(int size)
+	{
+		// As long as size doesn&#x27;t go over 512 bytes, no dynamic allocations will be made
+		mData = mAlloc.Allocate(size);
+	}
+	
+	~MyObj()
+	{
+		mAlloc.Free(mData);
+	}
+}
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

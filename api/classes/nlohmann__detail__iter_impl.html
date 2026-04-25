@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::iter_impl — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">iter_impl</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-iter_impl-BasicJsonType-">
+		<code>iter_impl&lt;BasicJsonType&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-iter_impl-BasicJsonType--1">
+		<code><span class="kw">explicit</span> iter_impl&lt;BasicJsonType&gt;(pointer object) <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-iter_impl-BasicJsonType--2">
+		<code>iter_impl&lt;BasicJsonType&gt;(<span class="kw">const</span> iter_impl&lt;<span class="kw">typename</span> std::remove_const&lt;BasicJsonType&gt;::type&gt; &amp;other) <span class="kw">noexcept</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-key">
+		<code>key() <span class="kw">const</span> -&gt; <span class="kw">const</span> <span class="kw">typename</span> object_t::key_type &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-value">
+		<code>value() <span class="kw">const</span> -&gt; reference</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>iter_impl&lt;BasicJsonType&gt; &amp;operator=(<span class="kw">const</span> iter_impl&lt;<span class="kw">typename</span> std::remove_const&lt;BasicJsonType&gt;::type&gt; &amp;other) <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>reference operator*() <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>pointer operator-&gt;() <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; operator++(<span class="kw">int</span>)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code>iter_impl&lt;BasicJsonType&gt; &amp;operator++()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; operator--(<span class="kw">int</span>)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code>iter_impl&lt;BasicJsonType&gt; &amp;operator--()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator==(<span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator!=(<span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code><span class="kw">bool</span> <span class="kw">operator</span>&lt;(<span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> <span class="kw">operator</span>&lt;=(<span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code><span class="kw">bool</span> operator&gt;(<span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator&gt;=(<span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>iter_impl&lt;BasicJsonType&gt; &amp;operator+=(difference_type i)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>iter_impl&lt;BasicJsonType&gt; &amp;operator-=(difference_type i)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>iter_impl&lt;BasicJsonType&gt; operator+(difference_type i) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>iter_impl&lt;BasicJsonType&gt; operator-(difference_type i) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>difference_type operator-(<span class="kw">const</span> iter_impl&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>reference operator[](difference_type n) <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-set_begin">
+		<code>set_begin() <span class="kw">noexcept</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-set_end">
+		<code>set_end() <span class="kw">noexcept</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-m_object">
+		<code>pointer m_object</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-m_it">
+		<code>internal_iterator&lt;<span class="kw">typename</span> std::remove_const&lt;BasicJsonType&gt;::type&gt; m_it</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>iter_impl</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::iter_impl</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename BasicJsonType&gt;</code></div>
+			
+			
+			<div class="description"><p>a template for a bidirectional iterator for the
+class</p>
+<p>This class implements a both iterators (iterator and const_iterator) for the
+class.</p>
+<p>The class satisfies the following concept requirements:</p>
+<ul>
+<li></li>
+</ul>
+<p><a href="https://en.cppreference.com/w/cpp/named_req/BidirectionalIterator">BidirectionalIterator</a>:
+The iterator that can be moved can be moved in both directions (i.e.
+incremented and decremented).</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-iter_impl-BasicJsonType-" class="member public method">
+	<h4 class="member-name">iter_impl&lt;BasicJsonType&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt;() = default</div>
+	<p class="brief">default constructor</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-iter_impl-BasicJsonType--1" class="member public method">
+	<h4 class="member-name">iter_impl&lt;BasicJsonType&gt;</h4>
+	<div class="member-signature"><span class="kw">explicit</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt;(pointer object) <span class="kw">noexcept</span></div>
+	<p class="brief">constructor for a given JSON instance</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>pointer to a JSON object for this iterator</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-iter_impl-BasicJsonType--2" class="member public method">
+	<h4 class="member-name">iter_impl&lt;BasicJsonType&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt;(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;<span class="kw">typename</span> std::remove_const&lt;BasicJsonType&gt;::type&gt; &amp;other) <span class="kw">noexcept</span></div>
+	<p class="brief">converting constructor</p>
+	
+	
+	
+	<dl class="params">
+	<dt>other</dt><dd>non-const iterator to copy from</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-key" class="member public method">
+	<h4 class="member-name">key</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">typename</span> object_t::key_type &amp;key() <span class="kw">const</span></div>
+	<p class="brief">return the key of an object iterator</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-value" class="member public method">
+	<h4 class="member-name">value</h4>
+	<div class="member-signature">reference value() <span class="kw">const</span></div>
+	<p class="brief">return the value of an iterator</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;<span class="kw">typename</span> std::remove_const&lt;BasicJsonType&gt;::type&gt; &amp;other) <span class="kw">noexcept</span></div>
+	<p class="brief">converting assignment</p>
+	
+	
+	
+	<dl class="params">
+	<dt>other</dt><dd>non-const iterator to copy from</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> const/non-const iterator</p>
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator*</h4>
+	<div class="member-signature">reference operator*() <span class="kw">const</span></div>
+	<p class="brief">return a reference to the value pointed to by the iterator</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator-&gt;</h4>
+	<div class="member-signature">pointer operator-&gt;() <span class="kw">const</span></div>
+	<p class="brief">dereference the iterator</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator++</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; operator++(<span class="kw">int</span>)</div>
+	<p class="brief">post-increment (it++)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator++</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;operator++()</div>
+	<p class="brief">pre-increment (++it)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator--</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; operator--(<span class="kw">int</span>)</div>
+	<p class="brief">post-decrement (it--)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator--</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;operator--()</div>
+	<p class="brief">pre-decrement (--it)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator==</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator==(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">comparison: equal</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator!=</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator!=(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">comparison: not equal</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator&lt;</h4>
+	<div class="member-signature"><span class="kw">bool</span> <span class="kw">operator</span>&lt;(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">comparison: smaller</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator&lt;=</h4>
+	<div class="member-signature"><span class="kw">bool</span> <span class="kw">operator</span>&lt;=(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">comparison: less than or equal</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator&gt;</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator&gt;(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">comparison: greater than</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator&gt;=</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator&gt;=(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">comparison: greater than or equal</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator+=</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;operator+=(difference_type i)</div>
+	<p class="brief">add to iterator</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator-=</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;operator-=(difference_type i)</div>
+	<p class="brief">subtract from iterator</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator+</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; operator+(difference_type i) <span class="kw">const</span></div>
+	<p class="brief">add to iterator</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator-</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; operator-(difference_type i) <span class="kw">const</span></div>
+	<p class="brief">subtract from iterator</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator-</h4>
+	<div class="member-signature">difference_type operator-(<span class="kw">const</span> <a class="type-ref" href="nlohmann__detail__iter_impl.html">iter_impl</a>&lt;BasicJsonType&gt; &amp;other) <span class="kw">const</span></div>
+	<p class="brief">return difference</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature">reference operator[](difference_type n) <span class="kw">const</span></div>
+	<p class="brief">access to successor</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-set_begin" class="member private method">
+	<h4 class="member-name">set_begin</h4>
+	<div class="member-signature"><span class="kw">void</span> set_begin() <span class="kw">noexcept</span></div>
+	<p class="brief">set the iterator to the first value</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-set_end" class="member private method">
+	<h4 class="member-name">set_end</h4>
+	<div class="member-signature"><span class="kw">void</span> set_end() <span class="kw">noexcept</span></div>
+	<p class="brief">set the iterator past the last value</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-m_object" class="member private field">
+	<h4 class="member-name">m_object</h4>
+	<div class="member-signature">pointer m_object</div>
+	<p class="brief">associated JSON instance</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-m_it" class="member private field">
+	<h4 class="member-name">m_it</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__internal_iterator.html">internal_iterator</a>&lt;<span class="kw">typename</span> std::remove_const&lt;BasicJsonType&gt;::type&gt; m_it</div>
+	<p class="brief">the actual iterator of the associated instance</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

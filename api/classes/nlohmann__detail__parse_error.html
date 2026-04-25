@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::parse_error — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">parse_error</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-create">
+		<code><span class="kw">static</span> create(<span class="kw">int</span> id_, std::size_t byte_, <span class="kw">const</span> std::string &amp;what_arg) -&gt; parse_error</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-byte">
+		<code><span class="kw">const</span> std::size_t byte</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-parse_error">
+		<code>parse_error(<span class="kw">int</span> id_, std::size_t byte_, <span class="kw">const</span> <span class="kw">char</span> *what_arg)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>parse_error</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::parse_error</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="nlohmann__detail__exception.html">exception</a>
+				
+			</div>
+			
+			<div class="description"><p>exception indicating a parse error</p>
+<p>This exception is thrown by the library when a parse error occurs.</p>
+<p>Parse errors</p>
+<p>can occur during the deserialization of JSON text, CBOR, MessagePack, as well</p>
+<p>as when using JSON Patch.</p>
+<p>Member
+holds the byte index of the last read character in the input</p>
+<p>file.</p>
+<p>Exceptions have ids 1xx.</p>
+<p>name / id                      | example message | description</p>
+<p>------------------------------ | --------------- | -------------------------</p>
+<p>json.exception.parse_error.101 | parse error at 2: unexpected end of input; expected string literal | This error indicates a syntax error while deserializing a JSON text. The error message describes that an unexpected token (character) was encountered, and the member
+indicates the error position.</p>
+<p>json.exception.parse_error.102 | parse error at 14: missing or wrong low surrogate | JSON uses the `</p>
+<p><code>format to describe Unicode characters. Code points above above 0xFFFF are <a class="type-ref" href="../groups/Uncategorized.html#fn-split">split</a> into two</code></p>
+<p>` entries (&quot;surrogate pairs&quot;). This error indicates that the surrogate pair is incomplete or contains an invalid code point.</p>
+<p>json.exception.parse_error.103 | parse error: code points above 0x10FFFF are invalid | Unicode supports code points up to 0x10FFFF. Code points above 0x10FFFF are invalid.</p>
+<p>json.exception.parse_error.104 | parse error: JSON patch must be an array of objects | <a href="https://tools.ietf.org/html/rfc6902">RFC 6902</a> requires a JSON Patch document to be a JSON document that represents an array of objects.</p>
+<p>json.exception.parse_error.105 | parse error: operation must have string member 'op' | An operation of a JSON Patch document must contain exactly one &quot;op&quot; member, whose value indicates the operation to perform. Its value must be one of &quot;add&quot;, &quot;remove&quot;, &quot;replace&quot;, &quot;move&quot;, &quot;copy&quot;, or &quot;test&quot;; other values are errors.</p>
+<p>json.exception.parse_error.106 | parse error: array index '01' must not begin with '0' | An array index in a JSON Pointer (<a href="https://tools.ietf.org/html/rfc6901">RFC 6901</a>) may be <code>0</code> or any number without a leading <code>0</code>.</p>
+<p>json.exception.parse_error.107 | parse error: JSON pointer must be empty or begin with '/' - was: 'foo' | A JSON Pointer must be a Unicode string containing a sequence of zero or more reference tokens, each prefixed by a <code>/</code> character.</p>
+<p>json.exception.parse_error.108 | parse error: escape character '~' must be followed with '0' or '1' | In a JSON Pointer, only <code>~0</code> and <code>~1</code> are valid escape sequences.</p>
+<p>json.exception.parse_error.109 | parse error: array index 'one' is not a number | A JSON Pointer array index must be a number.</p>
+<p>json.exception.parse_error.110 | parse error at 1: cannot read 2 bytes from vector | When parsing CBOR or MessagePack, the byte vector ends before the complete value has been read.</p>
+<p>json.exception.parse_error.112 | parse error at 1: error reading CBOR; last byte: 0xF8 | Not all types of CBOR or MessagePack are supported. This exception occurs if an unsupported byte was read.</p>
+<p>json.exception.parse_error.113 | parse error at 2: expected a CBOR string; last byte: 0x98 | While parsing a map key, a value that is not a string has been read.</p>
+<p>{The following code shows how a <code><a class="type-ref" href="nlohmann__detail__parse_error.html#mem-private-parse_error">parse_error</a></code> exception can be</p>
+<p>caught.,parse_error}</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="nlohmann__detail__parse_error.html">parse_error</a> create(<span class="kw">int</span> id_, std::size_t byte_, <span class="kw">const</span> std::string &amp;what_arg)</div>
+	<p class="brief">create a parse error exception</p>
+	
+	
+	
+	<dl class="params">
+	<dt>id_</dt><dd>the id of the exception</dd><dt>byte_</dt><dd>the byte index where the error occurred (or 0 if the
+position cannot be determined)</dd><dt>what_arg</dt><dd>the explanatory string</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> parse_error object</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-byte" class="member public field">
+	<h4 class="member-name">byte</h4>
+	<div class="member-signature"><span class="kw">const</span> std::size_t byte</div>
+	<p class="brief">byte index of the parse error
+
+The byte index of the last read character in the input file.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-parse_error" class="member private method">
+	<h4 class="member-name">parse_error</h4>
+	<div class="member-signature">parse_error(<span class="kw">int</span> id_, std::size_t byte_, <span class="kw">const</span> <span class="kw">char</span> *what_arg)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

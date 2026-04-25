@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Prefab — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Prefab</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Prefab">
+		<code>Prefab()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Prefab">
+		<code>~Prefab() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instantiate">
+		<code>Instantiate(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;sceneInstance) <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrefabVersion">
+		<code>GetPrefabVersion() <span class="kw">const</span> -&gt; UUID</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllowAsyncLoading">
+		<code>AllowAsyncLoading() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> HSceneObject &amp;sceneObject) -&gt; HPrefab</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetRoot">
+		<code>GetRoot() <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetGameObjectCollection">
+		<code>GetGameObjectCollection() <span class="kw">const</span> -&gt; SPtr&lt;GameObjectCollection&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Clone">
+		<code>Clone(<span class="kw">const</span> SPtr&lt;GameObjectCollection&gt; &amp;cloneOwnerCollection) <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-InstantiateAsScene">
+		<code>InstantiateAsScene() <span class="kw">const</span> -&gt; SPtr&lt;SceneInstance&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ReplaceInternalHierarchy">
+		<code>ReplaceInternalHierarchy(<span class="kw">const</span> HSceneObject &amp;sceneObject) -&gt; UnorderedMap&lt;UUID, UUID&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-TickPrefabVersion">
+		<code>TickPrefabVersion() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RecordNestedPrefabInstanceDeltas">
+		<code>RecordNestedPrefabInstanceDeltas() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateEmpty">
+		<code><span class="kw">static</span> CreateEmpty() -&gt; SPtr&lt;Prefab&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InstantiateInternal">
+		<code>InstantiateInternal(SPtr&lt;SceneInstance&gt; &amp;inOutSceneInstance) <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRoot">
+		<code>HSceneObject mRoot</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabVersion">
+		<code>UUID mPrefabVersion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUUID">
+		<code>UUID mUUID</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGameObjectCollection">
+		<code>SPtr&lt;GameObjectCollection&gt; mGameObjectCollection</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>Prefab</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Prefab</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Resource.html">Resource</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Prefab.html#mem-public-Prefab">Prefab</a> is a saveable hierarchy of scene objects.</p>
+<p>It can be instanced, and instances will maintain a link to the
+original prefab they were created from, allowing you to update them to latest version if the prefab changes.
+Prefabs can also be nested within each-other, as long as there are no circular dependencies. Instanced prefabs
+can also contain per instance modifications that will be preserved even if the prefab they were created from
+changes.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Prefab" class="member public method">
+	<h4 class="member-name">Prefab</h4>
+	<div class="member-signature">Prefab()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Prefab" class="member public method">
+	<h4 class="member-name">~Prefab</h4>
+	<div class="member-signature">~Prefab() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instantiate" class="member public method">
+	<h4 class="member-name">Instantiate</h4>
+	<div class="member-signature">HSceneObject Instantiate(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;sceneInstance) <span class="kw">const</span></div>
+	<p class="brief">Instantiates a prefab by creating an instance of the prefab's scene object hierarchy.</p>
+	<div class="description"><p>The returned hierarchy
+will be parented to the provided scene instance root.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sceneInstance</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> instance into which to instantiate the prefab instance in.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Instantiated clone of the prefab's scene object hierarchy.</p>
+	
+</div><div id="mem-public-GetPrefabVersion" class="member public method">
+	<h4 class="member-name">GetPrefabVersion</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> GetPrefabVersion() <span class="kw">const</span></div>
+	<p class="brief">Returns a version value that gets updated every time the prefab contents update.</p>
+	<div class="description"><p>Can be used for detecting if a prefab instance
+is up to date.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AllowAsyncLoading" class="member public method">
+	<h4 class="member-name">AllowAsyncLoading</h4>
+	<div class="member-signature"><span class="kw">bool</span> AllowAsyncLoading() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns whether or not this resource is allowed to be asynchronously loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> HPrefab Create(<span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	<p class="brief">Creates a new prefab from the provided scene object.</p>
+	<div class="description"><p>If the scene object has an existing prefab link it will
+be broken. After the prefab is created the scene object will be automatically linked to it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetRoot" class="member internal method">
+	<h4 class="member-name">GetRoot</h4>
+	<div class="member-signature">HSceneObject GetRoot() <span class="kw">const</span></div>
+	<p class="brief">Returns a reference to the internal prefab hierarchy.</p>
+	<div class="description"><p>Returned hierarchy is not instantiated and cannot be
+interacted with in a manner you would with normal scene objects.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetGameObjectCollection" class="member internal method">
+	<h4 class="member-name">GetGameObjectCollection</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; GetGameObjectCollection() <span class="kw">const</span></div>
+	<p class="brief">Returns the game object collection that owns all the game objects in the prefab.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-Clone" class="member internal method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature">HSceneObject Clone(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; &amp;cloneOwnerCollection) <span class="kw">const</span></div>
+	<p class="brief">Creates the clone of the prefab's current hierarchy but doesn't instantiate it.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>cloneOwnerCollection</dt><dd>Collection into which to place the cloned scene objects. If
+is true
+this must be a different collection that the prefab's internal collection,
+otherwise IDs would conflict.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Prefab.html#mem-internal-Clone">Clone</a> of the prefab's scene object hierarchy.</p>
+	
+</div><div id="mem-internal-InstantiateAsScene" class="member internal method">
+	<h4 class="member-name">InstantiateAsScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; InstantiateAsScene() <span class="kw">const</span></div>
+	<p class="brief">Instantiates a prefab by creating an instance of the prefab's scene object hierarchy as a brand new scene instance, whose
+root is the prefab root.</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> Newly created scene instance.</p>
+	
+</div><div id="mem-internal-ReplaceInternalHierarchy" class="member internal method">
+	<h4 class="member-name">ReplaceInternalHierarchy</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; ReplaceInternalHierarchy(<span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	<p class="brief">Replaces the contents of this prefab with new contents from the provided object.</p>
+	<div class="description"><p>Returns a map of
+IDs
+that were remapped to new IDs within the prefab.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-TickPrefabVersion" class="member internal method">
+	<h4 class="member-name">TickPrefabVersion</h4>
+	<div class="member-signature"><span class="kw">void</span> TickPrefabVersion()</div>
+	<p class="brief">Updates the internal prefab version to a new value.</p>
+	<div class="description"><p>You should call this after modifying the prefab hierarchy.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-RecordNestedPrefabInstanceDeltas" class="member internal method">
+	<h4 class="member-name">RecordNestedPrefabInstanceDeltas</h4>
+	<div class="member-signature"><span class="kw">void</span> RecordNestedPrefabInstanceDeltas()</div>
+	<p class="brief">Updates deltas for any nested prefab instances.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-CreateEmpty" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CreateEmpty</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Prefab.html">Prefab</a>&gt; CreateEmpty()</div>
+	<p class="brief">Creates an empty and uninitialized prefab.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InstantiateInternal" class="member private method">
+	<h4 class="member-name">InstantiateInternal</h4>
+	<div class="member-signature">HSceneObject InstantiateInternal(SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;inOutSceneInstance) <span class="kw">const</span></div>
+	<p class="brief">Instantiates a prefab by creating an instance of the prefab's scene object hierarchy.</p>
+	<div class="description"><p>The returned hierarchy
+will be parented to world root by default, if the provided instance is non-empty. If the provided scene instance
+is empty, new scene instance will be created and prefab's root will be set as the scene instance's root.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>inOutSceneInstance</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> instance into which to instantiate the prefab instance in. If null, new
+scene instance will be created and output through this parameter.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Instantiated clone of the prefab's scene object hierarchy.</p>
+	
+</div><div id="mem-private-Initialize" class="member private method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Destroy" class="member private method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief">Frees all the data held by this object.</p>
+	<div class="description"><p>If the object has a render proxy, the internal reference to the render proxy will be released, but the
+proxy will not be destroyed unless this was the last reference. If render proxy destruction does happen, it
+is not immediate, but rather queued for destruction on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mRoot" class="member private field">
+	<h4 class="member-name">mRoot</h4>
+	<div class="member-signature">HSceneObject mRoot</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrefabVersion" class="member private field">
+	<h4 class="member-name">mPrefabVersion</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mPrefabVersion</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUUID" class="member private field">
+	<h4 class="member-name">mUUID</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mUUID</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGameObjectCollection" class="member private field">
+	<h4 class="member-name">mGameObjectCollection</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; mGameObjectCollection</div>
+	<p class="brief">Collection owning the internal hierarchy.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

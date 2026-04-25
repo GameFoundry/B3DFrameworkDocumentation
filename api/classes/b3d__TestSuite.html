@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TestSuite — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TestSuite</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TestSuite">
+		<code><span class="kw">virtual</span> ~TestSuite() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Run">
+		<code>Run(TestOutput &amp;output) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add">
+		<code>Add(<span class="kw">const</span> SPtr&lt;TestSuite&gt; &amp;suite) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Assertment">
+		<code>Assertment(<span class="kw">bool</span> success, <span class="kw">const</span> String &amp;desc, <span class="kw">const</span> String &amp;file, <span class="kw">long</span> line) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TestSuite">
+		<code>TestSuite(<span class="kw">const</span> String &amp;name = &quot;TestSuite&quot;)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-StartUp">
+		<code><span class="kw">virtual</span> StartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ShutDown">
+		<code><span class="kw">virtual</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetLogMode">
+		<code><span class="kw">virtual</span> GetLogMode() <span class="kw">const</span> -&gt; LogMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AddTest">
+		<code>AddTest(Func test, <span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnLogEntry">
+		<code>OnLogEntry(<span class="kw">const</span> String &amp;message, LogVerbosity verbosity, <span class="kw">const</span> <span class="kw">char</span> *categoryName) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-VerifyUnhandledLogs">
+		<code>VerifyUnhandledLogs() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RegisterLogScope">
+		<code>RegisterLogScope(LoggingScope *scope) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UnregisterLogScope">
+		<code>UnregisterLogScope(LoggingScope *scope) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSuiteName">
+		<code>String mSuiteName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTests">
+		<code>Vector&lt;TestEntry&gt; mTests</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSuites">
+		<code>Vector&lt;SPtr&lt;TestSuite&gt;&gt; mSuites</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOutput">
+		<code>TestOutput * mOutput</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveTestName">
+		<code>String mActiveTestName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFailureCount">
+		<code><span class="kw">u32</span> mFailureCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCapturedLogs">
+		<code>Vector&lt;LogEntry&gt; mCapturedLogs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveLogScopes">
+		<code>Vector&lt;LoggingScope *&gt; mActiveLogScopes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLogCaptureActive">
+		<code><span class="kw">bool</span> mLogCaptureActive</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Testing.html">Testing</a>
+				
+			
+			/ <span>TestSuite</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TestSuite</code>
+			</h1>
+			
+			
+			<div class="description"><p>Primary class for unit testing.</p>
+<p>Override and register unit tests in constructor then run the tests using the
+desired method of output.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TestSuite" class="member public method">
+	<h4 class="member-name">~TestSuite</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~TestSuite() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Run" class="member public method">
+	<h4 class="member-name">Run</h4>
+	<div class="member-signature"><span class="kw">void</span> Run(<a class="type-ref" href="b3d__TestOutput.html">TestOutput</a> &amp;output)</div>
+	<p class="brief">Runs all the tests in the suite (and sub-suites).</p>
+	<div class="description"><p>Tests results are reported to the provided output class.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Add" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__TestSuite.html">TestSuite</a>&gt; &amp;suite)</div>
+	<p class="brief">Adds a new child suite to this suite.</p>
+	<div class="description"><p>This method allows you to group suites and execute them all at once.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-Assertment" class="member internal method">
+	<h4 class="member-name">Assertment</h4>
+	<div class="member-signature"><span class="kw">void</span> Assertment(<span class="kw">bool</span> success, <span class="kw">const</span> String &amp;desc, <span class="kw">const</span> String &amp;file, <span class="kw">long</span> line)</div>
+	<p class="brief">Reports success or failure depending on the result of an expression.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>success</dt><dd>If true success is reported, otherwise failure.</dd><dt>desc</dt><dd>Message describing the nature of the failure.</dd><dt>file</dt><dd>Name of the source code file the assert originates from.</dd><dt>line</dt><dd><a class="type-ref" href="b3d__TextGeometry__Line.html">Line</a> number at which the assert was triggered at.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-TestSuite" class="member protected method">
+	<h4 class="member-name">TestSuite</h4>
+	<div class="member-signature">TestSuite(<span class="kw">const</span> String &amp;name = &quot;<a class="type-ref" href="b3d__TestSuite.html">TestSuite</a>&quot;)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-StartUp" class="member protected method">
+	<h4 class="member-name">StartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> StartUp()</div>
+	<p class="brief">Called right before any tests are ran.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-ShutDown" class="member protected method">
+	<h4 class="member-name">ShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Called after all tests and child suite's tests are ran.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetLogMode" class="member protected method">
+	<h4 class="member-name">GetLogMode</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="../enums/b3d__TestSuite__LogMode.html">LogMode</a> GetLogMode() <span class="kw">const</span></div>
+	<p class="brief">Override to specify log handling mode for this suite.</p>
+	<div class="description"><p>Default is Strict (fail on unexpected warnings/errors).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-AddTest" class="member protected method">
+	<h4 class="member-name">AddTest</h4>
+	<div class="member-signature"><span class="kw">void</span> AddTest(Func test, <span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Register a new unit test.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>test</dt><dd>Function to call in order to execute the test.</dd><dt>name</dt><dd>Name of the test we can use for referencing it later.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-OnLogEntry" class="member private method">
+	<h4 class="member-name">OnLogEntry</h4>
+	<div class="member-signature"><span class="kw">bool</span> OnLogEntry(<span class="kw">const</span> String &amp;message, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a> verbosity, <span class="kw">const</span> <span class="kw">char</span> *categoryName)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Log.html">Log</a> callback handler.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-VerifyUnhandledLogs" class="member private method">
+	<h4 class="member-name">VerifyUnhandledLogs</h4>
+	<div class="member-signature"><span class="kw">void</span> VerifyUnhandledLogs()</div>
+	<p class="brief">Verify any unhandled warnings/errors at end of test.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RegisterLogScope" class="member private method">
+	<h4 class="member-name">RegisterLogScope</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterLogScope(<a class="type-ref" href="b3d__TestSuite__LoggingScope.html">LoggingScope</a> *scope)</div>
+	<p class="brief">Register/unregister log scopes (called by <a class="type-ref" href="b3d__TestSuite__LoggingScope.html">LoggingScope</a>).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UnregisterLogScope" class="member private method">
+	<h4 class="member-name">UnregisterLogScope</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterLogScope(<a class="type-ref" href="b3d__TestSuite__LoggingScope.html">LoggingScope</a> *scope)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSuiteName" class="member private field">
+	<h4 class="member-name">mSuiteName</h4>
+	<div class="member-signature">String mSuiteName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTests" class="member private field">
+	<h4 class="member-name">mTests</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TestSuite__TestEntry.html">TestEntry</a>&gt; mTests</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSuites" class="member private field">
+	<h4 class="member-name">mSuites</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__TestSuite.html">TestSuite</a>&gt;&gt; mSuites</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOutput" class="member private field">
+	<h4 class="member-name">mOutput</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TestOutput.html">TestOutput</a> * mOutput</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveTestName" class="member private field">
+	<h4 class="member-name">mActiveTestName</h4>
+	<div class="member-signature">String mActiveTestName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFailureCount" class="member private field">
+	<h4 class="member-name">mFailureCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mFailureCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCapturedLogs" class="member private field">
+	<h4 class="member-name">mCapturedLogs</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a>&gt; mCapturedLogs</div>
+	<p class="brief">Logs captured during current test.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveLogScopes" class="member private field">
+	<h4 class="member-name">mActiveLogScopes</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TestSuite__LoggingScope.html">LoggingScope</a> *&gt; mActiveLogScopes</div>
+	<p class="brief">Active log scopes (stack - most recent first).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLogCaptureActive" class="member private field">
+	<h4 class="member-name">mLogCaptureActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> mLogCaptureActive</div>
+	<p class="brief">True if log capture is currently active.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

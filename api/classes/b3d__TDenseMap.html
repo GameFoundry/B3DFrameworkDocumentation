@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TDenseMap — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TDenseMap</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TDenseMap-Key--Value--KeyInfo--Size-">
+		<code>TDenseMap&lt;Key, Value, KeyInfo, Size&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TDenseMap-Key--Value--KeyInfo--Size--1">
+		<code>TDenseMap&lt;Key, Value, KeyInfo, Size&gt;(<span class="kw">const</span> TDenseMap&lt;Key, Value&gt; &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TDenseMap-Key--Value--KeyInfo--Size--2">
+		<code>TDenseMap&lt;Key, Value, KeyInfo, Size&gt;(TDenseMap&lt;Key, Value&gt; &amp;&amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TDenseMap-Key--Value--KeyInfo--Size--3">
+		<code>TDenseMap&lt;Key, Value, KeyInfo, Size&gt;(<span class="kw">u32</span> n)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TDenseMap-Key--Value--KeyInfo--Size-">
+		<code>~TDenseMap&lt;Key, Value, KeyInfo, Size&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin">
+		<code>begin() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end">
+		<code>end() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin-1">
+		<code>begin() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end-1">
+		<code>end() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-empty">
+		<code>empty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-size">
+		<code>size() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-resize">
+		<code>resize(<span class="kw">u32</span> n) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-clear">
+		<code>clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-contains">
+		<code>contains(<span class="kw">const</span> Key &amp;key) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-find">
+		<code>find(<span class="kw">const</span> Key &amp;key) -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-find-1">
+		<code>find(<span class="kw">const</span> Key &amp;key) <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-insert">
+		<code>insert(<span class="kw">const</span> std::pair&lt;Key, Value&gt; &amp;pair) -&gt; std::pair&lt;Iterator, <span class="kw">bool</span>&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-erase">
+		<code>erase(<span class="kw">const</span> Key &amp;key) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-erase-1">
+		<code>erase(Iterator iter) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-construct">
+		<code>construct(<span class="kw">const</span> Key &amp;key) -&gt; DensePair &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Value &amp;operator[](<span class="kw">const</span> Key &amp;key)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>TDenseMap&lt;Key, Value, KeyInfo, Size&gt; &amp;operator=(<span class="kw">const</span> TDenseMap&lt;Key, Value&gt; &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator==(<span class="kw">const</span> TDenseMap&lt;Key, Value&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator!=(<span class="kw">const</span> TDenseMap&lt;Key, Value&gt; &amp;other) <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-init">
+		<code>init() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-update">
+		<code>update(DensePair *t) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-copy">
+		<code>copy(<span class="kw">const</span> TDenseMap&lt;Key, Value&gt; &amp;other) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-insertBucket">
+		<code>insertBucket(<span class="kw">const</span> Key &amp;key, <span class="kw">const</span> Value &amp;value, DensePair *temp) -&gt; DensePair *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-lookup">
+		<code>lookup(<span class="kw">const</span> Key &amp;key, DensePair *&amp;f) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-append">
+		<code>append(<span class="kw">u32</span> n) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-grow">
+		<code>grow(<span class="kw">u32</span> n) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-shrink">
+		<code>shrink() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-getCount">
+		<code>getCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-getBuckets">
+		<code>getBuckets() <span class="kw">const</span> -&gt; DensePair *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-getTombstones">
+		<code>getTombstones() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-getHashValue">
+		<code><span class="kw">static</span> getHashValue(<span class="kw">const</span> Key &amp;key) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-getEmptyKey">
+		<code><span class="kw">static</span> getEmptyKey() -&gt; <span class="kw">const</span> Key</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-getTombstoneKey">
+		<code><span class="kw">static</span> getTombstoneKey() -&gt; <span class="kw">const</span> Key</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBuckets">
+		<code>DensePair * mBuckets</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCount">
+		<code><span class="kw">u32</span> mCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEntries">
+		<code><span class="kw">u32</span> mEntries</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTombstones">
+		<code><span class="kw">u32</span> mTombstones</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Containers.html">Containers</a>
+				
+			
+			/ <span>TDenseMap</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TDenseMap</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;class Key, class Value, class KeyInfo = DenseMapInfo&lt;Key&gt;, u32 Size = 64&gt;</code></div>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__TSharedUnorderedTypeHelper__Hash.html">Hash</a>-map with densely stored values, using quadratic probing for lookup.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>Key</code></th><td><p><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> that represents the key in the map. Must have a specialization for <a class="type-ref" href="b3d__DenseMapInfo.html">DenseMapInfo</a></p>
+<p>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a></p>
+<blockquote>
+<p>,
+that provides a value representing an empty key value and a tombstone key value
+(</p>
+</blockquote>
+</td></tr>
+					
+						<tr><th scope="row"><code>Value</code></th><td><p><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of values to store in the hash-map.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>KeyInfo</code></th><td><p><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> that provides information about empty and tombstone key values for the provided type. The
+default value will handle pointers and unsigned integers, using -1 for empty key and -2 for
+tombstone key value.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>Size</code></th><td><p>Initial capacity of the map.</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-TDenseMap-Key--Value--KeyInfo--Size-" class="member public method">
+	<h4 class="member-name">TDenseMap&lt;Key, Value, KeyInfo, Size&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a>, Value, KeyInfo, Size&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TDenseMap-Key--Value--KeyInfo--Size--1" class="member public method">
+	<h4 class="member-name">TDenseMap&lt;Key, Value, KeyInfo, Size&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a>, Value, KeyInfo, Size&gt;(<span class="kw">const</span> <a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;Key, Value&gt; &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TDenseMap-Key--Value--KeyInfo--Size--2" class="member public method">
+	<h4 class="member-name">TDenseMap&lt;Key, Value, KeyInfo, Size&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a>, Value, KeyInfo, Size&gt;(<a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;Key, Value&gt; &amp;&amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TDenseMap-Key--Value--KeyInfo--Size--3" class="member public method">
+	<h4 class="member-name">TDenseMap&lt;Key, Value, KeyInfo, Size&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a>, Value, KeyInfo, Size&gt;(<span class="kw">u32</span> n)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TDenseMap-Key--Value--KeyInfo--Size-" class="member public method">
+	<h4 class="member-name">~TDenseMap&lt;Key, Value, KeyInfo, Size&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a>, Value, KeyInfo, Size&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">Iterator begin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">Iterator end()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin-1" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">ConstIterator begin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end-1" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">ConstIterator end() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-empty" class="member public method">
+	<h4 class="member-name">empty</h4>
+	<div class="member-signature"><span class="kw">bool</span> empty() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-size" class="member public method">
+	<h4 class="member-name">size</h4>
+	<div class="member-signature"><span class="kw">u32</span> size() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-resize" class="member public method">
+	<h4 class="member-name">resize</h4>
+	<div class="member-signature"><span class="kw">void</span> resize(<span class="kw">u32</span> n)</div>
+	<p class="brief">Grow so that it has at least n mBuckets.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-clear" class="member public method">
+	<h4 class="member-name">clear</h4>
+	<div class="member-signature"><span class="kw">void</span> clear()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-contains" class="member public method">
+	<h4 class="member-name">contains</h4>
+	<div class="member-signature"><span class="kw">bool</span> contains(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-find" class="member public method">
+	<h4 class="member-name">find</h4>
+	<div class="member-signature">Iterator find(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-find-1" class="member public method">
+	<h4 class="member-name">find</h4>
+	<div class="member-signature">ConstIterator find(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-insert" class="member public method">
+	<h4 class="member-name">insert</h4>
+	<div class="member-signature">std::pair&lt;Iterator, <span class="kw">bool</span>&gt; insert(<span class="kw">const</span> std::pair&lt;Key, Value&gt; &amp;pair)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-erase" class="member public method">
+	<h4 class="member-name">erase</h4>
+	<div class="member-signature"><span class="kw">bool</span> erase(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-erase-1" class="member public method">
+	<h4 class="member-name">erase</h4>
+	<div class="member-signature"><span class="kw">bool</span> erase(Iterator iter)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-construct" class="member public method">
+	<h4 class="member-name">construct</h4>
+	<div class="member-signature">DensePair &amp;construct(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature">Value &amp;operator[](<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a>, Value, KeyInfo, Size&gt; &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;Key, Value&gt; &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator==</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator==(<span class="kw">const</span> <a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;Key, Value&gt; &amp;other) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator!=</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator!=(<span class="kw">const</span> <a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;Key, Value&gt; &amp;other) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-init" class="member private method">
+	<h4 class="member-name">init</h4>
+	<div class="member-signature"><span class="kw">void</span> init()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-update" class="member private method">
+	<h4 class="member-name">update</h4>
+	<div class="member-signature"><span class="kw">void</span> update(DensePair *t)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-copy" class="member private method">
+	<h4 class="member-name">copy</h4>
+	<div class="member-signature"><span class="kw">void</span> copy(<span class="kw">const</span> <a class="type-ref" href="b3d__TDenseMap.html">TDenseMap</a>&lt;Key, Value&gt; &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-insertBucket" class="member private method">
+	<h4 class="member-name">insertBucket</h4>
+	<div class="member-signature">DensePair *insertBucket(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key, <span class="kw">const</span> Value &amp;value, DensePair *temp)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-lookup" class="member private method">
+	<h4 class="member-name">lookup</h4>
+	<div class="member-signature"><span class="kw">bool</span> lookup(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key, DensePair *&amp;f) <span class="kw">const</span></div>
+	<p class="brief">Lookup the appropriate bucket for key, returning it in .</p>
+	<div class="description"><p>If the bucket contains the key and a value,
+this returns true, otherwise it returns a bucket with an empty marker or tombstone and returns false.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-append" class="member private method">
+	<h4 class="member-name">append</h4>
+	<div class="member-signature"><span class="kw">void</span> append(<span class="kw">u32</span> n)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-grow" class="member private method">
+	<h4 class="member-name">grow</h4>
+	<div class="member-signature"><span class="kw">void</span> grow(<span class="kw">u32</span> n)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-shrink" class="member private method">
+	<h4 class="member-name">shrink</h4>
+	<div class="member-signature"><span class="kw">void</span> shrink()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-getCount" class="member private method">
+	<h4 class="member-name">getCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> getCount() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-getBuckets" class="member private method">
+	<h4 class="member-name">getBuckets</h4>
+	<div class="member-signature">DensePair *getBuckets() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-getTombstones" class="member private method">
+	<h4 class="member-name">getTombstones</h4>
+	<div class="member-signature"><span class="kw">u32</span> getTombstones() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-getHashValue" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>getHashValue</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> getHashValue(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> &amp;key)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-getEmptyKey" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>getEmptyKey</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> getEmptyKey()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-getTombstoneKey" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>getTombstoneKey</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">Key</a> getTombstoneKey()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mBuckets" class="member private field">
+	<h4 class="member-name">mBuckets</h4>
+	<div class="member-signature">DensePair * mBuckets</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCount" class="member private field">
+	<h4 class="member-name">mCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mEntries" class="member private field">
+	<h4 class="member-name">mEntries</h4>
+	<div class="member-signature"><span class="kw">u32</span> mEntries</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTombstones" class="member private field">
+	<h4 class="member-name">mTombstones</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTombstones</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

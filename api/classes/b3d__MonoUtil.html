@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::MonoUtil — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MonoUtil</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-MonoToWString">
+		<code><span class="kw">static</span> MonoToWString(MonoString *str) -&gt; WString</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MonoToString">
+		<code><span class="kw">static</span> MonoToString(MonoString *str) -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WstringToMono">
+		<code><span class="kw">static</span> WstringToMono(<span class="kw">const</span> WString &amp;str) -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WstringToMono-1">
+		<code><span class="kw">static</span> WstringToMono(<span class="kw">const</span> wchar_t *string) -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StringToMono">
+		<code><span class="kw">static</span> StringToMono(<span class="kw">const</span> String &amp;str) -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StringToMono-1">
+		<code><span class="kw">static</span> StringToMono(<span class="kw">const</span> <span class="kw">char</span> *string) -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClassName">
+		<code><span class="kw">static</span> GetClassName(MonoObject *obj, String &amp;ns, String &amp;typeName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClassName-1">
+		<code><span class="kw">static</span> GetClassName(::MonoClass *monoClass, String &amp;ns, String &amp;typeName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClassName-2">
+		<code><span class="kw">static</span> GetClassName(MonoReflectionType *monoReflType, String &amp;ns, String &amp;typeName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClass">
+		<code><span class="kw">static</span> GetClass(MonoObject *object) -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClass-1">
+		<code><span class="kw">static</span> GetClass(MonoReflectionType *type) -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetType">
+		<code><span class="kw">static</span> GetType(MonoObject *object) -&gt; MonoReflectionType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetType-1">
+		<code><span class="kw">static</span> GetType(::MonoClass *klass) -&gt; MonoReflectionType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NewGcHandle">
+		<code><span class="kw">static</span> NewGcHandle(MonoObject *object, <span class="kw">bool</span> pinned = <span class="kw">true</span>) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NewWeakGcHandle">
+		<code><span class="kw">static</span> NewWeakGcHandle(MonoObject *object) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FreeGcHandle">
+		<code><span class="kw">static</span> FreeGcHandle(<span class="kw">u32</span> handle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetObjectFromGcHandle">
+		<code><span class="kw">static</span> GetObjectFromGcHandle(<span class="kw">u32</span> handle) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Box">
+		<code><span class="kw">static</span> Box(::MonoClass *klass, <span class="kw">void</span> *value) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Unbox">
+		<code><span class="kw">static</span> Unbox(MonoObject *object) -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ValueCopy">
+		<code><span class="kw">static</span> ValueCopy(<span class="kw">void</span> *dest, <span class="kw">void</span> *src, ::MonoClass *klass) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReferenceCopy">
+		<code><span class="kw">static</span> ReferenceCopy(<span class="kw">void</span> *dest, MonoObject *object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsSubClassOf">
+		<code><span class="kw">static</span> IsSubClassOf(::MonoClass *subClass, ::MonoClass *parentClass) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsValueType">
+		<code><span class="kw">static</span> IsValueType(::MonoClass *object) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEnum">
+		<code><span class="kw">static</span> IsEnum(::MonoClass *object) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEnumPrimitiveType">
+		<code><span class="kw">static</span> GetEnumPrimitiveType(::MonoClass *enumClass) -&gt; MonoPrimitiveType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrimitiveType">
+		<code><span class="kw">static</span> GetPrimitiveType(::MonoClass *monoClass) -&gt; MonoPrimitiveType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrimitiveTypeClass">
+		<code><span class="kw">static</span> GetPrimitiveTypeClass(MonoPrimitiveType primitiveType) -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrimitiveTypeClass-1">
+		<code><span class="kw">static</span> GetPrimitiveTypeClass(<span class="kw">const</span> String &amp;typeName) -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BindGenericParameters">
+		<code><span class="kw">static</span> BindGenericParameters(::MonoClass *klass, ::MonoClass **params, <span class="kw">u32</span> numParams) -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGenericParameters">
+		<code><span class="kw">static</span> GetGenericParameters(::MonoClass *klass, ::MonoClass **params, <span class="kw">u32</span> &amp;numParams) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGenericParameters-1">
+		<code><span class="kw">static</span> GetGenericParameters(::MonoReflectionType *type, ::MonoClass **params, <span class="kw">u32</span> &amp;numParams) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUint16Class">
+		<code><span class="kw">static</span> GetUint16Class() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInt16Class">
+		<code><span class="kw">static</span> GetInt16Class() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUint32Class">
+		<code><span class="kw">static</span> GetUint32Class() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInt32Class">
+		<code><span class="kw">static</span> GetInt32Class() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUint64Class">
+		<code><span class="kw">static</span> GetUint64Class() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInt64Class">
+		<code><span class="kw">static</span> GetInt64Class() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStringClass">
+		<code><span class="kw">static</span> GetStringClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFloatClass">
+		<code><span class="kw">static</span> GetFloatClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDoubleClass">
+		<code><span class="kw">static</span> GetDoubleClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBoolClass">
+		<code><span class="kw">static</span> GetBoolClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetByteClass">
+		<code><span class="kw">static</span> GetByteClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSByteClass">
+		<code><span class="kw">static</span> GetSByteClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCharClass">
+		<code><span class="kw">static</span> GetCharClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetObjectClass">
+		<code><span class="kw">static</span> GetObjectClass() -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ThrowIfException">
+		<code><span class="kw">static</span> ThrowIfException(MonoException *exception) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ThrowIfException-1">
+		<code><span class="kw">static</span> ThrowIfException(MonoObject *exception) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Mono.html">Mono</a>
+				
+			
+			/ <span>MonoUtil</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">MonoUtil</code>
+			</h1>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Utility.html">Utility</a> class containing methods for various common Mono/Script related operations.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-MonoToWString" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>MonoToWString</h4>
+	<div class="member-signature"><span class="kw">static</span> WString MonoToWString(MonoString *str)</div>
+	<p class="brief">Converts a Mono (managed) string to a native wide string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MonoToString" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>MonoToString</h4>
+	<div class="member-signature"><span class="kw">static</span> String MonoToString(MonoString *str)</div>
+	<p class="brief">Converts a Mono (managed) string to a native narrow string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WstringToMono" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>WstringToMono</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *WstringToMono(<span class="kw">const</span> WString &amp;str)</div>
+	<p class="brief">Converts a native wide string to a Mono (managed) string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WstringToMono-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>WstringToMono</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *WstringToMono(<span class="kw">const</span> wchar_t *string)</div>
+	<p class="brief">Converts a native wide string to a Mono (managed) string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-StringToMono" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>StringToMono</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *StringToMono(<span class="kw">const</span> String &amp;str)</div>
+	<p class="brief">Converts a native narrow string to a Mono (managed) string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-StringToMono-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>StringToMono</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *StringToMono(<span class="kw">const</span> <span class="kw">char</span> *string)</div>
+	<p class="brief">Converts a native narrow string to a Mono (managed) string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClassName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetClassName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetClassName(MonoObject *obj, String &amp;ns, String &amp;typeName)</div>
+	<p class="brief">Outputs name and namespace for the type of the specified object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClassName-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetClassName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetClassName(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *monoClass, String &amp;ns, String &amp;typeName)</div>
+	<p class="brief">Outputs name and namespace for the specified type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClassName-2" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetClassName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetClassName(MonoReflectionType *monoReflType, String &amp;ns, String &amp;typeName)</div>
+	<p class="brief">Outputs name and namespace for the specified type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetClass(MonoObject *object)</div>
+	<p class="brief">Returns the class of the provided object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClass-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetClass(MonoReflectionType *type)</div>
+	<p class="brief">Returns the class of the provided type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetType" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetType</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoReflectionType *GetType(MonoObject *object)</div>
+	<p class="brief">Returns the type of the provided object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetType-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetType</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoReflectionType *GetType(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *klass)</div>
+	<p class="brief">Returns the type of the provided class.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NewGcHandle" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>NewGcHandle</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> NewGcHandle(MonoObject *object, <span class="kw">bool</span> pinned = <span class="kw">true</span>)</div>
+	<p class="brief">Creates a new GC handle for the provided managed object.</p>
+	<div class="description"><p>The handle can be stored and later used for retrieving
+the MonoObject* related to it by calling getObjectFromGCHandle(). This is a strong handle, meaning it will
+prevent the garbage collector from collecting the object until it is released by calling freeGCHandle().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Managed object to create the handle for.</dd><dt>pinned</dt><dd>If true the object will be pinned in memory, meaning you will be allowed to store
+a reference to the MonoObject directly. Never store MonoObject* unless they have been
+previously pinned (instead use getObjectFromGCHandle*( to get the current pointer).
+Note that pinning can have an impact on memory fragmentation as it prevents the GC from
+moving the object, so use it sparingly.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-NewWeakGcHandle" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>NewWeakGcHandle</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> NewWeakGcHandle(MonoObject *object)</div>
+	<p class="brief">Creates a new GC handle for the provided managed object.</p>
+	<div class="description"><p>The handle can be stored and later used for retrieving
+the MonoObject* related to it by calling getObjectFromGCHandle(). This is a weak handle, meaning it will NOT
+prevent the garbage collector from collecting the object. getObjectFromGCHandle() will return null if the GC
+collected the object and handle is no longer valid.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FreeGcHandle" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>FreeGcHandle</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> FreeGcHandle(<span class="kw">u32</span> handle)</div>
+	<p class="brief">Frees a GC handle previously allocated with newGCHandle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetObjectFromGcHandle" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetObjectFromGcHandle</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *GetObjectFromGcHandle(<span class="kw">u32</span> handle)</div>
+	<p class="brief">Returns a MonoObject from an allocated GC handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Box" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Box</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *Box(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *klass, <span class="kw">void</span> *value)</div>
+	<p class="brief">Converts a managed value type into a reference type by boxing it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Unbox" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Unbox</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> *Unbox(MonoObject *object)</div>
+	<p class="brief">Unboxes a managed object back to a raw value type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ValueCopy" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ValueCopy</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ValueCopy(<span class="kw">void</span> *dest, <span class="kw">void</span> *src, ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *klass)</div>
+	<p class="brief">Copies the value from
+to .</p>
+	<div class="description"><p>This must be a value-type of type .
+You need to use this
+form of copying if
+is a struct that gets passed to managed code and it contains a reference type. This
+way the GC is informed about the reference in the struct. You can use normal copies otherwise.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReferenceCopy" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ReferenceCopy</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ReferenceCopy(<span class="kw">void</span> *dest, MonoObject *object)</div>
+	<p class="brief">Copies the pointer to a reference type
+to ,
+ensuring
+also points to the object.</p>
+	<div class="description"><p>This
+needs to be used if
+is being passed to managed code (e.g. an output parameter in a method). Otherwise
+normal copies can be used.
+must be large enough to hold sizeof(MonoObject*).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsSubClassOf" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsSubClassOf</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsSubClassOf(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *subClass, ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *parentClass)</div>
+	<p class="brief">Checks if this class is a sub class of the specified class.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsValueType" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsValueType</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsValueType(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *object)</div>
+	<p class="brief">Checks is the specified class a value type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsEnum" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsEnum</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsEnum(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *object)</div>
+	<p class="brief">Checks is the specified class an enum.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetEnumPrimitiveType" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetEnumPrimitiveType</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="../enums/b3d__MonoPrimitiveType.html">MonoPrimitiveType</a> GetEnumPrimitiveType(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *enumClass)</div>
+	<p class="brief">Returns the underlying primitive type for an enum.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPrimitiveType" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetPrimitiveType</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="../enums/b3d__MonoPrimitiveType.html">MonoPrimitiveType</a> GetPrimitiveType(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *monoClass)</div>
+	<p class="brief">Returns the primitive type of the provided class.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPrimitiveTypeClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetPrimitiveTypeClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetPrimitiveTypeClass(<a class="type-ref" href="../enums/b3d__MonoPrimitiveType.html">MonoPrimitiveType</a> primitiveType)</div>
+	<p class="brief">Returns a corresponding primitive class type based on the provided enum.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPrimitiveTypeClass-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetPrimitiveTypeClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetPrimitiveTypeClass(<span class="kw">const</span> String &amp;typeName)</div>
+	<p class="brief">Returns a corresponding primitive class type based on the provided name (e.g. float, int, bool, etc.)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BindGenericParameters" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>BindGenericParameters</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *BindGenericParameters(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *klass, ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> **params, <span class="kw">u32</span> numParams)</div>
+	<p class="brief">Binds parameters to a generic class, and returns a new instantiable class with the bound parameters.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGenericParameters" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGenericParameters</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetGenericParameters(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *klass, ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> **params, <span class="kw">u32</span> &amp;numParams)</div>
+	<p class="brief">Returns the generic parameters of the provided type.
+must be a pre-allocated buffer able to hold the
+class types for each parameter.</p>
+	<div class="description"><p>If
+is null, then
+will be populated with the number of
+available parameters.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetGenericParameters-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGenericParameters</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetGenericParameters(::MonoReflectionType *type, ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> **params, <span class="kw">u32</span> &amp;numParams)</div>
+	<p class="brief">Returns the generic parameters of the provided type.
+must be a pre-allocated buffer able to hold the
+class types for each parameter.</p>
+	<div class="description"><p>If
+is null, then
+will be populated with the number of
+available parameters.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetUint16Class" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetUint16Class</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetUint16Class()</div>
+	<p class="brief">Returns Mono class for a 16-bit unsigned integer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInt16Class" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetInt16Class</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetInt16Class()</div>
+	<p class="brief">Returns Mono class for a 16-bit signed integer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUint32Class" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetUint32Class</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetUint32Class()</div>
+	<p class="brief">Returns Mono class for a 32-bit unsigned integer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInt32Class" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetInt32Class</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetInt32Class()</div>
+	<p class="brief">Returns Mono class for a 32-bit signed integer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUint64Class" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetUint64Class</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetUint64Class()</div>
+	<p class="brief">Returns Mono class for a 64-bit unsigned integer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInt64Class" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetInt64Class</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetInt64Class()</div>
+	<p class="brief">Returns Mono class for a 32-bit signed integer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStringClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetStringClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetStringClass()</div>
+	<p class="brief">Returns Mono class for a string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFloatClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetFloatClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetFloatClass()</div>
+	<p class="brief">Returns Mono class for a floating point number.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDoubleClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetDoubleClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetDoubleClass()</div>
+	<p class="brief">Returns Mono class for a double floating point number.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBoolClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetBoolClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetBoolClass()</div>
+	<p class="brief">Returns Mono class for a boolean.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetByteClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetByteClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetByteClass()</div>
+	<p class="brief">Returns Mono class for an unsigned byte.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSByteClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetSByteClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetSByteClass()</div>
+	<p class="brief">Returns Mono class for a byte.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCharClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetCharClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetCharClass()</div>
+	<p class="brief">Returns Mono class for a char.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetObjectClass" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetObjectClass</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetObjectClass()</div>
+	<p class="brief">Returns Mono class for a generic object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ThrowIfException" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ThrowIfException</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ThrowIfException(MonoException *exception)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ThrowIfException-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ThrowIfException</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ThrowIfException(MonoObject *exception)</div>
+	<p class="brief">Throws a native exception if the provided object is a valid managed exception.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::IRigidbodyImplementation — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">IRigidbodyImplementation</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--IRigidbodyImplementation">
+		<code><span class="kw">virtual</span> ~IRigidbodyImplementation() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Move">
+		<code><span class="kw">virtual</span> Move(<span class="kw">const</span> Vector3 &amp;position) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rotate">
+		<code><span class="kw">virtual</span> Rotate(<span class="kw">const</span> Quaternion &amp;rotation) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMass">
+		<code><span class="kw">virtual</span> SetMass(<span class="kw">float</span> mass) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetIsKinematic">
+		<code><span class="kw">virtual</span> SetIsKinematic(<span class="kw">bool</span> kinematic) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsSleeping">
+		<code><span class="kw">virtual</span> IsSleeping() <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Sleep">
+		<code><span class="kw">virtual</span> Sleep() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WakeUp">
+		<code><span class="kw">virtual</span> WakeUp() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSleepThreshold">
+		<code><span class="kw">virtual</span> SetSleepThreshold(<span class="kw">float</span> threshold) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUseGravity">
+		<code><span class="kw">virtual</span> SetUseGravity(<span class="kw">bool</span> gravity) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVelocity">
+		<code><span class="kw">virtual</span> SetVelocity(<span class="kw">const</span> Vector3 &amp;velocity) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVelocity">
+		<code><span class="kw">virtual</span> GetVelocity() <span class="kw">const</span> = 0 -&gt; Vector3</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetAngularVelocity">
+		<code><span class="kw">virtual</span> SetAngularVelocity(<span class="kw">const</span> Vector3 &amp;velocity) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAngularVelocity">
+		<code><span class="kw">virtual</span> GetAngularVelocity() <span class="kw">const</span> = 0 -&gt; Vector3</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDrag">
+		<code><span class="kw">virtual</span> SetDrag(<span class="kw">float</span> drag) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetAngularDrag">
+		<code><span class="kw">virtual</span> SetAngularDrag(<span class="kw">float</span> drag) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetInertiaTensor">
+		<code><span class="kw">virtual</span> SetInertiaTensor(<span class="kw">const</span> Vector3 &amp;tensor) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInertiaTensor">
+		<code><span class="kw">virtual</span> GetInertiaTensor() <span class="kw">const</span> = 0 -&gt; Vector3</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMaxAngularVelocity">
+		<code><span class="kw">virtual</span> SetMaxAngularVelocity(<span class="kw">float</span> velocity) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFlags">
+		<code><span class="kw">virtual</span> SetFlags(RigidbodyFlags flags) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddForce">
+		<code><span class="kw">virtual</span> AddForce(<span class="kw">const</span> Vector3 &amp;force, ForceMode mode = ForceMode::Force) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddTorque">
+		<code><span class="kw">virtual</span> AddTorque(<span class="kw">const</span> Vector3 &amp;torque, ForceMode mode = ForceMode::Force) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddForceAtPoint">
+		<code><span class="kw">virtual</span> AddForceAtPoint(<span class="kw">const</span> Vector3 &amp;force, <span class="kw">const</span> Vector3 &amp;position, PointForceMode mode = PointForceMode::Force) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVelocityAtPoint">
+		<code><span class="kw">virtual</span> GetVelocityAtPoint(<span class="kw">const</span> Vector3 &amp;point) <span class="kw">const</span> = 0 -&gt; Vector3</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateMassDistribution">
+		<code><span class="kw">virtual</span> UpdateMassDistribution(<span class="kw">bool</span> autoMassEnabled) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTransform">
+		<code><span class="kw">virtual</span> SetTransform(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Quaternion &amp;rotation) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTransform">
+		<code><span class="kw">virtual</span> GetTransform(Vector3 &amp;outPosition, Quaternion &amp;outRotation) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCenterOfMass">
+		<code><span class="kw">virtual</span> SetCenterOfMass(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Quaternion &amp;rotation) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCenterOfMass">
+		<code><span class="kw">virtual</span> GetCenterOfMass(Vector3 &amp;outPosition, Quaternion &amp;outRotation) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSolverIterationCounts">
+		<code><span class="kw">virtual</span> SetSolverIterationCounts(<span class="kw">u32</span> positionCount, <span class="kw">u32</span> velocityCount) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddToScene">
+		<code><span class="kw">virtual</span> AddToScene(PhysicsScene &amp;scene) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveFromScene">
+		<code><span class="kw">virtual</span> RemoveFromScene() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AttachShape">
+		<code><span class="kw">virtual</span> AttachShape(<span class="kw">const</span> SPtr&lt;ColliderShape&gt; &amp;shape) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DetachShape">
+		<code><span class="kw">virtual</span> DetachShape(<span class="kw">const</span> SPtr&lt;ColliderShape&gt; &amp;shape) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Physics.html">Physics</a>
+				
+			
+			/ <span>IRigidbodyImplementation</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">IRigidbodyImplementation</code>
+			</h1>
+			
+			
+			<div class="description"><p>Low-level interface for a rigidbody used by the <a class="type-ref" href="b3d__Rigidbody.html">Rigidbody</a> component.</p>
+<p>Should be implemented by the physics plugin to provide rigidbody functionality.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--IRigidbodyImplementation" class="member public method">
+	<h4 class="member-name">~IRigidbodyImplementation</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~IRigidbodyImplementation() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Move" class="member public method">
+	<h4 class="member-name">Move</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Move(<span class="kw">const</span> Vector3 &amp;position) = 0</div>
+	<p class="brief">Moves the rigidbody to a specific position.</p>
+	<div class="description"><p>This method will ensure physically correct movement, meaning the body
+will collide with other objects along the way.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Rotate" class="member public method">
+	<h4 class="member-name">Rotate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Rotate(<span class="kw">const</span> Quaternion &amp;rotation) = 0</div>
+	<p class="brief">Rotates the rigidbody.</p>
+	<div class="description"><p>This method will ensure physically correct rotation, meaning the body will collide with
+other objects along the way.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetMass" class="member public method">
+	<h4 class="member-name">SetMass</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetMass(<span class="kw">float</span> mass) = 0</div>
+	<p class="brief">Determines the mass of the object and all of its collider shapes.</p>
+	<div class="description"><p>Only relevant if <a class="type-ref" href="../enums/b3d__RigidbodyFlag.html#val-AutoMass">RigidbodyFlag::AutoMass</a> or
+<a class="type-ref" href="../enums/b3d__RigidbodyFlag.html#val-AutoTensors">RigidbodyFlag::AutoTensors</a> is turned off. Value of zero means the object is immovable (but can be rotated).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetIsKinematic" class="member public method">
+	<h4 class="member-name">SetIsKinematic</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetIsKinematic(<span class="kw">bool</span> kinematic) = 0</div>
+	<p class="brief">Determines if the body is kinematic.</p>
+	<div class="description"><p>Kinematic body will not move in response to external forces (for example
+gravity, or another object pushing it), essentially behaving like collider. Unlike a collider though, you can
+still move the object and have other dynamic objects respond correctly (meaning it will push other objects).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsSleeping" class="member public method">
+	<h4 class="member-name">IsSleeping</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsSleeping() <span class="kw">const</span> = 0</div>
+	<p class="brief">Checks if the body is sleeping.</p>
+	<div class="description"><p>Objects that aren't moved/rotated for a while are put to sleep to reduce load
+on the physics system.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Sleep" class="member public method">
+	<h4 class="member-name">Sleep</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Sleep() = 0</div>
+	<p class="brief">Forces the object to sleep.</p>
+	<div class="description"><p>Useful if you know the object will not move in any significant way for a while.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WakeUp" class="member public method">
+	<h4 class="member-name">WakeUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> WakeUp() = 0</div>
+	<p class="brief">Wakes an object up.</p>
+	<div class="description"><p>Useful if you modified properties of this object, and potentially surrounding objects which
+might result in the object being moved by physics (although the physics system will automatically wake the
+object up for majority of such cases).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetSleepThreshold" class="member public method">
+	<h4 class="member-name">SetSleepThreshold</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetSleepThreshold(<span class="kw">float</span> threshold) = 0</div>
+	<p class="brief">Determines a threshold of force and torque under which the object will be considered to be put to sleep.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetUseGravity" class="member public method">
+	<h4 class="member-name">SetUseGravity</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetUseGravity(<span class="kw">bool</span> gravity) = 0</div>
+	<p class="brief">Determines whether or not the rigidbody will have the global gravity force applied to it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetVelocity" class="member public method">
+	<h4 class="member-name">SetVelocity</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetVelocity(<span class="kw">const</span> Vector3 &amp;velocity) = 0</div>
+	<p class="brief">Determines the linear velocity of the body.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVelocity" class="member public method">
+	<h4 class="member-name">GetVelocity</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector3 GetVelocity() <span class="kw">const</span> = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetAngularVelocity" class="member public method">
+	<h4 class="member-name">SetAngularVelocity</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetAngularVelocity(<span class="kw">const</span> Vector3 &amp;velocity) = 0</div>
+	<p class="brief">Determines the angular velocity of the body.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAngularVelocity" class="member public method">
+	<h4 class="member-name">GetAngularVelocity</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector3 GetAngularVelocity() <span class="kw">const</span> = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetDrag" class="member public method">
+	<h4 class="member-name">SetDrag</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetDrag(<span class="kw">float</span> drag) = 0</div>
+	<p class="brief">Determines the linear drag of the body.</p>
+	<div class="description"><p>Higher drag values means the object resists linear movement more.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetAngularDrag" class="member public method">
+	<h4 class="member-name">SetAngularDrag</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetAngularDrag(<span class="kw">float</span> drag) = 0</div>
+	<p class="brief">Determines the angular drag of the body.</p>
+	<div class="description"><p>Higher drag values means the object resists angular movement more.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetInertiaTensor" class="member public method">
+	<h4 class="member-name">SetInertiaTensor</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetInertiaTensor(<span class="kw">const</span> Vector3 &amp;tensor) = 0</div>
+	<p class="brief">Determines the inertia tensor in local mass space.</p>
+	<div class="description"><p>Inertia tensor determines how difficult is to rotate the
+object. Values of zero in the inertia tensor mean the object will be unable to rotate around a specific axis.
+Only relevant if <a class="type-ref" href="../enums/b3d__RigidbodyFlag.html#val-AutoTensors">RigidbodyFlag::AutoTensors</a> is turned off.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetInertiaTensor" class="member public method">
+	<h4 class="member-name">GetInertiaTensor</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector3 GetInertiaTensor() <span class="kw">const</span> = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetMaxAngularVelocity" class="member public method">
+	<h4 class="member-name">SetMaxAngularVelocity</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetMaxAngularVelocity(<span class="kw">float</span> velocity) = 0</div>
+	<p class="brief">Determines the maximum angular velocity of the rigidbody.</p>
+	<div class="description"><p>Velocity will be clamped to this value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFlags" class="member public method">
+	<h4 class="member-name">SetFlags</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetFlags(RigidbodyFlags flags) = 0</div>
+	<p class="brief"><a class="type-ref" href="b3d__Flags.html">Flags</a> that control the behaviour of the rigidbody.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddForce" class="member public method">
+	<h4 class="member-name">AddForce</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> AddForce(<span class="kw">const</span> Vector3 &amp;force, <a class="type-ref" href="../enums/b3d__ForceMode.html">ForceMode</a> mode = <a class="type-ref" href="../enums/b3d__ForceMode.html#val-Force">ForceMode::Force</a>) = 0</div>
+	<p class="brief">Applies a force to the center of the mass of the rigidbody.</p>
+	<div class="description"><p>This will produce linear momentum.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>force</dt><dd>Force to apply.</dd><dt>mode</dt><dd>Determines what is the type of .</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-AddTorque" class="member public method">
+	<h4 class="member-name">AddTorque</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> AddTorque(<span class="kw">const</span> Vector3 &amp;torque, <a class="type-ref" href="../enums/b3d__ForceMode.html">ForceMode</a> mode = <a class="type-ref" href="../enums/b3d__ForceMode.html#val-Force">ForceMode::Force</a>) = 0</div>
+	<p class="brief">Applies a torque to the rigidbody.</p>
+	<div class="description"><p>This will produce angular momentum.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>torque</dt><dd>Torque to apply.</dd><dt>mode</dt><dd>Determines what is the type of .</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-AddForceAtPoint" class="member public method">
+	<h4 class="member-name">AddForceAtPoint</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> AddForceAtPoint(<span class="kw">const</span> Vector3 &amp;force, <span class="kw">const</span> Vector3 &amp;position, <a class="type-ref" href="../enums/b3d__PointForceMode.html">PointForceMode</a> mode = <a class="type-ref" href="../enums/b3d__PointForceMode.html#val-Force">PointForceMode::Force</a>) = 0</div>
+	<p class="brief">Applies a force to a specific point on the rigidbody.</p>
+	<div class="description"><p>This will in most cases produce both linear and angular
+momentum.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>force</dt><dd>Force to apply.</dd><dt>position</dt><dd>World position to apply the force at.</dd><dt>mode</dt><dd>Determines what is the type of .</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetVelocityAtPoint" class="member public method">
+	<h4 class="member-name">GetVelocityAtPoint</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector3 GetVelocityAtPoint(<span class="kw">const</span> Vector3 &amp;point) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the total (linear + angular) velocity at a specific point.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>point</dt><dd>Point in world space.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Total velocity of the point.</p>
+	
+</div><div id="mem-public-UpdateMassDistribution" class="member public method">
+	<h4 class="member-name">UpdateMassDistribution</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateMassDistribution(<span class="kw">bool</span> autoMassEnabled) = 0</div>
+	<p class="brief">Recalculates rigidbody's mass, inertia tensors and center of mass depending on the currently set child colliders.</p>
+	<div class="description"><p>This should be called whenever relevant child collider properties change (like mass or shape).</p>
+<p>If automatic tensor calculation is turned off then this will do nothing. If automatic mass calculation is turned
+off then this will use the mass set directly on the body using <a class="type-ref" href="b3d__IRigidbodyImplementation.html#mem-public-SetMass">SetMass</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetTransform" class="member public method">
+	<h4 class="member-name">SetTransform</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetTransform(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Quaternion &amp;rotation) = 0</div>
+	<p class="brief">Sets the transform of the low-level physics rigidbody object.</p>
+	<div class="description"><p>Unlike <a class="type-ref" href="b3d__IRigidbodyImplementation.html#mem-public-Move">Move</a>() and <a class="type-ref" href="b3d__IRigidbodyImplementation.html#mem-public-Rotate">Rotate</a>() this will not transform the
+body in a physically correct manner, but will instead &quot;teleport&quot; it immediately to the specified position and rotation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTransform" class="member public method">
+	<h4 class="member-name">GetTransform</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> GetTransform(Vector3 &amp;outPosition, Quaternion &amp;outRotation) = 0</div>
+	<p class="brief">Returns the transform that is currently assigned to the low-level physics rigidbody object.</p>
+	<div class="description"><p>This may be the transform
+you explicitly set via <a class="type-ref" href="b3d__IRigidbodyImplementation.html#mem-public-SetTransform">SetTransform</a>(), or a value that has been calculated by physics simulation for kinematic rigidbodies.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetCenterOfMass" class="member public method">
+	<h4 class="member-name">SetCenterOfMass</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetCenterOfMass(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Quaternion &amp;rotation) = 0</div>
+	<p class="brief">Sets the rigidbody's center of mass transform.</p>
+	<div class="description"><p>Only relevant if RigibodyFlag::AutoTensors is turned off.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Position of the center of mass.</dd><dt>rotation</dt><dd>Rotation that determines orientation of the inertia tensor (rotation of the center of mass frame).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetCenterOfMass" class="member public method">
+	<h4 class="member-name">GetCenterOfMass</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> GetCenterOfMass(Vector3 &amp;outPosition, Quaternion &amp;outRotation) = 0</div>
+	<p class="brief">Gets the rigidbody's center of mass transform.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outPosition</dt><dd>Position of the center of mass.</dd><dt>outRotation</dt><dd>Rotation that determines orientation of the inertia tensor (rotation of the center of mass frame).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetSolverIterationCounts" class="member public method">
+	<h4 class="member-name">SetSolverIterationCounts</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetSolverIterationCounts(<span class="kw">u32</span> positionCount, <span class="kw">u32</span> velocityCount) = 0</div>
+	<p class="brief">Determines the number of iterations to use when solving for position and velocity.</p>
+	<div class="description"><p>Higher values can improve precision and
+numerical stability of the simulation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddToScene" class="member public method">
+	<h4 class="member-name">AddToScene</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> AddToScene(<a class="type-ref" href="b3d__PhysicsScene.html">PhysicsScene</a> &amp;scene) = 0</div>
+	<p class="brief">Adds the rigidbody to the physics scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RemoveFromScene" class="member public method">
+	<h4 class="member-name">RemoveFromScene</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RemoveFromScene() = 0</div>
+	<p class="brief">Removes the rigidbody from the currently assigned physics scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AttachShape" class="member public method">
+	<h4 class="member-name">AttachShape</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> AttachShape(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ColliderShape.html">ColliderShape</a>&gt; &amp;shape) = 0</div>
+	<p class="brief">Assigns a new child shape to the rigidbody.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DetachShape" class="member public method">
+	<h4 class="member-name">DetachShape</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DetachShape(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ColliderShape.html">ColliderShape</a>&gt; &amp;shape) = 0</div>
+	<p class="brief">Removes a shape that was previously attached to the rigidbody.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

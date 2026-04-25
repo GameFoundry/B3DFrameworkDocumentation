@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::VirtualInput — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">VirtualInput</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-VirtualInput">
+		<code>VirtualInput()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetConfiguration">
+		<code>SetConfiguration(<span class="kw">const</span> SPtr&lt;InputConfiguration&gt; &amp;input) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetConfiguration">
+		<code>GetConfiguration() <span class="kw">const</span> -&gt; SPtr&lt;InputConfiguration&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOrCreateVirtualButton">
+		<code><span class="kw">static</span> GetOrCreateVirtualButton(<span class="kw">const</span> String &amp;name) -&gt; VirtualButton</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOrCreateVirtualAxis">
+		<code><span class="kw">static</span> GetOrCreateVirtualAxis(<span class="kw">const</span> String &amp;name) -&gt; VirtualAxis</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsButtonDown">
+		<code>IsButtonDown(<span class="kw">const</span> VirtualButton &amp;button, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsButtonUp">
+		<code>IsButtonUp(<span class="kw">const</span> VirtualButton &amp;button, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsButtonHeld">
+		<code>IsButtonHeld(<span class="kw">const</span> VirtualButton &amp;button, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAxisValue">
+		<code>GetAxisValue(<span class="kw">const</span> VirtualAxis &amp;axis, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnButtonDown">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> VirtualButton &amp;, <span class="kw">u32</span>)&gt; OnButtonDown</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnButtonUp">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> VirtualButton &amp;, <span class="kw">u32</span>)&gt; OnButtonUp</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnButtonHeld">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> VirtualButton &amp;, <span class="kw">u32</span>)&gt; OnButtonHeld</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateInternal">
+		<code>UpdateInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ButtonDown">
+		<code>ButtonDown(<span class="kw">const</span> ButtonEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ButtonUp">
+		<code>ButtonUp(<span class="kw">const</span> ButtonEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInputConfiguration">
+		<code>SPtr&lt;InputConfiguration&gt; mInputConfiguration</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDevices">
+		<code>Vector&lt;DeviceData&gt; mDevices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEvents">
+		<code>Queue&lt;VirtualButtonEvent&gt; mEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveModifiers">
+		<code><span class="kw">u32</span> mActiveModifiers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-tempButtons">
+		<code>Vector&lt;VirtualButton&gt; tempButtons</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-tempBtnDescs">
+		<code>Vector&lt;VirtualButtonInformation&gt; tempBtnDescs</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Input.html">Input</a>
+				
+			
+			/ <span>VirtualInput</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">VirtualInput</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;VirtualInput&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles virtual input that allows you to receive virtual input events that hide the actual physical input, allowing
+you to easily change the input keys while being transparent to the external code.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-VirtualInput" class="member public method">
+	<h4 class="member-name">VirtualInput</h4>
+	<div class="member-signature">VirtualInput()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetConfiguration" class="member public method">
+	<h4 class="member-name">SetConfiguration</h4>
+	<div class="member-signature"><span class="kw">void</span> SetConfiguration(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__InputConfiguration.html">InputConfiguration</a>&gt; &amp;input)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Input.html">Input</a> configuration that determines how physical keys map to virtual buttons.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetConfiguration" class="member public method">
+	<h4 class="member-name">GetConfiguration</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__InputConfiguration.html">InputConfiguration</a>&gt; GetConfiguration() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetOrCreateVirtualButton" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetOrCreateVirtualButton</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> GetOrCreateVirtualButton(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Creates a new virtual button associated with the name, or returns an existing button if it exists.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetOrCreateVirtualAxis" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetOrCreateVirtualAxis</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__VirtualAxis.html">VirtualAxis</a> GetOrCreateVirtualAxis(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Creates a new virtual axis associated with the name, or returns an existing axis if it exists.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsButtonDown" class="member public method">
+	<h4 class="member-name">IsButtonDown</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsButtonDown(<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> &amp;button, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Check is the virtual button just getting pressed.</p>
+	<div class="description"><p>This state is only active for one frame.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>button</dt><dd>Virtual button identifier.</dd><dt>deviceIndex</dt><dd>Optional device index in case multiple input devices are available.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsButtonUp" class="member public method">
+	<h4 class="member-name">IsButtonUp</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsButtonUp(<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> &amp;button, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Check is the virtual button just getting released.</p>
+	<div class="description"><p>This state is only active for one frame.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>button</dt><dd>Virtual button identifier.</dd><dt>deviceIndex</dt><dd>Optional device index in case multiple input devices are available.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsButtonHeld" class="member public method">
+	<h4 class="member-name">IsButtonHeld</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsButtonHeld(<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> &amp;button, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Check is the virtual button is being held.</p>
+	<div class="description"><p>This state is active as long as the button is being held down,
+possibly for multiple frames.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>button</dt><dd>Virtual button identifier.</dd><dt>deviceIndex</dt><dd>Optional device index in case multiple input devices are available.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetAxisValue" class="member public method">
+	<h4 class="member-name">GetAxisValue</h4>
+	<div class="member-signature"><span class="kw">float</span> GetAxisValue(<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualAxis.html">VirtualAxis</a> &amp;axis, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns normalized value for the specified input axis.</p>
+	<div class="description"><p>Returned value will usually be in [-1.0, 1.0] range, but
+can be outside the range for devices with unbound axes (for example mouse).</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>axis</dt><dd>Virtual axis identifier.</dd><dt>deviceIndex</dt><dd>Optional device index in case multiple input devices are available.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnButtonDown" class="member public field">
+	<h4 class="member-name">OnButtonDown</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> &amp;, <span class="kw">u32</span>)&gt; OnButtonDown</div>
+	<p class="brief">Triggered when a virtual button is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnButtonUp" class="member public field">
+	<h4 class="member-name">OnButtonUp</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> &amp;, <span class="kw">u32</span>)&gt; OnButtonUp</div>
+	<p class="brief">Triggered when a virtual button is released.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnButtonHeld" class="member public field">
+	<h4 class="member-name">OnButtonHeld</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> &amp;, <span class="kw">u32</span>)&gt; OnButtonHeld</div>
+	<p class="brief">Triggered every frame when a virtual button is being held down.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-UpdateInternal" class="member internal method">
+	<h4 class="member-name">UpdateInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateInternal()</div>
+	<p class="brief">Called once every frame.</p>
+	<div class="description"><p>Triggers button callbacks.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-ButtonDown" class="member private method">
+	<h4 class="member-name">ButtonDown</h4>
+	<div class="member-signature"><span class="kw">void</span> ButtonDown(<span class="kw">const</span> <a class="type-ref" href="b3d__ButtonEvent.html">ButtonEvent</a> &amp;event)</div>
+	<p class="brief">Performs all logic related to a button press.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ButtonUp" class="member private method">
+	<h4 class="member-name">ButtonUp</h4>
+	<div class="member-signature"><span class="kw">void</span> ButtonUp(<span class="kw">const</span> <a class="type-ref" href="b3d__ButtonEvent.html">ButtonEvent</a> &amp;event)</div>
+	<p class="brief">Performs all logic related to a button release.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mInputConfiguration" class="member private field">
+	<h4 class="member-name">mInputConfiguration</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__InputConfiguration.html">InputConfiguration</a>&gt; mInputConfiguration</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDevices" class="member private field">
+	<h4 class="member-name">mDevices</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__Input__DeviceData.html">DeviceData</a>&gt; mDevices</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mEvents" class="member private field">
+	<h4 class="member-name">mEvents</h4>
+	<div class="member-signature">Queue&lt;<a class="type-ref" href="b3d__VirtualInput__VirtualButtonEvent.html">VirtualButtonEvent</a>&gt; mEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveModifiers" class="member private field">
+	<h4 class="member-name">mActiveModifiers</h4>
+	<div class="member-signature"><span class="kw">u32</span> mActiveModifiers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-tempButtons" class="member private field">
+	<h4 class="member-name">tempButtons</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a>&gt; tempButtons</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-tempBtnDescs" class="member private field">
+	<h4 class="member-name">tempBtnDescs</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__VirtualButtonInformation.html">VirtualButtonInformation</a>&gt; tempBtnDescs</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

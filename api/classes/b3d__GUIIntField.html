@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIIntField — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIIntField</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIIntField">
+		<code>GUIIntField(<span class="kw">const</span> PrivatelyConstruct &amp;dummy, <span class="kw">const</span> GUIContent &amp;labelContent, <span class="kw">u32</span> labelWidth, <span class="kw">const</span> String &amp;style, <span class="kw">const</span> GUISizeConstraints &amp;dimensions, <span class="kw">bool</span> withLabel)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGuiTypeName">
+		<code><span class="kw">static</span> GetGuiTypeName() -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetValue">
+		<code>SetValue(i32 value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetValue">
+		<code>GetValue() <span class="kw">const</span> -&gt; i32</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRange">
+		<code>SetRange(i32 min, i32 max) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStep">
+		<code>SetStep(i32 step) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStep">
+		<code>GetStep() <span class="kw">const</span> -&gt; i32</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasInputFocus">
+		<code>HasInputFocus() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTint">
+		<code>SetTint(<span class="kw">const</span> Color &amp;color) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> GUIContent &amp;labelContent, <span class="kw">u32</span> labelWidth, <span class="kw">const</span> String &amp;styleClass = StringUtility::kBlank) -&gt; T *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnValueChanged">
+		<code>Event&lt;<span class="kw">void</span> (i32)&gt; OnValueChanged</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnConfirm">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnConfirm</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetValueInternal">
+		<code>SetValueInternal(i32 value, <span class="kw">bool</span> triggerEvent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUIIntField">
+		<code><span class="kw">virtual</span> ~GUIIntField() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-HasCustomCursor">
+		<code>HasCustomCursor(<span class="kw">const</span> GUIPhysicalPoint &amp;position, CursorType &amp;type) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnMouseEvent">
+		<code>DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ValueChanged">
+		<code>ValueChanged(<span class="kw">const</span> String &amp;newValue) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnFocusGained">
+		<code>DoOnFocusGained() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnFocusLost">
+		<code>DoOnFocusLost() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InputConfirmed">
+		<code>InputConfirmed() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetText">
+		<code>SetText(i32 value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ApplyRangeAndStep">
+		<code>ApplyRangeAndStep(i32 value) <span class="kw">const</span> -&gt; i32</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IntFilter">
+		<code><span class="kw">static</span> IntFilter(<span class="kw">const</span> String &amp;str) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInputBox">
+		<code>GUIInputBox * mInputBox</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mValue">
+		<code>i32 mValue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLastDragPos">
+		<code>GUIPhysicalUnit mLastDragPos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMinValue">
+		<code>i32 mMinValue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMaxValue">
+		<code>i32 mMaxValue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStep">
+		<code>i32 mStep</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsDragging">
+		<code><span class="kw">bool</span> mIsDragging</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsDragCursorSet">
+		<code><span class="kw">bool</span> mIsDragCursorSet</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mHasInputFocus">
+		<code><span class="kw">bool</span> mHasInputFocus</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI-Editor.html">GUI</a>
+				
+			
+			/ <span>GUIIntField</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIIntField</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__TGUIField.html">TGUIField&lt;GUIIntField&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>A composite GUI object representing an editor field.</p>
+<p>Editor fields are a combination of a label and an input field.
+Label is optional. This specific implementation displays a integer input field.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIIntField" class="member public method">
+	<h4 class="member-name">GUIIntField</h4>
+	<div class="member-signature">GUIIntField(<span class="kw">const</span> <a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a> &amp;dummy, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIContent.html">GUIContent</a> &amp;labelContent, <span class="kw">u32</span> labelWidth, <span class="kw">const</span> String &amp;style, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;dimensions, <span class="kw">bool</span> withLabel)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetGuiTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGuiTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> String &amp;GetGuiTypeName()</div>
+	<p class="brief">Returns type name of the GUI element used for finding GUI element styles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetValue" class="member public method">
+	<h4 class="member-name">SetValue</h4>
+	<div class="member-signature"><span class="kw">void</span> SetValue(i32 value)</div>
+	<p class="brief">Current value in the input field.</p>
+	<div class="description"><p>Value will be clamped according to range and step.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetValue" class="member public method">
+	<h4 class="member-name">GetValue</h4>
+	<div class="member-signature">i32 GetValue() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRange" class="member public method">
+	<h4 class="member-name">SetRange</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRange(i32 min, i32 max)</div>
+	<p class="brief">Sets a minimum and maximum allowed values in the input field.</p>
+	<div class="description"><p>Set to large negative/positive values if you don't require clamping.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetStep" class="member public method">
+	<h4 class="member-name">SetStep</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStep(i32 step)</div>
+	<p class="brief">Determines the minimum change allowed for the input field.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStep" class="member public method">
+	<h4 class="member-name">GetStep</h4>
+	<div class="member-signature">i32 GetStep() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasInputFocus" class="member public method">
+	<h4 class="member-name">HasInputFocus</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasInputFocus() <span class="kw">const</span></div>
+	<p class="brief">Checks is the input field currently active.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTint" class="member public method">
+	<h4 class="member-name">SetTint</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTint(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color) <span class="kw">override</span></div>
+	<p class="brief">Sets the tint of the GUI element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> T *Create(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIContent.html">GUIContent</a> &amp;labelContent, <span class="kw">u32</span> labelWidth, <span class="kw">const</span> String &amp;styleClass = StringUtility::kBlank)</div>
+	<p class="brief">Creates a new GUI editor field with a label.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>labelContent</dt><dd>Content to display in the editor field label.</dd><dt>labelWidth</dt><dd>Width of the label in pixels.</dd><dt>styleClass</dt><dd>Style class that will be used for determining GUI element visuals from the current style sheet. If no class is provided, default style is determined based on GUI element type.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnValueChanged" class="member public field">
+	<h4 class="member-name">OnValueChanged</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (i32)&gt; OnValueChanged</div>
+	<p class="brief">Triggers when the internal value changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnConfirm" class="member public field">
+	<h4 class="member-name">OnConfirm</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnConfirm</div>
+	<p class="brief">Triggered when the user hits the Enter key with the input box in focus.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SetValueInternal" class="member internal method">
+	<h4 class="member-name">SetValueInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> SetValueInternal(i32 value, <span class="kw">bool</span> triggerEvent)</div>
+	<p class="brief">Sets a new value in the input field, and also allows you to choose should the field trigger an onValueChanged
+event.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUIIntField" class="member protected method">
+	<h4 class="member-name">~GUIIntField</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUIIntField() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-HasCustomCursor" class="member protected method">
+	<h4 class="member-name">HasCustomCursor</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasCustomCursor(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> &amp;type) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks if the GUI element has a custom cursor and outputs the cursor type if it does.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnMouseEvent" class="member protected method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-ValueChanged" class="member protected method">
+	<h4 class="member-name">ValueChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> ValueChanged(<span class="kw">const</span> String &amp;newValue)</div>
+	<p class="brief">Triggered when the input box value changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnFocusGained" class="member protected method">
+	<h4 class="member-name">DoOnFocusGained</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnFocusGained()</div>
+	<p class="brief">Triggers when the input box receives keyboard focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnFocusLost" class="member protected method">
+	<h4 class="member-name">DoOnFocusLost</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnFocusLost()</div>
+	<p class="brief">Triggers when the input box loses keyboard focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InputConfirmed" class="member protected method">
+	<h4 class="member-name">InputConfirmed</h4>
+	<div class="member-signature"><span class="kw">void</span> InputConfirmed()</div>
+	<p class="brief">Triggered when the users confirms input in the input box.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetText" class="member protected method">
+	<h4 class="member-name">SetText</h4>
+	<div class="member-signature"><span class="kw">void</span> SetText(i32 value)</div>
+	<p class="brief">Updates the underlying input box with the text representing the provided integer value.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-ApplyRangeAndStep" class="member protected method">
+	<h4 class="member-name">ApplyRangeAndStep</h4>
+	<div class="member-signature">i32 ApplyRangeAndStep(i32 value) <span class="kw">const</span></div>
+	<p class="brief">Clamps the provided value to current valid range, and step interval.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IntFilter" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IntFilter</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IntFilter(<span class="kw">const</span> String &amp;str)</div>
+	<p class="brief">Callback that checks can the provided string be converted to an integer value.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mInputBox" class="member protected field">
+	<h4 class="member-name">mInputBox</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInputBox.html">GUIInputBox</a> * mInputBox</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mValue" class="member protected field">
+	<h4 class="member-name">mValue</h4>
+	<div class="member-signature">i32 mValue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLastDragPos" class="member protected field">
+	<h4 class="member-name">mLastDragPos</h4>
+	<div class="member-signature">GUIPhysicalUnit mLastDragPos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMinValue" class="member protected field">
+	<h4 class="member-name">mMinValue</h4>
+	<div class="member-signature">i32 mMinValue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMaxValue" class="member protected field">
+	<h4 class="member-name">mMaxValue</h4>
+	<div class="member-signature">i32 mMaxValue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStep" class="member protected field">
+	<h4 class="member-name">mStep</h4>
+	<div class="member-signature">i32 mStep</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsDragging" class="member protected field">
+	<h4 class="member-name">mIsDragging</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsDragging</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsDragCursorSet" class="member protected field">
+	<h4 class="member-name">mIsDragCursorSet</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsDragCursorSet</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mHasInputFocus" class="member protected field">
+	<h4 class="member-name">mHasInputFocus</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHasInputFocus</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Audio — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Audio</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Audio">
+		<code><span class="kw">virtual</span> ~Audio() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Play">
+		<code>Play(<span class="kw">const</span> HAudioClip &amp;clip, <span class="kw">const</span> Vector3 &amp;position = Vector3::kZero, <span class="kw">float</span> volume = 1.F) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVolume">
+		<code><span class="kw">virtual</span> SetVolume(<span class="kw">float</span> volume) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVolume">
+		<code><span class="kw">virtual</span> GetVolume() <span class="kw">const</span> = 0 -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPaused">
+		<code><span class="kw">virtual</span> SetPaused(<span class="kw">bool</span> paused) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPaused">
+		<code><span class="kw">virtual</span> IsPaused() <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetActiveDevice">
+		<code><span class="kw">virtual</span> SetActiveDevice(<span class="kw">const</span> AudioDevice &amp;device) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetActiveDevice">
+		<code><span class="kw">virtual</span> GetActiveDevice() <span class="kw">const</span> = 0 -&gt; AudioDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultDevice">
+		<code><span class="kw">virtual</span> GetDefaultDevice() <span class="kw">const</span> = 0 -&gt; AudioDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAllDevices">
+		<code><span class="kw">virtual</span> GetAllDevices() <span class="kw">const</span> = 0 -&gt; <span class="kw">const</span> Vector&lt;AudioDevice&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Update">
+		<code><span class="kw">virtual</span> Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateClip">
+		<code><span class="kw">virtual</span> CreateClip(<span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;samples, <span class="kw">u32</span> streamSize, <span class="kw">u32</span> sampleCount, <span class="kw">const</span> AudioClipCreateInformation &amp;createInformation) = 0 -&gt; SPtr&lt;AudioClip&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateListener">
+		<code><span class="kw">virtual</span> CreateListener() = 0 -&gt; SPtr&lt;IAudioListenerImplementation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateSource">
+		<code><span class="kw">virtual</span> CreateSource() = 0 -&gt; SPtr&lt;IAudioSourceImplementation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-StopManualSources">
+		<code>StopManualSources() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mManualSources">
+		<code>Vector&lt;SPtr&lt;IAudioSourceImplementation&gt;&gt; mManualSources</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTempSources">
+		<code>Vector&lt;SPtr&lt;IAudioSourceImplementation&gt;&gt; mTempSources</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Audio.html">Audio</a>
+				
+			
+			/ <span>Audio</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Audio</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;Audio&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Provides global functionality relating to sounds and music.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Audio" class="member public method">
+	<h4 class="member-name">~Audio</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~Audio() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Play" class="member public method">
+	<h4 class="member-name">Play</h4>
+	<div class="member-signature"><span class="kw">void</span> Play(<span class="kw">const</span> HAudioClip &amp;clip, <span class="kw">const</span> Vector3 &amp;position = Vector3::kZero, <span class="kw">float</span> volume = 1.F)</div>
+	<p class="brief">Starts playback of the provided audio clip.</p>
+	<div class="description"><p>This can be used for a quicker way of creating audio sources if you
+don't need the full control provided by creating <a class="type-ref" href="b3d__AudioSource.html">AudioSource</a> manually.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>clip</dt><dd><a class="type-ref" href="b3d__Audio.html">Audio</a> clip to play.</dd><dt>position</dt><dd>Position in world space to play the clip at. Only relevant if the clip is 3D.</dd><dt>volume</dt><dd>Volume to play the clip at.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetVolume" class="member public method">
+	<h4 class="member-name">SetVolume</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetVolume(<span class="kw">float</span> volume) = 0</div>
+	<p class="brief">Determines global audio volume.</p>
+	<div class="description"><p>In range [0, 1].</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetVolume" class="member public method">
+	<h4 class="member-name">GetVolume</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">float</span> GetVolume() <span class="kw">const</span> = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetPaused" class="member public method">
+	<h4 class="member-name">SetPaused</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetPaused(<span class="kw">bool</span> paused) = 0</div>
+	<p class="brief">Determines if audio reproduction is paused globally.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsPaused" class="member public method">
+	<h4 class="member-name">IsPaused</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsPaused() <span class="kw">const</span> = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetActiveDevice" class="member public method">
+	<h4 class="member-name">SetActiveDevice</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetActiveDevice(<span class="kw">const</span> <a class="type-ref" href="b3d__AudioDevice.html">AudioDevice</a> &amp;device) = 0</div>
+	<p class="brief">Determines the device on which is the audio played back on.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetActiveDevice" class="member public method">
+	<h4 class="member-name">GetActiveDevice</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__AudioDevice.html">AudioDevice</a> GetActiveDevice() <span class="kw">const</span> = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultDevice" class="member public method">
+	<h4 class="member-name">GetDefaultDevice</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__AudioDevice.html">AudioDevice</a> GetDefaultDevice() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the default audio device identifier.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAllDevices" class="member public method">
+	<h4 class="member-name">GetAllDevices</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__AudioDevice.html">AudioDevice</a>&gt; &amp;GetAllDevices() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns a list of all available audio devices.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-Update" class="member internal method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Update()</div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Queues streaming audio requests.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-CreateClip" class="member protected method">
+	<h4 class="member-name">CreateClip</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__AudioClip.html">AudioClip</a>&gt; CreateClip(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;samples, <span class="kw">u32</span> streamSize, <span class="kw">u32</span> sampleCount, <span class="kw">const</span> <a class="type-ref" href="b3d__AudioClipCreateInformation.html">AudioClipCreateInformation</a> &amp;createInformation) = 0</div>
+	<p class="brief">Creates a new audio clip.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>samples</dt><dd>Stream containing audio samples in format specified in .</dd><dt>streamSize</dt><dd>Size of the audio data in the provided stream, in bytes.</dd><dt>sampleCount</dt><dd>Number of samples in
+stream.</dd><dt>createInformation</dt><dd>Descriptor describing the type of the audio stream (format, sample rate, etc.).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Newly created <a class="type-ref" href="b3d__AudioClip.html">AudioClip</a>. Must be manually initialized.</p>
+	
+</div><div id="mem-protected-CreateListener" class="member protected method">
+	<h4 class="member-name">CreateListener</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__IAudioListenerImplementation.html">IAudioListenerImplementation</a>&gt; CreateListener() = 0</div>
+	<p class="brief">Creates a new <a class="type-ref" href="b3d__AudioListener.html">AudioListener</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateSource" class="member protected method">
+	<h4 class="member-name">CreateSource</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__IAudioSourceImplementation.html">IAudioSourceImplementation</a>&gt; CreateSource() = 0</div>
+	<p class="brief">Creates a new <a class="type-ref" href="b3d__AudioSource.html">AudioSource</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-StopManualSources" class="member protected method">
+	<h4 class="member-name">StopManualSources</h4>
+	<div class="member-signature"><span class="kw">void</span> StopManualSources()</div>
+	<p class="brief">Stops playback of all sources started with <a class="type-ref" href="b3d__Audio.html#mem-public-Play">Audio::Play</a> calls.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mManualSources" class="member private field">
+	<h4 class="member-name">mManualSources</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__IAudioSourceImplementation.html">IAudioSourceImplementation</a>&gt;&gt; mManualSources</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTempSources" class="member private field">
+	<h4 class="member-name">mTempSources</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__IAudioSourceImplementation.html">IAudioSourceImplementation</a>&gt;&gt; mTempSources</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::DataStream — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">DataStream</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-DataStream">
+		<code>DataStream(<span class="kw">u16</span> accessMode = READ)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DataStream-1">
+		<code>DataStream(<span class="kw">const</span> String &amp;name, <span class="kw">u16</span> accessMode = READ)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--DataStream">
+		<code><span class="kw">virtual</span> ~DataStream() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code>GetName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAccessMode">
+		<code>GetAccessMode() <span class="kw">const</span> -&gt; <span class="kw">u16</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsReadable">
+		<code><span class="kw">virtual</span> IsReadable() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsWriteable">
+		<code><span class="kw">virtual</span> IsWriteable() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsFile">
+		<code><span class="kw">virtual</span> IsFile() <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code><span class="kw">virtual</span> Read(<span class="kw">void</span> *outData, <span class="kw">size_t</span> byteCount) <span class="kw">const</span> = 0 -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write">
+		<code><span class="kw">virtual</span> Write(<span class="kw">const</span> <span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount) -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadBits">
+		<code><span class="kw">virtual</span> ReadBits(uint8_t *outData, uint32_t count) -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteBits">
+		<code><span class="kw">virtual</span> WriteBits(<span class="kw">const</span> uint8_t *data, uint32_t count) -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteString">
+		<code><span class="kw">virtual</span> WriteString(<span class="kw">const</span> String &amp;string, StringEncoding encoding = StringEncoding::UTF8) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteString-1">
+		<code><span class="kw">virtual</span> WriteString(<span class="kw">const</span> WString &amp;string, StringEncoding encoding = StringEncoding::UTF8) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAsString">
+		<code><span class="kw">virtual</span> GetAsString() -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAsWString">
+		<code><span class="kw">virtual</span> GetAsWString() -&gt; WString</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Skip">
+		<code><span class="kw">virtual</span> Skip(<span class="kw">size_t</span> count) = 0 -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Seek">
+		<code><span class="kw">virtual</span> Seek(<span class="kw">size_t</span> pos) = 0 -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Tell">
+		<code><span class="kw">virtual</span> Tell() <span class="kw">const</span> = 0 -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Align">
+		<code><span class="kw">virtual</span> Align(uint32_t count = 1) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Eof">
+		<code><span class="kw">virtual</span> Eof() <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Size">
+		<code>Size() <span class="kw">const</span> -&gt; <span class="kw">size_t</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clone">
+		<code><span class="kw">virtual</span> Clone(<span class="kw">bool</span> copyData = <span class="kw">true</span>) <span class="kw">const</span> = 0 -&gt; SPtr&lt;DataStream&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Flush">
+		<code><span class="kw">virtual</span> Flush() = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Close">
+		<code><span class="kw">virtual</span> Close() = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSize">
+		<code><span class="kw">size_t</span> mSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAccess">
+		<code><span class="kw">u16</span> mAccess</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Filesystem.html">File system</a>
+				
+			
+			/ <span>DataStream</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">DataStream</code>
+			</h1>
+			
+			
+			<div class="description"><p>General purpose class used for encapsulating the reading and writing of data from and to various sources using a
+common interface.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-DataStream" class="member public method">
+	<h4 class="member-name">DataStream</h4>
+	<div class="member-signature">DataStream(<span class="kw">u16</span> accessMode = READ)</div>
+	<p class="brief">Creates an unnamed stream.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DataStream-1" class="member public method">
+	<h4 class="member-name">DataStream</h4>
+	<div class="member-signature">DataStream(<span class="kw">const</span> String &amp;name, <span class="kw">u16</span> accessMode = READ)</div>
+	<p class="brief">Creates a named stream.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--DataStream" class="member public method">
+	<h4 class="member-name">~DataStream</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~DataStream() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetName() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAccessMode" class="member public method">
+	<h4 class="member-name">GetAccessMode</h4>
+	<div class="member-signature"><span class="kw">u16</span> GetAccessMode() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsReadable" class="member public method">
+	<h4 class="member-name">IsReadable</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsReadable() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsWriteable" class="member public method">
+	<h4 class="member-name">IsWriteable</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsWriteable() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsFile" class="member public method">
+	<h4 class="member-name">IsFile</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsFile() <span class="kw">const</span> = 0</div>
+	<p class="brief">Checks whether the stream reads/writes from a file system.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name">Read</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">size_t</span> Read(<span class="kw">void</span> *outData, <span class="kw">size_t</span> byteCount) <span class="kw">const</span> = 0</div>
+	<p class="brief"><a class="type-ref" href="b3d__DataStream.html#mem-public-Read">Read</a> the requisite number of bytes from the stream, stopping at the end of the file.</p>
+	<div class="description"><p>Advances
+the read pointer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>outData</dt><dd>Pre-allocated buffer to read the data into.</dd><dt>byteCount</dt><dd>Number of bytes to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes actually read.</p>
+	
+</div><div id="mem-public-Write" class="member public method">
+	<h4 class="member-name">Write</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">size_t</span> Write(<span class="kw">const</span> <span class="kw">void</span> *data, <span class="kw">size_t</span> byteCount)</div>
+	<p class="brief"><a class="type-ref" href="b3d__DataStream.html#mem-public-Write">Write</a> the requisite number of bytes to the stream and advance the write pointer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Buffer containing bytes to write.</dd><dt>byteCount</dt><dd>Number of bytes to write.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes actually written.</p>
+	
+</div><div id="mem-public-ReadBits" class="member public method">
+	<h4 class="member-name">ReadBits</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">size_t</span> ReadBits(uint8_t *outData, uint32_t count)</div>
+	<p class="brief">Reads bits from the stream into the provided buffer from the current cursor location and advances the cursor.</p>
+	<div class="description"><p>If the stream doesn't support per-bit reads, data size will be rounded up to nearest byte.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>outData</dt><dd>Buffer to read the data from. Must have enough capacity to store
+bits.</dd><dt>count</dt><dd>Number of bits to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bits actually read.</p>
+	
+</div><div id="mem-public-WriteBits" class="member public method">
+	<h4 class="member-name">WriteBits</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">size_t</span> WriteBits(<span class="kw">const</span> uint8_t *data, uint32_t count)</div>
+	<p class="brief">Writes bits from the provided buffer into the stream at the current cursor location and advances the cursor.</p>
+	<div class="description"><p>If the stream doesn't support per-bit writes, data size will be rounded up to nearest byte.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Buffer to write the data from. Must have enough capacity to store
+bits.</dd><dt>count</dt><dd>Number of bits to write.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bits actually written.</p>
+	
+</div><div id="mem-public-WriteString" class="member public method">
+	<h4 class="member-name">WriteString</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> WriteString(<span class="kw">const</span> String &amp;string, <a class="type-ref" href="../enums/b3d__StringEncoding.html">StringEncoding</a> encoding = <a class="type-ref" href="../enums/b3d__StringEncoding.html#val-UTF8">StringEncoding::UTF8</a>)</div>
+	<p class="brief">Writes the provided narrow string to the steam.</p>
+	<div class="description"><p>String is convered to the required encoding before being written.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>string</dt><dd>String containing narrow characters to write, encoded as <a class="type-ref" href="b3d__UTF8.html">UTF8</a>.</dd><dt>encoding</dt><dd>Encoding to convert the string to before writing.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-WriteString-1" class="member public method">
+	<h4 class="member-name">WriteString</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> WriteString(<span class="kw">const</span> WString &amp;string, <a class="type-ref" href="../enums/b3d__StringEncoding.html">StringEncoding</a> encoding = <a class="type-ref" href="../enums/b3d__StringEncoding.html#val-UTF8">StringEncoding::UTF8</a>)</div>
+	<p class="brief">Writes the provided wide string to the steam.</p>
+	<div class="description"><p>String is convered to the required encoding before being written.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>string</dt><dd>String containing wide characters to write, encoded as specified by platform for
+wide characters.</dd><dt>encoding</dt><dd>Encoding to convert the string to before writing.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetAsString" class="member public method">
+	<h4 class="member-name">GetAsString</h4>
+	<div class="member-signature"><span class="kw">virtual</span> String GetAsString()</div>
+	<p class="brief">Returns a string containing the entire stream.</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> String data encoded as UTF-8.</p>
+	
+</div><div id="mem-public-GetAsWString" class="member public method">
+	<h4 class="member-name">GetAsWString</h4>
+	<div class="member-signature"><span class="kw">virtual</span> WString GetAsWString()</div>
+	<p class="brief">Returns a wide string containing the entire stream.</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> Wide string encoded as specified by current platform.</p>
+	
+</div><div id="mem-public-Skip" class="member public method">
+	<h4 class="member-name">Skip</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">size_t</span> Skip(<span class="kw">size_t</span> count) = 0</div>
+	<p class="brief"><a class="type-ref" href="b3d__DataStream.html#mem-public-Skip">Skip</a> a defined number of bytes.</p>
+	<div class="description"><p>Returns the actual number of bytes skipped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Seek" class="member public method">
+	<h4 class="member-name">Seek</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">size_t</span> Seek(<span class="kw">size_t</span> pos) = 0</div>
+	<p class="brief">Repositions the read or write cursor to the specified byte.</p>
+	<div class="description"><p>Returns the actual byte the cursor has been placed at, in case end has been reached earlier</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Tell" class="member public method">
+	<h4 class="member-name">Tell</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">size_t</span> Tell() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the current cursor byte offset from beginning.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Align" class="member public method">
+	<h4 class="member-name">Align</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Align(uint32_t count = 1)</div>
+	<p class="brief">Aligns the read/write cursor to a byte boundary.
+determines the alignment in bytes.</p>
+	<div class="description"><p>Note the
+requested alignment might not be achieved if count &gt; 1 and it would move the cursor past the capacity of the
+buffer, as the cursor will be clamped to buffer end regardless of alignment.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Eof" class="member public method">
+	<h4 class="member-name">Eof</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> Eof() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns true if the stream has reached the end.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Size" class="member public method">
+	<h4 class="member-name">Size</h4>
+	<div class="member-signature"><span class="kw">size_t</span> Size() <span class="kw">const</span></div>
+	<p class="brief">Returns the total size of the data to be read from the stream, or 0 if this is indeterminate for this stream.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clone" class="member public method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; Clone(<span class="kw">bool</span> copyData = <span class="kw">true</span>) <span class="kw">const</span> = 0</div>
+	<p class="brief">Creates a copy of this stream.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>copyData</dt><dd>If true the internal stream data will be copied as well, otherwise it will just
+reference the data from the original stream (in which case the caller must ensure the
+original stream outlives the clone). This is not relevant for file streams.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Flush" class="member public method">
+	<h4 class="member-name">Flush</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> Flush() = 0</div>
+	<p class="brief">Flushes the stream, writing any buffer data to the destination.</p>
+	<div class="description"><p>Returns false if some error occurred and data was not written correctly. Does not need to be called if stream was just read from.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Close" class="member public method">
+	<h4 class="member-name">Close</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> Close() = 0</div>
+	<p class="brief">Closes the stream.</p>
+	<div class="description"><p>This makes further operations invalid. Executes a <a class="type-ref" href="b3d__DataStream.html#mem-public-Flush">Flush</a>() before closing, and passes the return value from <a class="type-ref" href="b3d__DataStream.html#mem-public-Flush">Flush</a>().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mName" class="member protected field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSize" class="member protected field">
+	<h4 class="member-name">mSize</h4>
+	<div class="member-signature"><span class="kw">size_t</span> mSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAccess" class="member protected field">
+	<h4 class="member-name">mAccess</h4>
+	<div class="member-signature"><span class="kw">u16</span> mAccess</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::IDeltaHandler — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">IDeltaHandler</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--IDeltaHandler">
+		<code><span class="kw">virtual</span> ~IDeltaHandler() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GenerateDelta">
+		<code>GenerateDelta(<span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;original, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;modified, RTTIOperationContext &amp;context, <span class="kw">bool</span> replicableOnly = <span class="kw">false</span>) -&gt; SPtr&lt;SerializedObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ApplyDelta">
+		<code>ApplyDelta(<span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object, <span class="kw">const</span> SPtr&lt;SerializedObject&gt; &amp;delta, RTTIOperationContext &amp;context) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GenerateDeltaRecursive">
+		<code><span class="kw">virtual</span> GenerateDeltaRecursive(IReflectable *original, IReflectable *modified, ObjectMap &amp;objectMap, RTTIOperationContext &amp;context, <span class="kw">bool</span> replicableOnly) = 0 -&gt; SPtr&lt;SerializedObject&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GenerateDeltaApplyCommands">
+		<code><span class="kw">virtual</span> GenerateDeltaApplyCommands(<span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object, <span class="kw">const</span> SPtr&lt;SerializedObject&gt; &amp;delta, FrameAllocator &amp;allocator, DeltaObjectMap &amp;objectMap, FrameVector&lt;DeltaCommand&gt; &amp;inOutDeltaCommands, RTTIOperationContext &amp;context) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GenerateDeltaApplyCommands-1">
+		<code>GenerateDeltaApplyCommands(RTTIType *rtti, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;object, <span class="kw">const</span> SPtr&lt;SerializedObject&gt; &amp;delta, FrameAllocator &amp;allocator, DeltaObjectMap &amp;objectMap, FrameVector&lt;DeltaCommand&gt; &amp;inOutDeltaCommands, RTTIOperationContext &amp;context) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>IDeltaHandler</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">IDeltaHandler</code>
+			</h1>
+			
+			
+			<div class="description"><p>Represents an interface RTTI objects need to implement if they want to provide custom delta generation and applying.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--IDeltaHandler" class="member public method">
+	<h4 class="member-name">~IDeltaHandler</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~IDeltaHandler() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GenerateDelta" class="member public method">
+	<h4 class="member-name">GenerateDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; GenerateDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;original, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;modified, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, <span class="kw">bool</span> replicableOnly = <span class="kw">false</span>)</div>
+	<p class="brief">Generates differences between the provided original and new object.</p>
+	<div class="description"><p>Each field is compared with a matching field on the other object.
+If the field references a container (e.g. an array or a map), then delta is recorded only for entries that don't match (and not the entire container).</p>
+<p>Both provided objects must of the same type.</p>
+<p>If
+true then only fields with replication enabled will be evaluated and all others will be
+ignored.</p>
+<p>Will return null if there is no difference.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ApplyDelta" class="member public method">
+	<h4 class="member-name">ApplyDelta</h4>
+	<div class="member-signature"><span class="kw">void</span> ApplyDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; &amp;delta, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context)</div>
+	<p class="brief">Applies a previously generated delta to the provided object.</p>
+	<div class="description"><p>This will essentially transform the
+original object the differences were generated for into the modified version.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GenerateDeltaRecursive" class="member internal method">
+	<h4 class="member-name">GenerateDeltaRecursive</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; GenerateDeltaRecursive(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *original, <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *modified, ObjectMap &amp;objectMap, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, <span class="kw">bool</span> replicableOnly) = 0</div>
+	<p class="brief">Recursive version of <a class="type-ref" href="b3d__IDeltaHandler.html#mem-public-GenerateDelta">GenerateDelta</a>(const SPtr
+&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+&gt;
+&amp;
+, const SPtr
+&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+&gt;
+&amp;
+, bool).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-GenerateDeltaApplyCommands" class="member protected method">
+	<h4 class="member-name">GenerateDeltaApplyCommands</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> GenerateDeltaApplyCommands(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; &amp;delta, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, DeltaObjectMap &amp;objectMap, FrameVector&lt;<a class="type-ref" href="b3d__IDeltaHandler__DeltaCommand.html">DeltaCommand</a>&gt; &amp;inOutDeltaCommands, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context) = 0</div>
+	<p class="brief">Generates a set of commands that determine operations that need to be performed on
+in order to apply all the changes from .</p>
+	<div class="description"><p>Commands
+are output in .</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GenerateDeltaApplyCommands-1" class="member protected method">
+	<h4 class="member-name">GenerateDeltaApplyCommands</h4>
+	<div class="member-signature"><span class="kw">void</span> GenerateDeltaApplyCommands(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rtti, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;object, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; &amp;delta, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, DeltaObjectMap &amp;objectMap, FrameVector&lt;<a class="type-ref" href="b3d__IDeltaHandler__DeltaCommand.html">DeltaCommand</a>&gt; &amp;inOutDeltaCommands, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context)</div>
+	<p class="brief">Retrieves the appropriate <a class="type-ref" href="b3d__IDeltaHandler.html">IDeltaHandler</a> from the provided object and calls the other <a class="type-ref" href="b3d__IDeltaHandler.html#mem-protected-GenerateDeltaApplyCommands">GenerateDeltaApplyCommands</a> overload.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

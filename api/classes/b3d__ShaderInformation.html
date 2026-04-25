@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::ShaderInformation — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ShaderInformation</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShaderInformation">
+		<code>ShaderInformation() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ConvertToRenderProxy">
+		<code><span class="kw">static</span> ConvertToRenderProxy(<span class="kw">const</span> ShaderInformation &amp;other) -&gt; render::ShaderInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddParameter">
+		<code>AddParameter(ShaderDataParameterInformation parameterInformation, <span class="kw">u8</span> *defaultValue = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetParameterAttribute">
+		<code>SetParameterAttribute(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> ShaderParameterAttribute &amp;attribute) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUniformBufferAttributes">
+		<code>SetUniformBufferAttributes(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> shared, GpuBufferFlags flags, StringID rendererSemantic = StringID::kNone) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Variations">
+		<code>Vector&lt;SPtr&lt;Variation&gt;&gt; Variations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-QueueSortType">
+		<code>QueueSortType QueueSortType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-QueuePriority">
+		<code>i32 QueuePriority</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SeparablePasses">
+		<code><span class="kw">bool</span> SeparablePasses</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Flags">
+		<code>ShaderFlags Flags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-VariationParameters">
+		<code>Vector&lt;ShaderVariationParameterInformation&gt; VariationParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CompilerMetaData">
+		<code>SPtr&lt;ShaderCompilerMetaData&gt; CompilerMetaData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DataParameters">
+		<code>Map&lt;String, ShaderDataParameterInformation&gt; DataParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TextureParameters">
+		<code>Map&lt;String, ShaderObjectParameterInformation&gt; TextureParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BufferParameters">
+		<code>Map&lt;String, ShaderObjectParameterInformation&gt; BufferParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SamplerParameters">
+		<code>Map&lt;String, ShaderObjectParameterInformation&gt; SamplerParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UniformBuffers">
+		<code>Map&lt;String, ShaderUniformBufferInformation&gt; UniformBuffers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DataDefaultValues">
+		<code>Vector&lt;<span class="kw">u8</span>&gt; DataDefaultValues</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SamplerDefaultValues">
+		<code>Vector&lt;SamplerStateInformation&gt; SamplerDefaultValues</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TextureDefaultValues">
+		<code>Vector&lt;ShaderDefaultTextureType&gt; TextureDefaultValues</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ParameterAttributes">
+		<code>Vector&lt;ShaderParameterAttribute&gt; ParameterAttributes</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>ShaderInformation</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">ShaderInformation</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__ShaderInformationBase.html">ShaderInformationBase</a>
+				
+			</div>
+			
+			<div class="description"><p>Structure used for initializing a shader.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ShaderInformation" class="member public method">
+	<h4 class="member-name">ShaderInformation</h4>
+	<div class="member-signature">ShaderInformation() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-ConvertToRenderProxy" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ConvertToRenderProxy</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__render__ShaderInformation.html">render::ShaderInformation</a> ConvertToRenderProxy(<span class="kw">const</span> <a class="type-ref" href="b3d__render__ShaderInformation.html">ShaderInformation</a> &amp;other)</div>
+	<p class="brief">Converts object to the render thread variant.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddParameter" class="member public method">
+	<h4 class="member-name">AddParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> AddParameter(<a class="type-ref" href="b3d__ShaderDataParameterInformation.html">ShaderDataParameterInformation</a> parameterInformation, <span class="kw">u8</span> *defaultValue = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Registers a new data (int, Vector2, etc.) parameter you that you may then use via <a class="type-ref" href="b3d__Material.html">Material</a> by providing the
+parameter name.</p>
+	<div class="description"><p>All parameters internally map to variables defined in GPU programs.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>parameterInformation</dt><dd>Structure describing the parameter to add.</dd><dt>defaultValue</dt><dd>(optional) Pointer to the buffer containing the default value for this parameter
+(initial value that will be set when a material is initialized with this shader).
+The provided buffer must be of the correct size (depending on the element type
+and array size).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetParameterAttribute" class="member public method">
+	<h4 class="member-name">SetParameterAttribute</h4>
+	<div class="member-signature"><span class="kw">void</span> SetParameterAttribute(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="b3d__ShaderParameterAttribute.html">ShaderParameterAttribute</a> &amp;attribute)</div>
+	<p class="brief">Applies an attribute to the parameter with the specified name.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of an object or data parameter to apply the attribute to.</dd><dt>attribute</dt><dd>Structure describing the attribute to apply.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetUniformBufferAttributes" class="member public method">
+	<h4 class="member-name">SetUniformBufferAttributes</h4>
+	<div class="member-signature"><span class="kw">void</span> SetUniformBufferAttributes(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> shared, GpuBufferFlags flags, <a class="type-ref" href="b3d__StringID.html">StringID</a> rendererSemantic = StringID::kNone)</div>
+	<p class="brief">Changes parameters of a uniform buffer with the specified name.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the uniform buffer. This should correspond with the name specified in
+the GPU program code.</dd><dt>shared</dt><dd>If uniform buffer is marked as shared it will not be automatically created by
+the <a class="type-ref" href="b3d__Material.html">Material</a>. You will need to create it elsewhere and then assign it manually.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> that control the behaviour of the uniform buffer.</dd><dt>rendererSemantic</dt><dd>(optional) Semantic that allows you to specify the use of this uniform buffer
+in the renderer. The actual value of the semantic depends on the current
+<a class="type-ref" href="b3d__render__Renderer.html">Renderer</a> and its supported list of semantics. Elements with a renderer semantic
+will not have their uniform buffer automatically created (similar to &quot;shared&quot;
+argument), but instead a <a class="type-ref" href="b3d__render__Renderer.html">Renderer</a> will create an assign it instead. Be aware
+that renderers have strict policies on what and how are parameters stored in the
+buffer and you will need to respect them. If you don't respect them your shader
+will be deemed incompatible and won't be used. Value of 0 signifies the uniform
+buffer is not used by the renderer.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-Variations" class="member public field">
+	<h4 class="member-name">Variations</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__Variation.html">Variation</a>&gt;&gt; Variations</div>
+	<p class="brief"><a class="type-ref" href="b3d__render__ShaderInformation.html#mem-public-Variations">Variations</a> to initialize the shader with.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-QueueSortType" class="member public field">
+	<h4 class="member-name">QueueSortType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__QueueSortType.html">QueueSortType</a> <a class="type-ref" href="../enums/b3d__QueueSortType.html">QueueSortType</a></div>
+	<p class="brief">Sorting type to use when performing sort in the render queue.</p>
+	<div class="description"><p>Default value is sort front to back which causes
+least overdraw and is preferable. Transparent objects need to be sorted back to front. You may also specify no
+sorting and the elements will be rendered in the order they were added to the render queue.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-QueuePriority" class="member public field">
+	<h4 class="member-name">QueuePriority</h4>
+	<div class="member-signature">i32 <a class="type-ref" href="../enums/b3d__QueuePriority.html">QueuePriority</a></div>
+	<p class="brief">Priority that allows you to control in what order are your shaders rendered.</p>
+	<div class="description"><p>See <a class="type-ref" href="../enums/b3d__QueuePriority.html">QueuePriority</a> for a list of
+initial values. Shaders with higher priority will be rendered before shaders with lower priority, and
+additionally render queue will only sort elements within the same priority group.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SeparablePasses" class="member public field">
+	<h4 class="member-name">SeparablePasses</h4>
+	<div class="member-signature"><span class="kw">bool</span> SeparablePasses</div>
+	<p class="brief">Enables or disables separable passes.</p>
+	<div class="description"><p>When separable passes are disabled all shader passes will be executed in a
+sequence one after another. If it is disabled the renderer is free to mix and match passes from different
+objects to achieve best performance. (They will still be executed in sequence, but some other object may be
+rendered in-between passes)</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Flags" class="member public field">
+	<h4 class="member-name">Flags</h4>
+	<div class="member-signature">ShaderFlags <a class="type-ref" href="b3d__Flags.html">Flags</a></div>
+	<p class="brief"><a class="type-ref" href="b3d__Flags.html">Flags</a> that let the renderer know how should it interpret the shader.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-VariationParameters" class="member public field">
+	<h4 class="member-name">VariationParameters</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ShaderVariationParameterInformation.html">ShaderVariationParameterInformation</a>&gt; VariationParameters</div>
+	<p class="brief">Information about all variation parameters and their possible values.</p>
+	<div class="description"><p>Each permutation of variation parameters
+represents a separate shader variation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CompilerMetaData" class="member public field">
+	<h4 class="member-name">CompilerMetaData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ShaderCompilerMetaData.html">ShaderCompilerMetaData</a>&gt; CompilerMetaData</div>
+	<p class="brief">Meta-data required by the shader compiler when compiling shader variations on demand.</p>
+	<div class="description"><p>Can be null if the shader is being initialized with precompiled variations.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-DataParameters" class="member public field">
+	<h4 class="member-name">DataParameters</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__ShaderDataParameterInformation.html">ShaderDataParameterInformation</a>&gt; DataParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TextureParameters" class="member public field">
+	<h4 class="member-name">TextureParameters</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__ShaderObjectParameterInformation.html">ShaderObjectParameterInformation</a>&gt; TextureParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-BufferParameters" class="member public field">
+	<h4 class="member-name">BufferParameters</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__ShaderObjectParameterInformation.html">ShaderObjectParameterInformation</a>&gt; BufferParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SamplerParameters" class="member public field">
+	<h4 class="member-name">SamplerParameters</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__ShaderObjectParameterInformation.html">ShaderObjectParameterInformation</a>&gt; SamplerParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-UniformBuffers" class="member public field">
+	<h4 class="member-name">UniformBuffers</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__ShaderUniformBufferInformation.html">ShaderUniformBufferInformation</a>&gt; UniformBuffers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-DataDefaultValues" class="member public field">
+	<h4 class="member-name">DataDefaultValues</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">u8</span>&gt; DataDefaultValues</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SamplerDefaultValues" class="member public field">
+	<h4 class="member-name">SamplerDefaultValues</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__SamplerStateInformation.html">SamplerStateInformation</a>&gt; SamplerDefaultValues</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TextureDefaultValues" class="member public field">
+	<h4 class="member-name">TextureDefaultValues</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="../enums/b3d__ShaderDefaultTextureType.html">ShaderDefaultTextureType</a>&gt; TextureDefaultValues</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ParameterAttributes" class="member public field">
+	<h4 class="member-name">ParameterAttributes</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ShaderParameterAttribute.html">ShaderParameterAttribute</a>&gt; ParameterAttributes</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

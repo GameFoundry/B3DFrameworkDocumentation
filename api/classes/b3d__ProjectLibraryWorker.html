@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ProjectLibraryWorker — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ProjectLibraryWorker</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProjectLibraryWorker">
+		<code>ProjectLibraryWorker()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ProjectLibraryWorker">
+		<code>~ProjectLibraryWorker() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryStartOperation">
+		<code>TryStartOperation(<span class="kw">const</span> SPtr&lt;ProjectLibraryOperation&gt; &amp;operation) -&gt; TResult&lt;<span class="kw">u32</span>&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BlockUntilIdle">
+		<code>BlockUntilIdle() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetActiveOperationCount">
+		<code>GetActiveOperationCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnOperationFinished">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnOperationFinished</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAsyncOperationQueue">
+		<code>SchedulerTicketQueue mAsyncOperationQueue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFinalizeOperationQueue">
+		<code>SchedulerTicketQueue mFinalizeOperationQueue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mQueuedAsyncOperations">
+		<code>Queue&lt;SchedulerTicket&gt; mQueuedAsyncOperations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mQueuedFinalizeOperations">
+		<code>Queue&lt;SchedulerTicket&gt; mQueuedFinalizeOperations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAsyncOperationMutex">
+		<code>Mutex mAsyncOperationMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFinalizeOperationMutex">
+		<code>Mutex mFinalizeOperationMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAsyncOperationCompletedSignal">
+		<code>Signal mAsyncOperationCompletedSignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFinalizeOperationCompletedSignal">
+		<code>Signal mFinalizeOperationCompletedSignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextOperationId">
+		<code><span class="kw">u32</span> mNextOperationId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Library.html">Library</a>
+				
+			
+			/ <span>ProjectLibraryWorker</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ProjectLibraryWorker</code>
+			</h1>
+			
+			
+			<div class="description"><p>Performs async project library operations.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ProjectLibraryWorker" class="member public method">
+	<h4 class="member-name">ProjectLibraryWorker</h4>
+	<div class="member-signature">ProjectLibraryWorker()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ProjectLibraryWorker" class="member public method">
+	<h4 class="member-name">~ProjectLibraryWorker</h4>
+	<div class="member-signature">~ProjectLibraryWorker() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryStartOperation" class="member public method">
+	<h4 class="member-name">TryStartOperation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TResult.html">TResult</a>&lt;<span class="kw">u32</span>&gt; TryStartOperation(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ProjectLibraryOperation.html">ProjectLibraryOperation</a>&gt; &amp;operation)</div>
+	<p class="brief">Attempts to queue the operation for execution on the worker.</p>
+	<div class="description"><p>Returns success or failure along with error message. If failed,
+nothing will be executed on the worker thread. If successful, returns a unique ID of the operation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-BlockUntilIdle" class="member public method">
+	<h4 class="member-name">BlockUntilIdle</h4>
+	<div class="member-signature"><span class="kw">void</span> BlockUntilIdle()</div>
+	<p class="brief">Blocks the calling thread until the worker has completed all operations.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetActiveOperationCount" class="member public method">
+	<h4 class="member-name">GetActiveOperationCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetActiveOperationCount() <span class="kw">const</span></div>
+	<p class="brief">Returns number of operations that are currently in progress.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnOperationFinished" class="member public field">
+	<h4 class="member-name">OnOperationFinished</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnOperationFinished</div>
+	<p class="brief"><a class="type-ref" href="b3d__Event.html">Event</a> that triggers when an operation finishes executing.</p>
+	<div class="description"><p>Called on the main thread. Provides operation ID as the parameter.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mAsyncOperationQueue" class="member private field">
+	<h4 class="member-name">mAsyncOperationQueue</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SchedulerTicketQueue.html">SchedulerTicketQueue</a> mAsyncOperationQueue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFinalizeOperationQueue" class="member private field">
+	<h4 class="member-name">mFinalizeOperationQueue</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SchedulerTicketQueue.html">SchedulerTicketQueue</a> mFinalizeOperationQueue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mQueuedAsyncOperations" class="member private field">
+	<h4 class="member-name">mQueuedAsyncOperations</h4>
+	<div class="member-signature">Queue&lt;<a class="type-ref" href="b3d__SchedulerTicket.html">SchedulerTicket</a>&gt; mQueuedAsyncOperations</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mQueuedFinalizeOperations" class="member private field">
+	<h4 class="member-name">mQueuedFinalizeOperations</h4>
+	<div class="member-signature">Queue&lt;<a class="type-ref" href="b3d__SchedulerTicket.html">SchedulerTicket</a>&gt; mQueuedFinalizeOperations</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAsyncOperationMutex" class="member private field">
+	<h4 class="member-name">mAsyncOperationMutex</h4>
+	<div class="member-signature">Mutex mAsyncOperationMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFinalizeOperationMutex" class="member private field">
+	<h4 class="member-name">mFinalizeOperationMutex</h4>
+	<div class="member-signature">Mutex mFinalizeOperationMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAsyncOperationCompletedSignal" class="member private field">
+	<h4 class="member-name">mAsyncOperationCompletedSignal</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Signal.html">Signal</a> mAsyncOperationCompletedSignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFinalizeOperationCompletedSignal" class="member private field">
+	<h4 class="member-name">mFinalizeOperationCompletedSignal</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Signal.html">Signal</a> mFinalizeOperationCompletedSignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextOperationId" class="member private field">
+	<h4 class="member-name">mNextOperationId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextOperationId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ManagedSerializableDelta — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ManagedSerializableDelta</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ManagedSerializableDelta">
+		<code>ManagedSerializableDelta()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ManagedSerializableDelta">
+		<code>~ManagedSerializableDelta() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> ManagedSerializableObject *original, <span class="kw">const</span> ManagedSerializableObject *modified, RTTIOperationContext *context = <span class="kw">nullptr</span>) -&gt; SPtr&lt;ManagedSerializableDelta&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Apply">
+		<code>Apply(<span class="kw">const</span> SPtr&lt;ManagedSerializableObject&gt; &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GenerateObjectDelta">
+		<code>GenerateObjectDelta(<span class="kw">const</span> ManagedSerializableObject *original, <span class="kw">const</span> ManagedSerializableObject *modified, RTTIOperationContext *context) -&gt; SPtr&lt;ModifiedObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GenerateFieldDelta">
+		<code>GenerateFieldDelta(<span class="kw">const</span> SPtr&lt;ManagedSerializableFieldData&gt; &amp;original, <span class="kw">const</span> SPtr&lt;ManagedSerializableFieldData&gt; &amp;modified, <span class="kw">u32</span> fieldTypeId, RTTIOperationContext *context) -&gt; SPtr&lt;Modification&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ApplyObjectDelta">
+		<code>ApplyObjectDelta(<span class="kw">const</span> SPtr&lt;ModifiedObject&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;ManagedSerializableObject&gt; &amp;object) -&gt; SPtr&lt;ManagedSerializableFieldData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ApplyArrayDelta">
+		<code>ApplyArrayDelta(<span class="kw">const</span> SPtr&lt;ModifiedArray&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;ManagedSerializableArray&gt; &amp;object) -&gt; SPtr&lt;ManagedSerializableFieldData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ApplyListDelta">
+		<code>ApplyListDelta(<span class="kw">const</span> SPtr&lt;ModifiedArray&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;ManagedSerializableList&gt; &amp;object) -&gt; SPtr&lt;ManagedSerializableFieldData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ApplyDictionaryDelta">
+		<code>ApplyDictionaryDelta(<span class="kw">const</span> SPtr&lt;ModifiedDictionary&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;ManagedSerializableDictionary&gt; &amp;object) -&gt; SPtr&lt;ManagedSerializableFieldData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ApplyDiff">
+		<code>ApplyDiff(<span class="kw">const</span> SPtr&lt;Modification&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;ManagedTypeInfo&gt; &amp;fieldType, <span class="kw">const</span> SPtr&lt;ManagedSerializableFieldData&gt; &amp;fieldData) -&gt; SPtr&lt;ManagedSerializableFieldData&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mModificationRoot">
+		<code>SPtr&lt;ModifiedObject&gt; mModificationRoot</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>ManagedSerializableDelta</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ManagedSerializableDelta</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles creation and applying of managed deltas.</p>
+<p>A delta contains differences between two objects of identical types.
+If the initial state of an object is known the recorded differences can be saved and applied to the original state to
+restore the modified object.</p>
+<p>Differences are recorded per primitive field in an object. <a class="type-ref" href="b3d__Complex.html">Complex</a> objects are recursed. Special handling is
+implemented to properly generate deltas for individual entries within arrays, lists and dictionaries.</p>
+<p>All primitive types supported by managed serialization are supported (see ScriptPrimitiveType).</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ManagedSerializableDelta" class="member public method">
+	<h4 class="member-name">ManagedSerializableDelta</h4>
+	<div class="member-signature">ManagedSerializableDelta()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ManagedSerializableDelta" class="member public method">
+	<h4 class="member-name">~ManagedSerializableDelta</h4>
+	<div class="member-signature">~ManagedSerializableDelta() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta.html">ManagedSerializableDelta</a>&gt; Create(<span class="kw">const</span> <a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a> *original, <span class="kw">const</span> <a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a> *modified, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> *context = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Generates a new managed delta by comparing two objects.</p>
+	<div class="description"><p>Caller must ensure both objects are not null and of identical types.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>original</dt><dd>Original object to compared with .
+This is the object you can apply the delta to to convert it to .</dd><dt>modified</dt><dd>Modified object. <a class="type-ref" href="b3d__Any.html">Any</a> values in this object that differ from the original object will be recorded in the delta.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Returns null if objects are identical.</p>
+	
+</div><div id="mem-public-Apply" class="member public method">
+	<h4 class="member-name">Apply</h4>
+	<div class="member-signature"><span class="kw">void</span> Apply(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a>&gt; &amp;object)</div>
+	<p class="brief">Applies the delta stored in this object to the specified object, modifying all fields in the object to correspond to the delta.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GenerateObjectDelta" class="member private method">
+	<h4 class="member-name">GenerateObjectDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__ModifiedObject.html">ModifiedObject</a>&gt; GenerateObjectDelta(<span class="kw">const</span> <a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a> *original, <span class="kw">const</span> <a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a> *modified, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> *context)</div>
+	<p class="brief">Recursively generates a delta between all fields of the specified objects.</p>
+	<div class="description"><p>Returns null if objects are identical.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GenerateFieldDelta" class="member private method">
+	<h4 class="member-name">GenerateFieldDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__Modification.html">Modification</a>&gt; GenerateFieldDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; &amp;original, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; &amp;modified, <span class="kw">u32</span> fieldTypeId, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> *context)</div>
+	<p class="brief">Generates a delta between two fields.</p>
+	<div class="description"><p>Fields can be of any type and the system will generate the delta appropriately. Delta is generated recursively on all complex objects.
+Returns null if fields contain identical data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ApplyObjectDelta" class="member private method">
+	<h4 class="member-name">ApplyObjectDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; ApplyObjectDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__ModifiedObject.html">ModifiedObject</a>&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a>&gt; &amp;object)</div>
+	<p class="brief">Applies an object modification to a managed object.</p>
+	<div class="description"><p>Modifications are applied recursively.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>delta</dt><dd>Object modification to apply.</dd><dt>object</dt><dd>Object to apply the modification to.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> New field data in the case modification needed the object to be re-created instead of just modified.</p>
+	
+</div><div id="mem-private-ApplyArrayDelta" class="member private method">
+	<h4 class="member-name">ApplyArrayDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; ApplyArrayDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__ModifiedArray.html">ModifiedArray</a>&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableArray.html">ManagedSerializableArray</a>&gt; &amp;object)</div>
+	<p class="brief">Applies an array modification to a managed array.</p>
+	<div class="description"><p>Modifications are applied recursively.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>delta</dt><dd>Array modification to apply.</dd><dt>object</dt><dd>Array to apply the modification to.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> New field data in the case modification needed the array to be re-created instead of just modified.</p>
+	
+</div><div id="mem-private-ApplyListDelta" class="member private method">
+	<h4 class="member-name">ApplyListDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; ApplyListDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__ModifiedArray.html">ModifiedArray</a>&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableList.html">ManagedSerializableList</a>&gt; &amp;object)</div>
+	<p class="brief">Applies an list modification to a managed list.</p>
+	<div class="description"><p>Modifications are applied recursively.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>delta</dt><dd>List modification to apply.</dd><dt>object</dt><dd>List to apply the modification to.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> New field data in the case modification needed the list to be re-created instead of just modified.</p>
+	
+</div><div id="mem-private-ApplyDictionaryDelta" class="member private method">
+	<h4 class="member-name">ApplyDictionaryDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; ApplyDictionaryDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__ModifiedDictionary.html">ModifiedDictionary</a>&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDictionary.html">ManagedSerializableDictionary</a>&gt; &amp;object)</div>
+	<p class="brief">Applies an dictionary modification to a managed dictionary.</p>
+	<div class="description"><p>Modifications are applied recursively.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>delta</dt><dd>Dictionary modification to apply.</dd><dt>object</dt><dd>Dictionary to apply the modification to.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> New field data in the case modification needed the dictionary to be re-created instead of just modified.</p>
+	
+</div><div id="mem-private-ApplyDiff" class="member private method">
+	<h4 class="member-name">ApplyDiff</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; ApplyDiff(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__Modification.html">Modification</a>&gt; &amp;delta, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfo.html">ManagedTypeInfo</a>&gt; &amp;fieldType, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; &amp;fieldData)</div>
+	<p class="brief">Applies a modification to a single field.</p>
+	<div class="description"><p>Field type is determined and the modification is applied to the specific field type as needed. Modifications are applied recursively.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>delta</dt><dd><a class="type-ref" href="b3d__ManagedSerializableDelta__Modification.html">Modification</a> to apply.</dd><dt>fieldType</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the field we're applying the modification to.</dd><dt>fieldData</dt><dd>Original data of the field, to apply the modification to.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> New field data in the case modification needed the field data to be re-created instead of just modified.</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mModificationRoot" class="member private field">
+	<h4 class="member-name">mModificationRoot</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableDelta__ModifiedObject.html">ModifiedObject</a>&gt; mModificationRoot</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

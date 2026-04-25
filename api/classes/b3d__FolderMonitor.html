@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::FolderMonitor — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">FolderMonitor</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-FolderMonitor">
+		<code>FolderMonitor(<span class="kw">const</span> Path &amp;folderPath, <span class="kw">bool</span> monitorSubdirectories, FolderChangeFlags changeFilter)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--FolderMonitor">
+		<code>~FolderMonitor() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnModified">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Path &amp;)&gt; OnModified</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnAdded">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Path &amp;)&gt; OnAdded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnRemoved">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Path &amp;)&gt; OnRemoved</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnRenamed">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Path &amp;, <span class="kw">const</span> Path &amp;)&gt; OnRenamed</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetPrivateDataInternal">
+		<code>GetPrivateDataInternal() <span class="kw">const</span> -&gt; Pimpl *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-WorkerThreadMain">
+		<code>WorkerThreadMain() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-HandleNotifications">
+		<code>HandleNotifications(FileNotifyInfo &amp;notifyInfo) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-m">
+		<code>Pimpl * m</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Platform.html">Platform</a>
+				
+			
+			/ <span>FolderMonitor</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">FolderMonitor</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Allows monitoring a file system folder for changes.</p>
+<p>Depending on the flags set this monitor can notify you when file
+is changed/moved/renamed and similar.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-FolderMonitor" class="member public method">
+	<h4 class="member-name">FolderMonitor</h4>
+	<div class="member-signature">FolderMonitor(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;folderPath, <span class="kw">bool</span> monitorSubdirectories, FolderChangeFlags changeFilter)</div>
+	<p class="brief">Starts monitoring a folder at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>folderPath</dt><dd>Absolute path to the folder you want to monitor.</dd><dt>monitorSubdirectories</dt><dd>If true, provided folder and all of its subdirectories will be monitored for changes. Otherwise only the provided folder will be monitored.</dd><dt>changeFilter</dt><dd>A set of flags you may OR together. Different notification events will trigger depending on which flags you set.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--FolderMonitor" class="member public method">
+	<h4 class="member-name">~FolderMonitor</h4>
+	<div class="member-signature">~FolderMonitor() <span class="kw">noexcept</span></div>
+	<p class="brief">Stops monitor the folder.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Triggers callbacks depending on events that ocurred.</p>
+	<div class="description"><p>Expected to be called once per frame.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnModified" class="member public field">
+	<h4 class="member-name">OnModified</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; OnModified</div>
+	<p class="brief">Triggers when a file in the monitored folder is modified.</p>
+	<div class="description"><p>Provides absolute path to the file.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnAdded" class="member public field">
+	<h4 class="member-name">OnAdded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; OnAdded</div>
+	<p class="brief">Triggers when a file/folder is added in the monitored folder.</p>
+	<div class="description"><p>Provides absolute path to the file/folder.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnRemoved" class="member public field">
+	<h4 class="member-name">OnRemoved</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; OnRemoved</div>
+	<p class="brief">Triggers when a file/folder is removed from the monitored folder.</p>
+	<div class="description"><p>Provides absolute path to the file/folder.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnRenamed" class="member public field">
+	<h4 class="member-name">OnRenamed</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; OnRenamed</div>
+	<p class="brief">Triggers when a file/folder is renamed in the monitored folder.</p>
+	<div class="description"><p>Provides absolute path with old and new names.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetPrivateDataInternal" class="member internal method">
+	<h4 class="member-name">GetPrivateDataInternal</h4>
+	<div class="member-signature">Pimpl *GetPrivateDataInternal() <span class="kw">const</span></div>
+	<p class="brief">Returns private data, for use by internal helper classes and methods.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-WorkerThreadMain" class="member private method">
+	<h4 class="member-name">WorkerThreadMain</h4>
+	<div class="member-signature"><span class="kw">void</span> WorkerThreadMain()</div>
+	<p class="brief">Worker method that monitors the IO ports for any modification notifications.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-HandleNotifications" class="member private method">
+	<h4 class="member-name">HandleNotifications</h4>
+	<div class="member-signature"><span class="kw">void</span> HandleNotifications(FileNotifyInfo &amp;notifyInfo)</div>
+	<p class="brief">Called by the worker thread whenever a modification notification is received.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-m" class="member private field">
+	<h4 class="member-name">m</h4>
+	<div class="member-signature">Pimpl * m</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

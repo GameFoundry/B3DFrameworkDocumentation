@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PlayInEditor — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PlayInEditor</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-PlayInEditor">
+		<code>PlayInEditor(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;sceneInstance)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetState">
+		<code>GetState() <span class="kw">const</span> -&gt; PlayInEditorState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetState">
+		<code>SetState(PlayInEditorState state) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScene">
+		<code>GetScene() <span class="kw">const</span> -&gt; SPtr&lt;SceneInstance&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FrameStep">
+		<code>FrameStep() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;sceneInstance) -&gt; SPtr&lt;PlayInEditor&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnPlay">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnPlay</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnStopped">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnStopped</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnPaused">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnPaused</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnUnpaused">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnUnpaused</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetStateImmediate">
+		<code>SetStateImmediate(PlayInEditorState state) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SaveSceneInMemory">
+		<code>SaveSceneInMemory() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetSystemsPauseState">
+		<code>SetSystemsPauseState(<span class="kw">bool</span> paused) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAssociatedScene">
+		<code>SPtr&lt;SceneInstance&gt; mAssociatedScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mState">
+		<code>PlayInEditorState mState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextState">
+		<code>PlayInEditorState mNextState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFrameStepActive">
+		<code><span class="kw">bool</span> mFrameStepActive</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScheduledStateChange">
+		<code><span class="kw">bool</span> mScheduledStateChange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSavedSceneGameObjectCollection">
+		<code>SPtr&lt;GameObjectCollection&gt; mSavedSceneGameObjectCollection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSavedScene">
+		<code>HSceneObject mSavedScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSavedSceneInstanceData">
+		<code>UnorderedMap&lt;UUID, SPtr&lt;GameObjectInstanceData&gt;&gt; mSavedSceneInstanceData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSavedSceneResourceId">
+		<code>UUID mSavedSceneResourceId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>PlayInEditor</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PlayInEditor</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles functionality specific to running the game in editor.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-PlayInEditor" class="member public method">
+	<h4 class="member-name">PlayInEditor</h4>
+	<div class="member-signature">PlayInEditor(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;sceneInstance)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetState" class="member public method">
+	<h4 class="member-name">GetState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__PlayInEditorState.html">PlayInEditorState</a> GetState() <span class="kw">const</span></div>
+	<p class="brief">Returns the current play state of the game.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetState" class="member public method">
+	<h4 class="member-name">SetState</h4>
+	<div class="member-signature"><span class="kw">void</span> SetState(<a class="type-ref" href="../enums/b3d__PlayInEditorState.html">PlayInEditorState</a> state)</div>
+	<p class="brief">Updates the play state of the game, making the game stop or start running.</p>
+	<div class="description"><p>Note the actual state change
+will be delayed until the next update() call. Use the onPlay/onStopped/onPaused/onUnpaused event to get notified
+when the change actually happens.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetScene" class="member public method">
+	<h4 class="member-name">GetScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; GetScene() <span class="kw">const</span></div>
+	<p class="brief">Returns the scene that will be played when entering PIE.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FrameStep" class="member public method">
+	<h4 class="member-name">FrameStep</h4>
+	<div class="member-signature"><span class="kw">void</span> FrameStep()</div>
+	<p class="brief">Runs the game for a single frame and then pauses it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PlayInEditor.html">PlayInEditor</a>&gt; Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;sceneInstance)</div>
+	<p class="brief">Creates a new play in editor object associated with the provided scene instance.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnPlay" class="member public field">
+	<h4 class="member-name">OnPlay</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnPlay</div>
+	<p class="brief">Triggered right after the play mode is entered.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnStopped" class="member public field">
+	<h4 class="member-name">OnStopped</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnStopped</div>
+	<p class="brief">Triggered right after the play mode is exited.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnPaused" class="member public field">
+	<h4 class="member-name">OnPaused</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnPaused</div>
+	<p class="brief">Triggered right after the user pauses play mode.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnUnpaused" class="member public field">
+	<h4 class="member-name">OnUnpaused</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnUnpaused</div>
+	<p class="brief">Triggered right after the user unpauses play mode.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-Update" class="member internal method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called once per frame.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SetStateImmediate" class="member private method">
+	<h4 class="member-name">SetStateImmediate</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStateImmediate(<a class="type-ref" href="../enums/b3d__PlayInEditorState.html">PlayInEditorState</a> state)</div>
+	<p class="brief">Updates the play state of the game, making the game stop or start running.</p>
+	<div class="description"><p>Unlike setState() this will trigger
+the state change right away.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SaveSceneInMemory" class="member private method">
+	<h4 class="member-name">SaveSceneInMemory</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveSceneInMemory()</div>
+	<p class="brief">Saves the current state of the scene in memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetSystemsPauseState" class="member private method">
+	<h4 class="member-name">SetSystemsPauseState</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSystemsPauseState(<span class="kw">bool</span> paused)</div>
+	<p class="brief">Pauses or unpauses all pausable engine systems.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mAssociatedScene" class="member private field">
+	<h4 class="member-name">mAssociatedScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; mAssociatedScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mState" class="member private field">
+	<h4 class="member-name">mState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__PlayInEditorState.html">PlayInEditorState</a> mState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextState" class="member private field">
+	<h4 class="member-name">mNextState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__PlayInEditorState.html">PlayInEditorState</a> mNextState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFrameStepActive" class="member private field">
+	<h4 class="member-name">mFrameStepActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> mFrameStepActive</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mScheduledStateChange" class="member private field">
+	<h4 class="member-name">mScheduledStateChange</h4>
+	<div class="member-signature"><span class="kw">bool</span> mScheduledStateChange</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSavedSceneGameObjectCollection" class="member private field">
+	<h4 class="member-name">mSavedSceneGameObjectCollection</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; mSavedSceneGameObjectCollection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSavedScene" class="member private field">
+	<h4 class="member-name">mSavedScene</h4>
+	<div class="member-signature">HSceneObject mSavedScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSavedSceneInstanceData" class="member private field">
+	<h4 class="member-name">mSavedSceneInstanceData</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, SPtr&lt;<a class="type-ref" href="b3d__GameObjectInstanceData.html">GameObjectInstanceData</a>&gt;&gt; mSavedSceneInstanceData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSavedSceneResourceId" class="member private field">
+	<h4 class="member-name">mSavedSceneResourceId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mSavedSceneResourceId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

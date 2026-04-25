@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Settings — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Settings</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Settings">
+		<code>Settings() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Settings">
+		<code><span class="kw">virtual</span> ~Settings() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFloat">
+		<code>SetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetInt">
+		<code>SetInt(<span class="kw">const</span> String &amp;name, i32 value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetBool">
+		<code>SetBool(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetString">
+		<code>SetString(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetObject">
+		<code>SetObject(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFloat">
+		<code>GetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> defaultValue = 0.F) -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInt">
+		<code>GetInt(<span class="kw">const</span> String &amp;name, i32 defaultValue = 0) -&gt; i32</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBool">
+		<code>GetBool(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> defaultValue = <span class="kw">false</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetString">
+		<code>GetString(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;defaultValue = StringUtility::kBlank) -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetObject">
+		<code>GetObject(<span class="kw">const</span> String &amp;name) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasKey">
+		<code>HasKey(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeleteKey">
+		<code>DeleteKey(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeleteAllKeys">
+		<code>DeleteAllKeys() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHash">
+		<code>GetHash() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkAsDirty">
+		<code>MarkAsDirty() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mKeyLookup">
+		<code>UnorderedMap&lt;String, SettingsKeyInfo&gt; mKeyLookup</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPrimitives">
+		<code>Vector&lt;TSettingsValue&lt;SettingsPrimitiveValue&gt;&gt; mPrimitives</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStrings">
+		<code>Vector&lt;TSettingsValue&lt;String&gt;&gt; mStrings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mObjects">
+		<code>Vector&lt;SettingsObjectValue&gt; mObjects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mHash">
+		<code><span class="kw">u32</span> mHash</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Settings.html">Settings</a>
+				
+			
+			/ <span>Settings</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Settings</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains a serializable set of generic key-value pairs.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Settings" class="member public method">
+	<h4 class="member-name">Settings</h4>
+	<div class="member-signature">Settings() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Settings" class="member public method">
+	<h4 class="member-name">~Settings</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~Settings() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFloat" class="member public method">
+	<h4 class="member-name">SetFloat</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> value)</div>
+	<p class="brief">Adds or updates a property key/value pair with a floating point value.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetInt" class="member public method">
+	<h4 class="member-name">SetInt</h4>
+	<div class="member-signature"><span class="kw">void</span> SetInt(<span class="kw">const</span> String &amp;name, i32 value)</div>
+	<p class="brief">Adds or updates a property key/value pair with a signed integer value.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetBool" class="member public method">
+	<h4 class="member-name">SetBool</h4>
+	<div class="member-signature"><span class="kw">void</span> SetBool(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> value)</div>
+	<p class="brief">Adds or updates a property key/value pair with a boolean value.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetString" class="member public method">
+	<h4 class="member-name">SetString</h4>
+	<div class="member-signature"><span class="kw">void</span> SetString(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;value)</div>
+	<p class="brief">Adds or updates a property key/value pair with a string value.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetObject" class="member public method">
+	<h4 class="member-name">SetObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SetObject(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;value)</div>
+	<p class="brief">Adds or updates a property key/value pair with a serializable object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFloat" class="member public method">
+	<h4 class="member-name">GetFloat</h4>
+	<div class="member-signature"><span class="kw">float</span> GetFloat(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> defaultValue = 0.F)</div>
+	<p class="brief">Returns the floating point value of the specified key, or the default value if such key cannot be found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInt" class="member public method">
+	<h4 class="member-name">GetInt</h4>
+	<div class="member-signature">i32 GetInt(<span class="kw">const</span> String &amp;name, i32 defaultValue = 0)</div>
+	<p class="brief">Returns the integer point value of the specified key, or the default value if such key cannot be found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBool" class="member public method">
+	<h4 class="member-name">GetBool</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetBool(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> defaultValue = <span class="kw">false</span>)</div>
+	<p class="brief">Returns the boolean point value of the specified key, or the default value if such key cannot be found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetString" class="member public method">
+	<h4 class="member-name">GetString</h4>
+	<div class="member-signature">String GetString(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;defaultValue = StringUtility::kBlank)</div>
+	<p class="brief">Returns the string point value of the specified key, or the default value if such key cannot be found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetObject" class="member public method">
+	<h4 class="member-name">GetObject</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; GetObject(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Returns the object value of the specified key, or null if such key cannot be found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasKey" class="member public method">
+	<h4 class="member-name">HasKey</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasKey(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Returns true if the key with the specified name exists.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeleteKey" class="member public method">
+	<h4 class="member-name">DeleteKey</h4>
+	<div class="member-signature"><span class="kw">void</span> DeleteKey(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Deletes a key with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeleteAllKeys" class="member public method">
+	<h4 class="member-name">DeleteAllKeys</h4>
+	<div class="member-signature"><span class="kw">void</span> DeleteAllKeys()</div>
+	<p class="brief">Deletes all key/value pairs.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHash" class="member public method">
+	<h4 class="member-name">GetHash</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetHash() <span class="kw">const</span></div>
+	<p class="brief">Returns a hash value that may be used for checking if any internal settings were modified.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-MarkAsDirty" class="member protected method">
+	<h4 class="member-name">MarkAsDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkAsDirty() <span class="kw">const</span></div>
+	<p class="brief">Marks the object as dirty so that outside objects know when to update.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mKeyLookup" class="member protected field">
+	<h4 class="member-name">mKeyLookup</h4>
+	<div class="member-signature">UnorderedMap&lt;String, <a class="type-ref" href="b3d__SettingsKeyInfo.html">SettingsKeyInfo</a>&gt; mKeyLookup</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPrimitives" class="member protected field">
+	<h4 class="member-name">mPrimitives</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TSettingsValue.html">TSettingsValue</a>&lt;<a class="type-ref" href="b3d__SettingsPrimitiveValue.html">SettingsPrimitiveValue</a>&gt;&gt; mPrimitives</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStrings" class="member protected field">
+	<h4 class="member-name">mStrings</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TSettingsValue.html">TSettingsValue</a>&lt;String&gt;&gt; mStrings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mObjects" class="member protected field">
+	<h4 class="member-name">mObjects</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__SettingsObjectValue.html">SettingsObjectValue</a>&gt; mObjects</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mHash" class="member protected field">
+	<h4 class="member-name">mHash</h4>
+	<div class="member-signature"><span class="kw">u32</span> mHash</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

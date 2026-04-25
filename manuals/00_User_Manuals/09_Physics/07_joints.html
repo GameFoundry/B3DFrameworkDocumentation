@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joints — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="00_colliders.html">Colliders</a></li>
+	<li><a href="01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="02_triggers.html">Triggers</a></li>
+	<li><a href="03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="06_characterController.html">Character controller</a></li>
+	<li class="active"><a href="07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Joints</h1>
+		<p>Joints allow you to constrain movement of two rigidbodies in some way. A typical example would be a door hinge.</p>
+<p>Framework supports six different joint types:</p>
+<ul>
+<li>Fixed - Locks origins and orientations together</li>
+<li>Distance - Keeps origins within a certain distance range</li>
+<li>Spherical - Keeps origins together but allows rotation with no restrictions (also known as ball-and-socket joint)</li>
+<li>Hinge - Keeps origins together but allows rotation around X axis</li>
+<li>Slider - Keeps orientations together but allows movement on the X axis</li>
+<li>D6 - Fully customizable joint type that can be used for implementing all previously mentioned joints, as well as configure new types</li>
+</ul>
+<p>All joints are components derived from <a href="../../../api/classes/b3d__Joint.html" class="api-ref"><code>Joint</code></a>. Before we talk about individual joint types, lets cover the functionality shared by all joints.</p>
+<h1 id="basics">Basics</h1>
+<p>All joints require two bodies to influence. You can also choose to specify <em>null</em> for one of the bodies, in which case the other body is assumed to move relative to an immovable reference frame. Note that at least one body attached to a joint must be movable.</p>
+<p>To assign bodies to a joint call <a href="../../../api/classes/b3d__Joint.html#mem-public-SetBody" class="api-ref"><code>Joint::SetBody</code></a>. The method accepts a <a href="../../../api/enums/b3d__JointBody.html" class="api-ref"><code>JointBody</code></a> parameter specifying which of the two bodies to assign the value to, and a <strong>Rigidbody</strong> component representing the body (or null).</p>
+<pre class="code"><code class="language-cpp">// Create a rigidbody to manipulate with the joint
+HSceneObject rigidbodySceneObject = SceneObject::Create(&quot;Rigidbody&quot;);
+HRigidbody rigidbody = rigidbodySceneObject-&gt;AddComponent&lt;Rigidbody&gt;();
+
+HBoxCollider boxCollider = rigidbodySceneObject-&gt;AddComponent&lt;BoxCollider&gt;();
+boxCollider-&gt;SetExtents(Vector3(0.5f, 0.5f, 0.5f));
+
+// Add a fixed joint (covered later)
+HSceneObject jointSceneObject = SceneObject::Create(&quot;Joint&quot;);
+HJoint joint = jointSceneObject-&gt;AddComponent&lt;FixedJoint&gt;();
+
+// Move the body so its not at the same position as the joint
+rigidbodySceneObject-&gt;SetPosition(Vector3(0.0f, 5.0f, 0.0f));
+
+// Add a body to the joint. Since we didn&#x27;t add a second body this one will be anchored to an immovable reference frame
+joint-&gt;SetBody(JointBody::Target, rigidbody);
+
+// This joint will now ensure the origins and orientations of the rigidbody and joint remain constant. In this particular case since we attached the body to an immovable reference frame using a fixed joint, we have made the body immovable.
+</code></pre><p>Query the bodies attached to a joint:</p>
+<pre class="code"><code class="language-cpp">HRigidbody anchorBody = joint-&gt;GetBody(JointBody::Anchor);
+HRigidbody targetBody = joint-&gt;GetBody(JointBody::Target);
+</code></pre><h1 id="joint-types">Joint types</h1>
+<h2 id="fixed-joint">Fixed joint</h2>
+<p>Fixed joints are the simplest joint types. As the name implies they fix the origins and orientations of two bodies together. For example imagine two wheels welded together with a metal bar - when one rotates so must the other, and when one moves so must the other.</p>
+<p><a href="">TODO_IMAGE</a></p>
+<p>They are represented with the <a href="../../../api/classes/b3d__FixedJoint.html" class="api-ref"><code>FixedJoint</code></a> component. They don't allow any additional properties to be set, aside from the bodies to influence.</p>
+<pre class="code"><code class="language-cpp">HSceneObject jointSceneObject = SceneObject::Create(&quot;Joint&quot;);
+HFixedJoint joint = jointSceneObject-&gt;AddComponent&lt;FixedJoint&gt;();
+</code></pre><h2 id="distance-joint">Distance joint</h2>
+<p>Distance joint simply keeps two bodies together at the specified distance range. You can specify a minimum and a maximum distance, as well as a spring property that makes the objects spring back or forth as they reach the range limits. For example you might use this joint type to model a rope.</p>
+<p><a href="">TODO_IMAGE</a></p>
+<p>Distance joints are represented using the <a href="../../../api/classes/b3d__DistanceJoint.html" class="api-ref"><code>DistanceJoint</code></a> component.</p>
+<pre class="code"><code class="language-cpp">HSceneObject jointSceneObject = SceneObject::Create(&quot;Joint&quot;);
+HDistanceJoint joint = jointSceneObject-&gt;AddComponent&lt;DistanceJoint&gt;();
+</code></pre><h3 id="limits">Limits</h3>
+<p>To specify the distance range call <a href="../../../api/classes/b3d__DistanceJoint.html#mem-public-SetMinDistance" class="api-ref"><code>DistanceJoint::SetMinDistance</code></a> and <a href="../../../api/classes/b3d__DistanceJoint.html#mem-public-SetMaxDistance" class="api-ref"><code>DistanceJoint::SetMaxDistance</code></a>.</p>
+<p>You must also explicitly enable the distance limits by calling <a href="../../../api/classes/b3d__DistanceJoint.html#mem-public-SetFlag" class="api-ref"><code>DistanceJoint::SetFlag</code></a> with <a href="../../../api/enums/b3d__DistanceJointFlag.html#val-MinDistance" class="api-ref"><code>DistanceJointFlag::MinDistance</code></a> and <a href="../../../api/enums/b3d__DistanceJointFlag.html#val-MaxDistance" class="api-ref"><code>DistanceJointFlag::MaxDistance</code></a> flags. This allows you to only enable one or another, in case no restrictions are needed in one extreme.</p>
+<pre class="code"><code class="language-cpp">// Keep the bodies in between 5 and 20 units between each other
+joint-&gt;SetMinDistance(5.0f);
+joint-&gt;SetMaxDistance(20.0f);
+
+// Enable the limits
+joint-&gt;SetFlag(DistanceJointFlag::MinDistance, true);
+joint-&gt;SetFlag(DistanceJointFlag::MaxDistance, true);
+</code></pre><p>Query the distance limits:</p>
+<pre class="code"><code class="language-cpp">float minDistance = joint-&gt;GetMinDistance();
+float maxDistance = joint-&gt;GetMaxDistance();
+</code></pre><h3 id="spring">Spring</h3>
+<p>By default when the objects reach the specified limits they will come to a dead stop. Generally it's more realistic to have them be pushed back towards valid range slowly, in which case you can apply a spring parameter by calling <a href="../../../api/classes/b3d__DistanceJoint.html#mem-public-SetSpring" class="api-ref"><code>DistanceJoint::SetSpring</code></a>.</p>
+<p>It accepts an object of type <a href="../../../api/classes/b3d__Spring.html" class="api-ref"><code>Spring</code></a> which has two properties:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__Spring.html#mem-public-Stiffness" class="api-ref"><code>Spring::Stiffness</code></a> - Determines the strength of the spring when greater than zero.</li>
+<li><a href="../../../api/classes/b3d__Spring.html#mem-public-Damping" class="api-ref"><code>Spring::Damping</code></a> - Determines the damping of the spring when greater than zero.</li>
+</ul>
+<p>You must also explicitly enable springs by calling <a href="../../../api/classes/b3d__DistanceJoint.html#mem-public-SetFlag" class="api-ref"><code>DistanceJoint::SetFlag</code></a> with the <a href="../../../api/enums/b3d__DistanceJointFlag.html#val-Spring" class="api-ref"><code>DistanceJointFlag::Spring</code></a> parameter.</p>
+<pre class="code"><code class="language-cpp">Spring spring(1.0f, 1.0f);
+
+joint-&gt;SetSpring(spring);
+joint-&gt;SetFlag(DistanceJointFlag::Spring, true);
+</code></pre><p>Query the spring:</p>
+<pre class="code"><code class="language-cpp">Spring spring = joint-&gt;GetSpring();
+</code></pre><h3 id="tolerance">Tolerance</h3>
+<p>To ensure springs have enough time to activate, so they can begin pushing back the object before it actually breaches the valid range, you can specify an additional tolerance parameter. This parameter adds a &quot;buffer&quot; on the inner edges of the valid range, at which the spring will activate.</p>
+<p>Use <a href="../../../api/classes/b3d__DistanceJoint.html#mem-public-SetTolerance" class="api-ref"><code>DistanceJoint::SetTolerance</code></a> to set the tolerance. This property is only relevant if using the spring.</p>
+<pre class="code"><code class="language-cpp">joint-&gt;SetTolerance(0.5f);
+</code></pre><p>Query the tolerance:</p>
+<pre class="code"><code class="language-cpp">float tolerance = joint-&gt;GetTolerance();
+</code></pre><h3 id="current-value">Current value</h3>
+<p>Sometimes it is useful to find out how much is the joint currently &quot;stretched&quot;. Call <a href="../../../api/classes/b3d__DistanceJoint.html#mem-public-GetDistance" class="api-ref"><code>DistanceJoint::GetDistance</code></a> to get the current distance between its two bodies.</p>
+<pre class="code"><code class="language-cpp">float currentDistance = joint-&gt;GetDistance();
+</code></pre><h2 id="spherical-joint">Spherical joint</h2>
+<p>Spherical joint allows for a full range of rotations, while keeping the origins of the two bodies together. This allows you to create a ball-and-socket functionality, for example.</p>
+<p><a href="">TODO_IMAGE</a></p>
+<p>Spherical joint is represented with the <a href="../../../api/classes/b3d__SphericalJoint.html" class="api-ref"><code>SphericalJoint</code></a> component.</p>
+<pre class="code"><code class="language-cpp">HSceneObject jointSceneObject = SceneObject::Create(&quot;Joint&quot;);
+HSphericalJoint joint = jointSceneObject-&gt;AddComponent&lt;SphericalJoint&gt;();
+</code></pre><h3 id="limits-1">Limits</h3>
+<p>You can limit the rotation along Y and Z axes by specifying the limit angles in <a href="../../../api/classes/b3d__LimitConeRange.html" class="api-ref"><code>LimitConeRange</code></a>. As the name implies the angles represent the cone in which rotation is valid.</p>
+<p>You apply the limits by calling <a href="../../../api/classes/b3d__SphericalJoint.html#mem-public-SetLimit" class="api-ref"><code>SphericalJoint::SetLimit</code></a>, and enabling the limit by calling <a href="../../../api/classes/b3d__SphericalJoint.html#mem-public-SetFlag" class="api-ref"><code>SphericalJoint::SetFlag</code></a> with <a href="../../../api/enums/b3d__SphericalJointFlag.html#val-Limit" class="api-ref"><code>SphericalJointFlag::Limit</code></a>.</p>
+<pre class="code"><code class="language-cpp">// A limit representing a 90 degree cone
+LimitConeRange limit;
+limit.YLimitAngle = Degree(90.0f);
+limit.ZLimitAngle = Degree(90.0f);
+
+joint-&gt;SetLimit(limit);
+joint-&gt;SetFlag(SphericalJointFlag::Limit, true);
+</code></pre><p>Query the limit:</p>
+<pre class="code"><code class="language-cpp">LimitConeRange limit = joint-&gt;GetLimit();
+</code></pre><p>Rotation around the X axis cannot be limited using this joint type and is always free.</p>
+<h3 id="spring-1">Spring</h3>
+<p><strong>LimitConeRange</strong> also contains a <code>LimitConeRange::Restitution</code> parameter, which has the same meaning as in <strong>PhysicsMaterial</strong>. If restitution is zero the body will just stop when it reaches the limit. If it is non-zero the object will bounce instead.</p>
+<p>You can also specify a <strong>Spring</strong> parameter as <code>LimitConeRange::Spring</code>, which controls how the body is pulled back after the limit has been breached. Its values have the same meaning as we described earlier.</p>
+<p>Finally, you can specify a contact distance parameter as <code>LimitConeRange::ContactDist</code>, which ensures springs have enough time to activate before the body goes past the valid range. This is similar to the tolerance value we talked about regarding distance joints.</p>
+<pre class="code"><code class="language-cpp">// A limit representing a 90 degree cone, with a soft limit
+LimitConeRange limit;
+limit.YLimitAngle = Degree(90.0f);
+limit.ZLimitAngle = Degree(90.0f);
+
+limit.Restitution = 0.8f;
+limit.ContactDist = -1.0f;
+limit.Spring.Stiffness = 1.0f;
+limit.Spring.Damping = 1.0f;
+
+joint-&gt;SetLimit(limit);
+joint-&gt;SetFlag(SphericalJointFlag::Limit, true);
+</code></pre><p>Note that all the joint types that are about to follow have these four properties in their <em>Limit</em> structures, so we won't talk about them any further.</p>
+<h2 id="slider-joint">Slider joint</h2>
+<p>As the name implies slider joint constrains the body movement to slide along a single axis (X axis in particular). No movement along other axes, or rotation is allowed. For example this could be used for modeling some kind of a piston moving up and down.</p>
+<p><a href="">TODO_IMAGE</a></p>
+<p>It is represented using the <a href="../../../api/classes/b3d__SliderJoint.html" class="api-ref"><code>SliderJoint</code></a> component.</p>
+<pre class="code"><code class="language-cpp">HSceneObject jointSceneObject = SceneObject::Create(&quot;Joint&quot;);
+HSliderJoint joint = jointSceneObject-&gt;AddComponent&lt;SliderJoint&gt;();
+</code></pre><h3 id="limits-2">Limits</h3>
+<p><a href="../../../api/classes/b3d__LimitLinearRange.html" class="api-ref"><code>LimitLinearRange</code></a> can be used to specify minimum and maximum allowed distance between the two bodies (similar to the distance joint).</p>
+<p>You apply the limit by calling <a href="../../../api/classes/b3d__SliderJoint.html#mem-public-SetLimit" class="api-ref"><code>SliderJoint::SetLimit</code></a>, and enable the limit by calling <a href="../../../api/classes/b3d__SliderJoint.html#mem-public-SetFlag" class="api-ref"><code>SliderJoint::SetFlag</code></a> with <a href="../../../api/enums/b3d__SliderJointFlag.html#val-Limit" class="api-ref"><code>SliderJointFlag::Limit</code></a>.</p>
+<pre class="code"><code class="language-cpp">// A limit representing a distance range [5, 20] units
+LimitLinearRange limit;
+limit.Lower = 5.0f;
+limit.Upper = 20.0f;
+
+joint-&gt;SetLimit(limit);
+joint-&gt;SetFlag(SliderJointFlag::Limit, true);
+</code></pre><p>Query the limit:</p>
+<pre class="code"><code class="language-cpp">LimitLinearRange limit = joint-&gt;GetLimit();
+</code></pre><h3 id="current-value-1">Current value</h3>
+<p>You can find out the current position of the slider by calling <a href="../../../api/classes/b3d__SliderJoint.html#mem-public-GetPosition" class="api-ref"><code>SliderJoint::GetPosition</code></a>, and the current speed of the slider by calling <a href="../../../api/classes/b3d__SliderJoint.html#mem-public-GetSpeed" class="api-ref"><code>SliderJoint::GetSpeed</code></a>.</p>
+<pre class="code"><code class="language-cpp">float position = joint-&gt;GetPosition();
+float speed = joint-&gt;GetSpeed();
+</code></pre><h2 id="hinge-joint">Hinge joint</h2>
+<p>Hinge joint constrains rotation around a single axis (X axis specifically). Rotation around other axes, or translation is not allowed. This can be used for modeling door hinges or similar behaviour.</p>
+<p><a href="">TODO_IMAGE</a></p>
+<p>It is represented using the <a href="../../../api/classes/b3d__HingeJoint.html" class="api-ref"><code>HingeJoint</code></a> component.</p>
+<pre class="code"><code class="language-cpp">HSceneObject jointSceneObject = SceneObject::Create(&quot;Joint&quot;);
+HHingeJoint joint = jointSceneObject-&gt;AddComponent&lt;HingeJoint&gt;();
+</code></pre><h3 id="limits-3">Limits</h3>
+<p><a href="../../../api/classes/b3d__LimitAngularRange.html" class="api-ref"><code>LimitAngularRange</code></a> can be used to specify minimum and maximum allowed angle between the two bodies.</p>
+<p>You apply the limit by calling <a href="../../../api/classes/b3d__HingeJoint.html#mem-public-SetLimit" class="api-ref"><code>HingeJoint::SetLimit</code></a>, and enable the limit by calling <a href="../../../api/classes/b3d__HingeJoint.html#mem-public-SetFlag" class="api-ref"><code>HingeJoint::SetFlag</code></a> with <a href="../../../api/enums/b3d__HingeJointFlag.html#val-Limit" class="api-ref"><code>HingeJointFlag::Limit</code></a>.</p>
+<pre class="code"><code class="language-cpp">// A limit representing a hinge that can swing a maximum of 90 degrees
+LimitAngularRange limit;
+limit.Lower = Degree(0.0f);
+limit.Upper = Degree(90.0f);
+
+joint-&gt;SetLimit(limit);
+joint-&gt;SetFlag(HingeJointFlag::Limit, true);
+</code></pre><p>Query the limit:</p>
+<pre class="code"><code class="language-cpp">LimitAngularRange limit = joint-&gt;GetLimit();
+</code></pre><h3 id="drive">Drive</h3>
+<p>Drive is a special object of type <a href="../../../api/classes/b3d__HingeJointDrive.html" class="api-ref"><code>HingeJointDrive</code></a> that can be assigned to a hinge joint, to make the joint move without external forces. For example if you wanted to make a propeller, you could set up a drive on the hinge joint so it keeps on spinning.</p>
+<p>Drive can be assigned through <a href="../../../api/classes/b3d__HingeJoint.html#mem-public-SetDrive" class="api-ref"><code>HingeJoint::SetDrive</code></a>, and must be explicitly enabled by calling <strong>HingeJoint::SetFlag()</strong> with <a href="../../../api/enums/b3d__HingeJointFlag.html#val-Drive" class="api-ref"><code>HingeJointFlag::Drive</code></a>.</p>
+<p><strong>HingeJointDrive</strong> object has a few properties:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__HingeJointDrive.html#mem-public-Speed" class="api-ref"><code>HingeJointDrive::Speed</code></a> - Speed at which the drive will try to spin at</li>
+<li><a href="../../../api/classes/b3d__HingeJointDrive.html#mem-public-ForceLimit" class="api-ref"><code>HingeJointDrive::ForceLimit</code></a> - Optional maximum force the drive is allowed to apply</li>
+<li><a href="../../../api/classes/b3d__HingeJointDrive.html#mem-public-FreeSpin" class="api-ref"><code>HingeJointDrive::FreeSpin</code></a> - If the joint ends up moving faster than the drive (due to an external force), the drive will try to brake in order to bring it down to drive's speed. If you don't want that to happen enable free spin.</li>
+<li><a href="../../../api/classes/b3d__HingeJointDrive.html#mem-public-GearRatio" class="api-ref"><code>HingeJointDrive::GearRatio</code></a> - Scales the velocity of the target body by this value.</li>
+</ul>
+<pre class="code"><code class="language-cpp">HingeJointDrive drive;
+drive.Speed = 10.0f;
+drive.ForceLimit = 100.0f;
+drive.FreeSpin = false;
+drive.GearRatio = 1.0f;
+
+joint-&gt;SetDrive(drive);
+joint-&gt;SetFlag(HingeJointFlag::Drive, true);
+</code></pre><p>Query the drive:</p>
+<pre class="code"><code class="language-cpp">HingeJointDrive drive = joint-&gt;GetDrive();
+</code></pre><h3 id="current-value-2">Current value</h3>
+<p>You can find out the current angle of the hinge by calling <a href="../../../api/classes/b3d__HingeJoint.html#mem-public-GetAngle" class="api-ref"><code>HingeJoint::GetAngle</code></a>, and the current angular speed of the joint by calling <a href="../../../api/classes/b3d__HingeJoint.html#mem-public-GetSpeed" class="api-ref"><code>HingeJoint::GetSpeed</code></a>.</p>
+<pre class="code"><code class="language-cpp">Radian angle = joint-&gt;GetAngle();
+float speed = joint-&gt;GetSpeed();
+</code></pre><h2 id="d6-joint">D6 joint</h2>
+<p>D6 is the most complex, and the most customizable type of joint. It can be used to create all joint types we have talked about so far, and to configure new custom joint types.</p>
+<p>It is represented using the <a href="../../../api/classes/b3d__D6Joint.html" class="api-ref"><code>D6Joint</code></a> component.</p>
+<pre class="code"><code class="language-cpp">HSceneObject jointSceneObject = SceneObject::Create(&quot;Joint&quot;);
+HD6Joint joint = jointSceneObject-&gt;AddComponent&lt;D6Joint&gt;();
+</code></pre><h3 id="degrees-of-freedom">Degrees of freedom</h3>
+<p>The joint has six degrees of freedom as represented by the <a href="../../../api/enums/b3d__D6JointAxis.html" class="api-ref"><code>D6JointAxis</code></a> enum:</p>
+<ul>
+<li>X - Movement on the X axis</li>
+<li>Y - Movement on the Y axis</li>
+<li>Z - Movement on the Z axis</li>
+<li>Twist - Rotation around the X axis</li>
+<li>SwingY - Rotation around the Y axis</li>
+<li>SwingZ - Rotation around the Z axis</li>
+</ul>
+<p>Each of those degrees can be in one of three states as represented by <a href="../../../api/enums/b3d__D6JointMotion.html" class="api-ref"><code>D6JointMotion</code></a> enum:</p>
+<ul>
+<li>Free - Axis is not constrained at all</li>
+<li>Locked - Axis is immovable</li>
+<li>Limited - Axis is constrained according to the provided <em>Limit</em> object</li>
+</ul>
+<p>Rotational degrees of freedom are partitioned as <em>twist</em> and <em>swing</em>. Different effects can be achieved by unlocking different combinations of them:
+- If a single degree of angular freedom is unlocked it should be the twist degree as it has extra options for that case (for example a hinge joint).
+- If both swing degrees are unlocked but twist is locked the result is a zero-twist joint.
+- If one swing and one twist degree of freedom are unlocked the result is a zero-swing joint (for example an arm attached at the elbow)
+- If all angular degrees of freedom are unlocked the result is the same as the spherical joint.</p>
+<p>You can lock/unlock different axes by calling <a href="../../../api/classes/b3d__D6Joint.html#mem-public-SetMotion" class="api-ref"><code>D6Joint::SetMotion</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Create an equivalent of a hinge joint
+joint-&gt;SetMotion(D6JointAxis::X, D6JointMotion::Locked);
+joint-&gt;SetMotion(D6JointAxis::Y, D6JointMotion::Locked);
+joint-&gt;SetMotion(D6JointAxis::Z, D6JointMotion::Locked);
+joint-&gt;SetMotion(D6JointAxis::Twist, D6JointMotion::Free);
+joint-&gt;SetMotion(D6JointAxis::SwingY, D6JointMotion::Locked);
+joint-&gt;SetMotion(D6JointAxis::SwingZ, D6JointMotion::Locked);
+</code></pre><p>Query the motion for a specific axis:</p>
+<pre class="code"><code class="language-cpp">D6JointMotion motion = joint-&gt;GetMotion(D6JointAxis::X);
+</code></pre><h3 id="limits-4">Limits</h3>
+<p>Each degree of freedom can also have a set of limits that constrain it further.</p>
+<h4>Linear limits</h4>
+<p>For translational degrees of freedom you use the <a href="../../../api/classes/b3d__LimitLinear.html" class="api-ref"><code>LimitLinear</code></a> object. It contains an extent representing the maximum allowed distance (zero being the minimum). This is similar to distance and slider joints, except the minimum distance is always assumed to be zero. One limit is applied to all translational degrees of freedom.</p>
+<p>Call <a href="../../../api/classes/b3d__D6Joint.html#mem-public-SetLimitLinear" class="api-ref"><code>D6Joint::SetLimitLinear</code></a> to apply the limit.</p>
+<p>To enable the limit call <strong>D6Joint::SetMotion()</strong> with <strong>D6JointMotion::Limited</strong> flag for the relevant degree of freedom. You use this same approach to apply limits for all degrees of freedom.</p>
+<pre class="code"><code class="language-cpp">// A limit representing a maximum distance of 20 units
+LimitLinear limit;
+limit.Extent = 20.0f;
+
+// Unlock movement along the x axis, with the specified limit
+joint-&gt;SetLimitLinear(limit);
+joint-&gt;SetMotion(D6JointAxis::X, D6JointMotion::Limited);
+</code></pre><p>Query the linear limit:</p>
+<pre class="code"><code class="language-cpp">LimitLinear limit = joint-&gt;GetLimitLinear();
+</code></pre><h4>Twist limits</h4>
+<p>Use <strong>LimitAngularRange</strong> to define a limit for the twist degree of freedom. Call <a href="../../../api/classes/b3d__D6Joint.html#mem-public-SetLimitTwist" class="api-ref"><code>D6Joint::SetLimitTwist</code></a> to apply the limit.</p>
+<pre class="code"><code class="language-cpp">// A limit representing a hinge that can swing a maximum of 90 degrees
+LimitAngularRange limit;
+limit.Lower = Degree(0.0f);
+limit.Upper = Degree(90.0f);
+
+joint-&gt;SetLimitTwist(limit);
+joint-&gt;SetMotion(D6JointAxis::Twist, D6JointMotion::Limited);
+</code></pre><p>Query the twist limit:</p>
+<pre class="code"><code class="language-cpp">LimitAngularRange limit = joint-&gt;GetLimitTwist();
+</code></pre><h4>Swing limits</h4>
+<p>Use <strong>LimitConeRange</strong> to define a limit for the two swing degrees of freedom. Call <a href="../../../api/classes/b3d__D6Joint.html#mem-public-SetLimitSwing" class="api-ref"><code>D6Joint::SetLimitSwing</code></a> to apply the limit.</p>
+<pre class="code"><code class="language-cpp">// A limit representing a 90 degree cone
+LimitConeRange limit;
+limit.YLimitAngle = Degree(90.0f);
+limit.ZLimitAngle = Degree(90.0f);
+
+joint-&gt;SetLimitSwing(limit);
+joint-&gt;SetMotion(D6JointAxis::SwingY, D6JointMotion::Limited);
+joint-&gt;SetMotion(D6JointAxis::SwingZ, D6JointMotion::Limited);
+</code></pre><p>Query the swing limit:</p>
+<pre class="code"><code class="language-cpp">LimitConeRange limit = joint-&gt;GetLimitSwing();
+</code></pre><h3 id="drives">Drives</h3>
+<p>Each degree of freedom can optionally be assigned a drive, which applies either linear or angular force (depending on the degree of freedom).</p>
+<p>You enable the drive for a specific degree of freedom by calling <a href="../../../api/classes/b3d__D6Joint.html#mem-public-SetDrive" class="api-ref"><code>D6Joint::SetDrive</code></a>, and providing a parameter of type <a href="../../../api/classes/b3d__D6JointDrive.html" class="api-ref"><code>D6JointDrive</code></a> and the type of drive <a href="../../../api/enums/b3d__D6JointDriveType.html" class="api-ref"><code>D6JointDriveType</code></a>.</p>
+<p>Supported drive types are all the degrees of freedom, as well as a special <a href="../../../api/enums/b3d__D6JointDriveType.html#val-SLERP" class="api-ref"><code>D6JointDriveType::SLERP</code></a> drive type that performs rotation along all three axes at once.</p>
+<p><strong>D6JointDrive</strong> contains a set of properties:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__D6JointDrive.html#mem-public-Stiffness" class="api-ref"><code>D6JointDrive::Stiffness</code></a> - Similar purpose as with spring stiffness, except it is used for driving the object instead of stopping it.</li>
+<li><a href="../../../api/classes/b3d__D6JointDrive.html#mem-public-Damping" class="api-ref"><code>D6JointDrive::Damping</code></a> - Similar purpose as with spring damping, except it is used for driving the object instead of stopping it.</li>
+<li><a href="../../../api/classes/b3d__D6JointDrive.html#mem-public-ForceLimit" class="api-ref"><code>D6JointDrive::ForceLimit</code></a> - Maximum force the drive is allowed to apply</li>
+<li><a href="../../../api/classes/b3d__D6JointDrive.html#mem-public-Acceleration" class="api-ref"><code>D6JointDrive::Acceleration</code></a> - If true the drive will generate acceleration instead of forces. Acceleration drives are easier to tune as they account for the masses of the actors to which the joint is attached.</li>
+</ul>
+<p>Finally you must call both <a href="../../../api/classes/b3d__D6Joint.html#mem-public-SetDriveTransform" class="api-ref"><code>D6Joint::SetDriveTransform</code></a> and <a href="../../../api/classes/b3d__D6Joint.html#mem-public-SetDriveVelocity" class="api-ref"><code>D6Joint::SetDriveVelocity</code></a>. These methods accept the wanted position and rotation, as well as wanted linear and angular velocity. Once set the drive will apply forces to move towards that position and velocity, depending on the other parameters specified in <strong>D6JointDrive</strong>.</p>
+<pre class="code"><code class="language-cpp">// Enable drive moving in X direction
+D6JointDrive drive;
+drive.Stiffness = 1.0f;
+drive.Damping = 1.0f;
+
+joint-&gt;SetDrive(D6JointDriveType::X, drive);
+
+// Unlock the axis
+joint-&gt;SetMotion(D6JointAxis::X, D6JointMotion::Free);
+
+// Start the drive moving 50 units forward, at velocity of 1 unit per second
+joint-&gt;SetDriveTransform(Vector3(0.0f, 0.0f, 50.0f), Quaternion::kIdentity);
+joint-&gt;SetDriveVelocity(Vector3(0.0f, 0.0f, 1.0f), Vector3::kZero);
+</code></pre><p>Query the drive for a specific degree of freedom:</p>
+<pre class="code"><code class="language-cpp">D6JointDrive drive = joint-&gt;GetDrive(D6JointDriveType::X);
+</code></pre><p>Query the drive transform and velocity:</p>
+<pre class="code"><code class="language-cpp">Vector3 drivePosition;
+Quaternion driveRotation;
+joint-&gt;GetDriveTransform(drivePosition, driveRotation);
+
+Vector3 driveLinearVelocity;
+Vector3 driveAngularVelocity;
+joint-&gt;GetDriveVelocity(driveLinearVelocity, driveAngularVelocity);
+</code></pre><h3 id="current-value-3">Current value</h3>
+<p>You can find out the current angles of all the rotational degrees by calling <a href="../../../api/classes/b3d__D6Joint.html#mem-public-GetTwist" class="api-ref"><code>D6Joint::GetTwist</code></a>, <a href="../../../api/classes/b3d__D6Joint.html#mem-public-GetSwingY" class="api-ref"><code>D6Joint::GetSwingY</code></a> or <a href="../../../api/classes/b3d__D6Joint.html#mem-public-GetSwingZ" class="api-ref"><code>D6Joint::GetSwingZ</code></a>.</p>
+<pre class="code"><code class="language-cpp">float twist = joint-&gt;GetTwist();
+float swingY = joint-&gt;GetSwingY();
+float swingZ = joint-&gt;GetSwingZ();
+</code></pre><h1 id="joint-breaking">Joint breaking</h1>
+<p>All joint types can be configured to break after a specific amount of force or torque is applied to them. Once a joint is broken it will no longer constrain the attached bodies.</p>
+<p>To set the break force and torque call <a href="../../../api/classes/b3d__Joint.html#mem-public-SetBreakForce" class="api-ref"><code>Joint::SetBreakForce</code></a> and <a href="../../../api/classes/b3d__Joint.html#mem-public-SetBreakTorque" class="api-ref"><code>Joint::SetBreakTorque</code></a>.</p>
+<p>You can also get notified when the joint is broken by subscribing to the <a href="../../../api/classes/b3d__Joint.html#mem-public-OnJointBreak" class="api-ref"><code>Joint::OnJointBreak</code></a> event.</p>
+<pre class="code"><code class="language-cpp">// Break if force exceeds 500 units
+joint-&gt;SetBreakForce(500.0f);
+
+auto notify = []()
+{
+	B3D_LOG(Info, LogPhysics, &quot;Joint broken!&quot;);
+};
+
+joint-&gt;OnJointBreak.Connect(notify);
+</code></pre><p>Query the break force and torque:</p>
+<pre class="code"><code class="language-cpp">float breakForce = joint-&gt;GetBreakForce();
+float breakTorque = joint-&gt;GetBreakTorque();
+</code></pre><h1 id="joint-collisions">Joint collisions</h1>
+<p>By default two bodies attached to the joint will collide with each other. You can disable this by calling <a href="../../../api/classes/b3d__Joint.html#mem-public-SetEnableCollision" class="api-ref"><code>Joint::SetEnableCollision</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Disable collisions between two joint bodies
+joint-&gt;SetEnableCollision(false);
+</code></pre><p>Check if collisions are enabled:</p>
+<pre class="code"><code class="language-cpp">bool collisionEnabled = joint-&gt;GetEnableCollision();
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SceneHandles — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneHandles</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneHandles">
+		<code>SceneHandles(PrivatelyConstruct, <span class="kw">const</span> SPtr&lt;EditorSceneInstance&gt; &amp;scene)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SceneHandles">
+		<code><span class="kw">virtual</span> ~SceneHandles() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginInput">
+		<code>BeginInput() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateInput">
+		<code>UpdateInput(<span class="kw">const</span> HCamera &amp;camera, <span class="kw">const</span> Vector2I &amp;inputPos, <span class="kw">const</span> Vector2I &amp;inputDelta) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndInput">
+		<code>EndInput() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Draw">
+		<code><span class="kw">virtual</span> Draw(<span class="kw">const</span> HCamera &amp;camera) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TrySelect">
+		<code>TrySelect(<span class="kw">const</span> HCamera &amp;camera, <span class="kw">const</span> Vector2I &amp;inputPos) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearSelection">
+		<code>ClearSelection(<span class="kw">const</span> HCamera &amp;camera) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsHandleActive">
+		<code>IsHandleActive(<span class="kw">const</span> HCamera &amp;camera) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHandleSize">
+		<code>GetHandleSize(<span class="kw">const</span> HCamera &amp;camera, <span class="kw">const</span> Vector3 &amp;handlePos) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDefaultHandleSize">
+		<code>SetDefaultHandleSize(<span class="kw">float</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSettings">
+		<code>SetSettings(<span class="kw">const</span> SPtr&lt;EditorSettings&gt; &amp;settings) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> SPtr&lt;EditorSceneInstance&gt; &amp;scene) -&gt; SPtr&lt;SceneHandles&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetSliderManager">
+		<code>GetSliderManager() <span class="kw">const</span> -&gt; HandleSliderManager &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetFactory">
+		<code><span class="kw">static</span> SetFactory(<span class="kw">const</span> SPtr&lt;SceneHandlesFactory&gt; &amp;factory) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetDrawHelper">
+		<code>GetDrawHelper() <span class="kw">const</span> -&gt; DrawHelper &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateFromEditorSettings">
+		<code>UpdateFromEditorSettings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TriggerPreInput">
+		<code><span class="kw">virtual</span> TriggerPreInput() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TriggerPostInput">
+		<code><span class="kw">virtual</span> TriggerPostInput() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-QueueDrawCommands">
+		<code><span class="kw">virtual</span> QueueDrawCommands() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSliderManager">
+		<code>HandleSliderManager * mSliderManager</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDefaultHandleSize">
+		<code><span class="kw">float</span> mDefaultHandleSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInputStarted">
+		<code><span class="kw">bool</span> mInputStarted</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSettings">
+		<code>SPtr&lt;EditorSettings&gt; mSettings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSettingsHash">
+		<code><span class="kw">u32</span> mSettingsHash</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLastDrawFrameIndex">
+		<code><span class="kw">u64</span> mLastDrawFrameIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mActiveMeshes">
+		<code>Vector&lt;Vector&lt;DrawHelper::ShapeMeshData&gt;&gt; mActiveMeshes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLastFrameIndex">
+		<code><span class="kw">u64</span> mLastFrameIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderer">
+		<code>SPtr&lt;render::SceneHandleRenderer&gt; mRenderer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDrawHelper">
+		<code>DrawHelper * mDrawHelper</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Handles.html">Handles</a>
+				
+			
+			/ <span>SceneHandles</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SceneHandles</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>, 
+				
+					std::enable_shared_from_this&lt;SceneHandles&gt;
+				
+			</div>
+			
+			<div class="description"><p>The central place for interacting with and drawing handles.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SceneHandles" class="member public method">
+	<h4 class="member-name">SceneHandles</h4>
+	<div class="member-signature">SceneHandles(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorSceneInstance.html">EditorSceneInstance</a>&gt; &amp;scene)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SceneHandles" class="member public method">
+	<h4 class="member-name">~SceneHandles</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~SceneHandles() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-BeginInput" class="member public method">
+	<h4 class="member-name">BeginInput</h4>
+	<div class="member-signature"><span class="kw">void</span> BeginInput()</div>
+	<p class="brief">Triggers handle pre-input callbacks.</p>
+	<div class="description"><p>Must be called before all updateInput() calls and followed by endInput().
+This should be called once per frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UpdateInput" class="member public method">
+	<h4 class="member-name">UpdateInput</h4>
+	<div class="member-signature"><span class="kw">bool</span> UpdateInput(<span class="kw">const</span> HCamera &amp;camera, <span class="kw">const</span> Vector2I &amp;inputPos, <span class="kw">const</span> Vector2I &amp;inputDelta)</div>
+	<p class="brief">To be called every frame.</p>
+	<div class="description"><p>Updates interactable handle sliders based on provided input. Make sure to call
+beginInput() before this method, followed by endInput() when done.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__Camera.html">Camera</a> that the input positions are relative to.</dd><dt>inputPos</dt><dd>Position of the pointer, relative to the provided camera viewport.</dd><dt>inputDelta</dt><dd>Determines pointer movement since last call to this method.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if handle slider hover state changed, false otherwise.</p>
+	
+</div><div id="mem-public-EndInput" class="member public method">
+	<h4 class="member-name">EndInput</h4>
+	<div class="member-signature"><span class="kw">void</span> EndInput()</div>
+	<p class="brief">Triggers handle post-input callbacks.</p>
+	<div class="description"><p>Must be called after all updateInput() calls and after beginInput().
+This should be called once per frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Draw" class="member public method">
+	<h4 class="member-name">Draw</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Draw(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Gathers all handles in the scene submits them for drawing from the provided camera's perspective.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TrySelect" class="member public method">
+	<h4 class="member-name">TrySelect</h4>
+	<div class="member-signature"><span class="kw">bool</span> TrySelect(<span class="kw">const</span> HCamera &amp;camera, <span class="kw">const</span> Vector2I &amp;inputPos)</div>
+	<p class="brief">Select a handle slider at the specified location, if there is any under the pointer.</p>
+	<div class="description"><p>Makes the selected slider
+active and draggable.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__Camera.html">Camera</a> that the input positions are relative to, and destination to draw the handles to.</dd><dt>inputPos</dt><dd>Position of the pointer, relative to the provided camera viewport.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if handle slider active state changed, false otherwise.</p>
+	
+</div><div id="mem-public-ClearSelection" class="member public method">
+	<h4 class="member-name">ClearSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearSelection(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Clears the currently selected/active handle slider for the specified camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsHandleActive" class="member public method">
+	<h4 class="member-name">IsHandleActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsHandleActive(<span class="kw">const</span> HCamera &amp;camera) <span class="kw">const</span></div>
+	<p class="brief">Is any handle slider selected/active on the specified camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHandleSize" class="member public method">
+	<h4 class="member-name">GetHandleSize</h4>
+	<div class="member-signature"><span class="kw">float</span> GetHandleSize(<span class="kw">const</span> HCamera &amp;camera, <span class="kw">const</span> Vector3 &amp;handlePos) <span class="kw">const</span></div>
+	<p class="brief">Returns the uniform size for a handle rendered in ,
+at the world position .</p>
+	<div class="description"><p>The handles
+will be scaled so that they appear the same size regardless of distance from camera.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetDefaultHandleSize" class="member public method">
+	<h4 class="member-name">SetDefaultHandleSize</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDefaultHandleSize(<span class="kw">float</span> value)</div>
+	<p class="brief">Sets the default handle size.</p>
+	<div class="description"><p>This controls the uniform scale returned from getHandleSize() method.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetSettings" class="member public method">
+	<h4 class="member-name">SetSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSettings(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorSettings.html">EditorSettings</a>&gt; &amp;settings)</div>
+	<p class="brief">Sets editor settings that will be used for controlling various handle behaviour.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__SceneHandles.html">SceneHandles</a>&gt; Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorSceneInstance.html">EditorSceneInstance</a>&gt; &amp;scene)</div>
+	<p class="brief">Creates a new scene handles object associated with the provided scene.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetSliderManager" class="member internal method">
+	<h4 class="member-name">GetSliderManager</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HandleSliderManager.html">HandleSliderManager</a> &amp;GetSliderManager() <span class="kw">const</span></div>
+	<p class="brief">Returns the manager that can be used for interacting with handle sliders.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetFactory" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>SetFactory</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> SetFactory(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneHandlesFactory.html">SceneHandlesFactory</a>&gt; &amp;factory)</div>
+	<p class="brief">Sets the object that will be used for creating now <a class="type-ref" href="b3d__SceneHandles.html#mem-public-SceneHandles">SceneHandles</a> objects when <a class="type-ref" href="b3d__SceneHandles.html#mem-public-Create">Create</a>() is called.</p>
+	<div class="description"><p>If null is provided, then
+<a class="type-ref" href="b3d__SceneHandles.html#mem-public-Create">Create</a>() will output default <a class="type-ref" href="b3d__SceneHandles.html#mem-public-SceneHandles">SceneHandles</a> object types.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-GetDrawHelper" class="member protected method">
+	<h4 class="member-name">GetDrawHelper</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DrawHelper.html">DrawHelper</a> &amp;GetDrawHelper() <span class="kw">const</span></div>
+	<p class="brief">Returns an object that converts draw commands into meshes that will be drawn.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateFromEditorSettings" class="member protected method">
+	<h4 class="member-name">UpdateFromEditorSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateFromEditorSettings()</div>
+	<p class="brief">Updates the internal properties from editor settings.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-TriggerPreInput" class="member protected method">
+	<h4 class="member-name">TriggerPreInput</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> TriggerPreInput() = 0</div>
+	<p class="brief">Called during handle update.</p>
+	<div class="description"><p>Allows handle sliders to be created or destroyed before any input is handled.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-TriggerPostInput" class="member protected method">
+	<h4 class="member-name">TriggerPostInput</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> TriggerPostInput() = 0</div>
+	<p class="brief">Called during handle update after handle input is processed.</p>
+	<div class="description"><p>Allows implementation to respond to delta values
+calculated in sliders due to input.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-QueueDrawCommands" class="member protected method">
+	<h4 class="member-name">QueueDrawCommands</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> QueueDrawCommands()</div>
+	<p class="brief">Queues handle draw commands from all the registered handles.</p>
+	<div class="description"><p>To be implemented by base classes.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mSliderManager" class="member protected field">
+	<h4 class="member-name">mSliderManager</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HandleSliderManager.html">HandleSliderManager</a> * mSliderManager</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDefaultHandleSize" class="member protected field">
+	<h4 class="member-name">mDefaultHandleSize</h4>
+	<div class="member-signature"><span class="kw">float</span> mDefaultHandleSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInputStarted" class="member protected field">
+	<h4 class="member-name">mInputStarted</h4>
+	<div class="member-signature"><span class="kw">bool</span> mInputStarted</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSettings" class="member protected field">
+	<h4 class="member-name">mSettings</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorSettings.html">EditorSettings</a>&gt; mSettings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSettingsHash" class="member protected field">
+	<h4 class="member-name">mSettingsHash</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSettingsHash</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLastDrawFrameIndex" class="member protected field">
+	<h4 class="member-name">mLastDrawFrameIndex</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLastDrawFrameIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mActiveMeshes" class="member protected field">
+	<h4 class="member-name">mActiveMeshes</h4>
+	<div class="member-signature">Vector&lt;Vector&lt;<a class="type-ref" href="b3d__DrawHelper__ShapeMeshData.html">DrawHelper::ShapeMeshData</a>&gt;&gt; mActiveMeshes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLastFrameIndex" class="member protected field">
+	<h4 class="member-name">mLastFrameIndex</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLastFrameIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRenderer" class="member protected field">
+	<h4 class="member-name">mRenderer</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__SceneHandleRenderer.html">render::SceneHandleRenderer</a>&gt; mRenderer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDrawHelper" class="member protected field">
+	<h4 class="member-name">mDrawHelper</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DrawHelper.html">DrawHelper</a> * mDrawHelper</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

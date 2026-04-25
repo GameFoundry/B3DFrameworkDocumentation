@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::SceneGridRenderer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneGridRenderer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneGridRenderer">
+		<code>SceneGridRenderer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Initialize">
+		<code>Initialize(<span class="kw">const</span> Any &amp;data) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Check">
+		<code>Check(<span class="kw">const</span> Camera &amp;camera) <span class="kw">override</span> -&gt; RendererExtensionRequest</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Render">
+		<code>Render(<span class="kw">const</span> Camera &amp;camera, <span class="kw">const</span> RendererViewContext &amp;viewContext) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateData">
+		<code>UpdateData(<span class="kw">const</span> SPtr&lt;Mesh&gt; &amp;mesh, <span class="kw">float</span> spacing, <span class="kw">bool</span> fadeGrid, <span class="kw">const</span> Vector3 &amp;gridPlaneNormal) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCamera">
+		<code>SPtr&lt;Camera&gt; mCamera</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridMesh">
+		<code>SPtr&lt;Mesh&gt; mGridMesh</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridMaterial">
+		<code>SPtr&lt;Material&gt; mGridMaterial</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaterialParameterAdapter">
+		<code>SPtr&lt;MaterialParameterAdapter&gt; mMaterialParameterAdapter</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSpacing">
+		<code><span class="kw">float</span> mSpacing</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFadeGrid">
+		<code><span class="kw">bool</span> mFadeGrid</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridPlaneNormal">
+		<code>Vector3 mGridPlaneNormal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mViewProjParam">
+		<code>MaterialParameterMatrix4 mViewProjParam</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWorldCameraPosParam">
+		<code>MaterialParameterVector4 mWorldCameraPosParam</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridColorParam">
+		<code>MaterialParameterColor mGridColorParam</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridSpacingParam">
+		<code>MaterialParameterFloat mGridSpacingParam</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridBorderWidthParam">
+		<code>MaterialParameterFloat mGridBorderWidthParam</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridFadeOutStartParam">
+		<code>MaterialParameterFloat mGridFadeOutStartParam</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridFadeOutEndParam">
+		<code>MaterialParameterFloat mGridFadeOutEndParam</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridPlaneNormalParam">
+		<code>MaterialParameterVector3 mGridPlaneNormalParam</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene-Editor.html">Scene</a>
+				
+			
+			/ <span>SceneGridRenderer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::SceneGridRenderer</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles scene grid rendering on the render thread.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SceneGridRenderer" class="member public method">
+	<h4 class="member-name">SceneGridRenderer</h4>
+	<div class="member-signature">SceneGridRenderer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Initialize" class="member private method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;data) <span class="kw">override</span></div>
+	<p class="brief">Called when the renderer extension is first initialized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Check" class="member private method">
+	<h4 class="member-name">Check</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RendererExtensionRequest.html">RendererExtensionRequest</a> Check(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera) <span class="kw">override</span></div>
+	<p class="brief">Returns true if the render() method should be called for the provided camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Render" class="member private method">
+	<h4 class="member-name">Render</h4>
+	<div class="member-signature"><span class="kw">void</span> Render(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera, <span class="kw">const</span> <a class="type-ref" href="b3d__render__RendererViewContext.html">RendererViewContext</a> &amp;viewContext) <span class="kw">override</span></div>
+	<p class="brief">Called at the point at which rendering should be performed for the provided camera.</p>
+	<div class="description"><p>Relevant render targets
+are guaranteed to be already bound to the render API, depending on the <a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>. Note that actual structure
+of the render targets depends on the active renderer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__render__Camera.html">Camera</a> through which the renderer is currently rendering.</dd><dt>viewContext</dt><dd>Additional information about the currently rendered view.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-UpdateData" class="member private method">
+	<h4 class="member-name">UpdateData</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateData(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; &amp;mesh, <span class="kw">float</span> spacing, <span class="kw">bool</span> fadeGrid, <span class="kw">const</span> Vector3 &amp;gridPlaneNormal)</div>
+	<p class="brief">Updates the grid mesh to render.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>mesh</dt><dd>Grid mesh to render.</dd><dt>spacing</dt><dd>Spacing between the grid lines.</dd><dt>fadeGrid</dt><dd>Determines should the grid fade out at larger distances.</dd><dt>gridPlaneNormal</dt><dd>Normal to the plane to render the grid on. Must be one of the basis vectors
+(can't be arbitrary).</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCamera" class="member private field">
+	<h4 class="member-name">mCamera</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Camera.html">Camera</a>&gt; mCamera</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridMesh" class="member private field">
+	<h4 class="member-name">mGridMesh</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; mGridMesh</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridMaterial" class="member private field">
+	<h4 class="member-name">mGridMaterial</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt; mGridMaterial</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaterialParameterAdapter" class="member private field">
+	<h4 class="member-name">mMaterialParameterAdapter</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__MaterialParameterAdapter.html">MaterialParameterAdapter</a>&gt; mMaterialParameterAdapter</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSpacing" class="member private field">
+	<h4 class="member-name">mSpacing</h4>
+	<div class="member-signature"><span class="kw">float</span> mSpacing</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFadeGrid" class="member private field">
+	<h4 class="member-name">mFadeGrid</h4>
+	<div class="member-signature"><span class="kw">bool</span> mFadeGrid</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridPlaneNormal" class="member private field">
+	<h4 class="member-name">mGridPlaneNormal</h4>
+	<div class="member-signature">Vector3 mGridPlaneNormal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mViewProjParam" class="member private field">
+	<h4 class="member-name">mViewProjParam</h4>
+	<div class="member-signature">MaterialParameterMatrix4 mViewProjParam</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWorldCameraPosParam" class="member private field">
+	<h4 class="member-name">mWorldCameraPosParam</h4>
+	<div class="member-signature">MaterialParameterVector4 mWorldCameraPosParam</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridColorParam" class="member private field">
+	<h4 class="member-name">mGridColorParam</h4>
+	<div class="member-signature">MaterialParameterColor mGridColorParam</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridSpacingParam" class="member private field">
+	<h4 class="member-name">mGridSpacingParam</h4>
+	<div class="member-signature">MaterialParameterFloat mGridSpacingParam</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridBorderWidthParam" class="member private field">
+	<h4 class="member-name">mGridBorderWidthParam</h4>
+	<div class="member-signature">MaterialParameterFloat mGridBorderWidthParam</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridFadeOutStartParam" class="member private field">
+	<h4 class="member-name">mGridFadeOutStartParam</h4>
+	<div class="member-signature">MaterialParameterFloat mGridFadeOutStartParam</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridFadeOutEndParam" class="member private field">
+	<h4 class="member-name">mGridFadeOutEndParam</h4>
+	<div class="member-signature">MaterialParameterFloat mGridFadeOutEndParam</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridPlaneNormalParam" class="member private field">
+	<h4 class="member-name">mGridPlaneNormalParam</h4>
+	<div class="member-signature">MaterialParameterVector3 mGridPlaneNormalParam</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

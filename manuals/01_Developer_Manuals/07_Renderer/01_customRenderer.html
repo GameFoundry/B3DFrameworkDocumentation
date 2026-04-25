@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creating a renderer plugin — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="00_rendererExtensions.html">Renderer extensions</a></li>
+	<li class="active"><a href="01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Creating a renderer plugin</h1>
+		<p>If your project requires a very specific form of rendering you might decide you want to write your own renderer from scratch. In the framework renderers are built as plugins, and this manual will show you how to create one. This manual can also be useful if trying to understand how the renderer works, even if you are not implementing your own.</p>
+<h1 id="components-and-the-renderer">Components and the renderer</h1>
+<p>We've already shown how to render scene objects. You create a <strong>SceneObject</strong> on which you then attach components such as <strong>Camera</strong>, <strong>Renderable</strong> or <strong>Light</strong>. These components will then register themselves with the renderer, which takes care of everything else rendering-wise.</p>
+<h1 id="renderer-plugin-interface">Renderer plugin interface</h1>
+<p>To create your own renderer you must implement the <a href="../../../api/classes/b3d__render__Renderer.html" class="api-ref"><code>render::Renderer</code></a> interface. Renderer executes on the render thread, although there are a few simulation thread methods we'll note specifically.</p>
+<h2 id="scene-state-management">Scene state management</h2>
+<p>The renderer receives scene state through the <a href="../../../api/classes/b3d__render__RendererScene.html" class="api-ref"><code>render::RendererScene</code></a> object. The RendererScene contains data about various types of objects in the scene, such as:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__Camera.html" class="api-ref"><code>Camera</code></a></li>
+<li><a href="../../../api/classes/b3d__ecs__Renderable.html" class="api-ref"><code>Renderable</code></a></li>
+<li><a href="../../../api/classes/b3d__ecs__Light.html" class="api-ref"><code>Light</code></a></li>
+<li><a href="../../../api/classes/b3d__ecs__ReflectionProbe.html" class="api-ref"><code>ReflectionProbe</code></a></li>
+<li><a href="../../../api/classes/b3d__Skybox.html" class="api-ref"><code>Skybox</code></a></li>
+<li><a href="../../../api/classes/b3d__LightProbeVolume.html" class="api-ref"><code>LightProbeVolume</code></a></li>
+<li><a href="../../../api/classes/b3d__ecs__ParticleSystem.html" class="api-ref"><code>ParticleSystem</code></a></li>
+<li><a href="../../../api/classes/b3d__ecs__Decal.html" class="api-ref"><code>Decal</code></a></li>
+</ul>
+<p>These objects use two different mechanisms for synchronizing data to the renderer:</p>
+<h3 id="rendererobjectstorage">RendererObjectStorage</h3>
+<p><strong>Renderable</strong>, <strong>Light</strong>, <strong>Decal</strong>, <strong>ReflectionProbe</strong> and <strong>ParticleSystem</strong> objects use <a href="../../../api/classes/b3d__RendererObjectStorage.html" class="api-ref"><code>RendererObjectStorage</code></a>. This system maintains packed data arrays on the render thread and synchronizes changes from the main thread in batches each frame, for best performance. Each object allocates a persistent <code>RendererId</code> on the main thread, which is resolved to a packed array index on the render thread. Synchronization happens via paired <code>SyncRead()</code> (main thread) and <code>SyncWrite()</code> (render thread) calls. These object storages can be accessed through the <strong>RendererScene</strong>.</p>
+<h3 id="direct-registration">Direct registration</h3>
+<p><strong>Camera</strong>, <strong>Skybox</strong> and <strong>LightProbeVolume</strong> use a simpler registration approach where the renderer is notified directly when objects are added, updated or removed:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-RegisterCamera" class="api-ref"><code>render::RendererScene::RegisterCamera</code></a> - Registers a new <strong>Camera</strong> in the scene.</li>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-UpdateCamera" class="api-ref"><code>render::RendererScene::UpdateCamera</code></a> - Updates information about a previously registered <strong>Camera</strong>.</li>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-UnregisterCamera" class="api-ref"><code>render::RendererScene::UnregisterCamera</code></a> - Removes a <strong>Camera</strong> from the scene.</li>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-RegisterLightProbeVolume" class="api-ref"><code>render::RendererScene::RegisterLightProbeVolume</code></a> - Registers a new <strong>LightProbeVolume</strong> in the scene.</li>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-UpdateLightProbeVolume" class="api-ref"><code>render::RendererScene::UpdateLightProbeVolume</code></a> - Updates information about a previously registered <strong>LightProbeVolume</strong>.</li>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-UnregisterLightProbeVolume" class="api-ref"><code>render::RendererScene::UnregisterLightProbeVolume</code></a> - Removes a <strong>LightProbeVolume</strong> from the scene.</li>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-RegisterSkybox" class="api-ref"><code>render::RendererScene::RegisterSkybox</code></a> - Registers a new <strong>Skybox</strong> in the scene.</li>
+<li><a href="../../../api/classes/b3d__render__RendererScene.html#mem-public-UnregisterSkybox" class="api-ref"><code>render::RendererScene::UnregisterSkybox</code></a> - Removes a <strong>Skybox</strong> from the scene.</li>
+</ul>
+<p>By implementing these methods your renderer implementation is expected to keep track of the scene state, and then use that scene state for rendering. For example most renderers will at least need to keep track of all active cameras and renderable objects.</p>
+<h2 id="rendering">Rendering</h2>
+<p>Aside from keeping track of the state of the scene your renderer must also implement <a href="../../../api/classes/b3d__render__Renderer.html#mem-public-RenderAll" class="api-ref"><code>render::Renderer::RenderAll</code></a>. This method will be called every frame and it is the starting point for all rendering. Note that this method gets called from the simulation thread, and you are expected to manually launch rendering on the render thread.</p>
+<pre class="code"><code class="language-cpp">class MyRenderer : public Renderer
+{
+	// ... other renderer methods
+	
+	void RenderAll() 
+	{
+		// ... do any sim thread operations if required ...
+		
+		// Queue rendering
+		GetRenderThread().PostCommand([this]() { RenderAllCore(); });
+	}
+	
+	void RenderAllCore()
+	{
+		// ... iterate over all cameras and renderables, call RenderAPI and other low-level rendering methods to actually render something ...
+	}
+};
+</code></pre><p>The implementation of your rendering method should iterate over all renderable objects, cameras, lights or other provided objects (depending on what kind of rendering you wish to do). The rendering happens through the low-level rendering API as described in earlier manuals. At the end of rendering, every render target in every active camera should be filled with an image of the rendered scene. During rendering you should consider mesh and material set on renderable objects, and optionally apply lighting, special or post-processing effects as needed.</p>
+<h2 id="name">Name</h2>
+<p>You are required to give your renderer a name by overriding <a href="../../../api/classes/b3d__render__Renderer.html#mem-public-GetName" class="api-ref"><code>render::Renderer::GetName</code></a>.</p>
+<pre class="code"><code class="language-cpp">class MyRenderer : public Renderer
+{
+	const StringID&amp; GetName() const
+	{
+		static StringID name = &quot;MyRenderer&quot;;
+		return name;
+	}
+
+	// ... other renderer methods
+};
+</code></pre><p>At this point your renderer is ready for use, but there is still various optional functionality to cover.</p>
+<h2 id="extensions">Extensions</h2>
+<p>We talked about how to implement renderer extensions in the previous chapter. But if you are implementing your own renderer you need to process those extensions during the rendering process. You may also choose to ignore extensions and not render them at all.</p>
+<p>All registered extensions are part of the <strong>Renderer::mRendererExtensions</strong> field. You can choose to iterate over them and execute them as needed.</p>
+<pre class="code"><code class="language-cpp">class MyRenderer : public Renderer
+{
+	// ... other renderer methods
+
+	// Performs rendering for a single camera, on the render thread
+	void Render(const SPtr&lt;Camera&gt;&amp; camera)
+	{
+		// Render pre-base pass extensions
+		auto iter = mRendererExtensions.begin();
+		while (iter != mRendererExtensions.end())
+		{
+			RendererExtension* extension = *iter;
+			if (extension-&gt;GetLocation() != RenderLocation::PreBasePass)
+				break;
+
+			if (extension-&gt;Check(*camera))
+				extension-&gt;Render(*camera, viewContext);
+
+			++iter;
+		}
+		
+		// ... do normal rendering and optionally call extensions registered for other locations ...
+	}
+};
+</code></pre><h1 id="utilities">Utilities</h1>
+<p>While what we have shown so far is enough to create a custom renderer, there are also a variety of utilities that can help out in the process. These systems aren't critical for renderer creation, but instead provide an easier way to perform commonly required functions.</p>
+<h2 id="rendererutility">RendererUtility</h2>
+<p><a href="../../../api/classes/b3d__render__RendererUtility.html" class="api-ref"><code>render::RendererUtility</code></a> provides some commonly required functionality for rendering. For the most part it provides methods that are wrappers around various <strong>RenderAPI</strong> methods described previously. It can be accessed globally through <a href="../../../api/groups/Renderer.html#fn-GetRendererUtility" class="api-ref"><code>render::GetRendererUtility</code></a>() and the relevant methods are:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__render__RendererUtility.html#mem-public-SetPass" class="api-ref"><code>render::RendererUtility::SetPass</code></a> - Binds a pass from a specific <strong>Material</strong> for rendering. Any further draw calls will be rendered using this pass.</li>
+<li><a href="../../../api/classes/b3d__render__RendererUtility.html#mem-public-SetPassParams" class="api-ref"><code>render::RendererUtility::SetPassParams</code></a> - Binds parameters (textures, samplers, etc.) from a <strong>Material</strong>, in the form of <strong>MaterialParameterAdapter</strong>. Any further draw calls will be rendered using these parameters.</li>
+<li><a href="../../../api/classes/b3d__render__RendererUtility.html#mem-public-Draw" class="api-ref"><code>render::RendererUtility::Draw</code></a> - Draws a specific sub-mesh of the provided <strong>render::Mesh</strong>, using the currently bound pass.</li>
+<li><a href="../../../api/classes/b3d__render__RendererUtility.html#mem-public-Blit" class="api-ref"><code>render::RendererUtility::Blit</code></a> - Copies the contents of the provided texture into the currently bound render target.</li>
+<li><a href="../../../api/classes/b3d__render__RendererUtility.html#mem-public-DrawScreenQuad" class="api-ref"><code>render::RendererUtility::DrawScreenQuad</code></a> - Draws a quad covering the screen using the currently bound pass.</li>
+</ul>
+<pre class="code"><code class="language-cpp">SPtr&lt;Material&gt; material = ...;
+SPtr&lt;Mesh&gt; mesh = ...;
+SPtr&lt;MaterialParameterAdapter&gt; paramsSet = material-&gt;CreateParameterAdapter();
+
+GetRendererUtility().SetPass(cmdBuffer, material);
+... set material parameters as normal ...
+GetRendererUtility().SetPassParams(cmdBuffer, paramsSet);
+GetRendererUtility().Draw(cmdBuffer, mesh, mesh-&gt;GetProperties().GetSubMesh(0));
+</code></pre><h2 id="render-queue">Render queue</h2>
+<p><a href="../../../api/classes/b3d__render__RenderQueue.html" class="api-ref"><code>render::RenderQueue</code></a> allows you to sort and group scene objects for rendering. For example transparent objects might need to be sorted back to front based on their distance from the camera. It is also often useful to group objects if they share the same material, to reduce state switching which can improve performance.</p>
+<p>Use <a href="../../../api/classes/b3d__render__RenderQueue.html#mem-public-Add" class="api-ref"><code>render::RenderQueue::Add</code></a> to add new objects to the queue. It expects a <a href="../../../api/classes/b3d__render__DrawCommand.html" class="api-ref"><code>render::DrawCommand</code></a> which you can create from information provided by the object storages in <strong>RendererScene</strong>. Normally you wish to have a single <strong>render::DrawCommand</strong> for each sub-mesh present in the renderable object's mesh.</p>
+<p>Once all elements are in the queue, you can call <a href="../../../api/classes/b3d__render__RenderQueue.html#mem-public-SetStateReduction" class="api-ref"><code>render::RenderQueue::SetStateReduction</code></a> to select how to sort the objects:</p>
+<ul>
+<li><a href="../../../api/enums/b3d__render__StateReduction.html#val-None" class="api-ref"><code>render::StateReduction::None</code></a> - Elements will be sorted by distance but no state reduction by material will occurr.</li>
+<li><a href="../../../api/enums/b3d__render__StateReduction.html#val-Material" class="api-ref"><code>render::StateReduction::Material</code></a> - Elements will be sorted by material first, then by distance.</li>
+<li><a href="../../../api/enums/b3d__render__StateReduction.html#val-Distance" class="api-ref"><code>render::StateReduction::Distance</code></a> - Elements will be sorted by distance first, then by material.</li>
+</ul>
+<p>Once the state reduction mode is set call <a href="../../../api/classes/b3d__render__RenderQueue.html#mem-public-Sort" class="api-ref"><code>render::RenderQueue::Sort</code></a>, and then <a href="../../../api/classes/b3d__render__RenderQueue.html#mem-public-GetSortedEntries" class="api-ref"><code>render::RenderQueue::GetSortedEntries</code></a> to retrieve a sorted list of render elements. The returned list contains a list of <a href="../../../api/classes/b3d__render__RenderQueueEntry.html" class="api-ref"><code>render::RenderQueueEntry</code></a> which lets you know exactly which render element to render using which pass, and also tells you when a new pass needs to be applied.</p>
+<p>For example:</p>
+<pre class="code"><code class="language-cpp">Vector&lt;RenderableElement*&gt; elements = ...; // Fill this up from a list of renderables
+
+SPtr&lt;RenderQueue&gt; queue = B3DMakeShared&lt;RenderQueue&gt;(StateReduction::Distance);
+for(auto&amp; element : elements)
+{
+	float distance = ...; // Calculate distance from element to camera, for sorting
+	queue-&gt;Add(element, distance);
+}
+
+queue-&gt;Sort();
+const Vector&lt;RenderQueueElement&gt;&amp; sortedElements = queue-&gt;GetSortedEntries();
+... render sorted elements using the low level rendering API ...
+</code></pre><h2 id="renderer-material">Renderer material</h2>
+<p>Often the renderer needs to use special shaders for various effects (e.g. resolving lighting for a deferred renderer or post-processing effects like FXAA). Unlike shaders and materials used by renderable objects, these shaders are built into the engine. Since we know they'll always be there we can make it easier for the renderer to load and use them by implementing the <a href="../../../api/classes/b3d__render__RendererMaterial.html" class="api-ref"><code>render::RendererMaterial</code></a> interface.</p>
+<p>The template parameter must be name of your material implementation class. The class must contain a @RMAT_DEF macro which contains the filename of the shader the renderer material uses. The shader file should be present in the &quot;Data/Raw/Engine/Shaders/&quot; folder.</p>
+<pre class="code"><code class="language-cpp">// Set up a post-processing material that downsamples some texture
+class DownsampleMat : public RendererMaterial&lt;DownsampleMat&gt;
+{
+	// Required macro pointing to the shader file
+	RMAT_DEF(&quot;Downsample.bsl&quot;);
+};
+</code></pre><p>Once defined the renderer material can be accessed through the static <code>render::RendererMaterial::get</code><T>() method.</p>
+<pre class="code"><code class="language-cpp">DownsampleMat* renderMat = DownsampleMat::Get();
+</code></pre><p>Once retrieved the object will contain the instance of the shader in the path you provided. Internally the material will provide you with a reference to either a graphics or compute pipeline state as <em>mGfxPipeline</em> and <em>mComputePipeline</em>, depending on the type of shader that was loaded. It will also provide you with <strong>GpuParameterSet</strong> in the <em>mParams</em> field.</p>
+<p>When the material is first created you will likely want to add a constructor in which you look up any necessary parameters the material might require, so they can be set more easily when rendering.</p>
+<pre class="code"><code class="language-cpp">class DownsampleMat : public RendererMaterial&lt;DownsampleMat&gt;
+{
+	RMAT_DEF(&quot;Downsample.bsl&quot;);
+
+public:
+	DownsampleMat()
+	{
+		// Retrieve material parameters, and optionally perform other set-up
+		mParams-&gt;GetTextureParam(GPT_FRAGMENT_PROGRAM, &quot;gInputTex&quot;, mInputTexture);
+	}
+
+	GpuParamTexture mInputTexture;
+};
+</code></pre><p>Often you can also create a method that binds the parameters, binds the material and executes the material all in one. This way external code doesn't need to do anything but to call it.</p>
+<pre class="code"><code class="language-cpp">class DownsampleMat : public RendererMaterial&lt;DownsampleMat&gt;
+{
+	// ... other DownsampleMat code ...
+	
+	// Set up parameters and render a full screen quad using the material
+	void execute(GpuCommandBuffer&amp; cmdBuffer, const SPtr&lt;Texture&gt;&amp; input)
+	{
+		// Assign parameters before rendering
+		mInputTexture.Set(input);
+		
+		Bind(cmdBuffer);
+		GetRendererUtility().DrawScreenQuad(cmdBuffer);
+	}
+
+	// ... other DownsampleMat code ...
+};
+</code></pre><p>Note that a helper method <code>render::RendererMaterial::Bind</code>() is provided, which will bind both the GPU pipeline and parameters.</p>
+<pre class="code"><code class="language-cpp">// External code wanting to run the material
+SPtr&lt;Texture&gt; inputTex = ...;
+
+DownsampleMat* renderMat = DownsampleMat::Get();
+renderMat-&gt;Execute(inputTex);
+</code></pre><h3 id="variations">Variations</h3>
+<p>If your BSL file contains shader variations, then you can call <a href="../../../api/classes/b3d__render__RendererMaterial.html#mem-public-Get" class="api-ref"><code>render::RendererMaterial::Get</code></a><T>(const ShaderVariationParameters&amp;) to retrieve a specific variation. Variations were explained in more detail in the BSL manual.</p>
+<pre class="code"><code class="language-cpp">// External code wanting to run a specific variation of the material
+SPtr&lt;Texture&gt; inputTex = ...;
+
+// Get the variation that has HIGH_QUALITY define enabled
+ShaderVariation variation = ShaderVariation({
+	ShaderVariation::Param(&quot;HIGH_QUALITY&quot;, true)
+});
+
+DownsampleMat* renderMat = DownsampleMat::Get(variation);
+renderMat-&gt;Execute(inputTex);
+</code></pre><p>Normally you will want to handle creation of various <a href="../../../api/classes/b3d__ShaderVariations.html" class="api-ref"><code>ShaderVariations</code></a> structures through a templated method, like so:</p>
+<pre class="code"><code class="language-cpp">class DownsampleMat : public RendererMaterial&lt;DownsampleMat&gt;
+{
+	template&lt;bool highQuality&gt;
+	static const ShaderVariationParameters&amp; GetVariation()
+	{
+		static ShaderVariationParameters variation = ShaderVariationParameters({
+			ShaderVariationParameter(&quot;HIGH_QUALITY&quot;, highQuality)
+		});
+
+		return variation;
+	}
+
+	// ... other DownsampleMat code ...
+};
+</code></pre><p>Then you can also add a static <strong>GetVariation</strong> method to hide these internals from the caller.</p>
+<pre class="code"><code class="language-cpp">class DownsampleMat : public RendererMaterial&lt;DownsampleMat&gt;
+{
+	// ... other DownsampleMat code ...
+	
+public:
+	static DownsampleMat* GetVariation(bool highQuality)
+	{
+		if(highQuality)
+			return Get(GetVariation&lt;true&gt;());
+			
+		return Get(GetVariation&lt;false&gt;());
+	}
+};
+</code></pre><p>Now the calling code can simply retrieve the variation it requires.</p>
+<pre class="code"><code class="language-cpp">// External code wanting to run the high quality version of the material
+SPtr&lt;Texture&gt; inputTex = ...;
+
+DownsampleMat* renderMat = DownsampleMat::GetVariation(true);
+renderMat-&gt;Execute(inputTex);
+</code></pre><h3 id="defines">Defines</h3>
+<p>Sometimes you wish to be able to dynamically control defines that are used to compile the shader code. This is particularily useful if you want to make sure your C++ code and shader code use the same value. To do this you need to create your material using the @RMAT_DEF_CUSTOMIZED macro, instead of <strong>RMAT_DEF</strong>. It has the exact same signature as <strong>RMAT_DEF</strong> but it provides an <em>InitDefinesInternal</em> method you must implement.</p>
+<p>The method receives a <a href="../../../api/classes/b3d__ShaderDefines.html" class="api-ref"><code>ShaderDefines</code></a> object which you can then populate with relevant values. Those values will then be used when compiling the shader.</p>
+<pre class="code"><code class="language-cpp">constexpr static u32 TILE_WIDTH = 8;
+constexpr static u32 TILE_HEIGHT = 8;
+constexpr static u32 PIXELS_PER_THREAD = 4;
+
+void IrradianceComputeSHMat::InitDefinesInternal(ShaderDefines&amp; defines)
+{
+	defines.Set(&quot;TILE_WIDTH&quot;, TILE_WIDTH);
+	defines.Set(&quot;TILE_HEIGHT&quot;, TILE_HEIGHT);
+	defines.Set(&quot;PIXELS_PER_THREAD&quot;, PIXELS_PER_THREAD);
+}
+</code></pre><blockquote>
+<p>All builtin shaders are cached. The system will automatically pick up any changes to shaders in <em>Data/Raw/Engine</em> folder and rebuild the cache when needed. However if you are changing defines as above you must manually force the system to rebuild by modifying the BSL file in <em>Data/Raw/Engine</em> folder.</p>
+</blockquote>
+<h2 id="uniform-buffer-definitions">Uniform buffer definitions</h2>
+<p>In the <a href="../Low_Level_rendering/gpuPrograms">GPU programs</a> manual we talked about uniform buffers, represented by <strong>GpuBuffer</strong> objects with uniform buffer usage. These buffers are used to group data parameters (such as float, int or bool) into blocks that can then be efficiently bound to the pipeline. They are better known as uniform buffers in OpenGL/Vulkan, or constant buffers in DX11.</p>
+<p>An example of such a buffer in HLSL looks like this:</p>
+<pre class="code"><code class="language-cpp">// Contains various parameters specific to the current camera
+cbuffer PerCamera
+{
+	float3	 gViewDir;
+	float3 	 gViewOrigin;
+	float4x4 gMatViewProj;
+	float4x4 gMatView;
+	float4x4 gMatProj;
+	float4x4 gMatInvProj;
+	float4x4 gMatInvViewProj;
+}
+</code></pre><p>Such uniform buffers are primarily useful when you need to share the same data between multiple materials. Instead of accessing parameters individually through <strong>Material</strong> or <strong>GpuParams</strong>, you would instead create a <strong>GpuBuffer</strong> object, populate it, and then bind to <strong>Material</strong> or <strong>GpuParams</strong>.</p>
+<p>When we talked about them earlier we have shown how to manually create a <strong>GpuBuffer</strong> object and write to it by reading the <strong>GpuParamDesc</strong> object of the <strong>GpuProgram</strong>. This is cumbersome and requires a lot of boilerplate code. A simpler way of creating and populating a uniform buffer is to use @B3D_UNIFORM_BUFFER_BEGIN, @B3D_UNIFORM_BUFFER_MEMBER and @B3D_UNIFORM_BUFFER_END macros. You simply define the uniform buffer structure using these macros in C++, to match the structure in HLSL/GLSL code.</p>
+<pre class="code"><code class="language-cpp">B3D_UNIFORM_BUFFER_BEGIN(PerCameraUniformBufferDef)
+	B3D_UNIFORM_BUFFER_MEMBER(Vector3, gViewDir)
+	B3D_UNIFORM_BUFFER_MEMBER(Vector3, gViewOrigin)
+	B3D_UNIFORM_BUFFER_MEMBER(Matrix4, gMatViewProj)
+	B3D_UNIFORM_BUFFER_MEMBER(Matrix4, gMatView)
+	B3D_UNIFORM_BUFFER_MEMBER(Matrix4, gMatProj)
+	B3D_UNIFORM_BUFFER_MEMBER(Matrix4, gMatInvProj)
+	B3D_UNIFORM_BUFFER_MEMBER(Matrix4, gMatInvViewProj)
+B3D_UNIFORM_BUFFER_END
+</code></pre><p>Once your uniform buffer definition is created, you can instantiate a uniform buffer, assign values to it, and assign the buffer to materials, like so:</p>
+<pre class="code"><code class="language-cpp">PerCameraUniformBufferDef def; // Normally you want to make this global so it&#x27;s instantiated only once
+
+// Instantiates a new uniform buffer from the definition
+SPtr&lt;GpuBuffer&gt; uniformBuffer = def.CreateBuffer();
+
+// Assign a value to the gViewDir parameter of the uniform buffer
+def.gViewDir.Set(uniformBuffer, Vector3(0.707f, 0.707f, 0.0f));
+... set other parameters in buffer ...
+
+// Assign the uniform buffer to the material (optionally, assign to GpuParams if using them directly)
+SPtr&lt;Material&gt; material = ...;
+material-&gt;SetUniformBuffer(&quot;PerCamera&quot;, uniformBuffer);
+
+... render using the material ...
+</code></pre><p>For per-frame data that changes every frame, you should use transient allocations instead:</p>
+<pre class="code"><code class="language-cpp">// Allocate a transient buffer (valid for the current frame only)
+GpuBufferSuballocation transient = def.AllocateTransient();
+
+// Set parameters directly on the transient allocation
+def.gViewDir.Set(transient, Vector3(0.707f, 0.707f, 0.0f));
+... set other parameters ...
+
+// Bind the transient allocation to the material
+material-&gt;SetUniformBuffer(&quot;PerCamera&quot;, transient);
+
+... render using the material ...
+// No need to manually manage frame lifetimes - automatically recycled
+</code></pre><p>Uniform buffer definitions are often used with renderer materials we described in the previous section, although we didn't use one in that example.</p>
+<p>Note that by using this approach you lose all the error checking normally performed by <strong>Material</strong> or <strong>GpuParams</strong> when you are assigning parameters individually. You must make sure that the layout in C++ matches the layout in the GPU program. In case of GLSL you must also specify <code>layout(std140)</code> keyword to ensure its layout is compatible with C++ struct layout. You must also make sure that variable names match the names in the GPU program code.</p>
+<h2 id="renderer-semantics">Renderer semantics</h2>
+<p>Renderer semantics allow user created shaders to request that certain parameters in a GPU program are populated by the renderer. They can be specified when defining shader parameters.</p>
+<p>For example the user might request a &quot;VP&quot; semantic, which could be recognized by the renderer that the shader requests a view-projection matrix. Such a matrix is not something that the user should have to assign to the material himself. The renderer can choose to parse material parameters looking for supported semantics, and assign their values.</p>
+<p>Ultimately whether the renderer chooses to parse the semantics or not is up to the renderer. Currently the default <em>RenderBeast</em> renderer does not make use of any semantics and instead maps parameters directly by using their name.</p>
+<p>The semantics for each parameter can be accessed through the <strong>Shader</strong> object, which renderer needs to iterate through manually.</p>
+<pre class="code"><code class="language-cpp">StringID RPS_ViewProjTfrm = &quot;VP&quot;; // Define semantic identifier
+
+SPtr&lt;Material&gt; material = ...;
+SPtr&lt;Shader&gt; shader = material-&gt;GetShader();
+auto&amp; dataParams = shader-&gt;GetDataParams();
+for (auto&amp; entry : texParams)
+{
+	if (entry.second.rendererSemantic == RPS_ViewProjTfrm)
+	{
+		// Found it, assign some value to the parameter
+		mMaterial-&gt;SetMat4(entry.second.name, Matrix4::kIdentity);
+		break;
+	}
+}
+</code></pre><h2 id="gpuresourcepool">GpuResourcePool</h2>
+<p>Although you can create textures and buffers manually as described in the low level rendering API manual, <a href="../../../api/classes/b3d__render__GpuResourcePool.html" class="api-ref"><code>render::GpuResourcePool</code></a> provides a simpler and more efficient way of doing it. It will keep alive any referenced textures and buffers, so that other systems may re-use them if their size/formats match. This can improve performance when using many temporary/intermediary render textures (like in post-processing) or load-store buffers.</p>
+<p>To request a render texture, first populate the <a href="../../../api/classes/b3d__render__PooledRenderTextureCreateInformation.html" class="api-ref"><code>render::PooledRenderTextureCreateInformation</code></a> descriptor, by calling any of <a href="../../../api/classes/b3d__render__PooledRenderTextureCreateInformation.html#mem-public-Create2D" class="api-ref"><code>render::PooledRenderTextureCreateInformation::Create2D</code></a>, <a href="../../../api/classes/b3d__render__PooledRenderTextureCreateInformation.html#mem-public-Create3D" class="api-ref"><code>render::PooledRenderTextureCreateInformation::Create3D</code></a> or <a href="../../../api/classes/b3d__render__PooledRenderTextureCreateInformation.html#mem-public-CreateCube" class="api-ref"><code>render::PooledRenderTextureCreateInformation::CreateCube</code></a>.</p>
+<p>To request a buffer, populate the <a href="../../../api/classes/b3d__render__POOLED_STORAGE_BUFFER_DESC.html" class="api-ref"><code>render::POOLED_STORAGE_BUFFER_DESC</code></a> descriptor by calling either <code>render::POOLED_STORAGE_BUFFER_DESC::createStandard</code> or <code>render::POOLED_STORAGE_BUFFER_DESC::createStructured</code>.</p>
+<p>Then call <a href="../../../api/classes/b3d__render__GpuResourcePool.html#mem-public-Get" class="api-ref"><code>render::GpuResourcePool::Get</code></a> with the provided descriptor. This will either create a new render texture/buffer, or return one from the pool. The returned object is <a href="../../../api/classes/b3d__render__PooledRenderTexture.html" class="api-ref"><code>render::PooledRenderTexture</code></a> for textures and <a href="../../../api/classes/b3d__render__PooledStorageBuffer.html" class="api-ref"><code>render::PooledStorageBuffer</code></a> for buffers.</p>
+<p>Once you are done using the texture or buffer, it will be automatically returned to the pool when your reference goes out of scope. If you plan on using this object again, make sure to keep a reference to the <strong>render::PooledRenderTexture</strong> / <strong>render::PooledStorageBuffer</strong> object. This will prevent the pool from fully destroying the object so it may be reused.</p>
+<pre class="code"><code class="language-cpp">// An example creating a pooled render texture
+PooledRenderTextureCreateInformation desc = PooledRenderTextureCreateInformation::Create2D(PF_R8G8B8A8, 1024, 1024, TextureUsageFlag::RenderTarget);
+SPtr&lt;PooledRenderTexture&gt; pooledRT = GpuResourcePool::Instance().Get(desc);
+
+RenderAPI::instance().SetRenderTarget(pooledRT-&gt;RenderTexture);
+... render to target ...
+// Keep a reference to pooledRT if we plan on re-using it, then next time just call Get() using the same descriptor
+</code></pre><h2 id="uniformbufferpools">UniformBufferPools</h2>
+<p><code>render::UniformBufferPools</code> is a high-level manager used by the renderer to efficiently handle per-object uniform buffer allocations. It suballocates from large <strong>GpuBuffer</strong> objects via <a href="../../../api/classes/b3d__render__GpuBufferPool.html" class="api-ref"><code>render::GpuBufferPool</code></a>, and shares <strong>GpuParameterSet</strong> instances across objects that happen to land in the same underlying buffer. At draw time only the dynamic buffer offset changes between draws, while the parameter set binding stays the same — minimizing descriptor set switches.</p>
+<p>The pool supports different allocation types through <code>render::UniformBufferPools::PoolType</code>:</p>
+<ul>
+<li><code>render::UniformBufferPools::RenderablePool</code> - Per-object transform data only.</li>
+<li><code>render::UniformBufferPools::DecalPool</code> - Per-object transform data plus decal-specific parameters.</li>
+<li><code>render::UniformBufferPools::GpuParticlesPool</code> - Per-object transform data plus GPU particle simulation parameters.</li>
+</ul>
+<h3 id="configuration">Configuration</h3>
+<p>Before use, you register pool configurations via <code>render::UniformBufferPools::RegisterType</code>, then call <code>render::UniformBufferPools::Initialize</code>. Each <code>render::UniformBufferPools::PoolConfiguration</code> specifies the pool type, number of entries per underlying buffer, the buffer configurations (size, name, flags), and a <strong>GpuPipelineParameterSetLayout</strong>.</p>
+<pre class="code"><code class="language-cpp">UniformBufferPools::PoolConfiguration config;
+config.Type = UniformBufferPools::RenderablePool;
+config.EntriesPerBuffer = 1024;
+config.Layout = perObjectParameterSetLayout;
+config.Buffers.Add({UniformBufferPools::PerObjectBuffer, &quot;PerObject&quot;, perObjectBufferSize, GpuBufferFlag::StoreOnCPUWithGPUAccess});
+
+uniformBufferPools.RegisterType(config);
+uniformBufferPools.Initialize(gpuDevice);
+</code></pre><h3 id="allocating-and-releasing">Allocating and releasing</h3>
+<p><code>render::UniformBufferPools::Allocate</code> returns an <code>render::UniformBufferPools::AllocationResult</code> containing a handle, a shared <strong>GpuParameterSet</strong>, and the suballocations for each buffer type. When an object is removed, call <code>render::UniformBufferPools::Release</code> with the handle.</p>
+<pre class="code"><code class="language-cpp">// Allocate for a renderable
+auto result = uniformBufferPools.Allocate();
+renderState-&gt;PerObjectBufferAllocationHandle = result.Handle;
+renderState-&gt;PerObjectParameterSet = result.ParameterSet;
+renderState-&gt;PerObjectSuballocation = result.GetSuballocation(UniformBufferPools::PerObjectBuffer);
+
+// Later, when the object is removed:
+uniformBufferPools.Release(renderState-&gt;PerObjectBufferAllocationHandle);
+</code></pre><h3 id="updating-data">Updating data</h3>
+<p>Update methods write uniform data through a transient staging buffer and issue a copy to the persistent GPU-resident suballocation:</p>
+<ul>
+<li><code>render::UniformBufferPools::UpdatePerObjectBuffer</code> - Writes world transform, inverse, no-scale transform, determinant sign, and layer.</li>
+<li><code>render::UniformBufferPools::UpdateDecalParamBuffer</code> - Writes world-to-decal matrix, normal, tolerance, and other decal properties.</li>
+<li><code>render::UniformBufferPools::UpdateGpuParticlesParamBuffer</code> - Writes color curve and size/frame-index curve offsets and scales.</li>
+</ul>
+<p>At the end of each frame, call <code>render::UniformBufferPools::AdvanceFrame</code> to recycle transient staging allocations.</p>
+<h3 id="draw-time-binding">Draw-time binding</h3>
+<p>At draw time the shared parameter set is bound once, and only the dynamic offset changes per draw call to select the correct suballocation within the large buffer:</p>
+<pre class="code"><code class="language-cpp">drawCommand.SharedPerObjectParameterSet = renderState-&gt;PerObjectParameterSet;
+drawCommand.PerObjectBufferOffset = renderState-&gt;PerObjectSuballocation.GetSuballocationOffset();
+</code></pre><h2 id="renderer-options">Renderer options</h2>
+<p>You can customize your rendering at runtime by implementing the <a href="../../../api/classes/b3d__render__RendererOptions.html" class="api-ref"><code>render::RendererOptions</code></a> class. Your <strong>render::RendererOptions</strong> implementation can then be assigned to the renderer by calling <a href="../../../api/classes/b3d__render__Renderer.html#mem-public-SetOptions" class="api-ref"><code>render::Renderer::SetOptions</code></a>, and accessed within the renderer via the <strong>Renderer::mOptions</strong> field. No default options are provided and it's up to your renderer to decide what it requires.</p>
+<p>Be aware that options are set from the simulation thread, and if you want to use them on the core thread you need to either properly synchronize the access, or send a copy of the options to the core thread.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

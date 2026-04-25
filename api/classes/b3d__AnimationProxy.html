@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::AnimationProxy — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">AnimationProxy</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-AnimationProxy">
+		<code>AnimationProxy(<span class="kw">u64</span> animationId)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--AnimationProxy">
+		<code>~AnimationProxy()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RebuildFull">
+		<code>RebuildFull(<span class="kw">const</span> SPtr&lt;Skeleton&gt; &amp;skeleton, <span class="kw">const</span> SkeletonMask &amp;mask, Vector&lt;AnimationClipInfo&gt; &amp;inOutClipInfos, <span class="kw">const</span> Vector&lt;SceneObjectMappingCurveInfo&gt; &amp;sceneObjects, <span class="kw">const</span> SPtr&lt;MorphShapes&gt; &amp;morphShapes) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RebuildClips">
+		<code>RebuildClips(Vector&lt;AnimationClipInfo&gt; &amp;inOutClipInfos, <span class="kw">const</span> Vector&lt;SceneObjectMappingCurveInfo&gt; &amp;sceneObjects, <span class="kw">const</span> SPtr&lt;MorphShapes&gt; &amp;morphShapes) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateClipInfos">
+		<code>UpdateClipInfos(<span class="kw">const</span> Vector&lt;AnimationClipInfo&gt; &amp;clipInfos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateMorphChannelWeights">
+		<code>UpdateMorphChannelWeights(<span class="kw">const</span> Vector&lt;<span class="kw">float</span>&gt; &amp;weights) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateTransforms">
+		<code>UpdateTransforms(<span class="kw">const</span> Vector&lt;SceneObjectMappingCurveInfo&gt; &amp;sceneObjects) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateTime">
+		<code>UpdateTime(<span class="kw">const</span> Vector&lt;AnimationClipInfo&gt; &amp;clipInfos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-AnimationId">
+		<code><span class="kw">u64</span> AnimationId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Layers">
+		<code>AnimationStateLayer * Layers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LayerCount">
+		<code><span class="kw">u32</span> LayerCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Skeleton">
+		<code>SPtr&lt;Skeleton&gt; Skeleton</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SkeletonMask">
+		<code>SkeletonMask SkeletonMask</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneObjectCount">
+		<code><span class="kw">u32</span> SceneObjectCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneObjectInfos">
+		<code>AnimatedSceneObjectInfo * SceneObjectInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneObjectTransforms">
+		<code>Matrix4 * SceneObjectTransforms</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MorphChannelInfos">
+		<code>MorphChannelInfo * MorphChannelInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MorphShapeInfos">
+		<code>MorphShapeInfo * MorphShapeInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MorphChannelCount">
+		<code><span class="kw">u32</span> MorphChannelCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MorphShapeCount">
+		<code><span class="kw">u32</span> MorphShapeCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MorphVertexCount">
+		<code><span class="kw">u32</span> MorphVertexCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MorphChannelWeightsDirty">
+		<code><span class="kw">bool</span> MorphChannelWeightsDirty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bounds">
+		<code>AABox Bounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CullEnabled">
+		<code><span class="kw">bool</span> CullEnabled</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SampleStep">
+		<code>AnimationSampleStep SampleStep</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SkeletonPose">
+		<code>LocalSkeletonPose SkeletonPose</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneObjectPose">
+		<code>LocalSkeletonPose SceneObjectPose</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GenericCurveCount">
+		<code><span class="kw">u32</span> GenericCurveCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GenericCurveOutputs">
+		<code><span class="kw">float</span> * GenericCurveOutputs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WasCulled">
+		<code><span class="kw">bool</span> WasCulled</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Animation.html">Animation</a>
+				
+			
+			/ <span>AnimationProxy</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">AnimationProxy</code>
+			</h1>
+			
+			
+			<div class="description"><p>Represents a copy of the <a class="type-ref" href="b3d__Animation.html">Animation</a> data for use specifically on the animation thread.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-AnimationProxy" class="member public method">
+	<h4 class="member-name">AnimationProxy</h4>
+	<div class="member-signature">AnimationProxy(<span class="kw">u64</span> animationId)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--AnimationProxy" class="member public method">
+	<h4 class="member-name">~AnimationProxy</h4>
+	<div class="member-signature">~AnimationProxy()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RebuildFull" class="member public method">
+	<h4 class="member-name">RebuildFull</h4>
+	<div class="member-signature"><span class="kw">void</span> RebuildFull(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Skeleton.html">Skeleton</a>&gt; &amp;skeleton, <span class="kw">const</span> <a class="type-ref" href="b3d__SkeletonMask.html">SkeletonMask</a> &amp;mask, Vector&lt;<a class="type-ref" href="b3d__AnimationClipInfo.html">AnimationClipInfo</a>&gt; &amp;inOutClipInfos, <span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__SceneObjectMappingCurveInfo.html">SceneObjectMappingCurveInfo</a>&gt; &amp;sceneObjects, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MorphShapes.html">MorphShapes</a>&gt; &amp;morphShapes)</div>
+	<p class="brief">Rebuilds the internal proxy data according to the newly assigned skeleton and clips.</p>
+	<div class="description"><p>This should be called
+whenever the animation skeleton changes.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>skeleton</dt><dd>New skeleton to assign to the proxy.</dd><dt>mask</dt><dd>Mask that filters which skeleton bones are enabled or disabled.</dd><dt>inOutClipInfos</dt><dd>Potentially new clip infos that will be used for rebuilding the proxy. Once the
+method completes clip info layout and state indices will be populated for
+further use in the Update*() methods.</dd><dt>sceneObjects</dt><dd>A list of scene objects that are influenced by specific animation curves.</dd><dt>morphShapes</dt><dd>Morph shapes used for per-vertex animation.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-RebuildClips" class="member public method">
+	<h4 class="member-name">RebuildClips</h4>
+	<div class="member-signature"><span class="kw">void</span> RebuildClips(Vector&lt;<a class="type-ref" href="b3d__AnimationClipInfo.html">AnimationClipInfo</a>&gt; &amp;inOutClipInfos, <span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__SceneObjectMappingCurveInfo.html">SceneObjectMappingCurveInfo</a>&gt; &amp;sceneObjects, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MorphShapes.html">MorphShapes</a>&gt; &amp;morphShapes)</div>
+	<p class="brief">Rebuilds the internal proxy data according to the newly clips.</p>
+	<div class="description"><p>This should be called whenever clips are added
+or removed, or clip layout indices change.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>inOutClipInfos</dt><dd>New clip infos that will be used for rebuilding the proxy. Once the method
+completes clip info layout and state indices will be populated for further use
+in the Update*() methods.</dd><dt>sceneObjects</dt><dd>A list of scene objects that are influenced by specific animation curves.</dd><dt>morphShapes</dt><dd>Morph shapes used for per-vertex animation.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-UpdateClipInfos" class="member public method">
+	<h4 class="member-name">UpdateClipInfos</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateClipInfos(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__AnimationClipInfo.html">AnimationClipInfo</a>&gt; &amp;clipInfos)</div>
+	<p class="brief">Updates the proxy data with new information about the clips.</p>
+	<div class="description"><p>Caller must guarantee that clip layout didn't
+change since the last call to Rebuild*().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UpdateMorphChannelWeights" class="member public method">
+	<h4 class="member-name">UpdateMorphChannelWeights</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateMorphChannelWeights(<span class="kw">const</span> Vector&lt;<span class="kw">float</span>&gt; &amp;weights)</div>
+	<p class="brief">Updates the proxy data with new weights used for morph shapes.</p>
+	<div class="description"><p>Caller must ensure the weights are ordered so
+they match with the morph shapes provided to the last Rebuild*() call.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UpdateTransforms" class="member public method">
+	<h4 class="member-name">UpdateTransforms</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTransforms(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__SceneObjectMappingCurveInfo.html">SceneObjectMappingCurveInfo</a>&gt; &amp;sceneObjects)</div>
+	<p class="brief">Updates the proxy data with new scene object transforms.</p>
+	<div class="description"><p>Caller must guarantee that clip layout didn't
+change since the last call to Rebuild*().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UpdateTime" class="member public method">
+	<h4 class="member-name">UpdateTime</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTime(<span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__AnimationClipInfo.html">AnimationClipInfo</a>&gt; &amp;clipInfos)</div>
+	<p class="brief">Updates the proxy data with new clip times.</p>
+	<div class="description"><p>Caller must guarantee that clip layout didn't change since the last
+call to Rebuild*().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Destroys all dynamically allocated objects.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-AnimationId" class="member public field">
+	<h4 class="member-name">AnimationId</h4>
+	<div class="member-signature"><span class="kw">u64</span> AnimationId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Layers" class="member public field">
+	<h4 class="member-name">Layers</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__AnimationStateLayer.html">AnimationStateLayer</a> * Layers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-LayerCount" class="member public field">
+	<h4 class="member-name">LayerCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> LayerCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Skeleton" class="member public field">
+	<h4 class="member-name">Skeleton</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Skeleton.html">Skeleton</a>&gt; <a class="type-ref" href="b3d__Skeleton.html">Skeleton</a></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SkeletonMask" class="member public field">
+	<h4 class="member-name">SkeletonMask</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SkeletonMask.html">SkeletonMask</a> <a class="type-ref" href="b3d__SkeletonMask.html">SkeletonMask</a></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SceneObjectCount" class="member public field">
+	<h4 class="member-name">SceneObjectCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> SceneObjectCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SceneObjectInfos" class="member public field">
+	<h4 class="member-name">SceneObjectInfos</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__AnimatedSceneObjectInfo.html">AnimatedSceneObjectInfo</a> * SceneObjectInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SceneObjectTransforms" class="member public field">
+	<h4 class="member-name">SceneObjectTransforms</h4>
+	<div class="member-signature">Matrix4 * SceneObjectTransforms</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MorphChannelInfos" class="member public field">
+	<h4 class="member-name">MorphChannelInfos</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MorphChannelInfo.html">MorphChannelInfo</a> * MorphChannelInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MorphShapeInfos" class="member public field">
+	<h4 class="member-name">MorphShapeInfos</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__EvaluatedAnimationData__MorphShapeInfo.html">MorphShapeInfo</a> * MorphShapeInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MorphChannelCount" class="member public field">
+	<h4 class="member-name">MorphChannelCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> MorphChannelCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MorphShapeCount" class="member public field">
+	<h4 class="member-name">MorphShapeCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> MorphShapeCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MorphVertexCount" class="member public field">
+	<h4 class="member-name">MorphVertexCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> MorphVertexCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MorphChannelWeightsDirty" class="member public field">
+	<h4 class="member-name">MorphChannelWeightsDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> MorphChannelWeightsDirty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Bounds" class="member public field">
+	<h4 class="member-name">Bounds</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__simd__AABox.html">AABox</a> Bounds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-CullEnabled" class="member public field">
+	<h4 class="member-name">CullEnabled</h4>
+	<div class="member-signature"><span class="kw">bool</span> CullEnabled</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SampleStep" class="member public field">
+	<h4 class="member-name">SampleStep</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__AnimationSampleStep.html">AnimationSampleStep</a> SampleStep</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SkeletonPose" class="member public field">
+	<h4 class="member-name">SkeletonPose</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__LocalSkeletonPose.html">LocalSkeletonPose</a> SkeletonPose</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SceneObjectPose" class="member public field">
+	<h4 class="member-name">SceneObjectPose</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__LocalSkeletonPose.html">LocalSkeletonPose</a> SceneObjectPose</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GenericCurveCount" class="member public field">
+	<h4 class="member-name">GenericCurveCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GenericCurveCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GenericCurveOutputs" class="member public field">
+	<h4 class="member-name">GenericCurveOutputs</h4>
+	<div class="member-signature"><span class="kw">float</span> * GenericCurveOutputs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-WasCulled" class="member public field">
+	<h4 class="member-name">WasCulled</h4>
+	<div class="member-signature"><span class="kw">bool</span> WasCulled</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::TRendererObjectECSUtility — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TRendererObjectECSUtility</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateFragmentsIfMissing">
+		<code><span class="kw">static</span> CreateFragmentsIfMissing(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterWithRenderer">
+		<code><span class="kw">static</span> RegisterWithRenderer(ecs::Registry &amp;registry, ecs::Entity entity, <span class="kw">const</span> SPtr&lt;RendererScene&gt; &amp;rendererScene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterFromRenderer">
+		<code><span class="kw">static</span> UnregisterFromRenderer(ecs::Registry &amp;registry, ecs::Entity entity, <span class="kw">const</span> SPtr&lt;RendererScene&gt; &amp;rendererScene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveFragments">
+		<code><span class="kw">static</span> RemoveFragments(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ChangeScene">
+		<code><span class="kw">static</span> ChangeScene(SceneInstance *oldScene, ecs::Entity oldEntity, SceneInstance &amp;newScene, ecs::Entity newEntity, <span class="kw">bool</span> registerWithRenderer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MarkDirty">
+		<code><span class="kw">static</span> MarkDirty(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MarkTransformDirty">
+		<code><span class="kw">static</span> MarkTransformDirty(ecs::Registry &amp;registry, ecs::Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MarkDirty-1">
+		<code><span class="kw">static</span> MarkDirty(ecs::Registry &amp;registry, ecs::Entity entity, ComponentDirtyFlag flag) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>TRendererObjectECSUtility</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">TRendererObjectECSUtility</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename IdFragment, typename DirtyTag, typename TransformDirtyTag, RendererId (RendererScene::*AllocateFn)(ecs::Registry &amp;, ecs::Entity), void (RendererScene::*DeallocateFn)(ecs::Registry &amp;, ecs::Entity), typename ...DataFragments&gt;</code></div>
+			
+			
+			<div class="description"><p>Provides generic ECS utility methods for renderer object types.</p>
+<p>Handles the common pattern of
+creating data fragments, registering/unregistering with the renderer, managing dirty tags, and migrating
+fragments across scenes.</p>
+<p>Fragment removal cleanup (ID deallocation, dirty tag removal) is handled automatically by OnWillRemove events
+subscribed in <a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>. This template only needs to handle creation, registration, and migration.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>IdFragment</code></th><td><p>The ID fragment type (e.g., <a class="type-ref" href="b3d__ecs__LightId.html">ecs::LightId</a>).</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>DirtyTag</code></th><td><p>The full-dirty tag type (e.g., <a class="type-ref" href="b3d__ecs__LightDirty.html">ecs::LightDirty</a>).</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>TransformDirtyTag</code></th><td><p>The transform-dirty tag type (e.g., <a class="type-ref" href="b3d__ecs__LightTransformDirty.html">ecs::LightTransformDirty</a>).</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>AllocateFn</code></th><td><p>Pointer-to-member for RendererScene::Allocate*Id.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>DeallocateFn</code></th><td><p>Pointer-to-member for RendererScene::Deallocate*Id.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>DataFragments</code></th><td><p>The ECS data fragment types managed by this renderer object.</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-CreateFragmentsIfMissing" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateFragmentsIfMissing</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CreateFragmentsIfMissing(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Ensures all data fragments exist on the entity.</p>
+	<div class="description"><p>Returns true if any fragment was newly created.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RegisterWithRenderer" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>RegisterWithRenderer</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RegisterWithRenderer(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>&gt; &amp;rendererScene)</div>
+	<p class="brief">Allocates a renderer ID and marks the entity dirty.</p>
+	<div class="description"><p>This ensures a render proxy for the entity is created
+on the render thread, and the entity can be rendered. Use Mark*Dirty() methods when changing data fragment properties
+to ensure render proxy has up-to-date information.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterFromRenderer" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>UnregisterFromRenderer</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UnregisterFromRenderer(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>&gt; &amp;rendererScene)</div>
+	<p class="brief">Deallocates the renderer ID and removes dirty tags.</p>
+	<div class="description"><p>This deallocated the render proxy for the entity on the render thread,
+and the entity will no longer be rendered. Does not remove data fragments — the entity stays but is deactivated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RemoveFragments" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>RemoveFragments</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RemoveFragments(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Removes all data fragments from the entity.</p>
+	<div class="description"><p>Cleanup (ID deallocation, dirty tag removal) is handled
+by the associated <a class="type-ref" href="b3d__RendererScene.html">RendererScene</a> when it is notified the fragment has been removed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ChangeScene" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ChangeScene</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ChangeScene(<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a> *oldScene, ecs::Entity oldEntity, <a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a> &amp;newScene, ecs::Entity newEntity, <span class="kw">bool</span> registerWithRenderer)</div>
+	<p class="brief">Handles fragment migration when the entity moves between scenes.</p>
+	<div class="description"><p>Migrates data fragments
+from old entity to new (removal from old triggers OnWillRemove → auto-cleanup on old scene).
+Optionally registers in new renderer scene if
+is true (e.g. can be false if entity exists, but is currently not active/disabled).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MarkDirty" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>MarkDirty</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> MarkDirty(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Marks the entity as fully dirty, requiring a full sync to the render thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MarkTransformDirty" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>MarkTransformDirty</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> MarkTransformDirty(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity)</div>
+	<p class="brief">Marks only the transform as dirty.</p>
+	<div class="description"><p>No-op if the entity is already fully dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MarkDirty-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>MarkDirty</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> MarkDirty(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, ecs::Entity entity, <a class="type-ref" href="../enums/b3d__ComponentDirtyFlag.html">ComponentDirtyFlag</a> flag)</div>
+	<p class="brief">Adds the appropriate dirty tag based on the flag type.</p>
+	<div class="description"><p>Transform-only changes use TransformDirtyTag
+(unless already full-dirty). Everything else uses DirtyTag.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

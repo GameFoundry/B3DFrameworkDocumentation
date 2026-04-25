@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RendererUtility — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RendererUtility</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RendererUtility">
+		<code>RendererUtility()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RendererUtility">
+		<code>~RendererUtility() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPass">
+		<code>SetPass(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;Material&gt; &amp;material, <span class="kw">u32</span> passIndex = 0, <span class="kw">u32</span> variationIndex = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetComputePass">
+		<code>SetComputePass(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;Material&gt; &amp;material, <span class="kw">u32</span> passIndex = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPassParams">
+		<code>SetPassParams(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;MaterialParameterAdapter&gt; &amp;adapter, <span class="kw">u32</span> passIndex = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Draw">
+		<code>Draw(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;MeshBase&gt; &amp;mesh, <span class="kw">u32</span> instanceCount = 1) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Draw-1">
+		<code>Draw(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;MeshBase&gt; &amp;mesh, <span class="kw">const</span> SubMesh &amp;subMesh, <span class="kw">u32</span> instanceCount = 1) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawMorph">
+		<code>DrawMorph(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;MeshBase&gt; &amp;mesh, <span class="kw">const</span> SubMesh &amp;subMesh, <span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;morphVertices, <span class="kw">const</span> SPtr&lt;VertexDescription&gt; &amp;morphVertexDescription) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Blit">
+		<code>Blit(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> BlitInformation &amp;blitInformation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawScreenQuad">
+		<code>DrawScreenQuad(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> Area2 &amp;uv, <span class="kw">const</span> Vector2I &amp;textureSize = Vector2I(1, 1), <span class="kw">u32</span> numInstances = 1, <span class="kw">bool</span> flipUV = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawScreenQuad-1">
+		<code>DrawScreenQuad(GpuCommandBuffer &amp;commandBuffer, <span class="kw">u32</span> numInstances = 1) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear(GpuCommandBuffer &amp;commandBuffer, <span class="kw">u32</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSphereStencil">
+		<code>GetSphereStencil() <span class="kw">const</span> -&gt; SPtr&lt;Mesh&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBoxStencil">
+		<code>GetBoxStencil() <span class="kw">const</span> -&gt; SPtr&lt;Mesh&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSpotLightStencil">
+		<code>GetSpotLightStencil() <span class="kw">const</span> -&gt; SPtr&lt;Mesh&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSkyBoxMesh">
+		<code>GetSkyBoxMesh() <span class="kw">const</span> -&gt; SPtr&lt;Mesh&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFullScreenQuadIB">
+		<code>SPtr&lt;GpuBuffer&gt; mFullScreenQuadIB</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFullScreenQuadVB">
+		<code>SPtr&lt;GpuBuffer&gt; mFullScreenQuadVB</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFullscreenQuadVertexDescription">
+		<code>SPtr&lt;VertexDescription&gt; mFullscreenQuadVertexDescription</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextQuadVBSlot">
+		<code><span class="kw">u32</span> mNextQuadVBSlot</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUnitSphereStencilMesh">
+		<code>SPtr&lt;Mesh&gt; mUnitSphereStencilMesh</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUnitBoxStencilMesh">
+		<code>SPtr&lt;Mesh&gt; mUnitBoxStencilMesh</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSpotLightStencilMesh">
+		<code>SPtr&lt;Mesh&gt; mSpotLightStencilMesh</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSkyBoxMesh">
+		<code>SPtr&lt;Mesh&gt; mSkyBoxMesh</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RendererUtility</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RendererUtility</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;RendererUtility&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains various utility methods that make various common operations in the renderer easier.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RendererUtility" class="member public method">
+	<h4 class="member-name">RendererUtility</h4>
+	<div class="member-signature">RendererUtility()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RendererUtility" class="member public method">
+	<h4 class="member-name">~RendererUtility</h4>
+	<div class="member-signature">~RendererUtility() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetPass" class="member public method">
+	<h4 class="member-name">SetPass</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPass(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt; &amp;material, <span class="kw">u32</span> passIndex = 0, <span class="kw">u32</span> variationIndex = 0)</div>
+	<p class="brief">Activates the specified material pass for rendering.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> further draw calls will be executed using this pass.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to bind the material pass to.</dd><dt>material</dt><dd><a class="type-ref" href="b3d__render__Material.html">Material</a> containing the pass.</dd><dt>passIndex</dt><dd>Index of the pass in the material.</dd><dt>variationIndex</dt><dd>Index of the variation the pass belongs to, if the material has multiple variations.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetComputePass" class="member public method">
+	<h4 class="member-name">SetComputePass</h4>
+	<div class="member-signature"><span class="kw">void</span> SetComputePass(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt; &amp;material, <span class="kw">u32</span> passIndex = 0)</div>
+	<p class="brief">Activates the specified material pass for compute.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> further dispatch calls will be executed using this pass.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to bind the pass to.</dd><dt>material</dt><dd><a class="type-ref" href="b3d__render__Material.html">Material</a> containing the pass.</dd><dt>passIndex</dt><dd>Index of the pass in the material.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetPassParams" class="member public method">
+	<h4 class="member-name">SetPassParams</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPassParams(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MaterialParameterAdapter.html">MaterialParameterAdapter</a>&gt; &amp;adapter, <span class="kw">u32</span> passIndex = 0)</div>
+	<p class="brief">Sets parameters (textures, samplers, buffers) for the currently active pass.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to bind the pass parameters to.</dd><dt>adapter</dt><dd>Object containing the parameters.</dd><dt>passIndex</dt><dd><a class="type-ref" href="b3d__render__Pass.html">Pass</a> for which to set the parameters.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Draw" class="member public method">
+	<h4 class="member-name">Draw</h4>
+	<div class="member-signature"><span class="kw">void</span> Draw(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MeshBase.html">MeshBase</a>&gt; &amp;mesh, <span class="kw">u32</span> instanceCount = 1)</div>
+	<p class="brief">Draws the specified mesh.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to encode the draw command on.</dd><dt>mesh</dt><dd><a class="type-ref" href="b3d__render__Mesh.html">Mesh</a> to draw.</dd><dt>instanceCount</dt><dd>Number of times to draw the mesh using instanced rendering.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Draw-1" class="member public method">
+	<h4 class="member-name">Draw</h4>
+	<div class="member-signature"><span class="kw">void</span> Draw(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MeshBase.html">MeshBase</a>&gt; &amp;mesh, <span class="kw">const</span> <a class="type-ref" href="b3d__SubMesh.html">SubMesh</a> &amp;subMesh, <span class="kw">u32</span> instanceCount = 1)</div>
+	<p class="brief">Draws the specified mesh.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to encode the draw command on.</dd><dt>mesh</dt><dd><a class="type-ref" href="b3d__render__Mesh.html">Mesh</a> to draw.</dd><dt>subMesh</dt><dd>Portion of the mesh to draw.</dd><dt>instanceCount</dt><dd>Number of times to draw the mesh using instanced rendering.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawMorph" class="member public method">
+	<h4 class="member-name">DrawMorph</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawMorph(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MeshBase.html">MeshBase</a>&gt; &amp;mesh, <span class="kw">const</span> <a class="type-ref" href="b3d__SubMesh.html">SubMesh</a> &amp;subMesh, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;morphVertices, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; &amp;morphVertexDescription)</div>
+	<p class="brief">Draws the specified mesh with an additional vertex buffer containing morph shape vertices.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to encode the draw command on.</dd><dt>mesh</dt><dd><a class="type-ref" href="b3d__render__Mesh.html">Mesh</a> to draw.</dd><dt>subMesh</dt><dd>Portion of the mesh to draw.</dd><dt>morphVertices</dt><dd>Buffer containing the morph shape vertices. Will be bound to stream 1.
+Expected to contain the same number of vertices as the source mesh.</dd><dt>morphVertexDescription</dt><dd>Object describing vertices of the provided mesh and the vertices
+provided in the morph vertex buffer.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Blit" class="member public method">
+	<h4 class="member-name">Blit</h4>
+	<div class="member-signature"><span class="kw">void</span> Blit(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> <a class="type-ref" href="b3d__render__BlitInformation.html">BlitInformation</a> &amp;blitInformation)</div>
+	<p class="brief">Blits a source texture to a render target with optional filtering, blending, and coordinate transformations.</p>
+	<div class="description"><p>This method encapsulates the complete blit operation including render pass management and viewport setup.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to record the blit operation into.</dd><dt>blitInformation</dt><dd>Structure containing all blit parameters (source/destination, areas, options).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawScreenQuad" class="member public method">
+	<h4 class="member-name">DrawScreenQuad</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawScreenQuad(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> <a class="type-ref" href="b3d__simd__Area2.html">Area2</a> &amp;uv, <span class="kw">const</span> Vector2I &amp;textureSize = Vector2I(1, 1), <span class="kw">u32</span> numInstances = 1, <span class="kw">bool</span> flipUV = <span class="kw">false</span>)</div>
+	<p class="brief">Draws a quad over the entire viewport in normalized device coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to encode the draw command on.</dd><dt>uv</dt><dd>UV coordinates to assign to the corners of the quad.</dd><dt>textureSize</dt><dd>Size of the texture the UV coordinates are specified for. If the UV coordinates are
+already in normalized (0, 1) range then keep this value as is. If the UV coordinates
+are in texels then set this value to the texture size so they can be normalized
+internally.</dd><dt>numInstances</dt><dd>How many instances of the quad to draw (using instanced rendering). Useful when
+drawing to 3D textures.</dd><dt>flipUV</dt><dd>If true, vertical UV coordinate will be flipped upside down.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawScreenQuad-1" class="member public method">
+	<h4 class="member-name">DrawScreenQuad</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawScreenQuad(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">u32</span> numInstances = 1)</div>
+	<p class="brief">Draws a quad over the entire viewport in normalized device coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to encode the draw command on.</dd><dt>numInstances</dt><dd>How many instances of the quad to draw (using instanced rendering). Useful when
+drawing to 3D textures.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">u32</span> value)</div>
+	<p class="brief">Clears the currently bound render target to the provided integer value.</p>
+	<div class="description"><p>This is similar to
+RenderAPI::clearRenderTarget(), except it supports integer clears.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSphereStencil" class="member public method">
+	<h4 class="member-name">GetSphereStencil</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; GetSphereStencil() <span class="kw">const</span></div>
+	<p class="brief">Returns a unit sphere stencil mesh.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBoxStencil" class="member public method">
+	<h4 class="member-name">GetBoxStencil</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; GetBoxStencil() <span class="kw">const</span></div>
+	<p class="brief">Returns a unit axis aligned box stencil mesh.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSpotLightStencil" class="member public method">
+	<h4 class="member-name">GetSpotLightStencil</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; GetSpotLightStencil() <span class="kw">const</span></div>
+	<p class="brief">Returns a stencil mesh used for a spot light.</p>
+	<div class="description"><p>Actual vertex positions need to be computed in shader as this
+method will return uninitialized vertex positions.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSkyBoxMesh" class="member public method">
+	<h4 class="member-name">GetSkyBoxMesh</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; GetSkyBoxMesh() <span class="kw">const</span></div>
+	<p class="brief">Returns a mesh that can be used for rendering a skybox.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mFullScreenQuadIB" class="member private field">
+	<h4 class="member-name">mFullScreenQuadIB</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; mFullScreenQuadIB</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFullScreenQuadVB" class="member private field">
+	<h4 class="member-name">mFullScreenQuadVB</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; mFullScreenQuadVB</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFullscreenQuadVertexDescription" class="member private field">
+	<h4 class="member-name">mFullscreenQuadVertexDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mFullscreenQuadVertexDescription</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextQuadVBSlot" class="member private field">
+	<h4 class="member-name">mNextQuadVBSlot</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextQuadVBSlot</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUnitSphereStencilMesh" class="member private field">
+	<h4 class="member-name">mUnitSphereStencilMesh</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; mUnitSphereStencilMesh</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUnitBoxStencilMesh" class="member private field">
+	<h4 class="member-name">mUnitBoxStencilMesh</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; mUnitBoxStencilMesh</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSpotLightStencilMesh" class="member private field">
+	<h4 class="member-name">mSpotLightStencilMesh</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; mSpotLightStencilMesh</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSkyBoxMesh" class="member private field">
+	<h4 class="member-name">mSkyBoxMesh</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Mesh.html">Mesh</a>&gt; mSkyBoxMesh</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

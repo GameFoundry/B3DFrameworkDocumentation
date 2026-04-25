@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ScriptAsyncOpBase — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ScriptAsyncOpBase</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScriptAsyncOpBase">
+		<code>ScriptAsyncOpBase(<span class="kw">const</span> AsyncOp &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> Any &amp;)&gt; &amp;convertCallback)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAssemblyName">
+		<code><span class="kw">static</span> GetAssemblyName() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNamespace">
+		<code><span class="kw">static</span> GetNamespace() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeName">
+		<code><span class="kw">static</span> GetTypeName() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetupScriptBindings">
+		<code><span class="kw">static</span> SetupScriptBindings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateScriptObject">
+		<code><span class="kw">static</span> CreateScriptObject(<span class="kw">bool</span> construct) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BindGenericParam">
+		<code><span class="kw">static</span> BindGenericParam(::MonoClass *param) -&gt; ::MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNativeObject">
+		<code>GetNativeObject() -&gt; NativeType &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLifetimeTrackingMode">
+		<code><span class="kw">virtual</span> GetLifetimeTrackingMode() <span class="kw">const</span> -&gt; ScriptObjectLifetimeTrackingMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateScriptObjectAndWrapper">
+		<code><span class="kw">static</span> CreateScriptObjectAndWrapper(<span class="kw">const</span> NativeType &amp;nativeObject) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TScriptObjectWrapper-SelfType--BaseType-">
+		<code><span class="kw">virtual</span> ~TScriptObjectWrapper&lt;SelfType, BaseType&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RecreateScriptObjectAfterScriptReload">
+		<code>RecreateScriptObjectAfterScriptReload() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScriptObjectWrapper">
+		<code><span class="kw">static</span> GetScriptObjectWrapper(MonoObject *scriptObject) -&gt; SelfType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMetaData">
+		<code><span class="kw">static</span> GetMetaData() -&gt; <span class="kw">const</span> ScriptTypeMetaData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InitializeMetaDataAtLoadTime">
+		<code><span class="kw">static</span> InitializeMetaDataAtLoadTime() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateInternal">
+		<code><span class="kw">static</span> CreateInternal(<span class="kw">const</span> AsyncOp &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> Any &amp;)&gt; &amp;convertCallback, <span class="kw">u32</span> rttiId) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateInternal-1">
+		<code><span class="kw">static</span> CreateInternal(<span class="kw">const</span> AsyncOp &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> Any &amp;)&gt; &amp;convertCallback) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateInternal-2">
+		<code><span class="kw">static</span> CreateInternal(<span class="kw">const</span> AsyncOp &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> Any &amp;)&gt; &amp;convertCallback, MonoClass *returnTypeClass) -&gt; MonoObject *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-BindToScriptObject">
+		<code>BindToScriptObject(MonoObject *scriptObject) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mNativeObject">
+		<code>NativeType mNativeObject</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalIsComplete">
+		<code><span class="kw">static</span> InternalIsComplete(ScriptAsyncOpBase *thisPtr) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalBlockUntilComplete">
+		<code><span class="kw">static</span> InternalBlockUntilComplete(ScriptAsyncOpBase *thisPtr) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetValue">
+		<code><span class="kw">static</span> InternalGetValue(ScriptAsyncOpBase *thisPtr) -&gt; MonoObject *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mConvertCallback">
+		<code>std::function&lt;MonoObject *(<span class="kw">const</span> Any &amp;)&gt; mConvertCallback</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ScriptInteropEngine.html">Interop</a>
+				
+			
+			/ <span>ScriptAsyncOpBase</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ScriptAsyncOpBase</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__TScriptValueTypeWrapper.html">TScriptValueTypeWrapper&lt;AsyncOp, ScriptAsyncOpBase&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Interop class between C++</p>
+<p>&amp;
+CLR for AsyncOpBase and <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a></p>
+<p>&lt;T</p>
+<p>&gt;.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ScriptAsyncOpBase" class="member public method">
+	<h4 class="member-name">ScriptAsyncOpBase</h4>
+	<div class="member-signature">ScriptAsyncOpBase(<span class="kw">const</span> <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a> &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;)&gt; &amp;convertCallback)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetAssemblyName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetAssemblyName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetAssemblyName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNamespace" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetNamespace</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetNamespace()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetTypeName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetupScriptBindings" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>SetupScriptBindings</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> SetupScriptBindings()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateScriptObject" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateScriptObject</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateScriptObject(<span class="kw">bool</span> construct)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-BindGenericParam" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>BindGenericParam</h4>
+	<div class="member-signature"><span class="kw">static</span> ::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *BindGenericParam(::<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *param)</div>
+	<p class="brief">Creates a <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a> type with the provided class bound as its template parameter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNativeObject" class="member public method">
+	<h4 class="member-name">GetNativeObject</h4>
+	<div class="member-signature">NativeType &amp;GetNativeObject()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLifetimeTrackingMode" class="member public method">
+	<h4 class="member-name">GetLifetimeTrackingMode</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="../enums/b3d__ScriptObjectLifetimeTrackingMode.html">ScriptObjectLifetimeTrackingMode</a> GetLifetimeTrackingMode() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateScriptObjectAndWrapper" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateScriptObjectAndWrapper</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateScriptObjectAndWrapper(<span class="kw">const</span> NativeType &amp;nativeObject)</div>
+	<p class="brief">Creates a new script object and a script object wrapper of ,
+and associates them with the provided native object.</p>
+	<div class="description"><p>Should not be called if
+already has an associated script object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public--TScriptObjectWrapper-SelfType--BaseType-" class="member public method">
+	<h4 class="member-name">~TScriptObjectWrapper&lt;SelfType, BaseType&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__TScriptObjectWrapper.html">TScriptObjectWrapper</a>&lt;SelfType, BaseType&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RecreateScriptObjectAfterScriptReload" class="member public method">
+	<h4 class="member-name">RecreateScriptObjectAfterScriptReload</h4>
+	<div class="member-signature"><span class="kw">void</span> RecreateScriptObjectAfterScriptReload() <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScriptObjectWrapper" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetScriptObjectWrapper</h4>
+	<div class="member-signature"><span class="kw">static</span> SelfType *GetScriptObjectWrapper(MonoObject *scriptObject)</div>
+	<p class="brief">Returns the script object wrapper associated with the provided script object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMetaData" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetMetaData</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> *GetMetaData()</div>
+	<p class="brief">Returns the meta-data storing information about the script type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-InitializeMetaDataAtLoadTime" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InitializeMetaDataAtLoadTime</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InitializeMetaDataAtLoadTime()</div>
+	<p class="brief">Takes care of initializing the meta-data when the application first load.</p>
+	<div class="description"><p>The meta-data will be registered with a global manager that will ensure
+it is kept up-to-date after operations such as assembly (re)load.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-CreateInternal" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateInternal(<span class="kw">const</span> <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a> &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;)&gt; &amp;convertCallback, <span class="kw">u32</span> rttiId)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CreateInternal-1" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateInternal(<span class="kw">const</span> <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a> &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;)&gt; &amp;convertCallback)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CreateInternal-2" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateInternal(<span class="kw">const</span> <a class="type-ref" href="b3d__AsyncOp.html">AsyncOp</a> &amp;op, <span class="kw">const</span> std::function&lt;MonoObject *(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;)&gt; &amp;convertCallback, <a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *returnTypeClass)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-BindToScriptObject" class="member protected method">
+	<h4 class="member-name">BindToScriptObject</h4>
+	<div class="member-signature"><span class="kw">void</span> BindToScriptObject(MonoObject *scriptObject) <span class="kw">override</span></div>
+	<p class="brief">Stores a pointer to itself in the script object.</p>
+	<div class="description"><p>This ensures that calls to GetScriptObjectWrapper() can return the script object wrapper associated with the script object.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mNativeObject" class="member protected field">
+	<h4 class="member-name">mNativeObject</h4>
+	<div class="member-signature">NativeType mNativeObject</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-InternalIsComplete" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalIsComplete</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> InternalIsComplete(<a class="type-ref" href="b3d__ScriptAsyncOpBase.html">ScriptAsyncOpBase</a> *thisPtr)</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalBlockUntilComplete" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalBlockUntilComplete</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalBlockUntilComplete(<a class="type-ref" href="b3d__ScriptAsyncOpBase.html">ScriptAsyncOpBase</a> *thisPtr)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetValue" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetValue</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *InternalGetValue(<a class="type-ref" href="b3d__ScriptAsyncOpBase.html">ScriptAsyncOpBase</a> *thisPtr)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mConvertCallback" class="member private field">
+	<h4 class="member-name">mConvertCallback</h4>
+	<div class="member-signature">std::function&lt;MonoObject *(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;)&gt; mConvertCallback</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

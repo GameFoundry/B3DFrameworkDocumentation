@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SnapshotTestRunner — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SnapshotTestRunner</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SnapshotTestRunner">
+		<code>SnapshotTestRunner(<span class="kw">const</span> SnapshotTestConfiguration &amp;configuration)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SnapshotTestRunner">
+		<code>~SnapshotTestRunner()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PrepareForScreenCapture">
+		<code>PrepareForScreenCapture() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RequestScreenCapture">
+		<code>RequestScreenCapture() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Finalize">
+		<code>Finalize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SaveScreenshot">
+		<code>SaveScreenshot(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;pixelData) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WriteResultJson">
+		<code>WriteResultJson() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WriteLogFile">
+		<code>WriteLogFile() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnLogEntry">
+		<code>OnLogEntry(<span class="kw">const</span> String &amp;message, LogVerbosity verbosity) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mConfiguration">
+		<code>SnapshotTestConfiguration mConfiguration</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResult">
+		<code>SnapshotTestResult mResult</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScreenCaptureOp">
+		<code>TAsyncOp&lt;SPtr&lt;PixelData&gt;&gt; mScreenCaptureOp</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mStartFrame">
+		<code><span class="kw">u64</span> mStartFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mExitAfterNFrames">
+		<code><span class="kw">u64</span> mExitAfterNFrames</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mStartTimeUs">
+		<code><span class="kw">u64</span> mStartTimeUs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaptureState">
+		<code>CaptureState mCaptureState</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Testing.html">Testing</a>
+				
+			
+			/ <span>SnapshotTestRunner</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SnapshotTestRunner</code>
+			</h1>
+			
+			
+			<div class="description"><p>Captures screenshots and collects logs from an application run.</p>
+<p>Integrates with the <a class="type-ref" href="b3d__Application.html">Application</a> main loop to:</p>
+<ul>
+<li>Capture screenshots at a specific frame</li>
+<li>Collect log output during execution</li>
+<li>Output results as JSON and log files</li>
+</ul>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SnapshotTestRunner" class="member public method">
+	<h4 class="member-name">SnapshotTestRunner</h4>
+	<div class="member-signature">SnapshotTestRunner(<span class="kw">const</span> <a class="type-ref" href="b3d__SnapshotTestConfiguration.html">SnapshotTestConfiguration</a> &amp;configuration)</div>
+	<p class="brief">Creates and initializes a snapshot test runner.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>configuration</dt><dd>Configuration from command-line arguments.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SnapshotTestRunner" class="member public method">
+	<h4 class="member-name">~SnapshotTestRunner</h4>
+	<div class="member-signature">~SnapshotTestRunner()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-PrepareForScreenCapture" class="member public method">
+	<h4 class="member-name">PrepareForScreenCapture</h4>
+	<div class="member-signature"><span class="kw">void</span> PrepareForScreenCapture()</div>
+	<p class="brief">If redraw is required this frame, prepares all cameras for screen capture by forcing a redraw.</p>
+	<div class="description"><p>Must be called before rendering when a capture is pending to ensure
+on-demand cameras produce a fresh frame for the screenshot.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RequestScreenCapture" class="member public method">
+	<h4 class="member-name">RequestScreenCapture</h4>
+	<div class="member-signature"><span class="kw">void</span> RequestScreenCapture()</div>
+	<p class="brief">If redraw is required this frame, queues a screen capture request.</p>
+	<div class="description"><p>Must be called after rendering to ensure the screenshot captures the latest frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Finalize" class="member public method">
+	<h4 class="member-name">Finalize</h4>
+	<div class="member-signature"><span class="kw">void</span> Finalize()</div>
+	<p class="brief">Called from <a class="type-ref" href="b3d__Application.html#mem-public-EndMainLoop">Application::EndMainLoop</a>() to finalize results.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SaveScreenshot" class="member private method">
+	<h4 class="member-name">SaveScreenshot</h4>
+	<div class="member-signature"><span class="kw">bool</span> SaveScreenshot(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;pixelData)</div>
+	<p class="brief">Save the captured screenshot to disk.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-WriteResultJson" class="member private method">
+	<h4 class="member-name">WriteResultJson</h4>
+	<div class="member-signature"><span class="kw">bool</span> WriteResultJson()</div>
+	<p class="brief">Write the result JSON file.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-WriteLogFile" class="member private method">
+	<h4 class="member-name">WriteLogFile</h4>
+	<div class="member-signature"><span class="kw">bool</span> WriteLogFile()</div>
+	<p class="brief">Write the log file.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnLogEntry" class="member private method">
+	<h4 class="member-name">OnLogEntry</h4>
+	<div class="member-signature"><span class="kw">bool</span> OnLogEntry(<span class="kw">const</span> String &amp;message, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a> verbosity)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Log.html">Log</a> callback to capture log entries.</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> False to allow normal log processing to continue.</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mConfiguration" class="member private field">
+	<h4 class="member-name">mConfiguration</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SnapshotTestConfiguration.html">SnapshotTestConfiguration</a> mConfiguration</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mResult" class="member private field">
+	<h4 class="member-name">mResult</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SnapshotTestResult.html">SnapshotTestResult</a> mResult</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mScreenCaptureOp" class="member private field">
+	<h4 class="member-name">mScreenCaptureOp</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; mScreenCaptureOp</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mStartFrame" class="member private field">
+	<h4 class="member-name">mStartFrame</h4>
+	<div class="member-signature"><span class="kw">u64</span> mStartFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mExitAfterNFrames" class="member private field">
+	<h4 class="member-name">mExitAfterNFrames</h4>
+	<div class="member-signature"><span class="kw">u64</span> mExitAfterNFrames</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mStartTimeUs" class="member private field">
+	<h4 class="member-name">mStartTimeUs</h4>
+	<div class="member-signature"><span class="kw">u64</span> mStartTimeUs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaptureState" class="member private field">
+	<h4 class="member-name">mCaptureState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__SnapshotTestRunner__CaptureState.html">CaptureState</a> mCaptureState</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

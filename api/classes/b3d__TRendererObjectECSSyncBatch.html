@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::TRendererObjectECSSyncBatch — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TRendererObjectECSSyncBatch</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code><span class="kw">static</span> Read(RendererObjectStorage &amp;storage, ecs::Registry &amp;registry, FrameAllocator &amp;allocator) -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-FullUpdateChannel">
+		<code>FullUpdateChannelType FullUpdateChannel</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AdditionalChannels">
+		<code>std::tuple&lt;PartialUpdateChannelTypes...&gt; AdditionalChannels</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Commands">
+		<code>RendererObjectStorage::CommandBatch Commands</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>TRendererObjectECSSyncBatch</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">TRendererObjectECSSyncBatch</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename FullUpdateChannelType, typename ...PartialUpdateChannelTypes&gt;</code></div>
+			
+			
+			<div class="description"><p>Helper object used for synchronizing data from ECS entity/fragments on the main thread to packed arrays stored in <a class="type-ref" href="b3d__RendererObjectStorage.html">RendererObjectStorage</a> on the render thread.</p>
+<p>A single sync batch contains:</p>
+<ul>
+<li>A list of renderer IDs that were allocated and deallocated since the last batch. See <a class="type-ref" href="b3d__RendererObjectStorage.html">RendererObjectStorage</a>.</li>
+<li>One or multiple sync channels, containing data used for updating live objects on the render thread. See <a class="type-ref" href="b3d__TRendererObjectECSSyncChannel.html">TRendererObjectECSSyncChannel</a>.</li>
+</ul>
+<p>The intended use of this helper is inside <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncRead">RendererObjectStorage::SyncRead</a>/SyncWrite method implementations.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>FullUpdateChannelType</code></th><td><p>Channel that syncs all the data from the main thread to the render thread object. This is the default
+channel that must always exist. A full channel sync is always sent after a new object is allocated.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>PartialUpdateChannelTypes</code></th><td><p>Zero or more TRendererObjectSyncChannels that can be used for partial property synchronization (e.g.
+if object transform changes a channel that only sends transform updates, acting as a fast path). If
+a full update is scheduled for the same object, partial update channels are ignored.</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Read" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Read</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> *Read(<a class="type-ref" href="b3d__RendererObjectStorage.html">RendererObjectStorage</a> &amp;storage, <a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Allocates a <a class="type-ref" href="b3d__TRendererObjectECSSyncBatch.html">TRendererObjectECSSyncBatch</a> buffer using the provided .</p>
+	<div class="description"><p>Flushes renderer ID allocation/deallocation
+commands from
+and stores them into the sync batch. Performs read operations on all channels, storing their
+sync data in the sync batch. Clears all dirty tags used by the channels. Returns nullptr if nothing is dirty.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-FullUpdateChannel" class="member public field">
+	<h4 class="member-name">FullUpdateChannel</h4>
+	<div class="member-signature">FullUpdateChannelType FullUpdateChannel</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-AdditionalChannels" class="member public field">
+	<h4 class="member-name">AdditionalChannels</h4>
+	<div class="member-signature">std::tuple&lt;PartialUpdateChannelTypes...&gt; AdditionalChannels</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Commands" class="member public field">
+	<h4 class="member-name">Commands</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RendererObjectStorage__CommandBatch.html">RendererObjectStorage::CommandBatch</a> Commands</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

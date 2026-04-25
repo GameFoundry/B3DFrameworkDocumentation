@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SceneTime — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneTime</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneTime">
+		<code>SceneTime()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SceneTime">
+		<code>~SceneTime() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTimeInSeconds">
+		<code>GetTimeInSeconds() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetScale">
+		<code>SetScale(<span class="kw">float</span> scale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScale">
+		<code>GetScale() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reset">
+		<code>Reset() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPaused">
+		<code>SetPaused(<span class="kw">bool</span> paused) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFixedDeltaTimeUs">
+		<code>SetFixedDeltaTimeUs(<span class="kw">u64</span> delta) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFixedFrameDelta">
+		<code>GetFixedFrameDelta() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLastFixedUpdateTime">
+		<code>GetLastFixedUpdateTime() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetFixedUpdateStep">
+		<code>GetFixedUpdateStep(<span class="kw">u64</span> &amp;outStep) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-AdvanceFixedUpdate">
+		<code>AdvanceFixedUpdate(<span class="kw">u64</span> step) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFrameDelta">
+		<code><span class="kw">float</span> mFrameDelta</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFirstFrame">
+		<code><span class="kw">bool</span> mFirstFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastFrameTime">
+		<code><span class="kw">u64</span> mLastFrameTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTimeInSeconds">
+		<code><span class="kw">float</span> mTimeInSeconds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTimeScale">
+		<code><span class="kw">float</span> mTimeScale</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsTimePaused">
+		<code><span class="kw">bool</span> mIsTimePaused</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFixedStep">
+		<code><span class="kw">u64</span> mFixedStep</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastFixedUpdateTime">
+		<code><span class="kw">u64</span> mLastFixedUpdateTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFirstFixedFrame">
+		<code><span class="kw">bool</span> mFirstFixedFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRemainingFixedUpdateCount">
+		<code><span class="kw">u32</span> mRemainingFixedUpdateCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFixedDeltaTimeMicrosec">
+		<code><span class="kw">u64</span> mFixedDeltaTimeMicrosec</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTimer">
+		<code>Timer * mTimer</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Time.html">Time</a>
+				
+			
+			/ <span>SceneTime</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SceneTime</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Manages simulation time for a particular scene.</p>
+<p>This time runs only while scene is simulating.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SceneTime" class="member public method">
+	<h4 class="member-name">SceneTime</h4>
+	<div class="member-signature">SceneTime()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SceneTime" class="member public method">
+	<h4 class="member-name">~SceneTime</h4>
+	<div class="member-signature">~SceneTime() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTimeInSeconds" class="member public method">
+	<h4 class="member-name">GetTimeInSeconds</h4>
+	<div class="member-signature"><span class="kw">float</span> GetTimeInSeconds() <span class="kw">const</span></div>
+	<p class="brief">Gets the time since the simulation started playing, multiplied by the time scale factor.</p>
+	<div class="description"><p>In editor this will reset to zero every time you
+start playing in editor, and in a standalone application this will be similar to GetRealTimeInSeconds(), except simulation time can be
+sped up/down, or stopped entirely by setting the time scale.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Time.html">Time</a> since game start, affected by simulation time scale.</p>
+	
+</div><div id="mem-public-SetScale" class="member public method">
+	<h4 class="member-name">SetScale</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScale(<span class="kw">float</span> scale)</div>
+	<p class="brief">Allows you to speed time up or down, or completely pause it by providing zero.</p>
+	<div class="description"><p>Must be zero or larger.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetScale" class="member public method">
+	<h4 class="member-name">GetScale</h4>
+	<div class="member-signature"><span class="kw">float</span> GetScale() <span class="kw">const</span></div>
+	<p class="brief">Returns the currently applied simulation time scale.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Reset" class="member public method">
+	<h4 class="member-name">Reset</h4>
+	<div class="member-signature"><span class="kw">void</span> Reset()</div>
+	<p class="brief">Resets the simulation time to zero.</p>
+	<div class="description"><p>Primarily used for editor purposes for resetting the time when ending play in editor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetPaused" class="member public method">
+	<h4 class="member-name">SetPaused</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPaused(<span class="kw">bool</span> paused)</div>
+	<p class="brief">Pauses or unpauses the simulation time.</p>
+	<div class="description"><p>This is equivalent to setting the time scale to 0.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFixedDeltaTimeUs" class="member public method">
+	<h4 class="member-name">SetFixedDeltaTimeUs</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFixedDeltaTimeUs(<span class="kw">u64</span> delta)</div>
+	<p class="brief">Sets a fixed delta time for deterministic simulation.</p>
+	<div class="description"><p>When enabled, the base frame delta
+uses this constant value before time scale is applied.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>delta</dt><dd>Fixed time step in microseconds. 0 disables.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetFixedFrameDelta" class="member public method">
+	<h4 class="member-name">GetFixedFrameDelta</h4>
+	<div class="member-signature"><span class="kw">float</span> GetFixedFrameDelta() <span class="kw">const</span></div>
+	<p class="brief">Returns the step (in seconds) between fixed frame updates.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLastFixedUpdateTime" class="member public method">
+	<h4 class="member-name">GetLastFixedUpdateTime</h4>
+	<div class="member-signature"><span class="kw">float</span> GetLastFixedUpdateTime() <span class="kw">const</span></div>
+	<p class="brief">Returns the time (in seconds) the latest fixed update has started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-Update" class="member internal method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called every frame.</p>
+	<div class="description"><p>Should only be called by <a class="type-ref" href="b3d__Application.html">Application</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetFixedUpdateStep" class="member internal method">
+	<h4 class="member-name">GetFixedUpdateStep</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetFixedUpdateStep(<span class="kw">u64</span> &amp;outStep)</div>
+	<p class="brief">Calculates the number of fixed update iterations required and their step size.</p>
+	<div class="description"><p>Values depend on the current
+time and previous calls to AdvanceFixedUpdateInternal().;</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>outStep</dt><dd>Duration of the fixed step in microseconds. In most cases this is the same duration as
+the fixed time delta, but in the cases where frame is taking a very long time the step
+might be increased to avoid a large number of fixed updates per frame.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Returns the number of fixed frame updates to execute (each of
+duration). In most
+cases this will be either 1 or 0, or a larger amount of frames are taking a long time
+to execute (longer than a multiple of fixed frame step).</p>
+	
+</div><div id="mem-internal-AdvanceFixedUpdate" class="member internal method">
+	<h4 class="member-name">AdvanceFixedUpdate</h4>
+	<div class="member-signature"><span class="kw">void</span> AdvanceFixedUpdate(<span class="kw">u64</span> step)</div>
+	<p class="brief">Advances the fixed update timers by
+microseconds.</p>
+	<div class="description"><p>Should be called once for each iteration as returned
+by GetFixedUpdateStepInternal(), per frame.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mFrameDelta" class="member private field">
+	<h4 class="member-name">mFrameDelta</h4>
+	<div class="member-signature"><span class="kw">float</span> mFrameDelta</div>
+	<p class="brief">Frame delta in seconds</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFirstFrame" class="member private field">
+	<h4 class="member-name">mFirstFrame</h4>
+	<div class="member-signature"><span class="kw">bool</span> mFirstFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastFrameTime" class="member private field">
+	<h4 class="member-name">mLastFrameTime</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLastFrameTime</div>
+	<p class="brief"><a class="type-ref" href="b3d__Time.html">Time</a> since last frame update call, In microseconds</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTimeInSeconds" class="member private field">
+	<h4 class="member-name">mTimeInSeconds</h4>
+	<div class="member-signature"><span class="kw">float</span> mTimeInSeconds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTimeScale" class="member private field">
+	<h4 class="member-name">mTimeScale</h4>
+	<div class="member-signature"><span class="kw">float</span> mTimeScale</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsTimePaused" class="member private field">
+	<h4 class="member-name">mIsTimePaused</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsTimePaused</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFixedStep" class="member private field">
+	<h4 class="member-name">mFixedStep</h4>
+	<div class="member-signature"><span class="kw">u64</span> mFixedStep</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastFixedUpdateTime" class="member private field">
+	<h4 class="member-name">mLastFixedUpdateTime</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLastFixedUpdateTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFirstFixedFrame" class="member private field">
+	<h4 class="member-name">mFirstFixedFrame</h4>
+	<div class="member-signature"><span class="kw">bool</span> mFirstFixedFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRemainingFixedUpdateCount" class="member private field">
+	<h4 class="member-name">mRemainingFixedUpdateCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mRemainingFixedUpdateCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFixedDeltaTimeMicrosec" class="member private field">
+	<h4 class="member-name">mFixedDeltaTimeMicrosec</h4>
+	<div class="member-signature"><span class="kw">u64</span> mFixedDeltaTimeMicrosec</div>
+	<p class="brief">Fixed delta time in microseconds (0 = disabled, use real-time)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTimer" class="member private field">
+	<h4 class="member-name">mTimer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Timer.html">Timer</a> * mTimer</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

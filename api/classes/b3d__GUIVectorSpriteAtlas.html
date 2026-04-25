@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIVectorSpriteAtlas — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIVectorSpriteAtlas</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIVectorSpriteAtlas">
+		<code>GUIVectorSpriteAtlas(<span class="kw">const</span> GUIVectorSpriteAtlasSettings &amp;settings)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUIVectorSpriteAtlas">
+		<code>~GUIVectorSpriteAtlas()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Allocate">
+		<code>Allocate(<span class="kw">const</span> VectorPath &amp;vectorPath, <span class="kw">const</span> VectorGraphicsSettings &amp;settings) -&gt; GUIVectorSpriteAtlasAllocation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderDirtySprites">
+		<code>RenderDirtySprites(<span class="kw">u32</span> bufferIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyAllocationReleased">
+		<code>NotifyAllocationReleased(GUIVectorSpriteAtlasAllocationHandle *allocationHandle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateOrFindTexture">
+		<code>CreateOrFindTexture(Size2UI size) <span class="kw">const</span> -&gt; HTexture</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ReleaseTexture">
+		<code>ReleaseTexture(<span class="kw">const</span> HTexture &amp;texture) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetNextUniqueTextureId">
+		<code>GetNextUniqueTextureId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ReleaseTextureId">
+		<code>ReleaseTextureId(<span class="kw">u32</span> id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DestroyPendingReleasedAllocations">
+		<code>DestroyPendingReleasedAllocations() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSettings">
+		<code><span class="kw">const</span> GUIVectorSpriteAtlasSettings mSettings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAtlasLayout">
+		<code>TreeTextureAtlasLayout mAtlasLayout</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAllocations">
+		<code>UnorderedMap&lt;GUIVectorSpriteAtlasAllocationHandle::Key, AllocationInformation, GUIVectorSpriteAtlasAllocationHandle::Key::Hash&gt; mAllocations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAtlasLayoutTextures">
+		<code>UnorderedMap&lt;<span class="kw">u32</span>, HTexture&gt; mAtlasLayoutTextures</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUniqueTextures">
+		<code>UnorderedMap&lt;<span class="kw">u32</span>, HTexture&gt; mUniqueTextures</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAllocationsMutex">
+		<code>Mutex mAllocationsMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeAllocations">
+		<code>Vector&lt;FreeAllocationInformation&gt; mFreeAllocations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeAllocationsTemp">
+		<code>Vector&lt;FreeAllocationInformation&gt; mFreeAllocationsTemp</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtySpriteWriteBufferIndex">
+		<code><span class="kw">u32</span> mDirtySpriteWriteBufferIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtySpriteBuffers">
+		<code>Vector&lt;DirtySpriteInformation&gt;[3] mDirtySpriteBuffers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeTextureCache">
+		<code>UnorderedMap&lt;FreeTextureInformation::Key, FreeTextureInformation, FreeTextureInformation::Key::Hash&gt; mFreeTextureCache</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeUniqueTextureIds">
+		<code>Vector&lt;<span class="kw">u32</span>&gt; mFreeUniqueTextureIds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextUniqueTextureId">
+		<code><span class="kw">u32</span> mNextUniqueTextureId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/2D.html">2D</a>
+				
+			
+			/ <span>GUIVectorSpriteAtlas</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIVectorSpriteAtlas</code>
+			</h1>
+			
+			
+			<div class="description"><p>Manages a cache of all <a class="type-ref" href="b3d__VectorPath.html">VectorPath</a> objects used by the GUI and maintains an atlas containing their rasterized representation for use by GUI.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIVectorSpriteAtlas" class="member public method">
+	<h4 class="member-name">GUIVectorSpriteAtlas</h4>
+	<div class="member-signature">GUIVectorSpriteAtlas(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasSettings.html">GUIVectorSpriteAtlasSettings</a> &amp;settings)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUIVectorSpriteAtlas" class="member public method">
+	<h4 class="member-name">~GUIVectorSpriteAtlas</h4>
+	<div class="member-signature">~GUIVectorSpriteAtlas()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Allocate" class="member public method">
+	<h4 class="member-name">Allocate</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocation.html">GUIVectorSpriteAtlasAllocation</a> Allocate(<span class="kw">const</span> <a class="type-ref" href="b3d__VectorPath.html">VectorPath</a> &amp;vectorPath, <span class="kw">const</span> <a class="type-ref" href="b3d__VectorGraphicsSettings.html">VectorGraphicsSettings</a> &amp;settings)</div>
+	<p class="brief">Allocates a new sprite entry in the atlas.</p>
+	<div class="description"><p>If the entry with the same path</p>
+<p>&amp;
+settings combination already exists, an existing entry
+will be returned instead. Note that before using the texture that is part of the allocation you must call <a class="type-ref" href="b3d__GUIVectorSpriteAtlas.html#mem-public-RenderDirtySprites">RenderDirtySprites</a>() on the
+render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">To be called once per frame on the main thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RenderDirtySprites" class="member public method">
+	<h4 class="member-name">RenderDirtySprites</h4>
+	<div class="member-signature"><span class="kw">void</span> RenderDirtySprites(<span class="kw">u32</span> bufferIndex)</div>
+	<p class="brief">Render any sprites that are newly allocated.</p>
+	<div class="description"><p>Render thread only.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-NotifyAllocationReleased" class="member private method">
+	<h4 class="member-name">NotifyAllocationReleased</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyAllocationReleased(<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle.html">GUIVectorSpriteAtlasAllocationHandle</a> *allocationHandle)</div>
+	<p class="brief">Triggered by the <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocation.html">GUIVectorSpriteAtlasAllocation</a> deleter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CreateOrFindTexture" class="member private method">
+	<h4 class="member-name">CreateOrFindTexture</h4>
+	<div class="member-signature">HTexture CreateOrFindTexture(Size2UI size) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find an existing unused texture matching the requested size, or creates a new texture.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ReleaseTexture" class="member private method">
+	<h4 class="member-name">ReleaseTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> ReleaseTexture(<span class="kw">const</span> HTexture &amp;texture)</div>
+	<p class="brief">Notifies the system that a texture is no longer being used.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetNextUniqueTextureId" class="member private method">
+	<h4 class="member-name">GetNextUniqueTextureId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetNextUniqueTextureId() <span class="kw">const</span></div>
+	<p class="brief">Returns the next available texture ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ReleaseTextureId" class="member private method">
+	<h4 class="member-name">ReleaseTextureId</h4>
+	<div class="member-signature"><span class="kw">void</span> ReleaseTextureId(<span class="kw">u32</span> id)</div>
+	<p class="brief">Notifies the system that the specified texture ID is no longer being used.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DestroyPendingReleasedAllocations" class="member private method">
+	<h4 class="member-name">DestroyPendingReleasedAllocations</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyPendingReleasedAllocations()</div>
+	<p class="brief">Cleans up any allocations that were released, but haven't yet been destroyed.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSettings" class="member private field">
+	<h4 class="member-name">mSettings</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GUIVectorSpriteAtlasSettings.html">GUIVectorSpriteAtlasSettings</a> mSettings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAtlasLayout" class="member private field">
+	<h4 class="member-name">mAtlasLayout</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TreeTextureAtlasLayout.html">TreeTextureAtlasLayout</a> mAtlasLayout</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAllocations" class="member private field">
+	<h4 class="member-name">mAllocations</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key.html">GUIVectorSpriteAtlasAllocationHandle::Key</a>, <a class="type-ref" href="b3d__GUIVectorSpriteAtlas__AllocationInformation.html">AllocationInformation</a>, <a class="type-ref" href="b3d__GUIVectorSpriteAtlasAllocationHandle__Key__Hash.html">GUIVectorSpriteAtlasAllocationHandle::Key::Hash</a>&gt; mAllocations</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAtlasLayoutTextures" class="member private field">
+	<h4 class="member-name">mAtlasLayoutTextures</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u32</span>, HTexture&gt; mAtlasLayoutTextures</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUniqueTextures" class="member private field">
+	<h4 class="member-name">mUniqueTextures</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u32</span>, HTexture&gt; mUniqueTextures</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAllocationsMutex" class="member private field">
+	<h4 class="member-name">mAllocationsMutex</h4>
+	<div class="member-signature">Mutex mAllocationsMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeAllocations" class="member private field">
+	<h4 class="member-name">mFreeAllocations</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlas__FreeAllocationInformation.html">FreeAllocationInformation</a>&gt; mFreeAllocations</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeAllocationsTemp" class="member private field">
+	<h4 class="member-name">mFreeAllocationsTemp</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlas__FreeAllocationInformation.html">FreeAllocationInformation</a>&gt; mFreeAllocationsTemp</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtySpriteWriteBufferIndex" class="member private field">
+	<h4 class="member-name">mDirtySpriteWriteBufferIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mDirtySpriteWriteBufferIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtySpriteBuffers" class="member private field">
+	<h4 class="member-name">mDirtySpriteBuffers</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlas__DirtySpriteInformation.html">DirtySpriteInformation</a>&gt;[3] mDirtySpriteBuffers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeTextureCache" class="member private field">
+	<h4 class="member-name">mFreeTextureCache</h4>
+	<div class="member-signature">UnorderedMap&lt;FreeTextureInformation::Key, <a class="type-ref" href="b3d__GUIVectorSpriteAtlas__FreeTextureInformation.html">FreeTextureInformation</a>, FreeTextureInformation::Key::Hash&gt; mFreeTextureCache</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeUniqueTextureIds" class="member private field">
+	<h4 class="member-name">mFreeUniqueTextureIds</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">u32</span>&gt; mFreeUniqueTextureIds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextUniqueTextureId" class="member private field">
+	<h4 class="member-name">mNextUniqueTextureId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextUniqueTextureId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

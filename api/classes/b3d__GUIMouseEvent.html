@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIMouseEvent — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIMouseEvent</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIMouseEvent">
+		<code>GUIMouseEvent() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIMouseEvent-1">
+		<code>GUIMouseEvent(<span class="kw">bool</span> buttonStates[3], <span class="kw">bool</span> shift, <span class="kw">bool</span> ctrl, <span class="kw">bool</span> alt)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPosition">
+		<code>GetPosition() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIPhysicalPoint &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetType">
+		<code>GetType() <span class="kw">const</span> -&gt; GUIMouseEventType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetButton">
+		<code>GetButton() <span class="kw">const</span> -&gt; GUIMouseButton</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDragAmount">
+		<code>GetDragAmount() <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDragStartPosition">
+		<code>GetDragStartPosition() <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWheelScrollAmount">
+		<code>GetWheelScrollAmount() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsButtonDown">
+		<code>IsButtonDown(GUIMouseButton button) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDragAndDropData">
+		<code>GetDragAndDropData() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;DragAndDropData&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsShiftDown">
+		<code>IsShiftDown() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsCtrlDown">
+		<code>IsCtrlDown() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAltDown">
+		<code>IsAltDown() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseOverData">
+		<code>SetMouseOverData(<span class="kw">const</span> GUIPhysicalPoint &amp;position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseOutData">
+		<code>SetMouseOutData(<span class="kw">const</span> GUIPhysicalPoint &amp;position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseMoveData">
+		<code>SetMouseMoveData(<span class="kw">const</span> GUIPhysicalPoint &amp;position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseWheelScrollData">
+		<code>SetMouseWheelScrollData(<span class="kw">float</span> scrollAmount) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseUpData">
+		<code>SetMouseUpData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, GUIMouseButton button) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseDownData">
+		<code>SetMouseDownData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, GUIMouseButton button) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseDoubleClickData">
+		<code>SetMouseDoubleClickData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, GUIMouseButton button) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseDragData">
+		<code>SetMouseDragData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> GUIPhysicalPoint &amp;dragAmount) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseDragStartData">
+		<code>SetMouseDragStartData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> GUIPhysicalPoint &amp;dragStartPosition) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetMouseDragEndData">
+		<code>SetMouseDragEndData(<span class="kw">const</span> GUIPhysicalPoint &amp;position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetDragAndDropDroppedData">
+		<code>SetDragAndDropDroppedData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> SPtr&lt;DragAndDropData&gt; &amp;dragAndDropData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetDragAndDropDraggedData">
+		<code>SetDragAndDropDraggedData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> SPtr&lt;DragAndDropData&gt; &amp;dragAndDropData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetDragAndDropLeftData">
+		<code>SetDragAndDropLeftData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> SPtr&lt;DragAndDropData&gt; &amp;dragAndDropData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mButtonStates">
+		<code><span class="kw">bool</span>[3] mButtonStates</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPosition">
+		<code>GUIPhysicalPoint mPosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragStartPosition">
+		<code>GUIPhysicalPoint mDragStartPosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragAmount">
+		<code>GUIPhysicalPoint mDragAmount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWheelScrollAmount">
+		<code><span class="kw">float</span> mWheelScrollAmount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mType">
+		<code>GUIMouseEventType mType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mButton">
+		<code>GUIMouseButton mButton</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragAndDropData">
+		<code>SPtr&lt;DragAndDropData&gt; mDragAndDropData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mShift">
+		<code><span class="kw">bool</span> mShift</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCtrl">
+		<code><span class="kw">bool</span> mCtrl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAlt">
+		<code><span class="kw">bool</span> mAlt</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIMouseEvent</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIMouseEvent</code>
+			</h1>
+			
+			
+			<div class="description"><p>Contains data about a GUI mouse input event.</p>
+<p>This class may store data for many types of events, and some data might
+not be initialized for some event types. Caller must check event type before relying on the data inside.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIMouseEvent" class="member public method">
+	<h4 class="member-name">GUIMouseEvent</h4>
+	<div class="member-signature">GUIMouseEvent() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GUIMouseEvent-1" class="member public method">
+	<h4 class="member-name">GUIMouseEvent</h4>
+	<div class="member-signature">GUIMouseEvent(<span class="kw">bool</span> buttonStates[3], <span class="kw">bool</span> shift, <span class="kw">bool</span> ctrl, <span class="kw">bool</span> alt)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetPosition" class="member public method">
+	<h4 class="member-name">GetPosition</h4>
+	<div class="member-signature"><span class="kw">const</span> GUIPhysicalPoint &amp;GetPosition() <span class="kw">const</span></div>
+	<p class="brief">The position of the mouse when the event happened.</p>
+	<div class="description"><p>This is relative to the parent widget of the element this
+event is being sent to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetType" class="member public method">
+	<h4 class="member-name">GetType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIMouseEventType.html">GUIMouseEventType</a> GetType() <span class="kw">const</span></div>
+	<p class="brief">Returns the internal type of the event.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetButton" class="member public method">
+	<h4 class="member-name">GetButton</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> GetButton() <span class="kw">const</span></div>
+	<p class="brief">Returns the mouse button involved in the event, if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDragAmount" class="member public method">
+	<h4 class="member-name">GetDragAmount</h4>
+	<div class="member-signature">GUIPhysicalPoint GetDragAmount() <span class="kw">const</span></div>
+	<p class="brief">Returns drag amount in pixels, if event is drag related.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDragStartPosition" class="member public method">
+	<h4 class="member-name">GetDragStartPosition</h4>
+	<div class="member-signature">GUIPhysicalPoint GetDragStartPosition() <span class="kw">const</span></div>
+	<p class="brief">Returns the position where the drag was started from, if event is drag related.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWheelScrollAmount" class="member public method">
+	<h4 class="member-name">GetWheelScrollAmount</h4>
+	<div class="member-signature"><span class="kw">float</span> GetWheelScrollAmount() <span class="kw">const</span></div>
+	<p class="brief">Returns amount of mouse wheel scroll, if event is scroll wheel related.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsButtonDown" class="member public method">
+	<h4 class="member-name">IsButtonDown</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsButtonDown(<a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> button) <span class="kw">const</span></div>
+	<p class="brief">Checks is the specified mouse button pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDragAndDropData" class="member public method">
+	<h4 class="member-name">GetDragAndDropData</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; &amp;GetDragAndDropData() <span class="kw">const</span></div>
+	<p class="brief">Returns data being dragged by a drag and drop event.</p>
+	<div class="description"><p>Only valid if event is drag and drop related.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsShiftDown" class="member public method">
+	<h4 class="member-name">IsShiftDown</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsShiftDown() <span class="kw">const</span></div>
+	<p class="brief">Checks is the shift button being held.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsCtrlDown" class="member public method">
+	<h4 class="member-name">IsCtrlDown</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCtrlDown() <span class="kw">const</span></div>
+	<p class="brief">Checks is the control button being held.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsAltDown" class="member public method">
+	<h4 class="member-name">IsAltDown</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAltDown() <span class="kw">const</span></div>
+	<p class="brief">Checks is the alt button being held.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SetMouseOverData" class="member private method">
+	<h4 class="member-name">SetMouseOverData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseOverData(<span class="kw">const</span> GUIPhysicalPoint &amp;position)</div>
+	<p class="brief">Initializes the event with MouseOver event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseOutData" class="member private method">
+	<h4 class="member-name">SetMouseOutData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseOutData(<span class="kw">const</span> GUIPhysicalPoint &amp;position)</div>
+	<p class="brief">Initializes the event with MouseOut event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseMoveData" class="member private method">
+	<h4 class="member-name">SetMouseMoveData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseMoveData(<span class="kw">const</span> GUIPhysicalPoint &amp;position)</div>
+	<p class="brief">Initializes the event with MouseMove event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseWheelScrollData" class="member private method">
+	<h4 class="member-name">SetMouseWheelScrollData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseWheelScrollData(<span class="kw">float</span> scrollAmount)</div>
+	<p class="brief">Initializes the event with MouseWheelScroll event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseUpData" class="member private method">
+	<h4 class="member-name">SetMouseUpData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseUpData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> button)</div>
+	<p class="brief">Initializes the event with MouseUp event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseDownData" class="member private method">
+	<h4 class="member-name">SetMouseDownData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseDownData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> button)</div>
+	<p class="brief">Initializes the event with MouseDown event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseDoubleClickData" class="member private method">
+	<h4 class="member-name">SetMouseDoubleClickData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseDoubleClickData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> button)</div>
+	<p class="brief">Initializes the event with MouseDoubleClick event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseDragData" class="member private method">
+	<h4 class="member-name">SetMouseDragData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseDragData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> GUIPhysicalPoint &amp;dragAmount)</div>
+	<p class="brief">Initializes the event with MouseDrag event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseDragStartData" class="member private method">
+	<h4 class="member-name">SetMouseDragStartData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseDragStartData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> GUIPhysicalPoint &amp;dragStartPosition)</div>
+	<p class="brief">Initializes the event with MouseDragStart event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetMouseDragEndData" class="member private method">
+	<h4 class="member-name">SetMouseDragEndData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseDragEndData(<span class="kw">const</span> GUIPhysicalPoint &amp;position)</div>
+	<p class="brief">Initializes the event with MouseDragEnd event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetDragAndDropDroppedData" class="member private method">
+	<h4 class="member-name">SetDragAndDropDroppedData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDragAndDropDroppedData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; &amp;dragAndDropData)</div>
+	<p class="brief">Initializes the event with DragAndDropDropped event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetDragAndDropDraggedData" class="member private method">
+	<h4 class="member-name">SetDragAndDropDraggedData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDragAndDropDraggedData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; &amp;dragAndDropData)</div>
+	<p class="brief">Initializes the event with DragAndDropDragged event data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetDragAndDropLeftData" class="member private method">
+	<h4 class="member-name">SetDragAndDropLeftData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDragAndDropLeftData(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; &amp;dragAndDropData)</div>
+	<p class="brief">Initializes the event with DragAndDropLeft event data.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mButtonStates" class="member private field">
+	<h4 class="member-name">mButtonStates</h4>
+	<div class="member-signature"><span class="kw">bool</span>[3] mButtonStates</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPosition" class="member private field">
+	<h4 class="member-name">mPosition</h4>
+	<div class="member-signature">GUIPhysicalPoint mPosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragStartPosition" class="member private field">
+	<h4 class="member-name">mDragStartPosition</h4>
+	<div class="member-signature">GUIPhysicalPoint mDragStartPosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragAmount" class="member private field">
+	<h4 class="member-name">mDragAmount</h4>
+	<div class="member-signature">GUIPhysicalPoint mDragAmount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWheelScrollAmount" class="member private field">
+	<h4 class="member-name">mWheelScrollAmount</h4>
+	<div class="member-signature"><span class="kw">float</span> mWheelScrollAmount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mType" class="member private field">
+	<h4 class="member-name">mType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIMouseEventType.html">GUIMouseEventType</a> mType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mButton" class="member private field">
+	<h4 class="member-name">mButton</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> mButton</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragAndDropData" class="member private field">
+	<h4 class="member-name">mDragAndDropData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DragAndDropData.html">DragAndDropData</a>&gt; mDragAndDropData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mShift" class="member private field">
+	<h4 class="member-name">mShift</h4>
+	<div class="member-signature"><span class="kw">bool</span> mShift</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCtrl" class="member private field">
+	<h4 class="member-name">mCtrl</h4>
+	<div class="member-signature"><span class="kw">bool</span> mCtrl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAlt" class="member private field">
+	<h4 class="member-name">mAlt</h4>
+	<div class="member-signature"><span class="kw">bool</span> mAlt</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ConfigVariable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ConfigVariable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ConfigVariable">
+		<code>ConfigVariable(<span class="kw">const</span> <span class="kw">char</span> *name, <span class="kw">const</span> <span class="kw">char</span> *description, ConfigVariableFlags flags)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ConfigVariable">
+		<code><span class="kw">virtual</span> ~ConfigVariable() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code>GetName() <span class="kw">const</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDescription">
+		<code>GetDescription() <span class="kw">const</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSource">
+		<code>GetSource() <span class="kw">const</span> -&gt; ConfigVariableSource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFlags">
+		<code>GetFlags() <span class="kw">const</span> -&gt; ConfigVariableFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsReadOnly">
+		<code>IsReadOnly() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsRenderThreadSafe">
+		<code>IsRenderThreadSafe() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetValueAsString">
+		<code><span class="kw">virtual</span> GetValueAsString() <span class="kw">const</span> = 0 -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultValueAsString">
+		<code><span class="kw">virtual</span> GetDefaultValueAsString() <span class="kw">const</span> = 0 -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeName">
+		<code><span class="kw">virtual</span> GetTypeName() <span class="kw">const</span> = 0 -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ApplyPendingUpdate">
+		<code><span class="kw">virtual</span> ApplyPendingUpdate() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetFromString">
+		<code><span class="kw">virtual</span> SetFromString(<span class="kw">const</span> String &amp;value, ConfigVariableSource source) = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkInitialized">
+		<code>MarkInitialized() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mName">
+		<code><span class="kw">const</span> <span class="kw">char</span> * mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDescription">
+		<code><span class="kw">const</span> <span class="kw">char</span> * mDescription</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFlags">
+		<code>ConfigVariableFlags mFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSource">
+		<code>std::atomic&lt;ConfigVariableSource&gt; mSource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInitialized">
+		<code><span class="kw">bool</span> mInitialized</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/System.html">System</a>
+				
+			
+			/ <span>ConfigVariable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ConfigVariable</code>
+			</h1>
+			
+			
+			<div class="description"><p>Base class for all configuration variables.</p>
+<p>Provides common interface for registration,
+serialization, and metadata access.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ConfigVariable" class="member public method">
+	<h4 class="member-name">ConfigVariable</h4>
+	<div class="member-signature">ConfigVariable(<span class="kw">const</span> <span class="kw">char</span> *name, <span class="kw">const</span> <span class="kw">char</span> *description, ConfigVariableFlags flags)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ConfigVariable" class="member public method">
+	<h4 class="member-name">~ConfigVariable</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~ConfigVariable() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> *GetName() <span class="kw">const</span></div>
+	<p class="brief">Returns the name of this configuration variable.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDescription" class="member public method">
+	<h4 class="member-name">GetDescription</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> *GetDescription() <span class="kw">const</span></div>
+	<p class="brief">Returns the description of this configuration variable.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSource" class="member public method">
+	<h4 class="member-name">GetSource</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__ConfigVariableSource.html">ConfigVariableSource</a> GetSource() <span class="kw">const</span></div>
+	<p class="brief">Returns the source from which the current value was set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFlags" class="member public method">
+	<h4 class="member-name">GetFlags</h4>
+	<div class="member-signature">ConfigVariableFlags GetFlags() <span class="kw">const</span></div>
+	<p class="brief">Returns the flags controlling this variable's behavior.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsReadOnly" class="member public method">
+	<h4 class="member-name">IsReadOnly</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsReadOnly() <span class="kw">const</span></div>
+	<p class="brief">Returns true if this variable cannot be modified at runtime.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsRenderThreadSafe" class="member public method">
+	<h4 class="member-name">IsRenderThreadSafe</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsRenderThreadSafe() <span class="kw">const</span></div>
+	<p class="brief">Returns true if this variable defers updates to frame boundaries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetValueAsString" class="member public method">
+	<h4 class="member-name">GetValueAsString</h4>
+	<div class="member-signature"><span class="kw">virtual</span> String GetValueAsString() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the current value formatted as a string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultValueAsString" class="member public method">
+	<h4 class="member-name">GetDefaultValueAsString</h4>
+	<div class="member-signature"><span class="kw">virtual</span> String GetDefaultValueAsString() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the default value formatted as a string.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeName" class="member public method">
+	<h4 class="member-name">GetTypeName</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <span class="kw">char</span> *GetTypeName() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the type name of this variable (e.g., &quot;bool&quot;, &quot;i32&quot;).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-ApplyPendingUpdate" class="member protected method">
+	<h4 class="member-name">ApplyPendingUpdate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ApplyPendingUpdate() = 0</div>
+	<p class="brief">Called by <a class="type-ref" href="b3d__ConfigVariableManager.html">ConfigVariableManager</a> to apply any pending deferred updates.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetFromString" class="member protected method">
+	<h4 class="member-name">SetFromString</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> SetFromString(<span class="kw">const</span> String &amp;value, <a class="type-ref" href="../enums/b3d__ConfigVariableSource.html">ConfigVariableSource</a> source) = 0</div>
+	<p class="brief">Sets the value from a string representation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>value</dt><dd>The string value to parse.</dd><dt>source</dt><dd>The source of this value (for priority handling).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the value was successfully set, false otherwise.</p>
+	
+</div><div id="mem-protected-MarkInitialized" class="member protected method">
+	<h4 class="member-name">MarkInitialized</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkInitialized()</div>
+	<p class="brief">Marks this variable as initialized (enables ReadOnly enforcement).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mName" class="member protected field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> * mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDescription" class="member protected field">
+	<h4 class="member-name">mDescription</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> * mDescription</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFlags" class="member protected field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">ConfigVariableFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSource" class="member protected field">
+	<h4 class="member-name">mSource</h4>
+	<div class="member-signature">std::atomic&lt;<a class="type-ref" href="../enums/b3d__ConfigVariableSource.html">ConfigVariableSource</a>&gt; mSource</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInitialized" class="member protected field">
+	<h4 class="member-name">mInitialized</h4>
+	<div class="member-signature"><span class="kw">bool</span> mInitialized</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

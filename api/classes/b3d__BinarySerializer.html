@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::BinarySerializer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">BinarySerializer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-BinarySerializer">
+		<code>BinarySerializer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Encode">
+		<code>Encode(IReflectable *object, <span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;stream, RTTIOperationContext &amp;context, BinarySerializerFlags flags = BinarySerializerFlag::None) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Encode-1">
+		<code>Encode(IReflectable *object, <span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;stream, BinarySerializerFlags flags = BinarySerializerFlag::None) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Decode">
+		<code>Decode(<span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;stream, <span class="kw">u32</span> dataLength, RTTIOperationContext &amp;context, BinarySerializerFlags flags = BinarySerializerFlag::None, Function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; progress = <span class="kw">nullptr</span>, SPtr&lt;RTTISchema&gt; schema = <span class="kw">nullptr</span>) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Decode-1">
+		<code>Decode(<span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;stream, <span class="kw">u32</span> dataLength, BinarySerializerFlags flags = BinarySerializerFlag::None, std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; progress = <span class="kw">nullptr</span>, SPtr&lt;RTTISchema&gt; schema = <span class="kw">nullptr</span>) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalBytesToRead">
+		<code><span class="kw">u32</span> mTotalBytesToRead</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextProgressReport">
+		<code><span class="kw">u32</span> mNextProgressReport</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAlloc">
+		<code>FrameAllocator * mAlloc</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBuffer">
+		<code>Bitstream mBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mContext">
+		<code>RTTIOperationContext * mContext</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mReportProgress">
+		<code>std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; mReportProgress</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>BinarySerializer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">BinarySerializer</code>
+			</h1>
+			
+			
+			<div class="description"><p>Encodes/decodes all the fields of the provided object into/from a binary format.</p>
+<p>Fields are encoded using their
+unique IDs. Encoded data will remain compatible for decoding even if you modify the encoded class, as long as you
+assign new unique field IDs to added/modified fields.</p>
+<p>Like for any serializable class, fields are defined in <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> that each <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> class must be able to return.</p>
+<p><a class="type-ref" href="b3d__Any.html">Any</a> data the object or its children are pointing to will also be serialized (unless the pointer isn't registered in
+<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a>). Upon decoding the pointer addresses will be set to proper values.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-BinarySerializer" class="member public method">
+	<h4 class="member-name">BinarySerializer</h4>
+	<div class="member-signature">BinarySerializer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Encode" class="member public method">
+	<h4 class="member-name">Encode</h4>
+	<div class="member-signature"><span class="kw">void</span> Encode(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *object, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;stream, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, BinarySerializerFlags flags = <a class="type-ref" href="../enums/b3d__BinarySerializerFlag.html#val-None">BinarySerializerFlag::None</a>)</div>
+	<p class="brief">Encodes all serializable fields provided by
+into a binary format.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Object to encode into binary format.</dd><dt>stream</dt><dd>Stream into which to output the encoded data. The stream must own its memory
+buffer so it may grow as required during encoding, or your must guarantee
+the stream is of adequate size otherwise.</dd><dt>context</dt><dd>Optional object that will be passed along to all serialized objects through
+RTTI operation notify methods. Can be used for controlling serialization,
+maintaining state or sharing information between objects during serialization.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> used for controlling serialization.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Encode-1" class="member public method">
+	<h4 class="member-name">Encode</h4>
+	<div class="member-signature"><span class="kw">void</span> Encode(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *object, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;stream, BinarySerializerFlags flags = <a class="type-ref" href="../enums/b3d__BinarySerializerFlag.html#val-None">BinarySerializerFlag::None</a>)</div>
+	<p class="brief">Overload of <a class="type-ref" href="b3d__BinarySerializer.html#mem-public-Encode">Encode</a>(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>*, const SPtr
+&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>
+&gt;
+&amp;
+, BinarySerializerFlags, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a>
+&amp;
+) that uses default constructed context.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Decode" class="member public method">
+	<h4 class="member-name">Decode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; Decode(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;stream, <span class="kw">u32</span> dataLength, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, BinarySerializerFlags flags = <a class="type-ref" href="../enums/b3d__BinarySerializerFlag.html#val-None">BinarySerializerFlag::None</a>, Function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; progress = <span class="kw">nullptr</span>, SPtr&lt;<a class="type-ref" href="b3d__RTTISchema.html">RTTISchema</a>&gt; schema = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Decodes an object from binary data.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>stream</dt><dd>Stream containing the binary data to decode.</dd><dt>dataLength</dt><dd>Length of the data in bytes. If zero, all the data from the stream will be read.</dd><dt>context</dt><dd>Optional object that will be passed along to all serialized objects through
+their deserialization callbacks. Can be used for controlling deserialization,
+maintaining state or sharing information between objects during deserialization.</dd><dt>progress</dt><dd>Optional callback that will occasionally trigger, reporting the current progress
+of the operation. The reported value is in range [0, 1].</dd><dt>schema</dt><dd>RTTI schema that contains information about types as they were when the data was
+originally serialized. Schema is only used (and required) if <a class="type-ref" href="../enums/b3d__BinarySerializerFlag.html#val-NoMeta">BinarySerializerFlag::NoMeta</a>
+is set, otherwise this information is read directly from the encoded data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Decode-1" class="member public method">
+	<h4 class="member-name">Decode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; Decode(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;stream, <span class="kw">u32</span> dataLength, BinarySerializerFlags flags = <a class="type-ref" href="../enums/b3d__BinarySerializerFlag.html#val-None">BinarySerializerFlag::None</a>, std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; progress = <span class="kw">nullptr</span>, SPtr&lt;<a class="type-ref" href="b3d__RTTISchema.html">RTTISchema</a>&gt; schema = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Overload of <a class="type-ref" href="b3d__BinarySerializer.html#mem-public-Decode">Decode</a>(const SPtr
+
+&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>
+
+&gt;
+
+&amp;
+
+, u32, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a>, BinarySerializerFlags, Function
+
+&lt;void
+
+(float)&gt;, SPtr
+
+&lt;<a class="type-ref" href="b3d__RTTISchema.html">RTTISchema</a>
+
+&gt;) that uses
+default constructed context.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mTotalBytesToRead" class="member private field">
+	<h4 class="member-name">mTotalBytesToRead</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTotalBytesToRead</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextProgressReport" class="member private field">
+	<h4 class="member-name">mNextProgressReport</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextProgressReport</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAlloc" class="member private field">
+	<h4 class="member-name">mAlloc</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> * mAlloc</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBuffer" class="member private field">
+	<h4 class="member-name">mBuffer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> mBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mContext" class="member private field">
+	<h4 class="member-name">mContext</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> * mContext</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mReportProgress" class="member private field">
+	<h4 class="member-name">mReportProgress</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; mReportProgress</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

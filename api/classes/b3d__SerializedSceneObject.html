@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SerializedSceneObject — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SerializedSceneObject</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SerializedSceneObject">
+		<code>SerializedSceneObject(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">bool</span> hierarchy = <span class="kw">false</span>)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Restore">
+		<code>Restore() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSceneObject">
+		<code>HSceneObject mSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSceneObjectInstanceData">
+		<code>UnorderedMap&lt;UUID, SPtr&lt;GameObjectInstanceData&gt;&gt; mSceneObjectInstanceData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRecordHierarchy">
+		<code><span class="kw">bool</span> mRecordHierarchy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSerializedObject">
+		<code>SPtr&lt;MemoryDataStream&gt; mSerializedObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSerializedObjectParentId">
+		<code>UUID mSerializedObjectParentId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSerializedObjectCollection">
+		<code>WeakSPtr&lt;GameObjectCollection&gt; mSerializedObjectCollection</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility-Editor.html">Utility</a>
+				
+			
+			/ <span>SerializedSceneObject</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SerializedSceneObject</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Serializes the current state of a scene object and allows that state to be restored.</p>
+<p>The advantage of using this
+class versus normal serialization is that the deserialization happens into the original scene object, instead of
+creating a new scene object.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SerializedSceneObject" class="member public method">
+	<h4 class="member-name">SerializedSceneObject</h4>
+	<div class="member-signature">SerializedSceneObject(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">bool</span> hierarchy = <span class="kw">false</span>)</div>
+	<p class="brief">Serializes the current state of the provided scene object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>sceneObject</dt><dd>Object whose state to serialize.</dd><dt>hierarchy</dt><dd>If true all children of the provided scene object will be serialized as well,
+otherwise just the provided object will.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Restore" class="member public method">
+	<h4 class="member-name">Restore</h4>
+	<div class="member-signature"><span class="kw">void</span> Restore()</div>
+	<p class="brief">Restores the scene object to the state as it was when this object was created.</p>
+	<div class="description"><p>If the scene object was deleted
+since it will be resurrected.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSceneObject" class="member private field">
+	<h4 class="member-name">mSceneObject</h4>
+	<div class="member-signature">HSceneObject mSceneObject</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSceneObjectInstanceData" class="member private field">
+	<h4 class="member-name">mSceneObjectInstanceData</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, SPtr&lt;<a class="type-ref" href="b3d__GameObjectInstanceData.html">GameObjectInstanceData</a>&gt;&gt; mSceneObjectInstanceData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRecordHierarchy" class="member private field">
+	<h4 class="member-name">mRecordHierarchy</h4>
+	<div class="member-signature"><span class="kw">bool</span> mRecordHierarchy</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSerializedObject" class="member private field">
+	<h4 class="member-name">mSerializedObject</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a>&gt; mSerializedObject</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSerializedObjectParentId" class="member private field">
+	<h4 class="member-name">mSerializedObjectParentId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mSerializedObjectParentId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSerializedObjectCollection" class="member private field">
+	<h4 class="member-name">mSerializedObjectCollection</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; mSerializedObjectCollection</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

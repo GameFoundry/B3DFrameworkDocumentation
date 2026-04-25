@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Input — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Input</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Input">
+		<code>Input()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Input">
+		<code>~Input() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAxisValue">
+		<code>GetAxisValue(<span class="kw">u32</span> type, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsButtonHeld">
+		<code>IsButtonHeld(ButtonCode keyCode, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsButtonUp">
+		<code>IsButtonUp(ButtonCode keyCode, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsButtonDown">
+		<code>IsButtonDown(ButtonCode keyCode, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPointerPosition">
+		<code>GetPointerPosition() <span class="kw">const</span> -&gt; Vector2I</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPointerDelta">
+		<code>GetPointerDelta() <span class="kw">const</span> -&gt; Vector2I</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPointerButtonHeld">
+		<code>IsPointerButtonHeld(PointerEventButton pointerButton) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPointerButtonUp">
+		<code>IsPointerButtonUp(PointerEventButton pointerButton) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPointerButtonDown">
+		<code>IsPointerButtonDown(PointerEventButton pointerButton) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPointerDoubleClicked">
+		<code>IsPointerDoubleClicked() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMouseSmoothing">
+		<code>SetMouseSmoothing(<span class="kw">bool</span> enabled) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDeviceCount">
+		<code>GetDeviceCount(InputDevice device) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDeviceName">
+		<code>GetDeviceName(InputDevice type, <span class="kw">u32</span> deviceIndex) -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnButtonDown">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> ButtonEvent &amp;)&gt; OnButtonDown</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnButtonUp">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> ButtonEvent &amp;)&gt; OnButtonUp</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnCharInput">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> TextInputEvent &amp;)&gt; OnCharInput</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnPointerMoved">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> PointerEvent &amp;)&gt; OnPointerMoved</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnPointerPressed">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> PointerEvent &amp;)&gt; OnPointerPressed</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnPointerReleased">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> PointerEvent &amp;)&gt; OnPointerReleased</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnPointerDoubleClick">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> PointerEvent &amp;)&gt; OnPointerDoubleClick</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnInputCommand">
+		<code>Event&lt;<span class="kw">void</span> (InputCommandType)&gt; OnInputCommand</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateInternal">
+		<code>UpdateInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-TriggerCallbacksInternal">
+		<code>TriggerCallbacksInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetPrivateDataInternal">
+		<code>GetPrivateDataInternal() <span class="kw">const</span> -&gt; InputPrivateData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetWindowHandle">
+		<code>GetWindowHandle() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyMouseMovedInternal">
+		<code>NotifyMouseMovedInternal(i32 relativeX, i32 relativeY, i32 relativeZ) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyAxisMovedInternal">
+		<code>NotifyAxisMovedInternal(<span class="kw">u32</span> gamepadIndex, <span class="kw">u32</span> axisIndex, i32 value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyButtonPressedInternal">
+		<code>NotifyButtonPressedInternal(<span class="kw">u32</span> deviceIndex, ButtonCode code, <span class="kw">u64</span> timestamp) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyButtonReleasedInternal">
+		<code>NotifyButtonReleasedInternal(<span class="kw">u32</span> deviceIndex, ButtonCode code, <span class="kw">u64</span> timestamp) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-InitRawInput">
+		<code>InitRawInput() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CleanUpRawInput">
+		<code>CleanUpRawInput() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SmoothMouse">
+		<code>SmoothMouse(<span class="kw">float</span> value, <span class="kw">u32</span> axisIndex) -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ButtonDown">
+		<code>ButtonDown(<span class="kw">u32</span> deviceIndex, ButtonCode code, <span class="kw">u64</span> timestamp) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ButtonUp">
+		<code>ButtonUp(<span class="kw">u32</span> deviceIndex, ButtonCode code, <span class="kw">u64</span> timestamp) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AxisMoved">
+		<code>AxisMoved(<span class="kw">u32</span> deviceIndex, <span class="kw">float</span> value, <span class="kw">u32</span> axis) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CharInput">
+		<code>CharInput(<span class="kw">u32</span> character) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CursorMoved">
+		<code>CursorMoved(<span class="kw">const</span> Vector2I &amp;cursorPosition, <span class="kw">const</span> OSPointerButtonStates &amp;buttonStates) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CursorPressed">
+		<code>CursorPressed(<span class="kw">const</span> Vector2I &amp;cursorPosition, OSMouseButton button, <span class="kw">const</span> OSPointerButtonStates &amp;buttonStates) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CursorReleased">
+		<code>CursorReleased(<span class="kw">const</span> Vector2I &amp;cursorPosition, OSMouseButton button, <span class="kw">const</span> OSPointerButtonStates &amp;buttonStates) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CursorDoubleClick">
+		<code>CursorDoubleClick(<span class="kw">const</span> Vector2I &amp;cursorPosition, <span class="kw">const</span> OSPointerButtonStates &amp;buttonStates) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InputCommandEntered">
+		<code>InputCommandEntered(InputCommandType commandType) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MouseWheelScrolled">
+		<code>MouseWheelScrolled(<span class="kw">float</span> scrollPos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InputWindowChanged">
+		<code>InputWindowChanged(RenderWindow &amp;win) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InputFocusLost">
+		<code>InputFocusLost() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDevices">
+		<code>Vector&lt;DeviceData&gt; mDevices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastPointerPosition">
+		<code>Vector2I mLastPointerPosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerDelta">
+		<code>Vector2I mPointerDelta</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerButtonStates">
+		<code>ButtonState[3] mPointerButtonStates</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerDoubleClicked">
+		<code><span class="kw">bool</span> mPointerDoubleClicked</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastPositionSet">
+		<code><span class="kw">bool</span> mLastPositionSet</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerPosition">
+		<code>Vector2I mPointerPosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseScroll">
+		<code><span class="kw">float</span> mMouseScroll</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerState">
+		<code>OSPointerButtonStates mPointerState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mQueuedEvents">
+		<code>Vector&lt;QueuedEvent&gt;[2] mQueuedEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextInputEvents">
+		<code>Vector&lt;TextInputEvent&gt;[2] mTextInputEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandEvents">
+		<code>Vector&lt;InputCommandType&gt;[2] mCommandEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerDoubleClickEvents">
+		<code>Vector&lt;PointerEvent&gt;[2] mPointerDoubleClickEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerReleasedEvents">
+		<code>Vector&lt;PointerEvent&gt;[2] mPointerReleasedEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPointerPressedEvents">
+		<code>Vector&lt;PointerEvent&gt;[2] mPointerPressedEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mButtonDownEvents">
+		<code>Vector&lt;ButtonEvent&gt;[2] mButtonDownEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mButtonUpEvents">
+		<code>Vector&lt;ButtonEvent&gt;[2] mButtonUpEvents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCharInputConn">
+		<code>HEvent mCharInputConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCursorMovedConn">
+		<code>HEvent mCursorMovedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCursorPressedConn">
+		<code>HEvent mCursorPressedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCursorReleasedConn">
+		<code>HEvent mCursorReleasedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCursorDoubleClickConn">
+		<code>HEvent mCursorDoubleClickConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInputCommandConn">
+		<code>HEvent mInputCommandConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseWheelScrolledConn">
+		<code>HEvent mMouseWheelScrolledConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseSmoothingEnabled">
+		<code><span class="kw">bool</span> mMouseSmoothingEnabled</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWindowHandle">
+		<code><span class="kw">u64</span> mWindowHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouse">
+		<code>Mouse * mMouse</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mKeyboard">
+		<code>Keyboard * mKeyboard</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGamepads">
+		<code>Vector&lt;Gamepad *&gt; mGamepads</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalMouseSamplingTime">
+		<code><span class="kw">float</span>[2] mTotalMouseSamplingTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalMouseSampleCount">
+		<code><span class="kw">u32</span>[2] mTotalMouseSampleCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseZeroTime">
+		<code><span class="kw">float</span>[2] mMouseZeroTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseSampleAccumulator">
+		<code>i32[2] mMouseSampleAccumulator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseSmoothedAxis">
+		<code><span class="kw">float</span>[2] mMouseSmoothedAxis</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastMouseUpdateFrame">
+		<code><span class="kw">u64</span> mLastMouseUpdateFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTimestampClockOffset">
+		<code><span class="kw">u64</span> mTimestampClockOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPlatformData">
+		<code>InputPrivateData * mPlatformData</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Input.html">Input</a>
+				
+			
+			/ <span>Input</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Input</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;Input&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Primary module used for dealing with input.</p>
+<p>Allows you to receieve and query raw or OS input for
+mouse/keyboard/gamepad.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Input" class="member public method">
+	<h4 class="member-name">Input</h4>
+	<div class="member-signature">Input()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Input" class="member public method">
+	<h4 class="member-name">~Input</h4>
+	<div class="member-signature">~Input() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAxisValue" class="member public method">
+	<h4 class="member-name">GetAxisValue</h4>
+	<div class="member-signature"><span class="kw">float</span> GetAxisValue(<span class="kw">u32</span> type, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns value of the specified input axis.</p>
+	<div class="description"><p>Normally in range [-1.0, 1.0] but can be outside the range for
+devices with unbound axes (for example mouse).</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of axis to query. Usually a type from <a class="type-ref" href="../enums/b3d__InputAxis.html">InputAxis</a> but can be a custom value.</dd><dt>deviceIndex</dt><dd>Index of the device in case more than one is hooked up (0 - primary).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsButtonHeld" class="member public method">
+	<h4 class="member-name">IsButtonHeld</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsButtonHeld(<a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> keyCode, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Query if the provided button is currently being held (this frame or previous frames).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>keyCode</dt><dd>Code of the button to query.</dd><dt>deviceIndex</dt><dd>Device to query the button on (0 - primary).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsButtonUp" class="member public method">
+	<h4 class="member-name">IsButtonUp</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsButtonUp(<a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> keyCode, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Query if the provided button is currently being released (only true for one frame).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>keyCode</dt><dd>Code of the button to query.</dd><dt>deviceIndex</dt><dd>Device to query the button on (0 - primary).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsButtonDown" class="member public method">
+	<h4 class="member-name">IsButtonDown</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsButtonDown(<a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> keyCode, <span class="kw">u32</span> deviceIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Query if the provided button is currently being pressed (only true for one frame).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>keyCode</dt><dd>Code of the button to query.</dd><dt>deviceIndex</dt><dd>Device to query the button on (0 - primary).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetPointerPosition" class="member public method">
+	<h4 class="member-name">GetPointerPosition</h4>
+	<div class="member-signature">Vector2I GetPointerPosition() <span class="kw">const</span></div>
+	<p class="brief">Returns position of the pointer (for example mouse cursor) relative to the screen.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPointerDelta" class="member public method">
+	<h4 class="member-name">GetPointerDelta</h4>
+	<div class="member-signature">Vector2I GetPointerDelta() <span class="kw">const</span></div>
+	<p class="brief">Returns difference between pointer position between current and last frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsPointerButtonHeld" class="member public method">
+	<h4 class="member-name">IsPointerButtonHeld</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPointerButtonHeld(<a class="type-ref" href="../enums/b3d__PointerEventButton.html">PointerEventButton</a> pointerButton) <span class="kw">const</span></div>
+	<p class="brief">Query if the provided pointer button is currently being held (this frame or previous frames).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pointerButton</dt><dd>Code of the button to query.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsPointerButtonUp" class="member public method">
+	<h4 class="member-name">IsPointerButtonUp</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPointerButtonUp(<a class="type-ref" href="../enums/b3d__PointerEventButton.html">PointerEventButton</a> pointerButton) <span class="kw">const</span></div>
+	<p class="brief">Query if the provided pointer button is currently being released (only true for one frame).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pointerButton</dt><dd>Code of the button to query.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsPointerButtonDown" class="member public method">
+	<h4 class="member-name">IsPointerButtonDown</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPointerButtonDown(<a class="type-ref" href="../enums/b3d__PointerEventButton.html">PointerEventButton</a> pointerButton) <span class="kw">const</span></div>
+	<p class="brief">Query if the provided pointer button is currently being pressed (only true for one frame).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pointerButton</dt><dd>Code of the button to query.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsPointerDoubleClicked" class="member public method">
+	<h4 class="member-name">IsPointerDoubleClicked</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPointerDoubleClicked() <span class="kw">const</span></div>
+	<p class="brief">Query has the left pointer button has been double-clicked this frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetMouseSmoothing" class="member public method">
+	<h4 class="member-name">SetMouseSmoothing</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMouseSmoothing(<span class="kw">bool</span> enabled)</div>
+	<p class="brief">Enables or disables mouse smoothing.</p>
+	<div class="description"><p>Smoothing makes the changes to mouse axes more gradual.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDeviceCount" class="member public method">
+	<h4 class="member-name">GetDeviceCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDeviceCount(<a class="type-ref" href="../enums/b3d__InputDevice.html">InputDevice</a> device) <span class="kw">const</span></div>
+	<p class="brief">Returns the number of detected devices of the specified type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDeviceName" class="member public method">
+	<h4 class="member-name">GetDeviceName</h4>
+	<div class="member-signature">String GetDeviceName(<a class="type-ref" href="../enums/b3d__InputDevice.html">InputDevice</a> type, <span class="kw">u32</span> deviceIndex)</div>
+	<p class="brief">Returns the name of a specific input device.</p>
+	<div class="description"><p>Returns empty string if the device doesn't exist.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnButtonDown" class="member public field">
+	<h4 class="member-name">OnButtonDown</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__ButtonEvent.html">ButtonEvent</a> &amp;)&gt; OnButtonDown</div>
+	<p class="brief">Triggered whenever a button is first pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnButtonUp" class="member public field">
+	<h4 class="member-name">OnButtonUp</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__ButtonEvent.html">ButtonEvent</a> &amp;)&gt; OnButtonUp</div>
+	<p class="brief">Triggered whenever a button is first released.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnCharInput" class="member public field">
+	<h4 class="member-name">OnCharInput</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__TextInputEvent.html">TextInputEvent</a> &amp;)&gt; OnCharInput</div>
+	<p class="brief">Triggered whenever user inputs a text character.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnPointerMoved" class="member public field">
+	<h4 class="member-name">OnPointerMoved</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;)&gt; OnPointerMoved</div>
+	<p class="brief">Triggers when some pointing device (mouse cursor, touch) moves.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnPointerPressed" class="member public field">
+	<h4 class="member-name">OnPointerPressed</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;)&gt; OnPointerPressed</div>
+	<p class="brief">Triggers when some pointing device (mouse cursor, touch) button is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnPointerReleased" class="member public field">
+	<h4 class="member-name">OnPointerReleased</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;)&gt; OnPointerReleased</div>
+	<p class="brief">Triggers when some pointing device (mouse cursor, touch) button is released.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnPointerDoubleClick" class="member public field">
+	<h4 class="member-name">OnPointerDoubleClick</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;)&gt; OnPointerDoubleClick</div>
+	<p class="brief">Triggers when some pointing device (mouse cursor, touch) button is double clicked.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnInputCommand" class="member public field">
+	<h4 class="member-name">OnInputCommand</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<a class="type-ref" href="../enums/b3d__InputCommandType.html">InputCommandType</a>)&gt; OnInputCommand</div>
+	<p class="brief">Triggers on special input commands.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-UpdateInternal" class="member internal method">
+	<h4 class="member-name">UpdateInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateInternal()</div>
+	<p class="brief">Called every frame.</p>
+	<div class="description"><p>Detects button state changes and prepares callback events to trigger via a call to
+<a class="type-ref" href="b3d__Input.html#mem-internal-TriggerCallbacksInternal">TriggerCallbacksInternal</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-TriggerCallbacksInternal" class="member internal method">
+	<h4 class="member-name">TriggerCallbacksInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> TriggerCallbacksInternal()</div>
+	<p class="brief">Triggers any queued input event callbacks.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetPrivateDataInternal" class="member internal method">
+	<h4 class="member-name">GetPrivateDataInternal</h4>
+	<div class="member-signature">InputPrivateData *GetPrivateDataInternal() <span class="kw">const</span></div>
+	<p class="brief">Returns internal, platform specific privata data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetWindowHandle" class="member internal method">
+	<h4 class="member-name">GetWindowHandle</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetWindowHandle() <span class="kw">const</span></div>
+	<p class="brief">Returns a handle to the window that is currently receiving input.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyMouseMovedInternal" class="member internal method">
+	<h4 class="member-name">NotifyMouseMovedInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyMouseMovedInternal(i32 relativeX, i32 relativeY, i32 relativeZ)</div>
+	<p class="brief">Called by <a class="type-ref" href="b3d__Mouse.html">Mouse</a> when mouse movement is detected.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyAxisMovedInternal" class="member internal method">
+	<h4 class="member-name">NotifyAxisMovedInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyAxisMovedInternal(<span class="kw">u32</span> gamepadIndex, <span class="kw">u32</span> axisIndex, i32 value)</div>
+	<p class="brief">Called by any of the raw input devices when analog axis movement is detected.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyButtonPressedInternal" class="member internal method">
+	<h4 class="member-name">NotifyButtonPressedInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyButtonPressedInternal(<span class="kw">u32</span> deviceIndex, <a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> code, <span class="kw">u64</span> timestamp)</div>
+	<p class="brief">Called by any of the raw input devices when a button is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyButtonReleasedInternal" class="member internal method">
+	<h4 class="member-name">NotifyButtonReleasedInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyButtonReleasedInternal(<span class="kw">u32</span> deviceIndex, <a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> code, <span class="kw">u64</span> timestamp)</div>
+	<p class="brief">Called by any of the raw input devices when a button is released.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-InitRawInput" class="member private method">
+	<h4 class="member-name">InitRawInput</h4>
+	<div class="member-signature"><span class="kw">void</span> InitRawInput()</div>
+	<p class="brief">Performs platform specific raw input system initialization.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CleanUpRawInput" class="member private method">
+	<h4 class="member-name">CleanUpRawInput</h4>
+	<div class="member-signature"><span class="kw">void</span> CleanUpRawInput()</div>
+	<p class="brief">Performs platform specific raw input system cleanup.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SmoothMouse" class="member private method">
+	<h4 class="member-name">SmoothMouse</h4>
+	<div class="member-signature"><span class="kw">float</span> SmoothMouse(<span class="kw">float</span> value, <span class="kw">u32</span> axisIndex)</div>
+	<p class="brief">Smooths the input mouse axis value.</p>
+	<div class="description"><p>Smoothing makes the changes to the axis more gradual depending on previous
+values.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>value</dt><dd>Value to smooth.</dd><dt>axisIndex</dt><dd>Index of the mouse axis to smooth, 0 - horizontal, 1 - vertical.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Smoothed value.</p>
+	
+</div><div id="mem-private-ButtonDown" class="member private method">
+	<h4 class="member-name">ButtonDown</h4>
+	<div class="member-signature"><span class="kw">void</span> ButtonDown(<span class="kw">u32</span> deviceIndex, <a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> code, <span class="kw">u64</span> timestamp)</div>
+	<p class="brief">Triggered by input handler when a button is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ButtonUp" class="member private method">
+	<h4 class="member-name">ButtonUp</h4>
+	<div class="member-signature"><span class="kw">void</span> ButtonUp(<span class="kw">u32</span> deviceIndex, <a class="type-ref" href="../enums/b3d__ButtonCode.html">ButtonCode</a> code, <span class="kw">u64</span> timestamp)</div>
+	<p class="brief">Triggered by input handler when a button is released.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AxisMoved" class="member private method">
+	<h4 class="member-name">AxisMoved</h4>
+	<div class="member-signature"><span class="kw">void</span> AxisMoved(<span class="kw">u32</span> deviceIndex, <span class="kw">float</span> value, <span class="kw">u32</span> axis)</div>
+	<p class="brief">Triggered by input handler when a mouse/joystick axis is moved.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CharInput" class="member private method">
+	<h4 class="member-name">CharInput</h4>
+	<div class="member-signature"><span class="kw">void</span> CharInput(<span class="kw">u32</span> character)</div>
+	<p class="brief">Called from the message loop to notify user has entered a character.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CursorMoved" class="member private method">
+	<h4 class="member-name">CursorMoved</h4>
+	<div class="member-signature"><span class="kw">void</span> CursorMoved(<span class="kw">const</span> Vector2I &amp;cursorPosition, <span class="kw">const</span> <a class="type-ref" href="b3d__OSPointerButtonStates.html">OSPointerButtonStates</a> &amp;buttonStates)</div>
+	<p class="brief">Called from the message loop to notify user has moved the cursor.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CursorPressed" class="member private method">
+	<h4 class="member-name">CursorPressed</h4>
+	<div class="member-signature"><span class="kw">void</span> CursorPressed(<span class="kw">const</span> Vector2I &amp;cursorPosition, <a class="type-ref" href="../enums/b3d__OSMouseButton.html">OSMouseButton</a> button, <span class="kw">const</span> <a class="type-ref" href="b3d__OSPointerButtonStates.html">OSPointerButtonStates</a> &amp;buttonStates)</div>
+	<p class="brief">Called from the message loop to notify user has pressed a mouse button.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CursorReleased" class="member private method">
+	<h4 class="member-name">CursorReleased</h4>
+	<div class="member-signature"><span class="kw">void</span> CursorReleased(<span class="kw">const</span> Vector2I &amp;cursorPosition, <a class="type-ref" href="../enums/b3d__OSMouseButton.html">OSMouseButton</a> button, <span class="kw">const</span> <a class="type-ref" href="b3d__OSPointerButtonStates.html">OSPointerButtonStates</a> &amp;buttonStates)</div>
+	<p class="brief">Called from the message loop to notify user has released a mouse button.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CursorDoubleClick" class="member private method">
+	<h4 class="member-name">CursorDoubleClick</h4>
+	<div class="member-signature"><span class="kw">void</span> CursorDoubleClick(<span class="kw">const</span> Vector2I &amp;cursorPosition, <span class="kw">const</span> <a class="type-ref" href="b3d__OSPointerButtonStates.html">OSPointerButtonStates</a> &amp;buttonStates)</div>
+	<p class="brief">Called from the message loop to notify user has double-clicked a mouse button.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InputCommandEntered" class="member private method">
+	<h4 class="member-name">InputCommandEntered</h4>
+	<div class="member-signature"><span class="kw">void</span> InputCommandEntered(<a class="type-ref" href="../enums/b3d__InputCommandType.html">InputCommandType</a> commandType)</div>
+	<p class="brief">Called from the message loop to notify user has entered an input command.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-MouseWheelScrolled" class="member private method">
+	<h4 class="member-name">MouseWheelScrolled</h4>
+	<div class="member-signature"><span class="kw">void</span> MouseWheelScrolled(<span class="kw">float</span> scrollPos)</div>
+	<p class="brief">Called from the message loop to notify user has scrolled the mouse wheel.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InputWindowChanged" class="member private method">
+	<h4 class="member-name">InputWindowChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> InputWindowChanged(<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> &amp;win)</div>
+	<p class="brief">Called when window in focus changes, as reported by the OS.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InputFocusLost" class="member private method">
+	<h4 class="member-name">InputFocusLost</h4>
+	<div class="member-signature"><span class="kw">void</span> InputFocusLost()</div>
+	<p class="brief">Called when the current window loses input focus.</p>
+	<div class="description"><p>This might be followed by inputWindowChanged() if the focus
+just switched to another of this application's windows.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDevices" class="member private field">
+	<h4 class="member-name">mDevices</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__Input__DeviceData.html">DeviceData</a>&gt; mDevices</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastPointerPosition" class="member private field">
+	<h4 class="member-name">mLastPointerPosition</h4>
+	<div class="member-signature">Vector2I mLastPointerPosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerDelta" class="member private field">
+	<h4 class="member-name">mPointerDelta</h4>
+	<div class="member-signature">Vector2I mPointerDelta</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerButtonStates" class="member private field">
+	<h4 class="member-name">mPointerButtonStates</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__Input__ButtonState.html">ButtonState</a>[3] mPointerButtonStates</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerDoubleClicked" class="member private field">
+	<h4 class="member-name">mPointerDoubleClicked</h4>
+	<div class="member-signature"><span class="kw">bool</span> mPointerDoubleClicked</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastPositionSet" class="member private field">
+	<h4 class="member-name">mLastPositionSet</h4>
+	<div class="member-signature"><span class="kw">bool</span> mLastPositionSet</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerPosition" class="member private field">
+	<h4 class="member-name">mPointerPosition</h4>
+	<div class="member-signature">Vector2I mPointerPosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseScroll" class="member private field">
+	<h4 class="member-name">mMouseScroll</h4>
+	<div class="member-signature"><span class="kw">float</span> mMouseScroll</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerState" class="member private field">
+	<h4 class="member-name">mPointerState</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__OSPointerButtonStates.html">OSPointerButtonStates</a> mPointerState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mQueuedEvents" class="member private field">
+	<h4 class="member-name">mQueuedEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__Input__QueuedEvent.html">QueuedEvent</a>&gt;[2] mQueuedEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextInputEvents" class="member private field">
+	<h4 class="member-name">mTextInputEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TextInputEvent.html">TextInputEvent</a>&gt;[2] mTextInputEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandEvents" class="member private field">
+	<h4 class="member-name">mCommandEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="../enums/b3d__InputCommandType.html">InputCommandType</a>&gt;[2] mCommandEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerDoubleClickEvents" class="member private field">
+	<h4 class="member-name">mPointerDoubleClickEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a>&gt;[2] mPointerDoubleClickEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerReleasedEvents" class="member private field">
+	<h4 class="member-name">mPointerReleasedEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a>&gt;[2] mPointerReleasedEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPointerPressedEvents" class="member private field">
+	<h4 class="member-name">mPointerPressedEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a>&gt;[2] mPointerPressedEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mButtonDownEvents" class="member private field">
+	<h4 class="member-name">mButtonDownEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ButtonEvent.html">ButtonEvent</a>&gt;[2] mButtonDownEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mButtonUpEvents" class="member private field">
+	<h4 class="member-name">mButtonUpEvents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ButtonEvent.html">ButtonEvent</a>&gt;[2] mButtonUpEvents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCharInputConn" class="member private field">
+	<h4 class="member-name">mCharInputConn</h4>
+	<div class="member-signature">HEvent mCharInputConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCursorMovedConn" class="member private field">
+	<h4 class="member-name">mCursorMovedConn</h4>
+	<div class="member-signature">HEvent mCursorMovedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCursorPressedConn" class="member private field">
+	<h4 class="member-name">mCursorPressedConn</h4>
+	<div class="member-signature">HEvent mCursorPressedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCursorReleasedConn" class="member private field">
+	<h4 class="member-name">mCursorReleasedConn</h4>
+	<div class="member-signature">HEvent mCursorReleasedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCursorDoubleClickConn" class="member private field">
+	<h4 class="member-name">mCursorDoubleClickConn</h4>
+	<div class="member-signature">HEvent mCursorDoubleClickConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInputCommandConn" class="member private field">
+	<h4 class="member-name">mInputCommandConn</h4>
+	<div class="member-signature">HEvent mInputCommandConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseWheelScrolledConn" class="member private field">
+	<h4 class="member-name">mMouseWheelScrolledConn</h4>
+	<div class="member-signature">HEvent mMouseWheelScrolledConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseSmoothingEnabled" class="member private field">
+	<h4 class="member-name">mMouseSmoothingEnabled</h4>
+	<div class="member-signature"><span class="kw">bool</span> mMouseSmoothingEnabled</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWindowHandle" class="member private field">
+	<h4 class="member-name">mWindowHandle</h4>
+	<div class="member-signature"><span class="kw">u64</span> mWindowHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouse" class="member private field">
+	<h4 class="member-name">mMouse</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Mouse.html">Mouse</a> * mMouse</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mKeyboard" class="member private field">
+	<h4 class="member-name">mKeyboard</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Keyboard.html">Keyboard</a> * mKeyboard</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGamepads" class="member private field">
+	<h4 class="member-name">mGamepads</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__Gamepad.html">Gamepad</a> *&gt; mGamepads</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTotalMouseSamplingTime" class="member private field">
+	<h4 class="member-name">mTotalMouseSamplingTime</h4>
+	<div class="member-signature"><span class="kw">float</span>[2] mTotalMouseSamplingTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTotalMouseSampleCount" class="member private field">
+	<h4 class="member-name">mTotalMouseSampleCount</h4>
+	<div class="member-signature"><span class="kw">u32</span>[2] mTotalMouseSampleCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseZeroTime" class="member private field">
+	<h4 class="member-name">mMouseZeroTime</h4>
+	<div class="member-signature"><span class="kw">float</span>[2] mMouseZeroTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseSampleAccumulator" class="member private field">
+	<h4 class="member-name">mMouseSampleAccumulator</h4>
+	<div class="member-signature">i32[2] mMouseSampleAccumulator</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseSmoothedAxis" class="member private field">
+	<h4 class="member-name">mMouseSmoothedAxis</h4>
+	<div class="member-signature"><span class="kw">float</span>[2] mMouseSmoothedAxis</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastMouseUpdateFrame" class="member private field">
+	<h4 class="member-name">mLastMouseUpdateFrame</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLastMouseUpdateFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTimestampClockOffset" class="member private field">
+	<h4 class="member-name">mTimestampClockOffset</h4>
+	<div class="member-signature"><span class="kw">u64</span> mTimestampClockOffset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPlatformData" class="member private field">
+	<h4 class="member-name">mPlatformData</h4>
+	<div class="member-signature">InputPrivateData * mPlatformData</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

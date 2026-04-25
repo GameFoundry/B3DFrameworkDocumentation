@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::CrashHandler — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">CrashHandler</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-CrashHandler">
+		<code>CrashHandler(<span class="kw">const</span> CrashHandlerSettings &amp;settings)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--CrashHandler">
+		<code>~CrashHandler() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartUp">
+		<code><span class="kw">static</span> StartUp(<span class="kw">const</span> CrashHandlerSettings &amp;settings = CrashHandlerSettings()) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; CrashHandler &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReportCrash">
+		<code>ReportCrash(<span class="kw">const</span> String &amp;type, <span class="kw">const</span> String &amp;description, <span class="kw">const</span> String &amp;function = StringUtility::kBlank, <span class="kw">const</span> String &amp;file = StringUtility::kBlank, <span class="kw">u32</span> line = 0) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReportCrash-1">
+		<code>ReportCrash(<span class="kw">void</span> *exceptionData) <span class="kw">const</span> -&gt; <span class="kw">int</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStackTrace">
+		<code><span class="kw">static</span> GetStackTrace() -&gt; String</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-LogErrorAndStackTrace">
+		<code>LogErrorAndStackTrace(<span class="kw">const</span> String &amp;message, <span class="kw">const</span> String &amp;stackTrace) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-LogErrorAndStackTrace-1">
+		<code>LogErrorAndStackTrace(<span class="kw">const</span> String &amp;type, <span class="kw">const</span> String &amp;description, <span class="kw">const</span> String &amp;function, <span class="kw">const</span> String &amp;file, <span class="kw">u32</span> line) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SaveCrashLog">
+		<code>SaveCrashLog() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCrashFolder">
+		<code><span class="kw">static</span> GetCrashFolder() -&gt; <span class="kw">const</span> Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCrashTimestamp">
+		<code><span class="kw">static</span> GetCrashTimestamp() -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; CrashHandler *&amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSettings">
+		<code>CrashHandlerSettings mSettings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-m">
+		<code>Data * m</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+				
+					/ <a href="../groups/Error.html">Error handling</a>
+				
+			
+			/ <span>CrashHandler</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">CrashHandler</code>
+			</h1>
+			
+			
+			<div class="description"><p>Saves crash data and notifies the user when a crash occurs.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-CrashHandler" class="member public method">
+	<h4 class="member-name">CrashHandler</h4>
+	<div class="member-signature">CrashHandler(<span class="kw">const</span> <a class="type-ref" href="b3d__CrashHandlerSettings.html">CrashHandlerSettings</a> &amp;settings)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--CrashHandler" class="member public method">
+	<h4 class="member-name">~CrashHandler</h4>
+	<div class="member-signature">~CrashHandler() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-StartUp" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>StartUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> StartUp(<span class="kw">const</span> <a class="type-ref" href="b3d__CrashHandlerSettings.html">CrashHandlerSettings</a> &amp;settings = <a class="type-ref" href="b3d__CrashHandlerSettings.html">CrashHandlerSettings</a>())</div>
+	<p class="brief">Constructs and starts the module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__CrashHandler.html">CrashHandler</a> &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReportCrash" class="member public method">
+	<h4 class="member-name">ReportCrash</h4>
+	<div class="member-signature"><span class="kw">void</span> ReportCrash(<span class="kw">const</span> String &amp;type, <span class="kw">const</span> String &amp;description, <span class="kw">const</span> String &amp;function = StringUtility::kBlank, <span class="kw">const</span> String &amp;file = StringUtility::kBlank, <span class="kw">u32</span> line = 0) <span class="kw">const</span></div>
+	<p class="brief">Records a crash with a custom error message.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the crash that occurred. For example &quot;InvalidParameter&quot;.</dd><dt>description</dt><dd>More detailed description of the issue that caused the crash.</dd><dt>function</dt><dd>Optional name of the function where the error occurred.</dd><dt>file</dt><dd>Optional name of the source code file in which the code that crashed the program exists.</dd><dt>line</dt><dd>Optional source code line at which the crash was triggered at.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ReportCrash-1" class="member public method">
+	<h4 class="member-name">ReportCrash</h4>
+	<div class="member-signature"><span class="kw">int</span> ReportCrash(<span class="kw">void</span> *exceptionData) <span class="kw">const</span></div>
+	<p class="brief">Records a crash resulting from a Windows-specific SEH exception.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>exceptionData</dt><dd>Exception data returned from GetExceptionInformation()</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Code that signals the __except exception handler on how to proceed.</p>
+	
+</div><div id="mem-public-GetStackTrace" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetStackTrace</h4>
+	<div class="member-signature"><span class="kw">static</span> String GetStackTrace()</div>
+	<p class="brief">Returns a string containing a current stack trace.</p>
+	<div class="description"><p>If function can be found in the symbol table its readable
+name will be present in the stack trace, otherwise just its address.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> String containing the call stack with each function on its own line.</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-LogErrorAndStackTrace" class="member private method">
+	<h4 class="member-name">LogErrorAndStackTrace</h4>
+	<div class="member-signature"><span class="kw">void</span> LogErrorAndStackTrace(<span class="kw">const</span> String &amp;message, <span class="kw">const</span> String &amp;stackTrace) <span class="kw">const</span></div>
+	<p class="brief">Does what it says.</p>
+	<div class="description"><p>Internal utility function used by reportCrash().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-LogErrorAndStackTrace-1" class="member private method">
+	<h4 class="member-name">LogErrorAndStackTrace</h4>
+	<div class="member-signature"><span class="kw">void</span> LogErrorAndStackTrace(<span class="kw">const</span> String &amp;type, <span class="kw">const</span> String &amp;description, <span class="kw">const</span> String &amp;function, <span class="kw">const</span> String &amp;file, <span class="kw">u32</span> line) <span class="kw">const</span></div>
+	<p class="brief">Does what it says.</p>
+	<div class="description"><p>Internal utility function used by reportCrash().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SaveCrashLog" class="member private method">
+	<h4 class="member-name">SaveCrashLog</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveCrashLog() <span class="kw">const</span></div>
+	<p class="brief">Does what it says.</p>
+	<div class="description"><p>Internal utility function used by reportCrash().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetCrashFolder" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GetCrashFolder</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;GetCrashFolder()</div>
+	<p class="brief">Creates the crash report directory and returns its path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetCrashTimestamp" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GetCrashTimestamp</h4>
+	<div class="member-signature"><span class="kw">static</span> String GetCrashTimestamp()</div>
+	<p class="brief">Returns the current time as a string timestamp.</p>
+	<div class="description"><p>This is used
+to name the crash report directory..</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-InstanceInternal" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__CrashHandler.html">CrashHandler</a> *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSettings" class="member private field">
+	<h4 class="member-name">mSettings</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__CrashHandlerSettings.html">CrashHandlerSettings</a> mSettings</div>
+	<p class="brief">Handling customization callbacks</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-m" class="member private field">
+	<h4 class="member-name">m</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Any__Data.html">Data</a> * m</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

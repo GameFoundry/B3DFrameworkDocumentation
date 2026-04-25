@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PooledThread — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PooledThread</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-PooledThread">
+		<code>PooledThread(<span class="kw">const</span> String &amp;name)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--PooledThread">
+		<code><span class="kw">virtual</span> ~PooledThread() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetThread">
+		<code>GetThread() <span class="kw">const</span> -&gt; Thread &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Start">
+		<code>Start(std::function&lt;<span class="kw">void</span> ()&gt; workerMethod) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsIdle">
+		<code>IsIdle() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IdleTime">
+		<code>IdleTime() -&gt; time_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetName">
+		<code>SetName(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BlockUntilComplete">
+		<code>BlockUntilComplete() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnThreadStarted">
+		<code><span class="kw">virtual</span> OnThreadStarted(<span class="kw">const</span> String &amp;name) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnThreadEnded">
+		<code><span class="kw">virtual</span> OnThreadEnded(<span class="kw">const</span> String &amp;name) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Run">
+		<code>Run() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RunFunctionHelper">
+		<code>RunFunctionHelper(<span class="kw">const</span> std::function&lt;<span class="kw">void</span> ()&gt; &amp;function) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWorkerMethod">
+		<code>std::function&lt;<span class="kw">void</span> ()&gt; mWorkerMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsThreadIdle">
+		<code><span class="kw">bool</span> mIsThreadIdle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsThreadStarted">
+		<code><span class="kw">bool</span> mIsThreadStarted</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsThreadReady">
+		<code><span class="kw">bool</span> mIsThreadReady</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIdleTime">
+		<code>time_t mIdleTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mThread">
+		<code>Thread * mThread</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mThreadStartedSignal">
+		<code>ConditionVariable mThreadStartedSignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mThreadReadySignal">
+		<code>ConditionVariable mThreadReadySignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWorkerFinishedSignal">
+		<code>ConditionVariable mWorkerFinishedSignal</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Threading.html">Threading</a>
+				
+			
+			/ <span>PooledThread</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PooledThread</code>
+			</h1>
+			
+			
+			<div class="description"><p>Wrapper around a thread that is used within <a class="type-ref" href="b3d__ThreadPool.html">ThreadPool</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-PooledThread" class="member public method">
+	<h4 class="member-name">PooledThread</h4>
+	<div class="member-signature">PooledThread(<span class="kw">const</span> String &amp;name)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--PooledThread" class="member public method">
+	<h4 class="member-name">~PooledThread</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~PooledThread() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize()</div>
+	<p class="brief">Initializes the pooled thread.</p>
+	<div class="description"><p>Must be called right after construction.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetThread" class="member public method">
+	<h4 class="member-name">GetThread</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Thread.html">Thread</a> &amp;GetThread() <span class="kw">const</span></div>
+	<p class="brief">Returns the underlying thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Start" class="member public method">
+	<h4 class="member-name">Start</h4>
+	<div class="member-signature"><span class="kw">void</span> Start(std::function&lt;<span class="kw">void</span> ()&gt; workerMethod)</div>
+	<p class="brief">Starts executing the given worker method.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy()</div>
+	<p class="brief">Attempts to join the currently running thread and destroys it.</p>
+	<div class="description"><p>Caller must ensure that any worker method
+currently running properly returns, otherwise this will block indefinitely.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsIdle" class="member public method">
+	<h4 class="member-name">IsIdle</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsIdle()</div>
+	<p class="brief">Returns true if the thread is idle and new worker method can be scheduled on it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IdleTime" class="member public method">
+	<h4 class="member-name">IdleTime</h4>
+	<div class="member-signature">time_t IdleTime()</div>
+	<p class="brief">Returns how long has the thread been idle.</p>
+	<div class="description"><p>Value is undefined if thread is not idle.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetName" class="member public method">
+	<h4 class="member-name">SetName</h4>
+	<div class="member-signature"><span class="kw">void</span> SetName(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Sets a name of the thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BlockUntilComplete" class="member public method">
+	<h4 class="member-name">BlockUntilComplete</h4>
+	<div class="member-signature"><span class="kw">void</span> BlockUntilComplete()</div>
+	<p class="brief">Blocks the current thread until this thread completes.</p>
+	<div class="description"><p>Returns immediately if the thread is idle.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnThreadStarted" class="member public method">
+	<h4 class="member-name">OnThreadStarted</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnThreadStarted(<span class="kw">const</span> String &amp;name) = 0</div>
+	<p class="brief">Called when the thread is first created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnThreadEnded" class="member public method">
+	<h4 class="member-name">OnThreadEnded</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnThreadEnded(<span class="kw">const</span> String &amp;name) = 0</div>
+	<p class="brief">Called when the thread is being shut down.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Run" class="member protected method">
+	<h4 class="member-name">Run</h4>
+	<div class="member-signature"><span class="kw">void</span> Run()</div>
+	<p class="brief">Primary worker method that is ran when the thread is first initialized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RunFunctionHelper" class="member protected method">
+	<h4 class="member-name">RunFunctionHelper</h4>
+	<div class="member-signature"><span class="kw">void</span> RunFunctionHelper(<span class="kw">const</span> std::function&lt;<span class="kw">void</span> ()&gt; &amp;function) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mWorkerMethod" class="member protected field">
+	<h4 class="member-name">mWorkerMethod</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">void</span> ()&gt; mWorkerMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mName" class="member protected field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsThreadIdle" class="member protected field">
+	<h4 class="member-name">mIsThreadIdle</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsThreadIdle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsThreadStarted" class="member protected field">
+	<h4 class="member-name">mIsThreadStarted</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsThreadStarted</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsThreadReady" class="member protected field">
+	<h4 class="member-name">mIsThreadReady</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsThreadReady</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIdleTime" class="member protected field">
+	<h4 class="member-name">mIdleTime</h4>
+	<div class="member-signature">time_t mIdleTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mThread" class="member protected field">
+	<h4 class="member-name">mThread</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Thread.html">Thread</a> * mThread</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMutex" class="member protected field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mThreadStartedSignal" class="member protected field">
+	<h4 class="member-name">mThreadStartedSignal</h4>
+	<div class="member-signature">ConditionVariable mThreadStartedSignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mThreadReadySignal" class="member protected field">
+	<h4 class="member-name">mThreadReadySignal</h4>
+	<div class="member-signature">ConditionVariable mThreadReadySignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mWorkerFinishedSignal" class="member protected field">
+	<h4 class="member-name">mWorkerFinishedSignal</h4>
+	<div class="member-signature">ConditionVariable mWorkerFinishedSignal</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

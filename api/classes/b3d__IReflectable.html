@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::IReflectable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">IReflectable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--IReflectable">
+		<code><span class="kw">virtual</span> ~IReflectable() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code><span class="kw">virtual</span> GetRtti() <span class="kw">const</span> = 0 -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDerivedFrom">
+		<code>IsDerivedFrom(<span class="kw">const</span> RTTIType *base) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeId">
+		<code>GetTypeId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeName">
+		<code>GetTypeName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectableObjectFlags">
+		<code>GetReflectableObjectFlags() -&gt; ReflectableObjectFlags &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectableObjectFlags-1">
+		<code>GetReflectableObjectFlags() <span class="kw">const</span> -&gt; <span class="kw">const</span> ReflectableObjectFlags &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateInstanceFromTypeId">
+		<code><span class="kw">static</span> CreateInstanceFromTypeId(<span class="kw">u32</span> rttiTypeId) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAllRttiTypes">
+		<code><span class="kw">static</span> GetAllRttiTypes() -&gt; UnorderedMap&lt;<span class="kw">u32</span>, RTTIType *&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRTTITypeFromTypeId">
+		<code><span class="kw">static</span> GetRTTITypeFromTypeId(<span class="kw">u32</span> rttiTypeId) -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterRTTITypeInternal">
+		<code><span class="kw">static</span> RegisterRTTITypeInternal(RTTIType *rttiType) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsTypeIdDuplicateInternal">
+		<code><span class="kw">static</span> IsTypeIdDuplicateInternal(<span class="kw">u32</span> typeId) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mReflectableObjectFlags">
+		<code>ReflectableObjectFlags mReflectableObjectFlags</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/RTTI.html">RTTI</a>
+				
+			
+			/ <span>IReflectable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">IReflectable</code>
+			</h1>
+			
+			
+			<div class="description"><p>Interface implemented by classes that provide run time type information.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--IReflectable" class="member public method">
+	<h4 class="member-name">~IReflectable</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~IReflectable() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsDerivedFrom" class="member public method">
+	<h4 class="member-name">IsDerivedFrom</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDerivedFrom(<span class="kw">const</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *base) <span class="kw">const</span></div>
+	<p class="brief">Returns true if current RTTI class is derived from
+(Or if it is the same type as base).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeId" class="member public method">
+	<h4 class="member-name">GetTypeId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTypeId() <span class="kw">const</span></div>
+	<p class="brief">Returns an unique type identifier of the class.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeName" class="member public method">
+	<h4 class="member-name">GetTypeName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetTypeName() <span class="kw">const</span></div>
+	<p class="brief">Returns the type name of the class.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectableObjectFlags" class="member public method">
+	<h4 class="member-name">GetReflectableObjectFlags</h4>
+	<div class="member-signature">ReflectableObjectFlags &amp;GetReflectableObjectFlags()</div>
+	<p class="brief">Returns mutable flags specific to reflectable objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectableObjectFlags-1" class="member public method">
+	<h4 class="member-name">GetReflectableObjectFlags</h4>
+	<div class="member-signature"><span class="kw">const</span> ReflectableObjectFlags &amp;GetReflectableObjectFlags() <span class="kw">const</span></div>
+	<p class="brief">Returns flags specific to reflectable objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateInstanceFromTypeId" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateInstanceFromTypeId</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; CreateInstanceFromTypeId(<span class="kw">u32</span> rttiTypeId)</div>
+	<p class="brief">Creates an empty instance of a class from a type identifier.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAllRttiTypes" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetAllRttiTypes</h4>
+	<div class="member-signature"><span class="kw">static</span> UnorderedMap&lt;<span class="kw">u32</span>, <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *&gt; &amp;GetAllRttiTypes()</div>
+	<p class="brief">Returns all available RTTI types.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRTTITypeFromTypeId" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRTTITypeFromTypeId</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRTTITypeFromTypeId(<span class="kw">u32</span> rttiTypeId)</div>
+	<p class="brief">Returns class' RTTI type from type id.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-RegisterRTTITypeInternal" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>RegisterRTTITypeInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RegisterRTTITypeInternal(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rttiType)</div>
+	<p class="brief">Called by each type implementing RTTITypeBase, on program load.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-IsTypeIdDuplicateInternal" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>IsTypeIdDuplicateInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsTypeIdDuplicateInternal(<span class="kw">u32</span> typeId)</div>
+	<p class="brief">Checks if the provided type id is unique.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetRttiStatic" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mReflectableObjectFlags" class="member private field">
+	<h4 class="member-name">mReflectableObjectFlags</h4>
+	<div class="member-signature">ReflectableObjectFlags mReflectableObjectFlags</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

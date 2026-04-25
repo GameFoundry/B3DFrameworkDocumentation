@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Render Thread — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li class="active"><a href="00_renderThread.html">Render Thread</a></li>
+	<li><a href="01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="04_renderTargets.html">Render targets</a></li>
+	<li><a href="05_geometry.html">Geometry</a></li>
+	<li><a href="06_drawing.html">Drawing</a></li>
+	<li><a href="07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="09_compute.html">Compute</a></li>
+	<li><a href="10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Render Thread</h1>
+		<p>Framework is a multi-threaded framework that has two primary threads. One is the main thread on which the application is started, this is where your game code runs and what majority of users will be working with, we call this the <strong>simulation</strong> thread. The second thread is the rendering thread, this is where all calls to render API (like Vulkan/DirectX) are made.</p>
+<p>Various other operations can use threads other than the two primary ones (async resource loading, physics, animation, etc.) in the form of worker threads or tasks. But we won't touch on those as they act as standard threads and require no special handling.</p>
+<p>Dealing with the render thread on the other hand requires some knowledge of how it interacts with the simulation thread. The render thread deals with:</p>
+<ul>
+<li>Render API calls (Vulkan/DirectX)</li>
+<li>Renderer</li>
+</ul>
+<p>Here are some examples of when the simulation thread needs to interact with the render thread:</p>
+<ul>
+<li>You add a new renderable object to the scene. The simulation thread needs to notify the renderer.</li>
+<li>You modify a property on a renderable/camera/light object. The simulation thread needs to notify the renderer.</li>
+<li>You create a resource like a mesh or a texture. The simulation thread must schedule resource creation with the render API (i.e. creating vertex/index buffers for mesh, texture surfaces for texture).</li>
+<li>You destroy a resource like a mesh or texture. The simulation thread must call into render API to free the GPU portions of those objects.</li>
+</ul>
+<p>As you can see the communication is one directional. Simulation thread calls into the render thread when it needs to notify it of a certain event. In rare cases the render thread needs to notify the simulation thread (e.g. when the user moves/resizes the window the simulation thread needs to be aware of the new position/size), but this is handled on a per-case basis using normal thread synchronization primitives, and we won't touch on it further.</p>
+<h1 id="command-queue">Command queue</h1>
+<p>All the operations listed above happen with the help of a command queue. When simulation thread needs to notify the render thread about something it queues a command, which is then eventually received and processed by the render thread.</p>
+<p><a href="../../../api/classes/b3d__RenderThread.html" class="api-ref"><code>RenderThread</code></a> manages all operations on the command queue. Use <a href="../../../api/classes/b3d__RenderThread.html#mem-public-PostCommand" class="api-ref"><code>RenderThread::PostCommand</code></a> to send a new command to the render thread.</p>
+<pre class="code"><code class="language-cpp">void DoSomething()
+{ }
+
+// Queue DoSomething method to be executed on the render thread
+GetRenderThread().PostCommand(&amp;DoSomething, &quot;DoSomething&quot;);
+</code></pre><p>Commands are queued immediately and become visible to the render thread once posted. The render thread processes commands continuously as they arrive.</p>
+<h2 id="blocking-execution">Blocking execution</h2>
+<p>Sometimes you may need to wait for a command to complete before continuing execution on the calling thread. To do this, pass <code>true</code> as the third parameter to <strong>RenderThread::PostCommand</strong>. This will block the calling thread until the command finishes executing. Note that this is an expensive operation and shouldn't be done in performance critical code.</p>
+<pre class="code"><code class="language-cpp">// Queue a command and wait until it completes
+GetRenderThread().PostCommand(&amp;DoSomething, &quot;DoSomething&quot;, true);
+</code></pre><h2 id="returning-values">Returning values</h2>
+<p>Sometimes a queued command needs to return a value to the simulation thread (for example, when reading pixels from a texture). You can use <a href="../../../api/classes/b3d__AsyncOp.html" class="api-ref"><code>AsyncOp</code></a> to handle this. The command callback should call <code>AsyncOp::CompleteOperation</code> when done, and the calling thread can check if the operation has completed via <a href="../../../api/classes/b3d__AsyncOp.html#mem-public-HasCompleted" class="api-ref"><code>AsyncOp::HasCompleted</code></a> or block until completion using <a href="../../../api/classes/b3d__AsyncOp.html#mem-public-BlockUntilComplete" class="api-ref"><code>AsyncOp::BlockUntilComplete</code></a>.</p>
+<pre class="code"><code class="language-cpp">void DoSomethingAndReturn(AsyncOp&amp; asyncOperation)
+{
+	int result = 5 + 3;
+	asyncOperation.CompleteOperation(result);
+}
+
+AsyncOp asyncOperation;
+GetRenderThread().PostCommand([asyncOperation]()
+{
+	DoSomethingAndReturn(asyncOperation);
+}, &quot;DoSomethingAndReturn&quot;);
+
+// Do something else...
+
+if(asyncOperation.HasCompleted())
+{
+	String valueString = ToString(asyncOperation.GetReturnValue&lt;int&gt;());
+	B3D_LOG(Warning, LogUncategorized, &quot;Returned value: {0}&quot;, valueString);
+}
+</code></pre><p><strong>AsyncOp</strong> also allows you to block the calling thread by calling <a href="../../../api/classes/b3d__AsyncOp.html#mem-public-BlockUntilComplete" class="api-ref"><code>AsyncOp::BlockUntilComplete</code></a>. This is similar to blocking directly on the <strong>RenderThread::PostCommand()</strong> call, but can be more useful if you're not immediately sure if you need to wait for the result or not.</p>
+<h1 id="core-objects">Core objects</h1>
+<p>Core objects are objects that need to exist on both simulation and render threads. Although you could technically handle such cases manually by using the command queue, it is useful to provide an interface that allows the user to work normally with an object without needing to know about the threading internals, and this is where core objects come in.</p>
+<p>For example, a <a href="../../../api/classes/b3d__Mesh.html" class="api-ref"><code>Mesh</code></a> is a core object because we want to allow the user to intuitively work with it on the simulation thread (without having to know about command queues or the render thread), but we also want to use it on the render thread (it needs to create index/vertex buffers on the GPU, and have a Vulkan/DirectX representation that can be used by the renderer).</p>
+<p>Every core object is split into two interfaces:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__CoreObject.html" class="api-ref"><code>CoreObject</code></a> - Implementations of this interface represents the simulation thread counterpart of the object.</li>
+<li><a href="../../../api/classes/b3d__render__RenderProxy.html" class="api-ref"><code>render::RenderProxy</code></a> - Implementations of this interface represents the render thread counterpart of the object.</li>
+</ul>
+<p>When a <strong>CoreObject</strong> is created it internally queues the creation of its <strong>render::RenderProxy</strong> counterpart on the command queue. Similar thing happens when it is destroyed, a destroy operation is queued and sent to the render thread.</p>
+<p>Aside from initialization/destruction, core objects also support synchronization of data between the two threads (e.g. a <a href="../../../api/classes/b3d__ecs__Light.html" class="api-ref"><code>Light</code></a> is a core object, and when the user changes light radius, it is automatically synchronized to its render thread counterpart <code>render::Light</code>). We talk more about this later.</p>
+<p>Both core thread counterpart class objects have the same name (e.g. <strong>Mesh</strong> or <strong>Light</strong>), but the render thread counterpart is in the <em>render</em> namespace. In fact, most classes meant to be used on the render thread (core objects or not), will be in the <em>render</em> namespace.</p>
+<h2 id="creating-your-own-core-objects">Creating your own core objects</h2>
+<p>To create a custom core object, you need to implement the <strong>CoreObject</strong> class, and its render thread counterpart <strong>render::RenderProxy</strong>.</p>
+<pre class="code"><code class="language-cpp">class MyCoreObject : public CoreObject
+{
+	// ...
+};
+
+namespace render
+{
+	class MyCoreObject : public RenderProxy
+	{
+		// ...
+	};
+}
+</code></pre><blockquote>
+<p>Note that usually you want these two classes to share data and functionality (at least somewhat), and therefore you'll want to use base classes or templates to avoid redundant code.</p>
+</blockquote>
+<p>At minimum the <strong>CoreObject</strong> implementation requires an implementation of the <a href="../../../api/classes/b3d__CoreObject.html#mem-protected-CreateRenderProxy" class="api-ref"><code>CoreObject::CreateRenderProxy</code></a> method, which creates and returns the render thread counterpart of the object.</p>
+<pre class="code"><code class="language-cpp">class MyCoreObject : public CoreObject
+{
+	SPtr&lt;render::RenderProxy&gt; CreateRenderProxy() const override
+	{
+		render::MyCoreObject* renderProxy = new (B3DAllocate&lt;render::MyCoreObject&gt;()) render::MyCoreObject();
+		SPtr&lt;render::MyCoreObject&gt; renderProxyShared = B3DMakeSharedFromExisting&lt;render::MyCoreObject&gt;(renderProxy);
+		renderProxyShared-&gt;SetShared(renderProxyShared);
+
+		return renderProxyShared;
+	}
+};
+</code></pre><p>When creating your core object it's important to note they require specific initialization steps. As seen in the example, <strong>render::RenderProxy</strong> implementation needs to be created using placement new with <strong>B3DAllocate</strong>, then wrapped in a shared pointer using <strong>B3DMakeSharedFromExisting</strong>, and the pointer instance must be assigned after creation by calling <a href="../../../api/classes/b3d__render__RenderProxy.html#mem-internal-SetShared" class="api-ref"><code>render::RenderProxy::SetShared</code></a>.</p>
+<p>For <strong>CoreObject</strong> implementation additional rules apply. Its shared pointer must be created using <a href="../../../api/groups/Uncategorized.html#fn-B3DMakeSharedFromExisting" class="api-ref"><code>B3DMakeSharedFromExisting</code></a><T> method, followed by a call to <a href="../../../api/classes/b3d__CoreObject.html#mem-internal-SetShared" class="api-ref"><code>CoreObject::SetShared</code></a> and finally a call to <a href="../../../api/classes/b3d__CoreObject.html#mem-public-Initialize" class="api-ref"><code>CoreObject::Initialize</code></a>. Due to the complex initialization procedure it is always suggested that you create a static <code>Create</code> method that does these steps automatically. In fact <strong>CoreObject</strong> constructor is by default protected so you cannot accidently create it incorrectly.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;MyCoreObject&gt; MyCoreObject::Create()
+{
+	// Because of the protected constructor we need to use placement new operator
+	MyCoreObject* object = new (B3DAllocate&lt;MyCoreObject&gt;()) MyCoreObject();
+
+	SPtr&lt;MyCoreObject&gt; sharedPointer = B3DMakeSharedFromExisting&lt;MyCoreObject&gt;(object);
+	sharedPointer-&gt;SetShared(sharedPointer);
+	sharedPointer-&gt;Initialize();
+
+	return sharedPointer;
+}
+</code></pre><p>Once a core object is created you can use it as a normal object, while you can retrieve its render thread counterpart by calling <a href="../../../api/classes/b3d__CoreObject.html#mem-public-GetRenderProxy" class="api-ref"><code>CoreObject::GetRenderProxy</code></a>, which you can use on the render thread (e.g. when calling <strong>RenderThread::PostCommand()</strong>). Object creation/destruction will happen automatically on the valid thread, and you also get the ability to synchronize information between the two (see below).</p>
+<h3 id="renderrenderproxy-initialization">render::RenderProxy initialization</h3>
+<p>When creating the render thread counterpart object <strong>render::RenderProxy</strong> it is important to perform any initialization in the <a href="../../../api/classes/b3d__render__RenderProxy.html#mem-public-Initialize" class="api-ref"><code>render::RenderProxy::Initialize</code></a> method instead of the constructor. This is because the constructor will be executed on the simulation thread, but <strong>RenderProxy::Initialize()</strong> will be executed on the render thread.</p>
+<p>The destructor is always assumed to be executed on the render thread. For this reason you must ensure never to store references to <strong>render::RenderProxy</strong> on the simulation thread, because if they go out of scope there it will trigger an error. Similar rule applies to <strong>CoreObject</strong> as it shouldn't be stored on the render thread.</p>
+<h3 id="synchronization">Synchronization</h3>
+<p>Earlier we mentioned that aside from handling construction/destruction the core objects also provide a way to synchronize between the two threads. The synchronization is always one way, from <strong>CoreObject</strong> to <strong>render::RenderProxy</strong>.</p>
+<p>Synchronization should happen whenever some property on the <strong>CoreObject</strong> changes, that you would wish to make available on the render thread (e.g. a radius of a light source). To synchronize implement the <a href="../../../api/classes/b3d__CoreObject.html#mem-protected-CreateRenderProxySyncPacket" class="api-ref"><code>CoreObject::CreateRenderProxySyncPacket</code></a> method, which generates a data packet for synchronization, and <a href="../../../api/classes/b3d__render__RenderProxy.html#mem-protected-SyncFromCoreObject" class="api-ref"><code>render::RenderProxy::SyncFromCoreObject</code></a> which applies it.</p>
+<p>The synchronized data is transferred between the objects via a <a href="../../../api/classes/b3d__RenderProxySyncPacket.html" class="api-ref"><code>RenderProxySyncPacket</code></a> structure. For convenience the engine provides a set of macros to make defining sync packets easier: <code>B3D_SYNC_BLOCK_BEGIN</code>, <code>B3D_SYNC_BLOCK_ENTRY</code>, and <code>B3D_SYNC_BLOCK_END</code>.</p>
+<p>Here's an example of how to define a sync packet:</p>
+<pre class="code"><code class="language-cpp">// In the header file, declare the sync packet structure
+class MyCoreObject : public CoreObject
+{
+	struct FullSyncPacket; // Forward declaration
+
+	// ...
+private:
+	int mField1;
+	float mField2;
+};
+
+namespace render
+{
+	class MyCoreObject : public RenderProxy
+	{
+		friend class b3d::MyCoreObject;
+
+		// ...
+	private:
+		int mField1;
+		float mField2;
+	};
+}
+
+// In the cpp file, define the sync packet using macros
+B3D_SYNC_BLOCK_BEGIN(MyCoreObject, FullSyncPacket)
+	B3D_SYNC_BLOCK_ENTRY(mField1)
+	B3D_SYNC_BLOCK_ENTRY(mField2)
+B3D_SYNC_BLOCK_END
+</code></pre><p>The sync packet definition creates a structure that automatically copies fields from the source object (simulation thread) and can apply them to the destination object (render thread). The packet data is allocated using a fast frame allocator that doesn't require explicit deallocation.</p>
+<p>To use the sync packet, implement <strong>CoreObject::CreateRenderProxySyncPacket</strong> and <strong>RenderProxy::SyncFromCoreObject</strong>:</p>
+<pre class="code"><code class="language-cpp">// CoreObject (creates the synchronization data)
+RenderProxySyncPacket* MyCoreObject::CreateRenderProxySyncPacket(FrameAllocator&amp; allocator, u32 flags)
+{
+	FullSyncPacket* syncPacket = allocator.Construct&lt;FullSyncPacket&gt;(*this, allocator, flags);
+	return syncPacket;
+}
+
+// render::RenderProxy (receives the synchronization data)
+void MyCoreObject::SyncFromCoreObject(const CoreSyncData&amp; data, FrameAllocator&amp; allocator)
+{
+	RenderProxySyncPacket* syncPacket = data.GetSyncPacket();
+	if(syncPacket == nullptr)
+		return;
+
+	syncPacket-&gt;ApplySyncData(this);
+
+	// Potentially trigger something depending on new data
+}
+</code></pre><p>Whenever you need to trigger synchronization you must call <a href="../../../api/classes/b3d__CoreObject.html#mem-protected-MarkRenderProxyDataDirty" class="api-ref"><code>CoreObject::MarkRenderProxyDataDirty</code></a> which notifies the system that synchronization is required. This will in turn trigger a call to <strong>CoreObject::CreateRenderProxySyncPacket</strong> method you implemented earlier. Synchronization happens automatically for all dirty core objects once per frame. Optionally you may call <a href="../../../api/classes/b3d__CoreObject.html#mem-public-SyncToRenderProxy" class="api-ref"><code>CoreObject::SyncToRenderProxy</code></a>() to manually queue the synchronization immediately.</p>
+<pre class="code"><code class="language-cpp">void MyCoreObject::SetField1(int value)
+{
+	mField1 = value;
+	MarkRenderProxyDataDirty(); // Schedule sync to render thread
+}
+</code></pre><p>The sync packet macros support several variants:</p>
+<ul>
+<li><strong>B3D_SYNC_BLOCK_ENTRY</strong> - Automatically syncs a field that exists in both objects</li>
+<li><strong>B3D_SYNC_BLOCK_ENTRY_CUSTOM_SETTER</strong> - Field is automatically read from source but must be manually applied to destination</li>
+<li><strong>B3D_SYNC_BLOCK_ENTRY_CUSTOM_GETTER</strong> - Field must be manually populated in packet but is automatically applied to destination</li>
+<li><strong>B3D_SYNC_BLOCK_ENTRY_CUSTOM</strong> - Field must be manually populated and applied</li>
+</ul>
+<h3 id="dependencies">Dependencies</h3>
+<p>Core objects might be dependant on other core objects. For example a <a href="../../../api/classes/b3d__Material.html" class="api-ref"><code>Material</code></a> is dependant on a <a href="../../../api/classes/b3d__Shader.html" class="api-ref"><code>Shader</code></a>. Whenever the shader's object is marked as dirty the material might need to perform synchronization as well. In general whenever a dependency core object is marked as dirty, its dependant will be synchronized as well.</p>
+<p>To add dependencies implement the <a href="../../../api/classes/b3d__CoreObject.html#mem-protected-GetCoreDependencies" class="api-ref"><code>CoreObject::GetCoreDependencies</code></a> method, which populates a provided array with all currently valid dependencies. Whenever the dependencies change call <a href="../../../api/classes/b3d__CoreObject.html#mem-protected-MarkDependenciesDirty" class="api-ref"><code>CoreObject::MarkDependenciesDirty</code></a> so the system can refresh its dependency list.</p>
+<p>You can also optionally override <a href="../../../api/classes/b3d__CoreObject.html#mem-protected-OnDependencyDirty" class="api-ref"><code>CoreObject::OnDependencyDirty</code></a> to customize behavior when a dependency is marked dirty, allowing fine-grained control over which dirty flags should propagate to the dependent object.</p>
+<h2 id="deserialization">Deserialization</h2>
+<p>When creating RTTI for a <strong>CoreObject</strong> you must take care not to fully initialize the object until deserialization of the object's fields is done.</p>
+<p>Essentially this means that <code>RTTITypeBase::NewRttiObject</code> must return a pointer to the core object on which <strong>CoreObject::Initialize()</strong> hasn't been called yet. You must then call <strong>CoreObject::Initialize()</strong> manually in <code>RTTIType::OnOperationEnded</code>.</p>
+<p>This ensures that all information was properly deserialized before <strong>CoreObject::Initialize()</strong> is ran.</p>
+<h2 id="other-features">Other features</h2>
+<p>Core objects also have some other potentially useful features:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__CoreObject.html#mem-public-GetInternalId" class="api-ref"><code>CoreObject::GetInternalId</code></a> will return a globally unique ID for the core object</li>
+<li><a href="../../../api/classes/b3d__CoreObject.html#mem-public-Destroy" class="api-ref"><code>CoreObject::Destroy</code></a> will destroy the core object and its render thread counterpart. You do not need to call this manually as it will be automatically called when the object goes out of scope (is no longer referenced). The render thread counterpart will not be destroyed if something on the render thread is still holding a reference to it.</li>
+<li>Override <a href="../../../api/classes/b3d__CoreObject.html#mem-public-Initialize" class="api-ref"><code>CoreObject::Initialize</code></a> or <a href="../../../api/classes/b3d__CoreObject.html#mem-public-Destroy" class="api-ref"><code>CoreObject::Destroy</code></a> methods instead of using the constructor/destructor. This ensures that your initialization code runs after things like serialization, and also allows you to call virtual methods.</li>
+<li>You can construct a core object without a render thread counterpart by passing <code>false</code> to the <strong>CoreObject</strong> constructor. Simply don't override <a href="../../../api/classes/b3d__CoreObject.html#mem-protected-CreateRenderProxy" class="api-ref"><code>CoreObject::CreateRenderProxy</code></a>. This is useful when creating resources, which all by default derive from <strong>CoreObject</strong> but simpler resources might not require render proxy features.</li>
+<li>Core objects always hold a shared pointer to themselves. Use <a href="../../../api/classes/b3d__CoreObject.html#mem-public-GetShared" class="api-ref"><code>CoreObject::GetShared</code></a> to access it.</li>
+</ul>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

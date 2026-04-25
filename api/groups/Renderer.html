@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renderer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<article class="group-page">
+	<nav class="crumbs">
+		<a href="../index.html">API</a> / <span>Renderer</span>
+	</nav>
+	<h1>Renderer</h1>
+	<p class="group-desc">Base API for renderer plugins, provides a way to render renderable scene objects by issuing <a class="type-ref" href="../classes/b3d__GpuBackend.html">GpuBackend</a> commands.</p>
+
+	
+
+	
+
+	
+
+	
+	<section>
+		<h2>Classes</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__Viewport.html">Viewport</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Viewport.html#mem-protected-Viewport">Viewport</a> determines to which <a class="type-ref" href="../classes/b3d__render__RenderTarget.html">RenderTarget</a> should rendering be performed.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__GpuUniformBufferMember.html">GpuUniformBufferMember</a></code>
+				<span class="brief">— Wrapper for a single member in an uniform buffer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__Camera.html">Camera</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Camera.html#mem-public-Camera">Camera</a> determines how is world geometry projected onto a 2D surface.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RendererExtension.html">RendererExtension</a></code>
+				<span class="brief">— Interface that can be implemented in order to provide custom rendering code to the renderer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RendererScene.html">RendererScene</a></code>
+				<span class="brief">— Contains information about the scene (e.g. renderables, lights, cameras) required by the renderer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererScene.html">RendererScene</a></code>
+				<span class="brief">— Contains information about the scene (e.g. renderables, lights, cameras) required by the renderer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RendererObjectStorage.html">RendererObjectStorage</a></code>
+				<span class="brief">— Provides common functionality for types that exist on the main thread, but also need a representation on the render thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__LightProxy.html">LightProxy</a></code>
+				<span class="brief">— Render-thread representation of a light, stored in packed arrays in <a class="type-ref" href="../classes/b3d__LightObjectStorageBase.html">LightObjectStorageBase</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__LightProbeVolume.html">LightProbeVolume</a></code>
+				<span class="brief">— Render thread counterpart of <a class="type-ref" href="../classes/b3d__LightProbeVolume.html">LightProbeVolume</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__ParticleSystemProxy.html">ParticleSystemProxy</a></code>
+				<span class="brief">— Render-thread representation of a particle system, stored in packed arrays in <a class="type-ref" href="../classes/b3d__ParticleSystemObjectStorageBase.html">ParticleSystemObjectStorageBase</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__ReflectionProbeProxy.html">ReflectionProbeProxy</a></code>
+				<span class="brief">— Render-thread representation of a reflection probe, stored in packed arrays in <a class="type-ref" href="../classes/b3d__ReflectionProbeObjectStorageBase.html">ReflectionProbeObjectStorageBase</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RenderableProxy.html">RenderableProxy</a></code>
+				<span class="brief">— Contains data and functionality for the render-side representation of a <a class="type-ref" href="../classes/b3d__Renderable.html">Renderable</a> object.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__Skybox.html">Skybox</a></code>
+				<span class="brief">— Render thread counterpart of a <a class="type-ref" href="../classes/b3d__Skybox.html">Skybox</a></span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__Texture.html">Texture</a></code>
+				<span class="brief">— Render thread counterpart of a <a class="type-ref" href="../classes/b3d__Texture.html">Texture</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__Renderer.html">Renderer</a></code>
+				<span class="brief">— Primarily rendering class that allows you to specify how to render objects that exist in the scene graph.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererTask.html">RendererTask</a></code>
+				<span class="brief">— Task that represents an asynchonous operation queued for execution on the render thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__BuiltinResources.html">BuiltinResources</a></code>
+				<span class="brief">— Built-in engine resources available to the render thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererMaterial.html">RendererMaterial</a></code>
+				<span class="brief">— Wrapper class around <a class="type-ref" href="../classes/b3d__render__Material.html">Material</a> that allows a simple way to load and set up materials used by the renderer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteImageAllocation.html">SpriteImageAllocation</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteImage.html">SpriteImage</a></code>
+				<span class="brief">— Render proxy counterpart of a <a class="type-ref" href="../classes/b3d__SpriteImage.html">SpriteImage</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteGlyphAllocation.html">SpriteGlyphAllocation</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteGlyph.html">SpriteGlyph</a></code>
+				<span class="brief">— Render proxy counterpart of a <a class="type-ref" href="../classes/b3d__SpriteGlyph.html">SpriteGlyph</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteTexture.html">SpriteTexture</a></code>
+				<span class="brief">— Render proxy counterpart of a <a class="type-ref" href="../classes/b3d__SpriteTexture.html">SpriteTexture</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteVectorPathAllocation.html">SpriteVectorPathAllocation</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteVectorPath.html">SpriteVectorPath</a></code>
+				<span class="brief">— Render proxy counterpart of a <a class="type-ref" href="../classes/b3d__SpriteVectorPath.html">SpriteVectorPath</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__Mesh.html">Mesh</a></code>
+				<span class="brief">— Render thread portion of a <a class="type-ref" href="../classes/b3d__Mesh.html">Mesh</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__DrawCommand.html">DrawCommand</a></code>
+				<span class="brief">— Contains all information needed for rendering a single sub-mesh.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__IBLUtility.html">IBLUtility</a></code>
+				<span class="brief">— Helper class that handles generation and processing of textures used for image based lighting.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RenderQueue.html">RenderQueue</a></code>
+				<span class="brief">— Render queue determines rendering order of draw commands contained within it.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__BlitMat.html">BlitMat</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__render__Shader.html">Shader</a> that copies a source texture into a render target, and optionally resolves it.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__CompositeMaterial.html">CompositeMaterial</a></code>
+				<span class="brief">— Blends the contents of the provided texture with the bound render target.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__BicubicUpsampleMaterial.html">BicubicUpsampleMaterial</a></code>
+				<span class="brief">— Samples the source texture using bicubic filtering and outputs the results to the provided render target.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__ClearMaterial.html">ClearMaterial</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__render__Shader.html">Shader</a> that clears the currently bound render target to an integer value.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererUtility.html">RendererUtility</a></code>
+				<span class="brief">— Contains various utility methods that make various common operations in the renderer easier.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Structs</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__GpuUniformBuffer.html">GpuUniformBuffer</a></code>
+				<span class="brief">— Base class for all uniform buffers.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">RendererExtension::</span><a href="../classes/b3d__RendererExtension__SortFunction.html">SortFunction</a></code>
+				<span class="brief">— Used for sorting renderer extensions in the order they should be executed.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__LightProbeInfo.html">LightProbeInfo</a></code>
+				<span class="brief">— Information about a single light probe in a light probe volume.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__TextureUtility.html">TextureUtility</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Utility.html">Utility</a> class for working with textures, providing helper methods for staging buffer operations and data transfer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererOptions.html">RendererOptions</a></code>
+				<span class="brief">— Set of options that can be used for controlling the renderer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererViewContext.html">RendererViewContext</a></code>
+				<span class="brief">— Contains information about the current state of a particular renderer view.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__CaptureSettings.html">CaptureSettings</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Settings.html">Settings</a> that control renderer scene capture.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__ExtensionShaderInfo.html">ExtensionShaderInfo</a></code>
+				<span class="brief">— Information about a shader that is part of a renderer extension point.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__ShaderExtensionPointInfo.html">ShaderExtensionPointInfo</a></code>
+				<span class="brief">— Information about a shader extension point provided by the renderer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteGlyphCreateInformation.html">SpriteGlyphCreateInformation</a></code>
+				<span class="brief">— Render proxy counterpart of a <a class="type-ref" href="../classes/b3d__SpriteGlyphCreateInformation.html">SpriteGlyphCreateInformation</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteTextureCreateInformation.html">SpriteTextureCreateInformation</a></code>
+				<span class="brief">— Render proxy counterpart of a <a class="type-ref" href="../classes/b3d__SpriteTextureCreateInformation.html">SpriteTextureCreateInformation</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__SpriteVectorPathCreateInformation.html">SpriteVectorPathCreateInformation</a></code>
+				<span class="brief">— Render proxy counterpart of a <a class="type-ref" href="../classes/b3d__SpriteVectorPathCreateInformation.html">SpriteVectorPathCreateInformation</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RenderQueueEntry.html">RenderQueueEntry</a></code>
+				<span class="brief">— Contains data needed for performing a single rendering pass.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__CompositeUniformDefinition.html">CompositeUniformDefinition</a></code>
+				<span class="brief">— Base class for all uniform buffers.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__BicubicUpsampleUniformDefinition.html">BicubicUpsampleUniformDefinition</a></code>
+				<span class="brief">— Base class for all uniform buffers.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__ClearUniformDefinition.html">ClearUniformDefinition</a></code>
+				<span class="brief">— Base class for all uniform buffers.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__BlitInformation.html">BlitInformation</a></code>
+				<span class="brief">— Information describing a blit operation from a source texture to a render target.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Enums</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__QueuePriority.html">QueuePriority</a></code>
+				<span class="brief">— Suggested queue priority numbers used for sorting objects in the render queue.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__QueueSortType.html">QueueSortType</a></code>
+				<span class="brief">— <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of sorting to perform on an object when added to a render queue.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__CubemapSourceType.html">CubemapSourceType</a></code>
+				<span class="brief">— Determines the type of the source image for generating cubemaps.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__RenderLocation.html">RenderLocation</a></code>
+				<span class="brief">— A set of available locations at which the renderer can call <a class="type-ref" href="../classes/b3d__RendererExtension.html">RendererExtension</a>'s render() method.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__RendererExtensionRequest.html">RendererExtensionRequest</a></code>
+				<span class="brief">— Determines possible results from RendererExtension::check method.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../enums/b3d__render__TextureWriteFlag.html">TextureWriteFlag</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Flags.html">Flags</a> controlling texture write behavior.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../enums/b3d__render__StateReduction.html">StateReduction</a></code>
+				<span class="brief">— Controls if and how a render queue groups draw commands by material in order to reduce number of state changes.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Free functions</h2>
+		
+		
+		<div id="fn-GetRenderer" class="member free-function">
+			<h3>GetRenderer</h3>
+			<pre class="signature"><code>SPtr&lt;Renderer&gt; GetRenderer()</code></pre>
+			<p class="brief">Provides easy access to <a class="type-ref" href="../classes/b3d__render__Renderer.html">Renderer</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetIBLUtility" class="member free-function">
+			<h3>GetIBLUtility</h3>
+			<pre class="signature"><code>const IBLUtility &amp;GetIBLUtility()</code></pre>
+			<p class="brief">Provides easy access to <a class="type-ref" href="../classes/b3d__render__IBLUtility.html">IBLUtility</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetRendererUtility" class="member free-function">
+			<h3>GetRendererUtility</h3>
+			<pre class="signature"><code>RendererUtility &amp;GetRendererUtility()</code></pre>
+			<p class="brief">Provides easy access to <a class="type-ref" href="../classes/b3d__render__RendererUtility.html">RendererUtility</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+	
+	</section>
+	
+
+	
+	<section class="internal-section">
+		<h2>Internal</h2>
+		<p class="group-desc">Symbols intended for engine-internal use. Not part of the public API.</p>
+		
+		<section>
+			<h3>Classes</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__GpuUniformBufferManager.html">GpuUniformBufferManager</a></code>
+				<span class="brief">— Takes care of initializing uniform buffers definitions in a delayed manner since they depend on engine systems yet
+are usually used as global variables which are initialized before engine systems are ready.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RendererIdAllocator.html">RendererIdAllocator</a></code>
+				<span class="brief">— Allocator for RendererId values.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RendererSyncManager.html">RendererSyncManager</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Module.html">Module</a> that orchestrates ECS-based batch sync between main thread objects and their renderer-side representations.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__DecalObjectStorageBase.html">DecalObjectStorageBase</a></code>
+				<span class="brief">— Contains render thread representation of decal objects, stored in packed arrays accessible by PackedRendererId.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__LightObjectStorageBase.html">LightObjectStorageBase</a></code>
+				<span class="brief">— Contains render thread representation of light objects, stored in packed arrays accessible by PackedRendererId.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__ParticleSystemObjectStorageBase.html">ParticleSystemObjectStorageBase</a></code>
+				<span class="brief">— Contains render thread representation of particle system objects, stored in packed arrays accessible by PackedRendererId.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__ReflectionProbeObjectStorageBase.html">ReflectionProbeObjectStorageBase</a></code>
+				<span class="brief">— Contains render thread representation of reflection probe objects, stored in packed arrays accessible by PackedRendererId.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RenderableObjectStorageBase.html">RenderableObjectStorageBase</a></code>
+				<span class="brief">— Contains render thread representation of renderable objects, stored in packed arrays accessible by PackedRendererId.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RendererMaterialManager.html">RendererMaterialManager</a></code>
+				<span class="brief">— Initializes and handles all renderer materials.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RendererMeshData.html">RendererMeshData</a></code>
+				<span class="brief">— Contains mesh vertex and index data used for initializing, updating and reading mesh data from <a class="type-ref" href="../classes/b3d__Mesh.html">Mesh</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererMaterialBase.html">RendererMaterialBase</a></code>
+				<span class="brief">— Base class for all <a class="type-ref" href="../classes/b3d__render__RendererMaterial.html">RendererMaterial</a> instances, containing common data and methods.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__TextureManager.html">TextureManager</a></code>
+				<span class="brief">— Defines interface for creation of textures.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RendererFactory.html">RendererFactory</a></code>
+				<span class="brief">— Factory class for creating <a class="type-ref" href="../classes/b3d__render__Renderer.html">Renderer</a> objects.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RendererManager.html">RendererManager</a></code>
+				<span class="brief">— Allows you to change and retrieve the active renderer.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Structs</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RendererObjectStorage::</span><a href="../classes/b3d__RendererObjectStorage__CommandBatch.html">CommandBatch</a></code>
+				<span class="brief">— Contains a list of renderer IDs that were allocated and deallocated during a single frame.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::Renderer::</span><a href="../classes/b3d__render__Renderer__RendererTaskQueuedInfo.html">RendererTaskQueuedInfo</a></code>
+				<span class="brief">— Information about a renderer task queued to be executed.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::RendererTask::</span><a href="../classes/b3d__render__RendererTask__PrivatelyConstruct.html">PrivatelyConstruct</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::RenderQueue::</span><a href="../classes/b3d__render__RenderQueue__SortableElement.html">SortableElement</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Any__Data.html">Data</a> used for renderable element sorting.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::CompositeUniformDefinition::</span><a href="../classes/b3d__render__CompositeUniformDefinition__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::CompositeUniformDefinition::</span><a href="../classes/b3d__render__CompositeUniformDefinition__META_NextEntry_gTint.html">META_NextEntry_gTint</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::BicubicUpsampleUniformDefinition::</span><a href="../classes/b3d__render__BicubicUpsampleUniformDefinition__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::BicubicUpsampleUniformDefinition::</span><a href="../classes/b3d__render__BicubicUpsampleUniformDefinition__META_NextEntry_gTint.html">META_NextEntry_gTint</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::BicubicUpsampleUniformDefinition::</span><a href="../classes/b3d__render__BicubicUpsampleUniformDefinition__META_NextEntry_gTextureSize.html">META_NextEntry_gTextureSize</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::BicubicUpsampleUniformDefinition::</span><a href="../classes/b3d__render__BicubicUpsampleUniformDefinition__META_NextEntry_gInvPixel.html">META_NextEntry_gInvPixel</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::BicubicUpsampleUniformDefinition::</span><a href="../classes/b3d__render__BicubicUpsampleUniformDefinition__META_NextEntry_gInvTwoPixels.html">META_NextEntry_gInvTwoPixels</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::ClearUniformDefinition::</span><a href="../classes/b3d__render__ClearUniformDefinition__META_FirstEntry.html">META_FirstEntry</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::ClearUniformDefinition::</span><a href="../classes/b3d__render__ClearUniformDefinition__META_NextEntry_gClearValue.html">META_NextEntry_gClearValue</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RendererSceneSyncData.html">RendererSceneSyncData</a></code>
+				<span class="brief">— Frame-allocated data produced by <a class="type-ref" href="../classes/b3d__RendererScene.html#mem-protected-SyncRead">RendererScene::SyncRead</a>, consumed by <a class="type-ref" href="../classes/b3d__render__RendererScene.html#mem-public-SyncWrite">render::RendererScene::SyncWrite</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRendererObjectECSUtility.html">TRendererObjectECSUtility</a></code>
+				<span class="brief">— Provides generic ECS utility methods for renderer object types.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRendererObjectECSSyncChannel.html">TRendererObjectECSSyncChannel</a></code>
+				<span class="brief">— CRTP interface that serves as a helper to synchronize data between the main and render thread.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRendererObjectECSSyncBatch.html">TRendererObjectECSSyncBatch</a></code>
+				<span class="brief">— Helper object used for synchronizing data from ECS entity/fragments on the main thread to packed arrays stored in <a class="type-ref" href="../classes/b3d__RendererObjectStorage.html">RendererObjectStorage</a> on the render thread.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">RendererMaterialManager::</span><a href="../classes/b3d__RendererMaterialManager__RendererMaterialData.html">RendererMaterialData</a></code>
+				<span class="brief">— Information used for initializing a renderer material managed by this module.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererMaterialVariationInformation.html">RendererMaterialVariationInformation</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererMaterialMetaData.html">RendererMaterialMetaData</a></code>
+				<span class="brief">— Contains data common to all render material variations for a specific render material.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RendererMaterialProfileBlock.html">RendererMaterialProfileBlock</a></code>
+				<span class="brief">— Helper class that performs GPU profiling in the current block.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__InitRendererMaterialStart.html">InitRendererMaterialStart</a></code>
+				<span class="brief">— Helper class to initialize all renderer materials as soon as the library is loaded.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Enums</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../enums/b3d__VertexLayout.html">VertexLayout</a></code>
+				<span class="brief">— Available vertex layouts that specify what data is provided per-vertex in a mesh.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../enums/b3d__render__RendererMaterialShaderState.html">RendererMaterialShaderState</a></code>
+				<span class="brief">— Compilation state for <a class="type-ref" href="../classes/b3d__render__RendererMaterial.html">RendererMaterial</a> shader.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">render::</span><a href="../enums/b3d__render__RendererMaterialVariationState.html">RendererMaterialVariationState</a></code>
+				<span class="brief">— Compilation state for <a class="type-ref" href="../classes/b3d__render__RendererMaterial.html">RendererMaterial</a> variation.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Free functions</h3>
+			
+		
+		<div id="fn-GetVertexInputVariation" class="member free-function internal">
+			<h3>GetVertexInputVariation</h3>
+			<pre class="signature"><code>static const ShaderVariationParameters &amp;GetVertexInputVariation(bool supportsVelocityWrites)</code></pre>
+			<p class="brief">Returns a specific vertex input shader variation.</p>
+			
+			
+			
+			
+		</div>
+		
+	
+		</section>
+		
+	</section>
+	
+</article>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

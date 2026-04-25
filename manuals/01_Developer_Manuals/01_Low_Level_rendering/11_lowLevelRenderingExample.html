@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working example — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="00_renderThread.html">Render Thread</a></li>
+	<li><a href="01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="04_renderTargets.html">Render targets</a></li>
+	<li><a href="05_geometry.html">Geometry</a></li>
+	<li><a href="06_drawing.html">Drawing</a></li>
+	<li><a href="07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="09_compute.html">Compute</a></li>
+	<li><a href="10_gpuProfiling.html">GPU profiling</a></li>
+	<li class="active"><a href="11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Working example</h1>
+		<p>A working example on how to use the low level rendering API, using most of the functionality described in these manuals, can be found in the <em>Framework/Examples/Source/LowLevelRendering</em> project provided with the source code.</p>
+<p>The example demonstrates how to render a textured cube mesh using the low-level rendering API. Below is a breakdown of the key steps involved.</p>
+<h1 id="overview">Overview</h1>
+<p>The example performs the following operations:</p>
+<ul>
+<li>Creates GPU programs (vertex and fragment shaders)</li>
+<li>Creates a graphics pipeline state with blend and depth-stencil states</li>
+<li>Creates vertex and index buffers with appropriate vertex descriptions</li>
+<li>Creates textures and sampler states</li>
+<li>Sets up render targets</li>
+<li>Renders a textured cube every frame using command buffers</li>
+<li>Presents the result to the window</li>
+</ul>
+<h1 id="setup-phase">Setup phase</h1>
+<p>During setup, all necessary rendering resources are initialized on the render thread (see <a href="../../../api/classes/b3d__RenderThread.html" class="api-ref"><code>RenderThread</code></a> for details on executing code on the render thread).</p>
+<h2 id="creating-gpu-programs">Creating GPU programs</h2>
+<p>GPU programs are created using <strong>GpuProgramCreateInformation</strong> and the GPU device:</p>
+<pre class="code"><code class="language-cpp">const SPtr&lt;GpuDevice&gt; gpuDevice = GetApplication().GetPrimaryGpuDevice();
+
+GpuProgramCreateInformation vertexProgramCreateInformation;
+vertexProgramCreateInformation.Type = GPT_VERTEX_PROGRAM;
+vertexProgramCreateInformation.EntryPoint = &quot;main&quot;;
+vertexProgramCreateInformation.Language = &quot;hlsl&quot;; // or &quot;glsl&quot; or &quot;vksl&quot;
+vertexProgramCreateInformation.Source = vertexShaderSource;
+
+SPtr&lt;GpuProgram&gt; vertexProgram = gpuDevice-&gt;CreateGpuProgram(vertexProgramCreateInformation);
+
+GpuProgramCreateInformation fragmentProgramCreateInformation;
+fragmentProgramCreateInformation.Type = GPT_FRAGMENT_PROGRAM;
+fragmentProgramCreateInformation.EntryPoint = &quot;main&quot;;
+fragmentProgramCreateInformation.Language = &quot;hlsl&quot;;
+fragmentProgramCreateInformation.Source = fragmentShaderSource;
+
+SPtr&lt;GpuProgram&gt; fragmentProgram = gpuDevice-&gt;CreateGpuProgram(fragmentProgramCreateInformation);
+</code></pre><h2 id="creating-pipeline-state">Creating pipeline state</h2>
+<p>A graphics pipeline state is created with blend and depth-stencil states:</p>
+<pre class="code"><code class="language-cpp">BlendStateInformation blendStateInformation;
+blendStateInformation.RenderTargets[0].BlendEnable = true;
+blendStateInformation.RenderTargets[0].RenderTargetWriteMask = 0b0111; // RGB, don&#x27;t write to alpha
+blendStateInformation.RenderTargets[0].ColorBlendOperation = BO_ADD;
+blendStateInformation.RenderTargets[0].ColorSourceFactor = BF_SOURCE_ALPHA;
+blendStateInformation.RenderTargets[0].ColorDestinationFactor = BF_INV_SOURCE_ALPHA;
+
+DepthStencilStateInformation depthStencilStateInformation;
+depthStencilStateInformation.DepthWriteEnable = false;
+depthStencilStateInformation.DepthReadEnable = false;
+
+GpuGraphicsPipelineStateInformation pipelineStateInformation;
+pipelineStateInformation.BlendState = blendStateInformation;
+pipelineStateInformation.DepthStencilState = depthStencilStateInformation;
+pipelineStateInformation.VertexProgram = vertexProgram;
+pipelineStateInformation.FragmentProgram = fragmentProgram;
+
+SPtr&lt;GpuGraphicsPipelineState&gt; pipelineState = gpuDevice-&gt;CreateGpuGraphicsPipelineState(pipelineStateInformation);
+</code></pre><h2 id="creating-gpu-parameter-sets">Creating GPU parameter sets</h2>
+<p>GPU parameter sets are created from the pipeline state's parameter set layout (obtained via <code>GetParameterLayout()-&gt;GetSet()</code>) and will hold uniform buffers, textures, and samplers for a specific descriptor set:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;GpuParameterSet&gt; parameterSet = gpuDevice-&gt;CreateGpuParameterSet(pipelineState-&gt;GetParameterLayout()-&gt;GetSet(0), 0);
+</code></pre><h2 id="creating-vertex-description">Creating vertex description</h2>
+<p>A vertex description defines the layout of vertex data:</p>
+<pre class="code"><code class="language-cpp">TInlineArray&lt;VertexElement, 8&gt; vertexElements;
+vertexElements.Add(VertexElement(VET_FLOAT3, VES_POSITION));
+vertexElements.Add(VertexElement(VET_FLOAT2, VES_TEXCOORD));
+
+SPtr&lt;VertexDescription&gt; vertexDescription = B3DMakeShared&lt;VertexDescription&gt;(vertexElements);
+</code></pre><h2 id="creating-vertex-and-index-buffers">Creating vertex and index buffers</h2>
+<p>Vertex and index buffers are created using <strong>GpuBufferCreateInformation</strong>:</p>
+<pre class="code"><code class="language-cpp">u32 vertexStride = vertexDescription-&gt;GetVertexStride();
+u32 numVertices = 24;
+
+GpuBufferCreateInformation vertexBufferCreateInformation;
+vertexBufferCreateInformation.Type = GpuBufferType::Vertex;
+vertexBufferCreateInformation.Vertex.Count = numVertices;
+vertexBufferCreateInformation.Vertex.ElementSize = vertexStride;
+
+SPtr&lt;GpuBuffer&gt; vertexBuffer = gpuDevice-&gt;CreateGpuBuffer(vertexBufferCreateInformation);
+
+// Write vertex data
+GpuBufferUtility::Write(vertexBuffer, 0, vertexStride * numVertices, vertexData, GpuBufferWriteFlag::Discard);
+
+// Create index buffer
+u32 numIndices = 36;
+
+GpuBufferCreateInformation indexBufferCreateInformation;
+indexBufferCreateInformation.Type = GpuBufferType::Index;
+indexBufferCreateInformation.Index.Count = numIndices;
+indexBufferCreateInformation.Index.Type = IT_32BIT;
+
+SPtr&lt;GpuBuffer&gt; indexBuffer = gpuDevice-&gt;CreateGpuBuffer(indexBufferCreateInformation);
+
+// Write index data
+GpuBufferUtility::Write(indexBuffer, 0, numIndices * sizeof(u32), indexData, GpuBufferWriteFlag::Discard);
+</code></pre><h2 id="creating-textures-and-samplers">Creating textures and samplers</h2>
+<p>A texture is created from pixel data, and a sampler state is created to control texture filtering:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;PixelData&gt; pixelData = PixelData::Create(2, 2, 1, PF_RGBA8);
+pixelData-&gt;SetColorAt(Color::kWhite, 0, 0);
+pixelData-&gt;SetColorAt(Color::kBlack, 1, 0);
+pixelData-&gt;SetColorAt(Color::kWhite, 1, 1);
+pixelData-&gt;SetColorAt(Color::kBlack, 0, 1);
+
+SPtr&lt;Texture&gt; surfaceTexture = gpuDevice-&gt;CreateTexture(pixelData);
+
+SamplerStateCreateInformation samplerStateCreateInformation;
+samplerStateCreateInformation.MinFilter = FO_POINT;
+samplerStateCreateInformation.MagFilter = FO_POINT;
+
+SPtr&lt;SamplerState&gt; surfaceSampler = gpuDevice-&gt;FindOrCreateSamplerState(samplerStateCreateInformation);
+</code></pre><h2 id="creating-render-targets">Creating render targets</h2>
+<p>Render targets are created with color and depth attachments:</p>
+<pre class="code"><code class="language-cpp">TextureCreateInformation colorAttachmentInformation;
+colorAttachmentInformation.Width = 1280;
+colorAttachmentInformation.Height = 720;
+colorAttachmentInformation.Format = PF_RGBA8;
+colorAttachmentInformation.Usage = TextureUsageFlag::RenderTarget;
+
+SPtr&lt;Texture&gt; colorAttachment = gpuDevice-&gt;CreateTexture(colorAttachmentInformation);
+
+TextureCreateInformation depthAttachmentInformation;
+depthAttachmentInformation.Width = 1280;
+depthAttachmentInformation.Height = 720;
+depthAttachmentInformation.Format = PF_D32;
+depthAttachmentInformation.Usage = TextureUsageFlag::DepthStencil;
+
+SPtr&lt;Texture&gt; depthAttachment = gpuDevice-&gt;CreateTexture(depthAttachmentInformation);
+
+RenderTextureCreateInformation renderTextureInformation;
+renderTextureInformation.ColorSurfaces[0].Texture = colorAttachment;
+renderTextureInformation.DepthStencilSurface.Texture = depthAttachment;
+
+SPtr&lt;RenderTexture&gt; renderTarget = RenderTexture::Create(renderTextureInformation);
+</code></pre><h1 id="render-phase">Render phase</h1>
+<p>Every frame, the following rendering operations are performed using a command buffer.</p>
+<h2 id="creating-command-buffer">Creating command buffer</h2>
+<p>Command buffers are obtained from the command buffer pool:</p>
+<pre class="code"><code class="language-cpp">const SPtr&lt;GpuDevice&gt;&amp; gpuDevice = GetApplication().GetPrimaryGpuDevice();
+const SPtr&lt;GpuCommandBufferPool&gt;&amp; commandBufferPool = RendererManager::Instance().GetActive()-&gt;GetCommandBufferPool();
+
+SPtr&lt;GpuCommandBuffer&gt; commandBuffer = commandBufferPool-&gt;Create(GpuCommandBufferCreateInformation::Create(&quot;LowLevelRendering&quot;));
+</code></pre><h2 id="setting-up-uniform-buffers">Setting up uniform buffers</h2>
+<p>Uniform data is written to a GPU buffer and bound to the parameters:</p>
+<pre class="code"><code class="language-cpp">struct UniformBlock
+{
+    Matrix4 MatrixWorldViewProjection;
+    Color Tint;
+};
+
+UniformBlock uniformBlock;
+uniformBlock.MatrixWorldViewProjection = CalculateWorldViewProjectionMatrix();
+uniformBlock.Tint = Color(1.0f, 1.0f, 1.0f, 0.5f);
+
+SPtr&lt;GpuBuffer&gt; uniformBuffer = gpuDevice-&gt;CreateGpuBuffer(GpuBufferCreateInformation::CreateUniform(sizeof(UniformBlock)));
+{
+	GpuBufferMappedScope mappedScope = uniformBuffer-&gt;Map(GpuMapOption::Write);
+	memcpy(mappedScope.GetMappedMemory(), &amp;uniformBlock, sizeof(uniformBlock));
+}
+
+parameterSet-&gt;SetUniformBuffer(&quot;Params&quot;, uniformBuffer);
+</code></pre><h2 id="binding-textures-and-samplers">Binding textures and samplers</h2>
+<p>Textures and samplers are bound to the GPU parameter set:</p>
+<pre class="code"><code class="language-cpp">parameterSet-&gt;SetSampledTexture(&quot;gMainTexture&quot;, surfaceTexture);
+parameterSet-&gt;SetSamplerState(&quot;gMainTexture&quot;, surfaceSampler);
+</code></pre><h2 id="beginning-render-pass">Beginning render pass</h2>
+<p>A render pass is started with the render target and the target is cleared:</p>
+<pre class="code"><code class="language-cpp">render::RenderPassCreateInformation renderPassInformation(renderTarget);
+renderPassInformation.ClearMask = RT_COLOR_ALL | RT_DEPTH;
+renderPassInformation.ClearColor = Color::kBlue;
+renderPassInformation.Parameters.Add(parameterSet);
+commandBuffer-&gt;BeginRenderPass(renderPassInformation);
+</code></pre><h2 id="binding-pipeline-and-geometry">Binding pipeline and geometry</h2>
+<p>The pipeline state, vertex buffers, index buffer, and vertex description are bound:</p>
+<pre class="code"><code class="language-cpp">commandBuffer-&gt;SetGpuGraphicsPipelineState(pipelineState);
+commandBuffer-&gt;SetVertexBuffers(0, &amp;vertexBuffer, 1);
+commandBuffer-&gt;SetIndexBuffer(indexBuffer);
+commandBuffer-&gt;SetVertexDescription(vertexDescription);
+commandBuffer-&gt;SetDrawOperation(DOT_TRIANGLE_LIST);
+</code></pre><h2 id="binding-gpu-parameter-sets">Binding GPU parameter sets</h2>
+<p>GPU parameter sets containing uniform buffers, textures, and samplers are bound:</p>
+<pre class="code"><code class="language-cpp">commandBuffer-&gt;SetGpuParameterSet(parameterSet);
+</code></pre><h2 id="drawing">Drawing</h2>
+<p>An indexed draw call is issued:</p>
+<pre class="code"><code class="language-cpp">commandBuffer-&gt;DrawIndexed(0, numIndices, 0, numVertices, 1, 0);
+</code></pre><h2 id="ending-render-pass">Ending render pass</h2>
+<p>The render pass is ended after all draw calls have been issued:</p>
+<pre class="code"><code class="language-cpp">commandBuffer-&gt;EndRenderPass();
+</code></pre><h2 id="blitting-to-the-window">Blitting to the window</h2>
+<p>Since the rendering was done to an offscreen render target, the result must be copied (blitted) to the render window's back buffer before presenting. Use <a href="../../../api/classes/b3d__render__RendererUtility.html#mem-public-Blit" class="api-ref"><code>render::RendererUtility::Blit</code></a> with a <a href="../../../api/classes/b3d__render__BlitInformation.html" class="api-ref"><code>render::BlitInformation</code></a> to copy the color attachment to the render window. The static helper <a href="../../../api/classes/b3d__render__BlitInformation.html#mem-public-BlitColor" class="api-ref"><code>render::BlitInformation::BlitColor</code></a> creates a blit descriptor with commonly used settings (no blending, no filtering):</p>
+<pre class="code"><code class="language-cpp">// Get the color attachment from the offscreen render target
+SPtr&lt;Texture&gt; colorTexture = renderTarget-&gt;GetColorTexture(0);
+
+// Blit the offscreen color attachment to the render window
+SPtr&lt;RenderWindow&gt; renderWindow = ...;
+GetRendererUtility().Blit(*commandBuffer, BlitInformation::BlitColor(colorTexture, renderWindow));
+</code></pre><h2 id="submitting-and-presenting">Submitting and presenting</h2>
+<p>Finally, the command buffer is submitted for GPU execution and the render window is presented:</p>
+<pre class="code"><code class="language-cpp">// Submit the command buffer for GPU execution
+gpuDevice-&gt;SubmitCommandBuffer(commandBuffer);
+
+// Present the rendered result to the window
+gpuDevice-&gt;PresentRenderWindow(renderWindow);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

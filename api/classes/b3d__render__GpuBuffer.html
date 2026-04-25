@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GpuBuffer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuBuffer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuBuffer">
+		<code><span class="kw">virtual</span> ~GpuBuffer() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInformation">
+		<code>GetInformation() <span class="kw">const</span> -&gt; <span class="kw">const</span> GpuBufferInformation &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetName">
+		<code><span class="kw">virtual</span> SetName(<span class="kw">const</span> StringView &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code>GetName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Map">
+		<code>Map(<span class="kw">u32</span> offset, <span class="kw">u32</span> size, GpuMapOptions options) -&gt; GpuBufferMappedScope</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Map-1">
+		<code>Map(GpuMapOptions options) -&gt; GpuBufferMappedScope</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write">
+		<code>Write(<span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">const</span> <span class="kw">void</span> *source) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteTyped">
+		<code>WriteTyped(<span class="kw">u32</span> offset, <span class="kw">const</span> GpuDataParameterTypeInformation &amp;typeInformation, <span class="kw">const</span> <span class="kw">void</span> *source) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ZeroOut">
+		<code>ZeroOut(<span class="kw">u32</span> offset, <span class="kw">u32</span> length) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code>Read(<span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">void</span> *destination) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTotalSize">
+		<code>GetTotalSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSuballocationSize">
+		<code>GetSuballocationSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMappedMemory">
+		<code>GetMappedMemory() <span class="kw">const</span> -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Flush">
+		<code><span class="kw">virtual</span> Flush(<span class="kw">u32</span> offset, <span class="kw">u32</span> size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Invalidate">
+		<code><span class="kw">virtual</span> Invalidate(<span class="kw">u32</span> offset, <span class="kw">u32</span> size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDevice">
+		<code>GetDevice() <span class="kw">const</span> -&gt; GpuDevice &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUseMask">
+		<code><span class="kw">virtual</span> GetUseMask(GpuAccessFlags accessFlags = GpuAccessFlag::Read | GpuAccessFlag::Write) = 0 -&gt; GpuQueueMask</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBoundCount">
+		<code><span class="kw">virtual</span> GetBoundCount() <span class="kw">const</span> = 0 -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUseCount">
+		<code><span class="kw">virtual</span> GetUseCount() <span class="kw">const</span> = 0 -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsRangeBound">
+		<code><span class="kw">virtual</span> IsRangeBound(<span class="kw">u32</span> offset, <span class="kw">u32</span> size) <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsRangeInUse">
+		<code><span class="kw">virtual</span> IsRangeInUse(<span class="kw">u32</span> offset, <span class="kw">u32</span> size) <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GpuBuffer">
+		<code>GpuBuffer(GpuDevice &amp;device, <span class="kw">const</span> GpuBufferCreateInformation &amp;createInformation, <span class="kw">u32</span> suballocationSize)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncFromCoreObject">
+		<code>SyncFromCoreObject(<span class="kw">const</span> CoreSyncData &amp;data, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RecreateInternalBuffer">
+		<code><span class="kw">virtual</span> RecreateInternalBuffer() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ValidateMap">
+		<code>ValidateMap(<span class="kw">u32</span> offset, <span class="kw">u32</span> size, GpuMapOptions options) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInformation">
+		<code>GpuBufferInformation mInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDevice">
+		<code>GpuDevice &amp; mDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSuballocationSize">
+		<code><span class="kw">u32</span> mSuballocationSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTotalSize">
+		<code><span class="kw">u32</span> mTotalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMappedMemory">
+		<code><span class="kw">void</span> * mMappedMemory</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuBuffer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GpuBuffer</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>
+				
+			</div>
+			
+			<div class="description"><p>Defines a buffer that can be used for operations on the GPU.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuBuffer" class="member public method">
+	<h4 class="member-name">~GpuBuffer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuBuffer() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInformation" class="member public method">
+	<h4 class="member-name">GetInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GpuBufferInformation.html">GpuBufferInformation</a> &amp;GetInformation() <span class="kw">const</span></div>
+	<p class="brief">Returns information describing the buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetName" class="member public method">
+	<h4 class="member-name">SetName</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetName(<span class="kw">const</span> StringView &amp;name)</div>
+	<p class="brief">Assigns an name to the buffer, primarily used for easier debugging.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetName() <span class="kw">const</span></div>
+	<p class="brief">Returns the name of the buffer.</p>
+	<div class="description"><p>Primarily used for debugging purposes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Map" class="member public method">
+	<h4 class="member-name">Map</h4>
+	<div class="member-signature">GpuBufferMappedScope Map(<span class="kw">u32</span> offset, <span class="kw">u32</span> size, GpuMapOptions options)</div>
+	<p class="brief">Maps the buffer and returns an RAII mapped region that automatically handles flush on destruction.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>offset</dt><dd>Offset in bytes from which to map.</dd><dt>size</dt><dd>Size of the region to map, in bytes.</dd><dt>options</dt><dd>Specifies read/write intent for the mapping.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> RAII mapped region containing the mapped memory pointer.</p>
+	
+</div><div id="mem-public-Map-1" class="member public method">
+	<h4 class="member-name">Map</h4>
+	<div class="member-signature">GpuBufferMappedScope Map(GpuMapOptions options)</div>
+	<p class="brief">Maps the entire buffer and returns an RAII mapped region.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>options</dt><dd>Specifies read/write intent for the mapping.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> RAII mapped region containing the mapped memory pointer.</p>
+	
+</div><div id="mem-public-Write" class="member public method">
+	<h4 class="member-name">Write</h4>
+	<div class="member-signature"><span class="kw">void</span> Write(<span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">const</span> <span class="kw">void</span> *source)</div>
+	<p class="brief">Writes the data of the specified length into the buffer at the provided offset.
+must contain at least
+bytes.</p>
+	<div class="description"><p>Buffer must support CPU writes. This mean it's either explicitly created with StoreOnCPUWithGPUAccess flag, or running on a GPU that supports CPU access.
+The latter usually means running on an integrated GPU with shared memory.</p>
+<p>After all writes are finished make sure to call <a class="type-ref" href="b3d__render__GpuBuffer.html#mem-public-Flush">Flush</a>() to make the writes visible to the GPU.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteTyped" class="member public method">
+	<h4 class="member-name">WriteTyped</h4>
+	<div class="member-signature"><span class="kw">u32</span> WriteTyped(<span class="kw">u32</span> offset, <span class="kw">const</span> <a class="type-ref" href="b3d__GpuDataParameterTypeInformation.html">GpuDataParameterTypeInformation</a> &amp;typeInformation, <span class="kw">const</span> <span class="kw">void</span> *source)</div>
+	<p class="brief">Writes the data into the buffer at the provided offset.</p>
+	<div class="description"><p>Takes care of respecting the padding/alignment requirements of the provided type. (e.g. a 3x3 matrix will be padded with 4 bytes in each row).</p>
+<p>must contain at least as many bytes as the size provided in .
+Returns the total number of written bytes, including the padding.</p>
+<p>Buffer must support CPU writes. This mean it's either explicitly created with StoreOnCPUWithGPUAccess flag, or running on a GPU that supports CPU access. The latter usually means running on an
+integrated GPU with shared memory.</p>
+<p>After all writes are finished make sure to call <a class="type-ref" href="b3d__render__GpuBuffer.html#mem-public-Flush">Flush</a>() to make the writes visible to the GPU.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ZeroOut" class="member public method">
+	<h4 class="member-name">ZeroOut</h4>
+	<div class="member-signature"><span class="kw">void</span> ZeroOut(<span class="kw">u32</span> offset, <span class="kw">u32</span> length)</div>
+	<p class="brief">Clears the specified area of the buffer.</p>
+	<div class="description"><p>Buffer must support CPU writes. This mean it's either explicitly created with StoreOnCPUWithGPUAccess flag, or running on a GPU that supports CPU access.
+The latter usually means running on an integrated GPU with shared memory.</p>
+<p>After all writes are finished make sure to call <a class="type-ref" href="b3d__render__GpuBuffer.html#mem-public-Flush">Flush</a>() to make the writes visible to the GPU.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name">Read</h4>
+	<div class="member-signature"><span class="kw">void</span> Read(<span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">void</span> *destination)</div>
+	<p class="brief">Reads the data from the buffer at the provided offset.</p>
+	<div class="description"><p>Buffer must support CPU reads. This mean it's either explicitly created with StoreOnCPUWithGPUAccess flag, or running on a GPU that supports CPU access. The latter usually means running on an
+integrated GPU with shared memory.</p>
+<p>If GPU wrote to this buffer you must ensure to issue an execution barrier which ensures all GPU units finish writing to the buffer, a GPU memory barrier that makes sure it flushes it caches into memory, and then finally call
+<a class="type-ref" href="b3d__render__GpuBuffer.html#mem-public-Invalidate">Invalidate</a>(), which forces CPU to fetch the data from the memory rather than its caches. All of this must be done before reading the data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTotalSize" class="member public method">
+	<h4 class="member-name">GetTotalSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTotalSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the total size of this buffer in bytes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSuballocationSize" class="member public method">
+	<h4 class="member-name">GetSuballocationSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSuballocationSize() <span class="kw">const</span></div>
+	<p class="brief">In case this buffer is containing multiple sub-allocated buffers, returns the size of one sub-allocation.</p>
+	<div class="description"><p>Note this size might be different than requested
+during creation as platform alignment requirements for suballocation must be respected.</p>
+<p>If the buffer doesn't have any suballocated buffers, this is equivalent to <a class="type-ref" href="b3d__GpuBuffer.html#mem-public-GetTotalSize">GetTotalSize</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMappedMemory" class="member public method">
+	<h4 class="member-name">GetMappedMemory</h4>
+	<div class="member-signature"><span class="kw">void</span> *GetMappedMemory() <span class="kw">const</span></div>
+	<p class="brief">Returns a pointer to persistently mapped memory, or nullptr if not mappable.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Flush" class="member public method">
+	<h4 class="member-name">Flush</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Flush(<span class="kw">u32</span> offset, <span class="kw">u32</span> size)</div>
+	<p class="brief">Flushes CPU writes to make them visible to the GPU.</p>
+	<div class="description"><p>Only relevant for non-coherent memory.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>offset</dt><dd>Offset from buffer start, in bytes.</dd><dt>size</dt><dd>Size of region to flush, in bytes.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Invalidate" class="member public method">
+	<h4 class="member-name">Invalidate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Invalidate(<span class="kw">u32</span> offset, <span class="kw">u32</span> size)</div>
+	<p class="brief">Invalidates GPU writes to make them visible to the CPU.</p>
+	<div class="description"><p>Only relevant for non-coherent memory.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>offset</dt><dd>Offset from buffer start, in bytes.</dd><dt>size</dt><dd>Size of region to invalidate, in bytes.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetDevice" class="member public method">
+	<h4 class="member-name">GetDevice</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;GetDevice() <span class="kw">const</span></div>
+	<p class="brief">Gets the GPU device the buffer is created on.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUseMask" class="member public method">
+	<h4 class="member-name">GetUseMask</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a> GetUseMask(GpuAccessFlags accessFlags = <a class="type-ref" href="../enums/b3d__GpuAccessFlag.html#val-Read">GpuAccessFlag::Read</a> | <a class="type-ref" href="../enums/b3d__GpuAccessFlag.html#val-Write">GpuAccessFlag::Write</a>) = 0</div>
+	<p class="brief">Returns if the buffer is currently being used on the GPU, and if so on which queues is it scheduled.</p>
+	<div class="description"><p>Allows the caller so synchronize command buffer
+execution after buffer is done being used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBoundCount" class="member public method">
+	<h4 class="member-name">GetBoundCount</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u32</span> GetBoundCount() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the amount of command buffers that the buffer is currently bound to.</p>
+	<div class="description"><p>Note that this does not specify if the command buffer has been submitted for execution or not.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetUseCount" class="member public method">
+	<h4 class="member-name">GetUseCount</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u32</span> GetUseCount() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the amount of submitted command buffers that the buffer is bound to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsRangeBound" class="member public method">
+	<h4 class="member-name">IsRangeBound</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsRangeBound(<span class="kw">u32</span> offset, <span class="kw">u32</span> size) <span class="kw">const</span> = 0</div>
+	<p class="brief">Checks if any suballocation overlapping the given byte range is bound.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsRangeInUse" class="member public method">
+	<h4 class="member-name">IsRangeInUse</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsRangeInUse(<span class="kw">u32</span> offset, <span class="kw">u32</span> size) <span class="kw">const</span> = 0</div>
+	<p class="brief">Checks if any suballocation overlapping the given byte range is in use.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GpuBuffer" class="member protected method">
+	<h4 class="member-name">GpuBuffer</h4>
+	<div class="member-signature">GpuBuffer(<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;device, <span class="kw">const</span> <a class="type-ref" href="b3d__GpuBufferCreateInformation.html">GpuBufferCreateInformation</a> &amp;createInformation, <span class="kw">u32</span> suballocationSize)</div>
+	<p class="brief">Constructs a new GPU buffer.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-SyncFromCoreObject" class="member protected method">
+	<h4 class="member-name">SyncFromCoreObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncFromCoreObject(<span class="kw">const</span> <a class="type-ref" href="b3d__CoreSyncData.html">CoreSyncData</a> &amp;data, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Update internal data from provided memory buffer that was populated with data from the owning <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RecreateInternalBuffer" class="member protected method">
+	<h4 class="member-name">RecreateInternalBuffer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RecreateInternalBuffer() = 0</div>
+	<p class="brief">Recreates the underlying buffer.</p>
+	<div class="description"><p>Note this will clear all currently written data. Old buffer will be released once its done being used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-ValidateMap" class="member protected method">
+	<h4 class="member-name">ValidateMap</h4>
+	<div class="member-signature"><span class="kw">void</span> ValidateMap(<span class="kw">u32</span> offset, <span class="kw">u32</span> size, GpuMapOptions options)</div>
+	<p class="brief">Logs a warning if the offset we're trying to map is currently being used on GPU, or is bound to any command buffer.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mInformation" class="member protected field">
+	<h4 class="member-name">mInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuBufferInformation.html">GpuBufferInformation</a> mInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDevice" class="member protected field">
+	<h4 class="member-name">mDevice</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp; mDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mName" class="member protected field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSuballocationSize" class="member protected field">
+	<h4 class="member-name">mSuballocationSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSuballocationSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTotalSize" class="member protected field">
+	<h4 class="member-name">mTotalSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTotalSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMappedMemory" class="member protected field">
+	<h4 class="member-name">mMappedMemory</h4>
+	<div class="member-signature"><span class="kw">void</span> * mMappedMemory</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

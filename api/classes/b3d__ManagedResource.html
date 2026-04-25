@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ManagedResource — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ManagedResource</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ManagedResource">
+		<code>ManagedResource()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetManagedInstance">
+		<code>GetManagedInstance() <span class="kw">const</span> -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Backup">
+		<code>Backup() -&gt; ResourceBackupData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Restore">
+		<code>Restore(<span class="kw">const</span> ResourceBackupData &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateUninitialized">
+		<code><span class="kw">static</span> CreateUninitialized() -&gt; HManagedResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateUninitializedAsShared">
+		<code><span class="kw">static</span> CreateUninitializedAsShared() -&gt; SPtr&lt;ManagedResource&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetupScriptBindings">
+		<code>SetupScriptBindings(<span class="kw">const</span> SPtr&lt;ManagedObjectInfo&gt; &amp;objectInformation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateScriptObject">
+		<code>CreateScriptObject(SPtr&lt;ManagedObjectInfo&gt; &amp;outObjectInformation) <span class="kw">const</span> -&gt; MonoObject *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMissingType">
+		<code><span class="kw">bool</span> mMissingType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSerializedObjectData">
+		<code>SPtr&lt;ManagedSerializableObject&gt; mSerializedObjectData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mObjectInformation">
+		<code>SPtr&lt;ManagedObjectInfo&gt; mObjectInformation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>ManagedResource</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ManagedResource</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Resource.html">Resource</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Resource.html">Resource</a> that internally wraps a managed resource object that can be of user-defined type.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ManagedResource" class="member public method">
+	<h4 class="member-name">ManagedResource</h4>
+	<div class="member-signature">ManagedResource()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetManagedInstance" class="member public method">
+	<h4 class="member-name">GetManagedInstance</h4>
+	<div class="member-signature">MonoObject *GetManagedInstance() <span class="kw">const</span></div>
+	<p class="brief">Returns the internal managed resource object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Backup" class="member public method">
+	<h4 class="member-name">Backup</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ResourceBackupData.html">ResourceBackupData</a> Backup()</div>
+	<p class="brief">Serializes the internal managed resource.</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> An object containing the serialized resource. You can provide this to restore()
+method to re-create the original resource.</p>
+	
+</div><div id="mem-public-Restore" class="member public method">
+	<h4 class="member-name">Restore</h4>
+	<div class="member-signature"><span class="kw">void</span> Restore(<span class="kw">const</span> <a class="type-ref" href="b3d__ResourceBackupData.html">ResourceBackupData</a> &amp;data)</div>
+	<p class="brief">Restores a resource from previously serialized data.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Serialized managed resource data that will be used for initializing the new managed
+instance.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateUninitialized" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateUninitialized</h4>
+	<div class="member-signature"><span class="kw">static</span> HManagedResource CreateUninitialized()</div>
+	<p class="brief">Creates an empty managed resource without calling <a class="type-ref" href="b3d__ManagedResource.html#mem-private-Initialize">Initialize</a>(), as a resource handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateUninitializedAsShared" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateUninitializedAsShared</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedResource.html">ManagedResource</a>&gt; CreateUninitializedAsShared()</div>
+	<p class="brief">Creates an empty managed resource without calling <a class="type-ref" href="b3d__ManagedResource.html#mem-private-Initialize">Initialize</a>(), as a shared pointer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Initialize" class="member private method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SetupScriptBindings" class="member private method">
+	<h4 class="member-name">SetupScriptBindings</h4>
+	<div class="member-signature"><span class="kw">void</span> SetupScriptBindings(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; &amp;objectInformation)</div>
+	<p class="brief">Sets up script bindings between native and managed class.</p>
+	<div class="description"><p>Must be called after creating the script object wrapper, or after assembly is reloaded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-CreateScriptObject" class="member private method">
+	<h4 class="member-name">CreateScriptObject</h4>
+	<div class="member-signature">MonoObject *CreateScriptObject(SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; &amp;outObjectInformation) <span class="kw">const</span></div>
+	<p class="brief">Creates the script object of the correct type.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outObjectInformation</dt><dd>Information about the resource type. Can be null in case the type does no longer exist.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Creates script object of the correct resource type, or if type cannot be found, script object of missing type.</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mMissingType" class="member private field">
+	<h4 class="member-name">mMissingType</h4>
+	<div class="member-signature"><span class="kw">bool</span> mMissingType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSerializedObjectData" class="member private field">
+	<h4 class="member-name">mSerializedObjectData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a>&gt; mSerializedObjectData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mObjectInformation" class="member private field">
+	<h4 class="member-name">mObjectInformation</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; mObjectInformation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

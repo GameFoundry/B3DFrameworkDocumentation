@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ProfilerOverlay — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ProfilerOverlay</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProfilerOverlay">
+		<code>ProfilerOverlay(<span class="kw">const</span> HCamera &amp;camera)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ProfilerOverlay">
+		<code>~ProfilerOverlay()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTarget">
+		<code>SetTarget(<span class="kw">const</span> HCamera &amp;camera) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Show">
+		<code>Show(ProfilerOverlayType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Hide">
+		<code>Hide() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-TargetResized">
+		<code>TargetResized() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateCpuSampleAreaSizes">
+		<code>UpdateCpuSampleAreaSizes() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateGpuSampleAreaSizes">
+		<code>UpdateGpuSampleAreaSizes() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateCpuSampleContents">
+		<code>UpdateCpuSampleContents(<span class="kw">const</span> ProfilerReport &amp;mainThreadReport, <span class="kw">const</span> ProfilerReport &amp;renderThreadReport) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateGpuSampleContents">
+		<code>UpdateGpuSampleContents(<span class="kw">const</span> GpuProfilerSample &amp;gpuReport) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastProfilerResults">
+		<code>GpuProfilerResults mLastProfilerResults</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mType">
+		<code>ProfilerOverlayType mType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTarget">
+		<code>SPtr&lt;Viewport&gt; mTarget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWidgetSO">
+		<code>HSceneObject mWidgetSO</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWidget">
+		<code>HGUIWidget mWidget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBasicLayoutLabels">
+		<code>GUILayout * mBasicLayoutLabels</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPreciseLayoutLabels">
+		<code>GUILayout * mPreciseLayoutLabels</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBasicLayoutContents">
+		<code>GUILayout * mBasicLayoutContents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPreciseLayoutContents">
+		<code>GUILayout * mPreciseLayoutContents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicName">
+		<code>GUIInteractable * mTitleBasicName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicPctOfParent">
+		<code>GUIInteractable * mTitleBasicPctOfParent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicNumCalls">
+		<code>GUIInteractable * mTitleBasicNumCalls</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicNumAllocs">
+		<code>GUIInteractable * mTitleBasicNumAllocs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicNumFrees">
+		<code>GUIInteractable * mTitleBasicNumFrees</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicAvgTime">
+		<code>GUIInteractable * mTitleBasicAvgTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicTotalTime">
+		<code>GUIInteractable * mTitleBasicTotalTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicAvgTitleSelf">
+		<code>GUIInteractable * mTitleBasicAvgTitleSelf</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitleBasicTotalTimeSelf">
+		<code>GUIInteractable * mTitleBasicTotalTimeSelf</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseName">
+		<code>GUIInteractable * mTitlePreciseName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePrecisePctOfParent">
+		<code>GUIInteractable * mTitlePrecisePctOfParent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseNumCalls">
+		<code>GUIInteractable * mTitlePreciseNumCalls</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseNumAllocs">
+		<code>GUIInteractable * mTitlePreciseNumAllocs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseNumFrees">
+		<code>GUIInteractable * mTitlePreciseNumFrees</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseAvgCycles">
+		<code>GUIInteractable * mTitlePreciseAvgCycles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseTotalCycles">
+		<code>GUIInteractable * mTitlePreciseTotalCycles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseAvgCyclesSelf">
+		<code>GUIInteractable * mTitlePreciseAvgCyclesSelf</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTitlePreciseTotalCyclesSelf">
+		<code>GUIInteractable * mTitlePreciseTotalCyclesSelf</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPULayoutFrameContents">
+		<code>GUILayout * mGPULayoutFrameContents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPULayoutFrameContentsLeft">
+		<code>GUILayout * mGPULayoutFrameContentsLeft</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPULayoutFrameContentsRight">
+		<code>GUILayout * mGPULayoutFrameContentsRight</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPULayoutSamples">
+		<code>GUILayout * mGPULayoutSamples</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPULayoutSampleLabels">
+		<code>GUILayout *[3] mGPULayoutSampleLabels</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPULayoutSampleContents">
+		<code>GUILayout *[3] mGPULayoutSampleContents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUFrameNumLbl">
+		<code>GUILabel * mGPUFrameNumLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUTimeLbl">
+		<code>GUILabel * mGPUTimeLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUDrawCallsLbl">
+		<code>GUILabel * mGPUDrawCallsLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPURenTargetChangesLbl">
+		<code>GUILabel * mGPURenTargetChangesLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUPresentsLbl">
+		<code>GUILabel * mGPUPresentsLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUClearsLbl">
+		<code>GUILabel * mGPUClearsLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUVerticesLbl">
+		<code>GUILabel * mGPUVerticesLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUPrimitivesLbl">
+		<code>GUILabel * mGPUPrimitivesLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUSamplesLbl">
+		<code>GUILabel * mGPUSamplesLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUPipelineStateChangesLbl">
+		<code>GUILabel * mGPUPipelineStateChangesLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUObjectsCreatedLbl">
+		<code>GUILabel * mGPUObjectsCreatedLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUObjectsDestroyedLbl">
+		<code>GUILabel * mGPUObjectsDestroyedLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUResourceWritesLbl">
+		<code>GUILabel * mGPUResourceWritesLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUResourceReadsLbl">
+		<code>GUILabel * mGPUResourceReadsLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUParamBindsLbl">
+		<code>GUILabel * mGPUParamBindsLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUVertexBufferBindsLbl">
+		<code>GUILabel * mGPUVertexBufferBindsLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUIndexBufferBindsLbl">
+		<code>GUILabel * mGPUIndexBufferBindsLbl</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUFrameNumStr">
+		<code>HString mGPUFrameNumStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUTimeStr">
+		<code>HString mGPUTimeStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUDrawCallsStr">
+		<code>HString mGPUDrawCallsStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPURenTargetChangesStr">
+		<code>HString mGPURenTargetChangesStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUPresentsStr">
+		<code>HString mGPUPresentsStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUClearsStr">
+		<code>HString mGPUClearsStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUVerticesStr">
+		<code>HString mGPUVerticesStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUPrimitivesStr">
+		<code>HString mGPUPrimitivesStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUSamplesStr">
+		<code>HString mGPUSamplesStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUPipelineStateChangesStr">
+		<code>HString mGPUPipelineStateChangesStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUObjectsCreatedStr">
+		<code>HString mGPUObjectsCreatedStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUObjectsDestroyedStr">
+		<code>HString mGPUObjectsDestroyedStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUResourceWritesStr">
+		<code>HString mGPUResourceWritesStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUResourceReadsStr">
+		<code>HString mGPUResourceReadsStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUParamBindsStr">
+		<code>HString mGPUParamBindsStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUVertexBufferBindsStr">
+		<code>HString mGPUVertexBufferBindsStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUIndexBufferBindsStr">
+		<code>HString mGPUIndexBufferBindsStr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBasicRows">
+		<code>Vector&lt;BasicRow&gt; mBasicRows</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPreciseRows">
+		<code>Vector&lt;PreciseRow&gt; mPreciseRows</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGPUSampleRows">
+		<code>Vector&lt;GPUSampleRow&gt;[3] mGPUSampleRows</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTargetResizedConn">
+		<code>HEvent mTargetResizedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsShown">
+		<code><span class="kw">bool</span> mIsShown</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNumGPUSamplesPerColumn">
+		<code><span class="kw">u32</span> mNumGPUSamplesPerColumn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDPIScale">
+		<code><span class="kw">float</span> mDPIScale</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Profiling.html">Profiling</a>
+				
+			
+			/ <span>ProfilerOverlay</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ProfilerOverlay</code>
+			</h1>
+			
+			
+			<div class="description"><p>Handles rendering of Profiler information as an overlay in a viewport.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ProfilerOverlay" class="member public method">
+	<h4 class="member-name">ProfilerOverlay</h4>
+	<div class="member-signature">ProfilerOverlay(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Constructs a new overlay attached to the specified parent and displayed on the provided camera.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ProfilerOverlay" class="member public method">
+	<h4 class="member-name">~ProfilerOverlay</h4>
+	<div class="member-signature">~ProfilerOverlay()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTarget" class="member public method">
+	<h4 class="member-name">SetTarget</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTarget(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Changes the camera to display the overlay on.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Show" class="member public method">
+	<h4 class="member-name">Show</h4>
+	<div class="member-signature"><span class="kw">void</span> Show(<a class="type-ref" href="../enums/b3d__ProfilerOverlayType.html">ProfilerOverlayType</a> type)</div>
+	<p class="brief">Shows the overlay of the specified type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Hide" class="member public method">
+	<h4 class="member-name">Hide</h4>
+	<div class="member-signature"><span class="kw">void</span> Hide()</div>
+	<p class="brief">Hides the overlay.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Updates overlay contents.</p>
+	<div class="description"><p>Should be called once per frame.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-TargetResized" class="member private method">
+	<h4 class="member-name">TargetResized</h4>
+	<div class="member-signature"><span class="kw">void</span> TargetResized()</div>
+	<p class="brief">Called whenever the viewport resizes in order to rearrange the GUI elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateCpuSampleAreaSizes" class="member private method">
+	<h4 class="member-name">UpdateCpuSampleAreaSizes</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateCpuSampleAreaSizes()</div>
+	<p class="brief">Updates sizes of GUI areas used for displaying CPU sample data.</p>
+	<div class="description"><p>To be called after viewport change or resize.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-UpdateGpuSampleAreaSizes" class="member private method">
+	<h4 class="member-name">UpdateGpuSampleAreaSizes</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateGpuSampleAreaSizes()</div>
+	<p class="brief">Updates sizes of GUI areas used for displaying GPU sample data.</p>
+	<div class="description"><p>To be called after viewport change or resize.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-UpdateCpuSampleContents" class="member private method">
+	<h4 class="member-name">UpdateCpuSampleContents</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateCpuSampleContents(<span class="kw">const</span> <a class="type-ref" href="b3d__ProfilerReport.html">ProfilerReport</a> &amp;mainThreadReport, <span class="kw">const</span> <a class="type-ref" href="b3d__ProfilerReport.html">ProfilerReport</a> &amp;renderThreadReport)</div>
+	<p class="brief">Updates CPU GUI elements from the data in the provided profiler reports.</p>
+	<div class="description"><p>To be called whenever a new report is
+received.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-UpdateGpuSampleContents" class="member private method">
+	<h4 class="member-name">UpdateGpuSampleContents</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateGpuSampleContents(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuProfilerSample.html">GpuProfilerSample</a> &amp;gpuReport)</div>
+	<p class="brief">Updates GPU GUI elemnts from the data in the provided profiler report.</p>
+	<div class="description"><p>To be called whenever a new report is
+received.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLastProfilerResults" class="member private field">
+	<h4 class="member-name">mLastProfilerResults</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuProfilerResults.html">GpuProfilerResults</a> mLastProfilerResults</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mType" class="member private field">
+	<h4 class="member-name">mType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__ProfilerOverlayType.html">ProfilerOverlayType</a> mType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTarget" class="member private field">
+	<h4 class="member-name">mTarget</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Viewport.html">Viewport</a>&gt; mTarget</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWidgetSO" class="member private field">
+	<h4 class="member-name">mWidgetSO</h4>
+	<div class="member-signature">HSceneObject mWidgetSO</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWidget" class="member private field">
+	<h4 class="member-name">mWidget</h4>
+	<div class="member-signature">HGUIWidget mWidget</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBasicLayoutLabels" class="member private field">
+	<h4 class="member-name">mBasicLayoutLabels</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mBasicLayoutLabels</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPreciseLayoutLabels" class="member private field">
+	<h4 class="member-name">mPreciseLayoutLabels</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mPreciseLayoutLabels</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBasicLayoutContents" class="member private field">
+	<h4 class="member-name">mBasicLayoutContents</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mBasicLayoutContents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPreciseLayoutContents" class="member private field">
+	<h4 class="member-name">mPreciseLayoutContents</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mPreciseLayoutContents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicName" class="member private field">
+	<h4 class="member-name">mTitleBasicName</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicPctOfParent" class="member private field">
+	<h4 class="member-name">mTitleBasicPctOfParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicPctOfParent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicNumCalls" class="member private field">
+	<h4 class="member-name">mTitleBasicNumCalls</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicNumCalls</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicNumAllocs" class="member private field">
+	<h4 class="member-name">mTitleBasicNumAllocs</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicNumAllocs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicNumFrees" class="member private field">
+	<h4 class="member-name">mTitleBasicNumFrees</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicNumFrees</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicAvgTime" class="member private field">
+	<h4 class="member-name">mTitleBasicAvgTime</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicAvgTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicTotalTime" class="member private field">
+	<h4 class="member-name">mTitleBasicTotalTime</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicTotalTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicAvgTitleSelf" class="member private field">
+	<h4 class="member-name">mTitleBasicAvgTitleSelf</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicAvgTitleSelf</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitleBasicTotalTimeSelf" class="member private field">
+	<h4 class="member-name">mTitleBasicTotalTimeSelf</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitleBasicTotalTimeSelf</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseName" class="member private field">
+	<h4 class="member-name">mTitlePreciseName</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePrecisePctOfParent" class="member private field">
+	<h4 class="member-name">mTitlePrecisePctOfParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePrecisePctOfParent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseNumCalls" class="member private field">
+	<h4 class="member-name">mTitlePreciseNumCalls</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseNumCalls</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseNumAllocs" class="member private field">
+	<h4 class="member-name">mTitlePreciseNumAllocs</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseNumAllocs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseNumFrees" class="member private field">
+	<h4 class="member-name">mTitlePreciseNumFrees</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseNumFrees</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseAvgCycles" class="member private field">
+	<h4 class="member-name">mTitlePreciseAvgCycles</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseAvgCycles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseTotalCycles" class="member private field">
+	<h4 class="member-name">mTitlePreciseTotalCycles</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseTotalCycles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseAvgCyclesSelf" class="member private field">
+	<h4 class="member-name">mTitlePreciseAvgCyclesSelf</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseAvgCyclesSelf</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTitlePreciseTotalCyclesSelf" class="member private field">
+	<h4 class="member-name">mTitlePreciseTotalCyclesSelf</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> * mTitlePreciseTotalCyclesSelf</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPULayoutFrameContents" class="member private field">
+	<h4 class="member-name">mGPULayoutFrameContents</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mGPULayoutFrameContents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPULayoutFrameContentsLeft" class="member private field">
+	<h4 class="member-name">mGPULayoutFrameContentsLeft</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mGPULayoutFrameContentsLeft</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPULayoutFrameContentsRight" class="member private field">
+	<h4 class="member-name">mGPULayoutFrameContentsRight</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mGPULayoutFrameContentsRight</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPULayoutSamples" class="member private field">
+	<h4 class="member-name">mGPULayoutSamples</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mGPULayoutSamples</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPULayoutSampleLabels" class="member private field">
+	<h4 class="member-name">mGPULayoutSampleLabels</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> *[3] mGPULayoutSampleLabels</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPULayoutSampleContents" class="member private field">
+	<h4 class="member-name">mGPULayoutSampleContents</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> *[3] mGPULayoutSampleContents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUFrameNumLbl" class="member private field">
+	<h4 class="member-name">mGPUFrameNumLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUFrameNumLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUTimeLbl" class="member private field">
+	<h4 class="member-name">mGPUTimeLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUTimeLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUDrawCallsLbl" class="member private field">
+	<h4 class="member-name">mGPUDrawCallsLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUDrawCallsLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPURenTargetChangesLbl" class="member private field">
+	<h4 class="member-name">mGPURenTargetChangesLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPURenTargetChangesLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUPresentsLbl" class="member private field">
+	<h4 class="member-name">mGPUPresentsLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUPresentsLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUClearsLbl" class="member private field">
+	<h4 class="member-name">mGPUClearsLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUClearsLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUVerticesLbl" class="member private field">
+	<h4 class="member-name">mGPUVerticesLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUVerticesLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUPrimitivesLbl" class="member private field">
+	<h4 class="member-name">mGPUPrimitivesLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUPrimitivesLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUSamplesLbl" class="member private field">
+	<h4 class="member-name">mGPUSamplesLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUSamplesLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUPipelineStateChangesLbl" class="member private field">
+	<h4 class="member-name">mGPUPipelineStateChangesLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUPipelineStateChangesLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUObjectsCreatedLbl" class="member private field">
+	<h4 class="member-name">mGPUObjectsCreatedLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUObjectsCreatedLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUObjectsDestroyedLbl" class="member private field">
+	<h4 class="member-name">mGPUObjectsDestroyedLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUObjectsDestroyedLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUResourceWritesLbl" class="member private field">
+	<h4 class="member-name">mGPUResourceWritesLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUResourceWritesLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUResourceReadsLbl" class="member private field">
+	<h4 class="member-name">mGPUResourceReadsLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUResourceReadsLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUParamBindsLbl" class="member private field">
+	<h4 class="member-name">mGPUParamBindsLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUParamBindsLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUVertexBufferBindsLbl" class="member private field">
+	<h4 class="member-name">mGPUVertexBufferBindsLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUVertexBufferBindsLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUIndexBufferBindsLbl" class="member private field">
+	<h4 class="member-name">mGPUIndexBufferBindsLbl</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILabel.html">GUILabel</a> * mGPUIndexBufferBindsLbl</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUFrameNumStr" class="member private field">
+	<h4 class="member-name">mGPUFrameNumStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUFrameNumStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUTimeStr" class="member private field">
+	<h4 class="member-name">mGPUTimeStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUTimeStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUDrawCallsStr" class="member private field">
+	<h4 class="member-name">mGPUDrawCallsStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUDrawCallsStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPURenTargetChangesStr" class="member private field">
+	<h4 class="member-name">mGPURenTargetChangesStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPURenTargetChangesStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUPresentsStr" class="member private field">
+	<h4 class="member-name">mGPUPresentsStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUPresentsStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUClearsStr" class="member private field">
+	<h4 class="member-name">mGPUClearsStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUClearsStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUVerticesStr" class="member private field">
+	<h4 class="member-name">mGPUVerticesStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUVerticesStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUPrimitivesStr" class="member private field">
+	<h4 class="member-name">mGPUPrimitivesStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUPrimitivesStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUSamplesStr" class="member private field">
+	<h4 class="member-name">mGPUSamplesStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUSamplesStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUPipelineStateChangesStr" class="member private field">
+	<h4 class="member-name">mGPUPipelineStateChangesStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUPipelineStateChangesStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUObjectsCreatedStr" class="member private field">
+	<h4 class="member-name">mGPUObjectsCreatedStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUObjectsCreatedStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUObjectsDestroyedStr" class="member private field">
+	<h4 class="member-name">mGPUObjectsDestroyedStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUObjectsDestroyedStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUResourceWritesStr" class="member private field">
+	<h4 class="member-name">mGPUResourceWritesStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUResourceWritesStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUResourceReadsStr" class="member private field">
+	<h4 class="member-name">mGPUResourceReadsStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUResourceReadsStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUParamBindsStr" class="member private field">
+	<h4 class="member-name">mGPUParamBindsStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUParamBindsStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUVertexBufferBindsStr" class="member private field">
+	<h4 class="member-name">mGPUVertexBufferBindsStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUVertexBufferBindsStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUIndexBufferBindsStr" class="member private field">
+	<h4 class="member-name">mGPUIndexBufferBindsStr</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HString.html">HString</a> mGPUIndexBufferBindsStr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBasicRows" class="member private field">
+	<h4 class="member-name">mBasicRows</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ProfilerOverlay__BasicRow.html">BasicRow</a>&gt; mBasicRows</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPreciseRows" class="member private field">
+	<h4 class="member-name">mPreciseRows</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ProfilerOverlay__PreciseRow.html">PreciseRow</a>&gt; mPreciseRows</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGPUSampleRows" class="member private field">
+	<h4 class="member-name">mGPUSampleRows</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__ProfilerOverlay__GPUSampleRow.html">GPUSampleRow</a>&gt;[3] mGPUSampleRows</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTargetResizedConn" class="member private field">
+	<h4 class="member-name">mTargetResizedConn</h4>
+	<div class="member-signature">HEvent mTargetResizedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsShown" class="member private field">
+	<h4 class="member-name">mIsShown</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsShown</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNumGPUSamplesPerColumn" class="member private field">
+	<h4 class="member-name">mNumGPUSamplesPerColumn</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNumGPUSamplesPerColumn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDPIScale" class="member private field">
+	<h4 class="member-name">mDPIScale</h4>
+	<div class="member-signature"><span class="kw">float</span> mDPIScale</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

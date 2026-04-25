@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ManagedSerializableList — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ManagedSerializableList</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ManagedSerializableList">
+		<code>ManagedSerializableList(<span class="kw">const</span> ConstructPrivately &amp;dummy, <span class="kw">const</span> SPtr&lt;ManagedTypeInfoList&gt; &amp;typeInfo, MonoObject *managedInstance)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ManagedSerializableList-1">
+		<code>ManagedSerializableList(<span class="kw">const</span> ConstructPrivately &amp;dummy)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ManagedSerializableList">
+		<code>~ManagedSerializableList() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetManagedInstance">
+		<code>GetManagedInstance() <span class="kw">const</span> -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeInfo">
+		<code>GetTypeInfo() <span class="kw">const</span> -&gt; SPtr&lt;ManagedTypeInfoList&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Resize">
+		<code>Resize(<span class="kw">u32</span> newSize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFieldData">
+		<code>SetFieldData(<span class="kw">u32</span> arrayIdx, <span class="kw">const</span> SPtr&lt;ManagedSerializableFieldData&gt; &amp;val) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFieldData">
+		<code>GetFieldData(<span class="kw">u32</span> arrayIdx) -&gt; SPtr&lt;ManagedSerializableFieldData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLength">
+		<code>GetLength() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Serialize">
+		<code>Serialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Deserialize">
+		<code>Deserialize() -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateFromExisting">
+		<code><span class="kw">static</span> CreateFromExisting(MonoObject *managedInstance, <span class="kw">const</span> SPtr&lt;ManagedTypeInfoList&gt; &amp;typeInfo) -&gt; SPtr&lt;ManagedSerializableList&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateNew">
+		<code><span class="kw">static</span> CreateNew(<span class="kw">const</span> SPtr&lt;ManagedTypeInfoList&gt; &amp;typeInfo, <span class="kw">u32</span> size) -&gt; SPtr&lt;ManagedSerializableList&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateManagedInstance">
+		<code><span class="kw">static</span> CreateManagedInstance(<span class="kw">const</span> SPtr&lt;ManagedTypeInfoList&gt; &amp;typeInfo, <span class="kw">u32</span> size) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitMonoObjects">
+		<code>InitMonoObjects(MonoClass *listClass) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetLengthInternal">
+		<code>GetLengthInternal() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetFieldData-1">
+		<code>SetFieldData(MonoObject *obj, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> SPtr&lt;ManagedSerializableFieldData&gt; &amp;val) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AddFieldDataInternal">
+		<code>AddFieldDataInternal(<span class="kw">const</span> SPtr&lt;ManagedSerializableFieldData&gt; &amp;val) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateEmpty">
+		<code><span class="kw">static</span> CreateEmpty() -&gt; SPtr&lt;ManagedSerializableList&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGCHandle">
+		<code>uint32_t mGCHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAddMethod">
+		<code>MonoMethod * mAddMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAddRangeMethod">
+		<code>MonoMethod * mAddRangeMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mClearMethod">
+		<code>MonoMethod * mClearMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCopyToMethod">
+		<code>MonoMethod * mCopyToMethod</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mItemProp">
+		<code>MonoProperty * mItemProp</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCountProp">
+		<code>MonoProperty * mCountProp</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mListTypeInfo">
+		<code>SPtr&lt;ManagedTypeInfoList&gt; mListTypeInfo</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCachedEntries">
+		<code>Vector&lt;SPtr&lt;ManagedSerializableFieldData&gt;&gt; mCachedEntries</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mNumElements">
+		<code><span class="kw">u32</span> mNumElements</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>ManagedSerializableList</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ManagedSerializableList</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+				
+			</div>
+			
+			<div class="description"><p>Allows access to an underlying managed list, or a cached version of that list that can be serialized/deserialized.</p>
+<p>You can transfer an object in linked state to serialized state by calling serialize(). If an object is in serialized
+state you can call deserialize() to populated a managed object from the cached data.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ManagedSerializableList" class="member public method">
+	<h4 class="member-name">ManagedSerializableList</h4>
+	<div class="member-signature">ManagedSerializableList(<span class="kw">const</span> <a class="type-ref" href="b3d__SceneInstance__ConstructPrivately.html">ConstructPrivately</a> &amp;dummy, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfoList.html">ManagedTypeInfoList</a>&gt; &amp;typeInfo, MonoObject *managedInstance)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ManagedSerializableList-1" class="member public method">
+	<h4 class="member-name">ManagedSerializableList</h4>
+	<div class="member-signature">ManagedSerializableList(<span class="kw">const</span> <a class="type-ref" href="b3d__SceneInstance__ConstructPrivately.html">ConstructPrivately</a> &amp;dummy)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ManagedSerializableList" class="member public method">
+	<h4 class="member-name">~ManagedSerializableList</h4>
+	<div class="member-signature">~ManagedSerializableList() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetManagedInstance" class="member public method">
+	<h4 class="member-name">GetManagedInstance</h4>
+	<div class="member-signature">MonoObject *GetManagedInstance() <span class="kw">const</span></div>
+	<p class="brief">Returns the internal managed instance of the list.</p>
+	<div class="description"><p>This will return null if the object is in serialized mode.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeInfo" class="member public method">
+	<h4 class="member-name">GetTypeInfo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfoList.html">ManagedTypeInfoList</a>&gt; GetTypeInfo() <span class="kw">const</span></div>
+	<p class="brief">Returns the type information for the internal list.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Resize" class="member public method">
+	<h4 class="member-name">Resize</h4>
+	<div class="member-signature"><span class="kw">void</span> Resize(<span class="kw">u32</span> newSize)</div>
+	<p class="brief">Changes the size of the list.</p>
+	<div class="description"><p>Operates on managed object if in linked state, or on cached data otherwise.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFieldData" class="member public method">
+	<h4 class="member-name">SetFieldData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFieldData(<span class="kw">u32</span> arrayIdx, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; &amp;val)</div>
+	<p class="brief">Sets a new element value at the specified list index.</p>
+	<div class="description"><p>Operates on managed object if in linked state, or on cached
+data otherwise.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>arrayIdx</dt><dd>Index at which to set the value.</dd><dt>val</dt><dd>Wrapper around the value to store in the list. Must be of the list element type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetFieldData" class="member public method">
+	<h4 class="member-name">GetFieldData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; GetFieldData(<span class="kw">u32</span> arrayIdx)</div>
+	<p class="brief">Returns the element value at the specified list index.</p>
+	<div class="description"><p>Operates on managed object if in linked state, or on
+cached data otherwise.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>arrayIdx</dt><dd>Index at which to retrieve the value.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A wrapper around the element value in the list.</p>
+	
+</div><div id="mem-public-GetLength" class="member public method">
+	<h4 class="member-name">GetLength</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetLength() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of the list.</p>
+	<div class="description"><p>Operates on managed object if in linked state, or on cached data otherwise.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Serialize" class="member public method">
+	<h4 class="member-name">Serialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Serialize()</div>
+	<p class="brief">Serializes the internal managed object into a set of cached data that can be saved in memory/disk and can be
+deserialized later.</p>
+	<div class="description"><p>The internal managed object will be freed (if no other references to it). Calling serialize()
+again will have no result.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Deserialize" class="member public method">
+	<h4 class="member-name">Deserialize</h4>
+	<div class="member-signature">MonoObject *Deserialize()</div>
+	<p class="brief">Deserializes a set of cached data into a managed object.</p>
+	<div class="description"><p>This action may fail in case the cached data contains a
+type that no longer exists in which case null is returned.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> Newly created object initialized with the cached data.</p>
+	
+</div><div id="mem-public-CreateFromExisting" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateFromExisting</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableList.html">ManagedSerializableList</a>&gt; CreateFromExisting(MonoObject *managedInstance, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfoList.html">ManagedTypeInfoList</a>&gt; &amp;typeInfo)</div>
+	<p class="brief">Creates a managed serializable list that references an existing managed list.</p>
+	<div class="description"><p>Created object will be in linked
+mode.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>managedInstance</dt><dd>Constructed managed instance of the list to link with. Its type must correspond with
+the provided type info.</dd><dt>typeInfo</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> information for the list and its elements.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateNew" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateNew</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableList.html">ManagedSerializableList</a>&gt; CreateNew(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfoList.html">ManagedTypeInfoList</a>&gt; &amp;typeInfo, <span class="kw">u32</span> size)</div>
+	<p class="brief">Creates a managed serializable list that creates and references a brand new managed list instance.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>typeInfo</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the list to create.</dd><dt>size</dt><dd>Initial size of the list.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateManagedInstance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateManagedInstance</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateManagedInstance(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfoList.html">ManagedTypeInfoList</a>&gt; &amp;typeInfo, <span class="kw">u32</span> size)</div>
+	<p class="brief">Creates a managed list instance.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>typeInfo</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the list to create.</dd><dt>size</dt><dd>Initial size of the list.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-InitMonoObjects" class="member protected method">
+	<h4 class="member-name">InitMonoObjects</h4>
+	<div class="member-signature"><span class="kw">void</span> InitMonoObjects(<a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *listClass)</div>
+	<p class="brief">Retrieves needed Mono types and methods.</p>
+	<div class="description"><p>Should be called before performing any operations with the managed
+object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetLengthInternal" class="member protected method">
+	<h4 class="member-name">GetLengthInternal</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetLengthInternal() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of the list.</p>
+	<div class="description"><p>Operates on the internal managed object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-SetFieldData-1" class="member protected method">
+	<h4 class="member-name">SetFieldData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFieldData(MonoObject *obj, <span class="kw">u32</span> arrayIdx, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; &amp;val)</div>
+	<p class="brief">Sets a new element value at the specified array index.</p>
+	<div class="description"><p>Operates on the provided managed instance.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>obj</dt><dd>Managed instance in which to set the data in.</dd><dt>arrayIdx</dt><dd>Index at which to set the value.</dd><dt>val</dt><dd>Wrapper around the value to store in the array. Must be of the array element type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-AddFieldDataInternal" class="member protected method">
+	<h4 class="member-name">AddFieldDataInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> AddFieldDataInternal(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt; &amp;val)</div>
+	<p class="brief">Appends data to the end of the list.</p>
+	<div class="description"><p>Operates on the internal managed object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CreateEmpty" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CreateEmpty</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableList.html">ManagedSerializableList</a>&gt; CreateEmpty()</div>
+	<p class="brief">Creates an empty and uninitialized object used for serialization purposes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mGCHandle" class="member protected field">
+	<h4 class="member-name">mGCHandle</h4>
+	<div class="member-signature">uint32_t mGCHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAddMethod" class="member protected field">
+	<h4 class="member-name">mAddMethod</h4>
+	<div class="member-signature">MonoMethod * mAddMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAddRangeMethod" class="member protected field">
+	<h4 class="member-name">mAddRangeMethod</h4>
+	<div class="member-signature">MonoMethod * mAddRangeMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mClearMethod" class="member protected field">
+	<h4 class="member-name">mClearMethod</h4>
+	<div class="member-signature">MonoMethod * mClearMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCopyToMethod" class="member protected field">
+	<h4 class="member-name">mCopyToMethod</h4>
+	<div class="member-signature">MonoMethod * mCopyToMethod</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mItemProp" class="member protected field">
+	<h4 class="member-name">mItemProp</h4>
+	<div class="member-signature">MonoProperty * mItemProp</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCountProp" class="member protected field">
+	<h4 class="member-name">mCountProp</h4>
+	<div class="member-signature">MonoProperty * mCountProp</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mListTypeInfo" class="member protected field">
+	<h4 class="member-name">mListTypeInfo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedTypeInfoList.html">ManagedTypeInfoList</a>&gt; mListTypeInfo</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCachedEntries" class="member protected field">
+	<h4 class="member-name">mCachedEntries</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableFieldData.html">ManagedSerializableFieldData</a>&gt;&gt; mCachedEntries</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mNumElements" class="member protected field">
+	<h4 class="member-name">mNumElements</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNumElements</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

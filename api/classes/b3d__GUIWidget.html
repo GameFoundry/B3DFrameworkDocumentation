@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIWidget — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIWidget</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIWidget-1">
+		<code>GUIWidget()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUIWidget">
+		<code><span class="kw">virtual</span> ~GUIWidget() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStyleSheetCascade">
+		<code>GetStyleSheetCascade() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIStyleSheetCascade &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStyleSheetCascadeAsShared">
+		<code>GetStyleSheetCascadeAsShared() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;<span class="kw">const</span> GUIStyleSheetCascade&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStyleSheetCascade">
+		<code>SetStyleSheetCascade(<span class="kw">const</span> SPtr&lt;<span class="kw">const</span> GUIStyleSheetCascade&gt; &amp;styleSheetCascade) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPanel">
+		<code>GetPanel() <span class="kw">const</span> -&gt; GUIPanel *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDepth">
+		<code>SetDepth(<span class="kw">u8</span> depth) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDepth">
+		<code>GetDepth() <span class="kw">const</span> -&gt; <span class="kw">u8</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InBounds">
+		<code>InBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBounds">
+		<code>GetBounds() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIPhysicalArea &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDPIScale">
+		<code>GetDPIScale() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDPIScale">
+		<code>SetDPIScale(<span class="kw">float</span> dpiScale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTarget">
+		<code>GetTarget() <span class="kw">const</span> -&gt; Viewport *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCamera">
+		<code>SetCamera(<span class="kw">const</span> HCamera &amp;camera) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCamera">
+		<code>GetCamera() <span class="kw">const</span> -&gt; HCamera</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetElements">
+		<code>GetElements() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;GUIRenderable *&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnOwnerTargetResized">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnOwnerTargetResized</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnOwnerWindowFocusChanged">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnOwnerWindowFocusChanged</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterElement">
+		<code>RegisterElement(GUIElement *guiElement) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UnregisterElement">
+		<code>UnregisterElement(GUIElement *guiElementBase) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyElementVisibilityChanged">
+		<code>NotifyElementVisibilityChanged(GUIElement *guiElement, <span class="kw">bool</span> isVisible) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetDefaultNavGroupInternal">
+		<code>GetDefaultNavGroupInternal() <span class="kw">const</span> -&gt; SPtr&lt;GUINavGroup&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkMeshDirty">
+		<code>MarkMeshDirty(GUIElement *elem) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkContentDirty">
+		<code>MarkContentDirty(GUIElement *elem) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkLayoutDirty">
+		<code>MarkLayoutDirty(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkAbsoluteCoordinatesDirty">
+		<code>MarkAbsoluteCoordinatesDirty(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateLayout">
+		<code>UpdateLayout() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateLayout-1">
+		<code>UpdateLayout(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateRenderTarget">
+		<code>UpdateRenderTarget() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RebuildDirtyRenderData">
+		<code>RebuildDirtyRenderData() -&gt; GUIDrawGroupRenderDataUpdate</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GUIWidget">
+		<code>GUIWidget(<span class="kw">const</span> HSceneObject &amp;parent, <span class="kw">const</span> HCamera &amp;camera)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Update">
+		<code>Update() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnCreated">
+		<code>OnCreated() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDestroyed">
+		<code>OnDestroyed() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnTransformChanged">
+		<code>OnTransformChanged(TransformChangedFlags flags) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OwnerTargetResized">
+		<code><span class="kw">virtual</span> OwnerTargetResized() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OwnerWindowFocusChanged">
+		<code><span class="kw">virtual</span> OwnerWindowFocusChanged() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateBounds">
+		<code>UpdateBounds() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateRootPanel">
+		<code>UpdateRootPanel() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCamera">
+		<code>HCamera mCamera</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mElements">
+		<code>Vector&lt;GUIRenderable *&gt; mElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBatches">
+		<code>GUIMeshBatches mBatches</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPanel">
+		<code>GUIPanel * mPanel</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDepth">
+		<code><span class="kw">u8</span> mDepth</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDefaultNavGroup">
+		<code>SPtr&lt;GUINavGroup&gt; mDefaultNavGroup</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDPIScale">
+		<code><span class="kw">float</span> mDPIScale</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyContents">
+		<code>Set&lt;GUIRenderable *&gt; mDirtyContents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyContentsTemp">
+		<code>Set&lt;GUIRenderable *&gt; mDirtyContentsTemp</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyLayoutOrAbsoluteCoordinates">
+		<code>UnorderedSet&lt;GUIElement *&gt; mDirtyLayoutOrAbsoluteCoordinates</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCachedRTId">
+		<code><span class="kw">u64</span> mCachedRTId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWidgetIsDirty">
+		<code><span class="kw">bool</span> mWidgetIsDirty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBounds">
+		<code>GUIPhysicalArea mBounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mStyleSheetCascade">
+		<code>SPtr&lt;<span class="kw">const</span> GUIStyleSheetCascade&gt; mStyleSheetCascade</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIWidget</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIWidget</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Component.html">Component</a>
+				
+			</div>
+			
+			<div class="description"><p>A top level container for all types of GUI elements.</p>
+<p>Every GUI element, layout or area must be assigned to a widget
+in order to be rendered.</p>
+<p>Widgets are the only GUI objects that may be arbitrarily transformed, allowing you to create 3D interfaces.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIWidget-1" class="member public method">
+	<h4 class="member-name">GUIWidget</h4>
+	<div class="member-signature">GUIWidget()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUIWidget" class="member public method">
+	<h4 class="member-name">~GUIWidget</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUIWidget() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStyleSheetCascade" class="member public method">
+	<h4 class="member-name">GetStyleSheetCascade</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GUIStyleSheetCascade.html">GUIStyleSheetCascade</a> &amp;GetStyleSheetCascade() <span class="kw">const</span></div>
+	<p class="brief">Determines the style sheets that all GUI elements part of this widget will lookup styles in.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStyleSheetCascadeAsShared" class="member public method">
+	<h4 class="member-name">GetStyleSheetCascadeAsShared</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__GUIStyleSheetCascade.html">GUIStyleSheetCascade</a>&gt; &amp;GetStyleSheetCascadeAsShared() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetStyleSheetCascade" class="member public method">
+	<h4 class="member-name">SetStyleSheetCascade</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStyleSheetCascade(<span class="kw">const</span> SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__GUIStyleSheetCascade.html">GUIStyleSheetCascade</a>&gt; &amp;styleSheetCascade)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPanel" class="member public method">
+	<h4 class="member-name">GetPanel</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIPanel.html">GUIPanel</a> *GetPanel() <span class="kw">const</span></div>
+	<p class="brief">Returns the root GUI panel for the widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetDepth" class="member public method">
+	<h4 class="member-name">SetDepth</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDepth(<span class="kw">u8</span> depth)</div>
+	<p class="brief">Determines the depth to render the widget at.</p>
+	<div class="description"><p>If two widgets overlap the widget with the lower depth will be
+rendered in front.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDepth" class="member public method">
+	<h4 class="member-name">GetDepth</h4>
+	<div class="member-signature"><span class="kw">u8</span> GetDepth() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-InBounds" class="member public method">
+	<h4 class="member-name">InBounds</h4>
+	<div class="member-signature"><span class="kw">bool</span> InBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span></div>
+	<p class="brief">Checks are the specified coordinates within widget bounds.</p>
+	<div class="description"><p>Coordinates should be relative to the parent window.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBounds" class="member public method">
+	<h4 class="member-name">GetBounds</h4>
+	<div class="member-signature"><span class="kw">const</span> GUIPhysicalArea &amp;GetBounds() <span class="kw">const</span></div>
+	<p class="brief">Returns bounds of the widget, relative to the parent window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDPIScale" class="member public method">
+	<h4 class="member-name">GetDPIScale</h4>
+	<div class="member-signature"><span class="kw">float</span> GetDPIScale() <span class="kw">const</span></div>
+	<p class="brief">Returns currently set DPI scale.</p>
+	<div class="description"><p>Scale of 1.0 corresponds to 96 DPI.
+physical pixel = logical pixel * DPI scale
+logical pixel = physical pixel / DPI ccale;</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetDPIScale" class="member public method">
+	<h4 class="member-name">SetDPIScale</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDPIScale(<span class="kw">float</span> dpiScale)</div>
+	<p class="brief">Changes the DPI scale of all the GUI elements in the widget.</p>
+	<div class="description"><p>Triggers a full GUI rebuild.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTarget" class="member public method">
+	<h4 class="member-name">GetTarget</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Viewport.html">Viewport</a> *GetTarget() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetCamera" class="member public method">
+	<h4 class="member-name">SetCamera</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCamera(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Changes to which camera does the widget output its contents.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCamera" class="member public method">
+	<h4 class="member-name">GetCamera</h4>
+	<div class="member-signature">HCamera GetCamera() <span class="kw">const</span></div>
+	<p class="brief">Returns the camera this widget is being rendered to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetElements" class="member public method">
+	<h4 class="member-name">GetElements</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *&gt; &amp;GetElements() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of all elements parented to this widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnOwnerTargetResized" class="member public field">
+	<h4 class="member-name">OnOwnerTargetResized</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnOwnerTargetResized</div>
+	<p class="brief">Triggered when the widget's viewport size changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnOwnerWindowFocusChanged" class="member public field">
+	<h4 class="member-name">OnOwnerWindowFocusChanged</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnOwnerWindowFocusChanged</div>
+	<p class="brief">Triggered when the parent window gained or lost focus.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-RegisterElement" class="member internal method">
+	<h4 class="member-name">RegisterElement</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *guiElement)</div>
+	<p class="brief">Registers a new element as a child of the widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UnregisterElement" class="member internal method">
+	<h4 class="member-name">UnregisterElement</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *guiElementBase)</div>
+	<p class="brief">Unregisters an element from the widget.</p>
+	<div class="description"><p>Usually called when the element is destroyed, or reparented to another
+widget.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyElementVisibilityChanged" class="member internal method">
+	<h4 class="member-name">NotifyElementVisibilityChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyElementVisibilityChanged(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *guiElement, <span class="kw">bool</span> isVisible)</div>
+	<p class="brief">Called when a registered GUI element is hidden, culled or visible.</p>
+	<div class="description"><p>Only needs to be called if visibility changes after registration.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetDefaultNavGroupInternal" class="member internal method">
+	<h4 class="member-name">GetDefaultNavGroupInternal</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUINavGroup.html">GUINavGroup</a>&gt; GetDefaultNavGroupInternal() <span class="kw">const</span></div>
+	<p class="brief">Returns the default navigation group assigned to all elements of this widget that don't have an explicit nav-
+group.</p>
+	<div class="description"><p>See GUIElement::setNavGroup().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-MarkMeshDirty" class="member internal method">
+	<h4 class="member-name">MarkMeshDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkMeshDirty(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *elem)</div>
+	<p class="brief">Marks the widget mesh dirty requiring a mesh rebuild.</p>
+	<div class="description"><p>Provided element is the one that requested the mesh update.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-MarkContentDirty" class="member internal method">
+	<h4 class="member-name">MarkContentDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkContentDirty(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *elem)</div>
+	<p class="brief">Marks the elements content as dirty, meaning its internal mesh will need to be rebuilt (this implies the entire
+widget mesh will be rebuilt as well).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-MarkLayoutDirty" class="member internal method">
+	<h4 class="member-name">MarkLayoutDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkLayoutDirty(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Marks the element layout as dirty.</p>
+	<div class="description"><p>This means layout for the element and all child elements will be re-calculated.</p>
+<p>Note you almost always want to call this method on a parent of the GUI element whose layout needs to update. In particular,
+you want to call it on the top-most parent that doesn't have a fixed size. This is because size changes in a child element
+can affect its siblings as well as parents, if those elements are using automatic layouts.</p>
+<p>If
+is null, then entire widget's layout will be marked as dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-MarkAbsoluteCoordinatesDirty" class="member internal method">
+	<h4 class="member-name">MarkAbsoluteCoordinatesDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkAbsoluteCoordinatesDirty(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Marks the element's absolute coordinates as dirty.</p>
+	<div class="description"><p>This will trigger a recalculation of absolute coordinates for
+all the children of .
+You should call this when a GUI element moves, or when the area its children
+are viewed through changes (e.g. scroll area is scrolled).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateLayout" class="member internal method">
+	<h4 class="member-name">UpdateLayout</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateLayout()</div>
+	<p class="brief">Updates the layout of all child elements, repositioning and resizing them as needed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateLayout-1" class="member internal method">
+	<h4 class="member-name">UpdateLayout</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateLayout(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Updates the layout of the provided element, and queues content updates.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateRenderTarget" class="member internal method">
+	<h4 class="member-name">UpdateRenderTarget</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateRenderTarget()</div>
+	<p class="brief">Checks if the render target of the destination camera changed, and updates the widget with new information if
+it has.</p>
+	<div class="description"><p>Should be called every frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-RebuildDirtyRenderData" class="member internal method">
+	<h4 class="member-name">RebuildDirtyRenderData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIDrawGroupRenderDataUpdate.html">GUIDrawGroupRenderDataUpdate</a> RebuildDirtyRenderData()</div>
+	<p class="brief">Rebuilds any dirty data required for GUI element rendering and returns the data required for updating the GUI
+renderer.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GUIWidget" class="member protected method">
+	<h4 class="member-name">GUIWidget</h4>
+	<div class="member-signature">GUIWidget(<span class="kw">const</span> HSceneObject &amp;parent, <span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Constructs a new GUI widget attached to the specified parent scene object.</p>
+	<div class="description"><p>Widget elements will be rendered on
+the provided camera.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Update" class="member protected method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update() <span class="kw">override</span></div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Only called if the component is in Running state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnCreated" class="member protected method">
+	<h4 class="member-name">OnCreated</h4>
+	<div class="member-signature"><span class="kw">void</span> OnCreated() <span class="kw">override</span></div>
+	<p class="brief">Called once when the component has been created.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDestroyed" class="member protected method">
+	<h4 class="member-name">OnDestroyed</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDestroyed() <span class="kw">override</span></div>
+	<p class="brief">Called once just before the component is destroyed.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnTransformChanged" class="member protected method">
+	<h4 class="member-name">OnTransformChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> OnTransformChanged(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags) <span class="kw">override</span></div>
+	<p class="brief">Called when the component's parent scene object has changed.</p>
+	<div class="description"><p>Not called if the component is in Stopped state.
+Also only called if necessary notify flags are set via SetNotifyFlagsInternal().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OwnerTargetResized" class="member protected method">
+	<h4 class="member-name">OwnerTargetResized</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OwnerTargetResized()</div>
+	<p class="brief">Called when the viewport size changes and widget elements need to be updated.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OwnerWindowFocusChanged" class="member protected method">
+	<h4 class="member-name">OwnerWindowFocusChanged</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OwnerWindowFocusChanged()</div>
+	<p class="brief">Called when the parent window gained or lost focus.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-UpdateBounds" class="member private method">
+	<h4 class="member-name">UpdateBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateBounds() <span class="kw">const</span></div>
+	<p class="brief">Calculates widget bounds using the bounds of all child elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateRootPanel" class="member private method">
+	<h4 class="member-name">UpdateRootPanel</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateRootPanel()</div>
+	<p class="brief">Updates the size of the primary GUI panel based on the viewport.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCamera" class="member private field">
+	<h4 class="member-name">mCamera</h4>
+	<div class="member-signature">HCamera mCamera</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mElements" class="member private field">
+	<h4 class="member-name">mElements</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *&gt; mElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBatches" class="member private field">
+	<h4 class="member-name">mBatches</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIMeshBatches.html">GUIMeshBatches</a> mBatches</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPanel" class="member private field">
+	<h4 class="member-name">mPanel</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIPanel.html">GUIPanel</a> * mPanel</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDepth" class="member private field">
+	<h4 class="member-name">mDepth</h4>
+	<div class="member-signature"><span class="kw">u8</span> mDepth</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDefaultNavGroup" class="member private field">
+	<h4 class="member-name">mDefaultNavGroup</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUINavGroup.html">GUINavGroup</a>&gt; mDefaultNavGroup</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDPIScale" class="member private field">
+	<h4 class="member-name">mDPIScale</h4>
+	<div class="member-signature"><span class="kw">float</span> mDPIScale</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyContents" class="member private field">
+	<h4 class="member-name">mDirtyContents</h4>
+	<div class="member-signature">Set&lt;<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *&gt; mDirtyContents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyContentsTemp" class="member private field">
+	<h4 class="member-name">mDirtyContentsTemp</h4>
+	<div class="member-signature">Set&lt;<a class="type-ref" href="b3d__GUIRenderable.html">GUIRenderable</a> *&gt; mDirtyContentsTemp</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyLayoutOrAbsoluteCoordinates" class="member private field">
+	<h4 class="member-name">mDirtyLayoutOrAbsoluteCoordinates</h4>
+	<div class="member-signature">UnorderedSet&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *&gt; mDirtyLayoutOrAbsoluteCoordinates</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCachedRTId" class="member private field">
+	<h4 class="member-name">mCachedRTId</h4>
+	<div class="member-signature"><span class="kw">u64</span> mCachedRTId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWidgetIsDirty" class="member private field">
+	<h4 class="member-name">mWidgetIsDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mWidgetIsDirty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBounds" class="member private field">
+	<h4 class="member-name">mBounds</h4>
+	<div class="member-signature">GUIPhysicalArea mBounds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mStyleSheetCascade" class="member private field">
+	<h4 class="member-name">mStyleSheetCascade</h4>
+	<div class="member-signature">SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__GUIStyleSheetCascade.html">GUIStyleSheetCascade</a>&gt; mStyleSheetCascade</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

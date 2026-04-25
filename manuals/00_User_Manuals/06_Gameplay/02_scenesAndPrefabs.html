@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scenes and prefabs — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="00_customComponents.html">Creating components</a></li>
+	<li><a href="01_serializingObjects.html">Run-time type information</a></li>
+	<li class="active"><a href="02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Scenes and prefabs</h1>
+		<p>Scenes and prefabs are the primary way to organize and reuse your game content. Scenes allow you to save and load complete hierarchies of scene objects, while prefabs enable you to create reusable templates that can be instantiated multiple times.</p>
+<h1 id="scenes">Scenes</h1>
+<p>A <a href="../../../api/classes/b3d__Scene.html" class="api-ref"><code>Scene</code></a> is a saveable hierarchy of scene objects that can be instantiated into a scene instance. Scenes are resources, which means they can be saved to disk and loaded like any other resource.</p>
+<h2 id="creating-scenes">Creating scenes</h2>
+<p>You can create a scene from any scene object hierarchy using <a href="../../../api/classes/b3d__Scene.html#mem-public-Create" class="api-ref"><code>Scene::Create</code></a>:</p>
+<pre class="code"><code class="language-cpp">// Create a scene object hierarchy
+HSceneObject root = SceneObject::Create(&quot;LevelRoot&quot;);
+
+HSceneObject player = SceneObject::Create(&quot;Player&quot;);
+player-&gt;SetParent(root);
+HRenderable playerRenderable = player-&gt;AddComponent&lt;Renderable&gt;();
+// ... set up player
+
+HSceneObject enemy = SceneObject::Create(&quot;Enemy&quot;);
+enemy-&gt;SetParent(root);
+// ... set up enemy
+
+// Create a scene from the hierarchy
+HScene scene = Scene::Create(root);
+</code></pre><h2 id="saving-and-loading-scenes">Saving and loading scenes</h2>
+<p>Once you've created a scene, you can save it as a resource:</p>
+<pre class="code"><code class="language-cpp">// Save the scene to a package
+GetResources().SaveAsSinglePackage(scene, &quot;D:/MyGame/Levels/&quot;, &quot;Level01&quot;);
+// This creates D:/MyGame/Levels/Level01.b3d
+</code></pre><p>To load and instantiate a scene:</p>
+<pre class="code"><code class="language-cpp">// Load the scene resource
+HScene scene = GetResources().Load&lt;Scene&gt;(&quot;D:/MyGame/Levels/Level01.b3d/Level01&quot;);
+
+// Instantiate the scene into the world
+SPtr&lt;SceneInstance&gt; sceneInstance = scene-&gt;Instantiate();
+
+// The instantiated hierarchy is now active in the scene
+</code></pre><h2 id="scene-instances">Scene instances</h2>
+<p>When you instantiate a scene, it creates a <a href="../../../api/classes/b3d__SceneInstance.html" class="api-ref"><code>SceneInstance</code></a> that contains the instantiated scene object hierarchy. The scene instance manages the lifetime of all scene objects created from the scene.</p>
+<pre class="code"><code class="language-cpp">// Instantiate a scene
+SPtr&lt;SceneInstance&gt; sceneInstance = scene-&gt;Instantiate();
+
+// You can destroy the entire scene instance when done
+sceneInstance-&gt;Destroy();
+</code></pre><h1 id="prefabs">Prefabs</h1>
+<p>A <a href="../../../api/classes/b3d__Prefab.html" class="api-ref"><code>Prefab</code></a> is a saveable hierarchy of scene objects that can be instantiated multiple times, with instances maintaining a link to the original prefab. This allows you to update all instances when the prefab changes, while preserving per-instance modifications.</p>
+<h2 id="creating-prefabs">Creating prefabs</h2>
+<p>You create prefabs similarly to scenes, using <a href="../../../api/classes/b3d__Prefab.html#mem-public-Create" class="api-ref"><code>Prefab::Create</code></a>:</p>
+<pre class="code"><code class="language-cpp">// Create a reusable enemy template
+HSceneObject enemyTemplate = SceneObject::Create(&quot;Enemy&quot;);
+
+HRenderable renderable = enemyTemplate-&gt;AddComponent&lt;Renderable&gt;();
+renderable-&gt;SetMesh(enemyMesh);
+renderable-&gt;SetMaterial(enemyMaterial);
+
+// Add AI component
+HEnemyAI ai = enemyTemplate-&gt;AddComponent&lt;EnemyAI&gt;();
+ai-&gt;SetSpeed(5.0f);
+
+// Create a prefab from the template
+HPrefab enemyPrefab = Prefab::Create(enemyTemplate);
+</code></pre><h2 id="saving-and-loading-prefabs">Saving and loading prefabs</h2>
+<p>Prefabs are resources and can be saved/loaded like any other resource:</p>
+<pre class="code"><code class="language-cpp">// Save the prefab
+GetResources().SaveAsSinglePackage(enemyPrefab, &quot;D:/MyGame/Prefabs/&quot;, &quot;Enemy&quot;);
+
+// Load the prefab
+HPrefab enemyPrefab = GetResources().Load&lt;Prefab&gt;(&quot;D:/MyGame/Prefabs/Enemy.b3d/Enemy&quot;);
+</code></pre><h2 id="instantiating-prefabs">Instantiating prefabs</h2>
+<p>When you instantiate a prefab, the created scene objects maintain a link to the prefab:</p>
+<pre class="code"><code class="language-cpp">// Get the main scene instance (assuming you have one)
+SPtr&lt;SceneInstance&gt; sceneInstance = GetSceneManager().GetMainSceneInstance();
+
+// Instantiate the prefab
+HSceneObject enemy1 = enemyPrefab-&gt;Instantiate(sceneInstance);
+enemy1-&gt;SetPosition(Vector3(10, 0, 0));
+
+HSceneObject enemy2 = enemyPrefab-&gt;Instantiate(sceneInstance);
+enemy2-&gt;SetPosition(Vector3(-10, 0, 0));
+
+// Both enemy1 and enemy2 are linked to enemyPrefab
+</code></pre><h2 id="prefab-instances-and-modifications">Prefab instances and modifications</h2>
+<p>Prefab instances can have per-instance modifications that are preserved even when the prefab is updated:</p>
+<pre class="code"><code class="language-cpp">// Instantiate a prefab
+HSceneObject enemy = enemyPrefab-&gt;Instantiate(sceneInstance);
+
+// Make instance-specific modifications
+enemy-&gt;SetPosition(Vector3(5, 0, 0));
+enemy-&gt;SetScale(Vector3(1.5f, 1.5f, 1.5f));
+
+HEnemyAI ai = enemy-&gt;GetComponent&lt;EnemyAI&gt;();
+ai-&gt;SetSpeed(8.0f);  // This instance is faster
+
+// These modifications are recorded as a &quot;prefab delta&quot;
+// If the prefab is updated, these modifications will be preserved
+</code></pre><h2 id="updating-prefab-instances">Updating prefab instances</h2>
+<p>When you modify a prefab and save it, you can update all instances to the new version:</p>
+<pre class="code"><code class="language-cpp">// Get the prefab instance root
+HSceneObject enemyInstance = ...; // Some prefab instance
+
+// Check if this is a prefab instance
+if (enemyInstance-&gt;GetPrefabResourceId() != UUID::kEmpty)
+{
+	// Get the prefab resource
+	HPrefab prefab = GetResources().Load&lt;Prefab&gt;(enemyInstance-&gt;GetPrefabResourceId());
+
+	// Update this instance from the prefab
+	// This will apply prefab changes while preserving instance modifications
+	PrefabUtility::UpdateFromPrefab(enemyInstance);
+}
+</code></pre><h2 id="breaking-prefab-links">Breaking prefab links</h2>
+<p>Sometimes you want to break the connection between a prefab instance and its prefab:</p>
+<pre class="code"><code class="language-cpp">// Break the prefab link
+enemy-&gt;BreakPrefabLink();
+
+// enemy is now a regular scene object, no longer connected to the prefab
+</code></pre><h2 id="nested-prefabs">Nested prefabs</h2>
+<p>Prefabs can contain other prefabs, allowing you to build complex hierarchies:</p>
+<pre class="code"><code class="language-cpp">// Create a weapon prefab
+HSceneObject weaponTemplate = SceneObject::Create(&quot;Weapon&quot;);
+// ... set up weapon
+HPrefab weaponPrefab = Prefab::Create(weaponTemplate);
+GetResources().SaveAsSinglePackage(weaponPrefab, &quot;D:/MyGame/Prefabs/&quot;, &quot;Weapon&quot;);
+
+// Create an enemy prefab that uses the weapon prefab
+HSceneObject enemyTemplate = SceneObject::Create(&quot;Enemy&quot;);
+// ... set up enemy
+
+// Instantiate weapon prefab as child of enemy
+HPrefab loadedWeaponPrefab = GetResources().Load&lt;Prefab&gt;(&quot;D:/MyGame/Prefabs/Weapon.b3d/Weapon&quot;);
+HSceneObject weapon = loadedWeaponPrefab-&gt;Instantiate(sceneInstance);
+weapon-&gt;SetParent(enemyTemplate);
+
+// Create enemy prefab (now contains nested weapon prefab)
+HPrefab enemyPrefab = Prefab::Create(enemyTemplate);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

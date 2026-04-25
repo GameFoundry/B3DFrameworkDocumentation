@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setting up a particle system — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li class="active"><a href="00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Setting up a particle system</h1>
+		<p>Particles allow for rendering of objects that cannot be easily represented using normal static or animated meshes, such as liquids, smoke, flames or magic effects. Particles are normally rendered as dozens/hundreds/thousands of 2D billboards oriented towards the viewer, using some user-specified texture and material.</p>
+<p><img src="../../Images/ParticleSystem.gif" alt="An example of a particle system" /></p>
+<p>Particle system is represented through the <a href="../../../api/classes/b3d__ecs__ParticleSystem.html" class="api-ref"><code>ParticleSystem</code></a> component and consists of the following parts:</p>
+<ul>
+<li>One or multiple <strong>emitters</strong> - Each emitter has a shape that specifies where should new particles appear, as well as a variety of rules that control the initial properties of the particles.</li>
+<li>Zero or more <strong>evolvers</strong> - Evolvers allow you to control/modify particle behaviour during their lifetime.</li>
+<li>Global <strong>settings</strong> - These include the material to render the particles with, particle orientation, render mode (2D or 3D) and more.</li>
+</ul>
+<p>Thoughout these set of manuals we will go over all the available emitters, evolvers and settings, but for now lets set up a basic particle system.</p>
+<pre class="code"><code class="language-cpp">// Create a scene object and add a particle system component
+HSceneObject particleSystemSceneObject = SceneObject::Create(&quot;ParticleSystem&quot;);
+HParticleSystem particleSystem = particleSystemSceneObject-&gt;AddComponent&lt;ParticleSystem&gt;();
+
+// Create a material to use for rendering the particles
+HShader shader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::ParticlesUnlit);
+HTexture texture = GetBuiltinResources().GetTexture(BuiltinTexture::White);
+
+HMaterial material = Material::Create(shader);
+material-&gt;SetTexture(&quot;gTexture&quot;, texture);
+
+// Set the material to be used by the particle system
+ParticleSystemSettings particleSystemSettings;
+particleSystemSettings.Material = material;
+
+particleSystem-&gt;SetSettings(particleSystemSettings);
+
+// Add an emitter that emits particles on the surface of a sphere
+SPtr&lt;ParticleEmitter&gt; emitter = B3DMakeShared&lt;ParticleEmitter&gt;();
+
+ParticleSphereShapeSettings sphereShape;
+sphereShape.Radius = 0.3f;
+emitter-&gt;SetShape(ParticleEmitterSphereShape::Create(sphereShape));
+
+particleSystem-&gt;SetEmitters({emitter});
+</code></pre><p>As we see in the example above the basic system needs two things at minimum:</p>
+<ul>
+<li>A material to render the particles with</li>
+<li>A single particle emitter</li>
+</ul>
+<h1 id="material">Material</h1>
+<p>You can set the material used to render the particles through the <a href="../../../api/classes/b3d__ParticleSystemSettings.html" class="api-ref"><code>ParticleSystemSettings</code></a> object. The settings can be applied to the particle system by calling <a href="../../../api/classes/b3d__ParticleSystem.html#mem-public-SetSettings" class="api-ref"><code>ParticleSystem::SetSettings</code></a>(). We'll cover all the settings available eventually, but for now you can focus only on setting the material.</p>
+<p>Multiple built-in shaders exist for the purpose of rendering particle systems:</p>
+<ul>
+<li><a href="../../../api/enums/b3d__BuiltinShader.html#val-ParticlesUnlit" class="api-ref"><code>BuiltinShader::ParticlesUnlit</code></a> - Renders particles without any lighting, and supports transparent particles. This is the most commonly used shader for rendering particles. Use the <strong>gTexture</strong> property to assign a texture to the material.</li>
+<li><a href="../../../api/enums/b3d__BuiltinShader.html#val-ParticlesLit" class="api-ref"><code>BuiltinShader::ParticlesLit</code></a> - Renders particles using the physically based shading model, while supporting transparent particles. Similar to the <strong>BuiltinShader::Transparent</strong> shader, supporting the same properties.</li>
+<li><a href="../../../api/enums/b3d__BuiltinShader.html#val-ParticlesLitOpaque" class="api-ref"><code>BuiltinShader::ParticlesLitOpaque</code></a> - Renders particles using the physically based shading model through the more feature-rich deferred rendering path, but without supporting particle transparency. Similar to the <strong>BuiltinShader::Standard</strong> shader, supporting the same properties.</li>
+</ul>
+<p><strong>BuiltinShader::ParticlesUnlit</strong> and <strong>BuiltinShader::ParticlesLit</strong> also support an optional <strong>SOFT</strong> variation that blends the particles softly with any intersecting surfaces, making such intersections less noticeable (see below for an example).</p>
+<pre class="code"><code class="language-cpp">// Create a material to use for rendering the particles
+HShader shader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::ParticlesUnlit);
+HTexture texture = GetBuiltinResources().GetTexture(BuiltinTexture::White);
+
+HMaterial material = Material::Create(shader);
+material-&gt;SetTexture(&quot;gTexture&quot;, texture);
+
+// Use the soft variation
+material-&gt;SetVariation(
+	ShaderVariation({ ShaderVariation::Param(&quot;SOFT&quot;, true) }));
+
+// Set the material to be used by the particle system
+ParticleSystemSettings particleSystemSettings;
+particleSystemSettings.Material = material;
+
+particleSystem-&gt;SetSettings(particleSystemSettings);
+</code></pre><p>Query the current settings:</p>
+<pre class="code"><code class="language-cpp">ParticleSystemSettings particleSystemSettings = particleSystem-&gt;GetSettings();
+</code></pre><p>You may also create your own particle shaders, as we will show later.</p>
+<p><img src="../../Images/softParticles.gif" alt="Left - Normal (non-soft) shader, Right - soft shader" /></p>
+<h1 id="emitter">Emitter</h1>
+<p>Emitters determine where are new particles spawned, along with other properties that are assigned to newly spawned particles. They are represented using the <a href="../../../api/classes/b3d__ParticleEmitter.html" class="api-ref"><code>ParticleEmitter</code></a> class.</p>
+<p>Once created they can be registered with the particle system by setting a list of emitters through <a href="../../../api/classes/b3d__ParticleSystem.html#mem-public-SetEmitters" class="api-ref"><code>ParticleSystem::SetEmitters</code></a>.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;ParticleEmitter&gt; emitter = B3DMakeShared&lt;ParticleEmitter&gt;();
+particleSystem-&gt;SetEmitters({emitter});
+</code></pre><p>Query the current emitters:</p>
+<pre class="code"><code class="language-cpp">Vector&lt;SPtr&lt;ParticleEmitter&gt;&gt; emitters = particleSystem-&gt;GetEmitters();
+</code></pre><h2 id="shape">Shape</h2>
+<p>An emitter has many properties, but the one essential property you must assign is the emitter shape. The shape controls where will the new particles spawn, as well as the particle initial travel direction (usually inheriting the shape normal). Various shapes are supported, from primitives like cubes and spheres to static and skinned meshes. We'll cover all the shape types in detail in a later manual.</p>
+<p>The shape is assigned by calling <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetShape" class="api-ref"><code>ParticleEmitter::SetShape</code></a>.</p>
+<pre class="code"><code class="language-cpp">ParticleSphereShapeSettings sphereShape;
+sphereShape.Radius = 0.3f;
+emitter-&gt;SetShape(ParticleEmitterSphereShape::Create(sphereShape));
+</code></pre><p>Query the shape:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;ParticleEmitterShape&gt; shape = emitter-&gt;GetShape();
+</code></pre><h2 id="other-emitter-properties">Other emitter properties</h2>
+<h3 id="spawn-rate">Spawn rate</h3>
+<p>Controls how many particles to spawn and when. There are two ways to set this property:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetEmissionRate" class="api-ref"><code>ParticleEmitter::SetEmissionRate</code></a> - Sets up a continuous emission by setting the number of particles emitted per second.</li>
+<li><a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetEmissionBursts" class="api-ref"><code>ParticleEmitter::SetEmissionBursts</code></a> - Sets up bursts of particles that trigger at a specific point in time, and optionally repeat at an interval. Each burst is defined through the <a href="../../../api/classes/b3d__ParticleBurst.html" class="api-ref"><code>ParticleBurst</code></a> structure.</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Continually emit 50 particles per second
+emitter-&gt;SetEmissionRate(50.0f);
+
+// Spawn 200 particles in bulk every five seconds
+emitter-&gt;SetEmissionBursts(
+{
+    ParticleBurst(
+     5.0f, // Time at which to trigger
+     200.0f, // How many particles to spawn
+     0, // How many times to repeat (0 = infinite)
+     5.0f), // Interval between bursts
+});
+</code></pre><p>Query the emission rate and bursts:</p>
+<pre class="code"><code class="language-cpp">float emissionRate = emitter-&gt;GetEmissionRate();
+Vector&lt;ParticleBurst&gt; emissionBursts = emitter-&gt;GetEmissionBursts();
+</code></pre><p><img src="../../Images/emissionBurst.gif" alt="Emission bursts" /></p>
+<h3 id="lifetime">Lifetime</h3>
+<p>Controls how long should each individual particle live, in seconds. After the lifetime expires the particle disappears. Set it through <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetInitialLifetime" class="api-ref"><code>ParticleEmitter::SetInitialLifetime</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Each particle will stay alive for exactly 10 seconds
+emitter-&gt;SetInitialLifetime(10.0f);
+</code></pre><p>Query the initial lifetime:</p>
+<pre class="code"><code class="language-cpp">FloatDistribution lifetime = emitter-&gt;GetInitialLifetime();
+</code></pre><h3 id="size">Size</h3>
+<p>Controls the size of each individual particle. Size can be set uniformly for all axes, or separately for each axis:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetInitialSize" class="api-ref"><code>ParticleEmitter::SetInitialSize</code></a> - Sets the uniform size of the particles. Only used if <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetUse3DSize" class="api-ref"><code>ParticleEmitter::SetUse3DSize</code></a> is set to false (false being the default).</li>
+<li><a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetInitialSize3D" class="api-ref"><code>ParticleEmitter::SetInitialSize3D</code></a> - Sets the size of the particles with the ability to specify a different size for each axis. If using standard particles only X &amp; Y components are used. If using 3D particles (which we'll discuss later) all three components are used. Only used if <strong>ParticleEmitter::SetUse3DSize()</strong> is set to true.</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Set uniform size of individual particle to 0.1 meters
+emitter-&gt;SetInitialSize(0.1f);
+
+// Or, enable 3D size and set the dimensions separately
+emitter-&gt;SetUse3DSize(true);
+emitter-&gt;SetInitialSize3D(Vector3(0.1f, 0.05f, 0.25f));
+</code></pre><p>Query the initial size and 3D size settings:</p>
+<pre class="code"><code class="language-cpp">FloatDistribution size = emitter-&gt;GetInitialSize();
+Vector3Distribution size3D = emitter-&gt;GetInitialSize3D();
+bool use3DSize = emitter-&gt;GetUse3DSize();
+</code></pre><h3 id="color">Color</h3>
+<p>Controls the color (RGB channels) and transparency (A channel) of particles. Set it through <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetInitialColor" class="api-ref"><code>ParticleEmitter::SetInitialColor</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Set color to bright red
+emitter-&gt;SetInitialColor(Color(1.0f, 0.0f, 0.0f, 1.0f));
+</code></pre><p>Query the initial color:</p>
+<pre class="code"><code class="language-cpp">ColorDistribution color = emitter-&gt;GetInitialColor();
+</code></pre><h3 id="speed">Speed</h3>
+<p>Controls the speed of particles, along their initial travel directions (determined by shape). Set to zero to keep the particles static. Set it through <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetInitialSpeed" class="api-ref"><code>ParticleEmitter::SetInitialSpeed</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Move particles at a rate of 5 m/s
+emitter-&gt;SetInitialSpeed(5.0f);
+</code></pre><p>Query the initial speed:</p>
+<pre class="code"><code class="language-cpp">FloatDistribution speed = emitter-&gt;GetInitialSpeed();
+</code></pre><h3 id="rotation">Rotation</h3>
+<p>Controls the initial orientation of the particles. It can be set as a single value, which rotates the particle around its Z axis, or as separate values for each axis separately. The values specified are in degrees.</p>
+<ul>
+<li><a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetInitialRotation" class="api-ref"><code>ParticleEmitter::SetInitialRotation</code></a> - Sets the rotation around the Z axis in degrees. This should be used for 2D view-facing particles as orientation around other axes doesn't make sense. Used if <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetUse3DRotation" class="api-ref"><code>ParticleEmitter::SetUse3DRotation</code></a> is disabled (disabled being the default).</li>
+<li><a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetInitialRotation3D" class="api-ref"><code>ParticleEmitter::SetInitialRotation3D</code></a> - Sets rotation around each axis separately, in degrees (Euler angles). This can be used for 3D particles. Only used if <strong>ParticleEmitter::SetUse3DRotation()</strong> is set to true.</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Spawn particles at a 45 degree angle
+emitter-&gt;SetInitialRotation(45.0f);
+
+// Or, enable 3D rotation and set the rotation per axis
+emitter-&gt;SetUse3DRotation(true);
+emitter-&gt;SetInitialRotation3D(Vector3(0.0f, 45.0f, 90.0f));
+</code></pre><p>Query the initial rotation and 3D rotation settings:</p>
+<pre class="code"><code class="language-cpp">FloatDistribution rotation = emitter-&gt;GetInitialRotation();
+Vector3Distribution rotation3D = emitter-&gt;GetInitialRotation3D();
+bool use3DRotation = emitter-&gt;GetUse3DRotation();
+</code></pre><h3 id="random-offset">Random offset</h3>
+<p>Use this value to apply a completely random position offset to each spawned particle in the specified radius. This offset is applied on top of the particle's position as determined by the emitter shape. Set it through <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetRandomOffset" class="api-ref"><code>ParticleEmitter::SetRandomOffset</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Spawn particles on the emitter shape as normal, but then apply a random offset in a 0.2m radius sphere
+emitter-&gt;SetRandomOffset(0.2f);
+</code></pre><p>Query the random offset:</p>
+<pre class="code"><code class="language-cpp">float randomOffset = emitter-&gt;GetRandomOffset();
+</code></pre><h3 id="uv-flip">UV flip</h3>
+<p>Particle texture coordinates (UV) can be randomly flipped vertically or horizontally (or both), which can result in better visual variation of particles. Use <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetFlipU" class="api-ref"><code>ParticleEmitter::SetFlipU</code></a> to set a flip chance for the horizontal axis and/or <a href="../../../api/classes/b3d__ParticleEmitter.html#mem-public-SetFlipV" class="api-ref"><code>ParticleEmitter::SetFlipV</code></a> to set a flip chance for the vertical axis. Both methods accept a value in range [0, 1], where 0 specifies no flip chance, and 1 specifies 100% flip chance.</p>
+<pre class="code"><code class="language-cpp">// Flip the horizontal or vertical UV coordinate 50% of the time
+emitter-&gt;SetFlipU(0.5f);
+emitter-&gt;SetFlipV(0.5f);
+</code></pre><p>Query the UV flip settings:</p>
+<pre class="code"><code class="language-cpp">float flipU = emitter-&gt;GetFlipU();
+float flipV = emitter-&gt;GetFlipV();
+</code></pre><h2 id="distributions">Distributions</h2>
+<p>Majority of the emitter properties described so far are defined as <em>distributions</em>. Distributions allow you to specify a value in the form a constant, a random range or a time varying curve. In the examples above we have only used constants for simplicity, but a lot more complex behaviour can be achieved by using random ranges or curves.</p>
+<pre class="code"><code class="language-cpp">// Randomly vary the color of a particle between red and blue
+emitter-&gt;SetInitialColor(ColorDistribution(
+	Color(1.0f, 0.0f, 0.0f, 1.0f),
+	Color(0.0f, 1.0f, 0.0f, 1.0f)
+));
+
+// Specify a time-varying curve that makes new particles bigger with time
+emitter-&gt;SetInitialSize(FloatDistribution(TAnimationCurve&lt;float&gt;(
+{
+	TKeyframe&lt;float&gt;{0.1f, 0.0f, 1.0f, 0.0f}, // Start at 0.1 size
+	TKeyframe&lt;float&gt;{0.4f, 1.0f, 0.0f, 1.0f}, // And grow up to 0.4 size
+})));
+</code></pre><p>See the <a href="../Utilities/animCurves">animation curves</a>, <a href="../Utilities/colorGradient">color gradient</a> and <a href="../Utilities/distributions">distributions</a> manuals for more information.</p>
+<p>All the time-varying distributions are evaluated using the lifetime of the particle system. You can change the duration of a particle system by setting <code>ParticleSystemSettings::Duration</code>. The particle system time will be normalized to [0, 1] range using the specified duration, and that normalized value will be used for sampling the curves in the time-varying distributions (therefore make sure those curves have times in the [0, 1] range).</p>
+<pre class="code"><code class="language-cpp">ParticleSystemSettings particleSystemSettings = particleSystem-&gt;GetSettings();
+particleSystemSettings.Duration = 10.0f; // Evaluates time-varying distributions over the course of 10 seconds
+
+particleSystem-&gt;SetSettings(particleSystemSettings);
+</code></pre><h1 id="ecs-fragments">ECS fragments</h1>
+<p>The <strong>ParticleSystem</strong> component stores its data internally as ECS fragments, enabling the renderer and simulation systems to batch-process all particle systems in the scene efficiently. Particle systems use more fragments than other components due to the complexity of particle simulation.</p>
+<h2 id="data-fragment">Data fragment</h2>
+<p>The primary fragment is <a href="../../../api/classes/b3d__ecs__ParticleSystem.html" class="api-ref"><code>ecs::ParticleSystem</code></a>, which stores the particle system's configuration:</p>
+<ul>
+<li><strong>Settings</strong> - General purpose particle system settings (material, orientation, render mode, duration, etc.)</li>
+<li><strong>GpuSimulationSettings</strong> - Settings for GPU-based particle simulation</li>
+<li><strong>Layer</strong> - Layer bitfield for camera visibility filtering</li>
+<li><strong>Emitters</strong> - Array of particle emitters that control particle generation</li>
+<li><strong>Evolvers</strong> - Array of particle evolvers that modify particles during their lifetime, sorted by priority</li>
+<li><strong>Id</strong> - Unique identifier for this particle system instance</li>
+</ul>
+<h2 id="simulation-fragment">Simulation fragment</h2>
+<p>In addition to the configuration data, each particle system has an <a href="../../../api/classes/b3d__ecs__ParticleSimulation.html" class="api-ref"><code>ecs::ParticleSimulation</code></a> fragment that stores the runtime simulation state:</p>
+<ul>
+<li><strong>Particles</strong> - Active particle data set, lazily allocated on the first simulation frame</li>
+<li><strong>Time</strong> - Current simulation time</li>
+<li><strong>Seed</strong> - Random seed for deterministic simulation</li>
+<li><strong>Rng</strong> - Random number generator seeded with the seed value</li>
+<li><strong>State</strong> - Current simulation state (uninitialized, stopped, paused, or playing)</li>
+</ul>
+<p>When using raw ECS fragments, the <code>ecs::CreateParticleSystem</code> helper creates this fragment automatically.</p>
+<h2 id="id-fragment">ID fragment</h2>
+<p>Each particle system also has an <a href="../../../api/classes/b3d__ecs__ParticleSystemId.html" class="api-ref"><code>ecs::ParticleSystemId</code></a> fragment that stores a persistent renderer ID used by the <a href="../../../api/classes/b3d__RendererObjectStorage.html" class="api-ref"><code>RendererObjectStorage</code></a> system for mapping to the packed render-thread representation.</p>
+<h2 id="using-raw-ecs-fragments">Using raw ECS fragments</h2>
+<p>You can bypass the <strong>ParticleSystem</strong> component and create <code>ecs::ParticleSystem</code> fragments directly for maximum performance. Helper functions <a href="../../../api/groups/Particles.html#fn-CreateParticleSystem" class="api-ref"><code>ecs::CreateParticleSystem</code></a> and <a href="../../../api/groups/Particles.html#fn-DestroyParticleSystem" class="api-ref"><code>ecs::DestroyParticleSystem</code></a> handle fragment creation (including the simulation fragment), world transform, renderer ID allocation, and cleanup. Use <code>ecs::ParticleSystemECSUtility</code> to mark dirty after property changes.</p>
+<pre class="code"><code class="language-cpp">const SPtr&lt;SceneInstance&gt;&amp; scene = SceneManager::Instance().GetMainScene();
+ecs::Registry&amp; registry = scene-&gt;GetECSRegistry();
+const SPtr&lt;RendererScene&gt;&amp; rendererScene = scene-&gt;GetRendererScene();
+
+// Create an entity with all particle system fragments, a world transform, and a renderer ID
+ecs::Entity entity = registry.CreateEntity();
+ecs::ParticleSystem&amp; fragment = ecs::CreateParticleSystem(registry, entity, rendererScene, myTransform);
+
+// Configure the particle system
+ParticleSystemSettings settings;
+settings.Material = myParticleMaterial;
+fragment.Settings = settings;
+fragment.Layer = 1;
+
+// Set up emitters
+SPtr&lt;ParticleEmitter&gt; emitter = B3DMakeShared&lt;ParticleEmitter&gt;();
+ParticleSphereShapeSettings sphereShape;
+sphereShape.Radius = 0.3f;
+emitter-&gt;SetShape(ParticleEmitterSphereShape::Create(sphereShape));
+fragment.Emitters = { emitter };
+</code></pre><p>When modifying the fragment after creation, mark it dirty so the change is synced to the render thread:</p>
+<pre class="code"><code class="language-cpp">ecs::ParticleSystem&amp; fragment = registry.GetComponents&lt;ecs::ParticleSystem&gt;(entity);
+fragment.Settings.Material = newMaterial;
+ecs::ParticleSystemECSUtility::MarkDirty(registry, entity);
+
+// For transform-only changes
+registry.GetComponents&lt;ecs::WorldTransform&gt;(entity) = ecs::WorldTransform(newTransform);
+ecs::ParticleSystemECSUtility::MarkTransformDirty(registry, entity);
+</code></pre><p>When destroying the entity, call <code>ecs::DestroyParticleSystem</code> which removes fragments. Cleanup of the renderer ID and dirty tags is handled by the associated RendererScene:</p>
+<pre class="code"><code class="language-cpp">ecs::DestroyParticleSystem(registry, entity);
+registry.EraseEntity(entity);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RenderTexture — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RenderTexture</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderTexture">
+		<code>RenderTexture(<span class="kw">const</span> RenderTextureCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RenderTexture">
+		<code><span class="kw">virtual</span> ~RenderTexture() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadAsync">
+		<code>ReadAsync(GpuCommandBuffer &amp;commandBuffer, <span class="kw">u32</span> colorSurfaceIndex = 0, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0) <span class="kw">override</span> -&gt; TAsyncOp&lt;SPtr&lt;PixelData&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> RenderTextureCreateInformation &amp;createInformation) -&gt; SPtr&lt;RenderTexture&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColorTexture">
+		<code>GetColorTexture(<span class="kw">u32</span> idx) <span class="kw">const</span> -&gt; SPtr&lt;Texture&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDepthStencilTexture">
+		<code>GetDepthStencilTexture() <span class="kw">const</span> -&gt; SPtr&lt;Texture&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncFromCoreObject">
+		<code>SyncFromCoreObject(<span class="kw">const</span> CoreSyncData &amp;data, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mColorSurfaces">
+		<code>SPtr&lt;TextureView&gt;[8] mColorSurfaces</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDepthStencilSurface">
+		<code>SPtr&lt;TextureView&gt; mDepthStencilSurface</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInformation">
+		<code>RenderTextureInformation mInformation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ReportIfBuffersDontMatch">
+		<code>ReportIfBuffersDontMatch() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>RenderTexture</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RenderTexture</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RenderTarget.html">RenderTarget</a>
+				
+			</div>
+			
+			<div class="description"><p>Render proxy variant of render texture.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RenderTexture" class="member public method">
+	<h4 class="member-name">RenderTexture</h4>
+	<div class="member-signature">RenderTexture(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderTextureCreateInformation.html">RenderTextureCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RenderTexture" class="member public method">
+	<h4 class="member-name">~RenderTexture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RenderTexture() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Called on the render thread when the object is first created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReadAsync" class="member public method">
+	<h4 class="member-name">ReadAsync</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; ReadAsync(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">u32</span> colorSurfaceIndex = 0, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0) <span class="kw">override</span></div>
+	<p class="brief">Reads the contents of this render target.</p>
+	<div class="description"><p>Issues a copy command into the command buffer
+and returns an async operation that triggers when the data has been read.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to issue copy commands into.</dd><dt>colorSurfaceIndex</dt><dd>Which color surface to read (default 0).</dd><dt>mipLevel</dt><dd>Mip level to read (default 0).</dd><dt>arrayLayer</dt><dd>Array layer to read (default 0).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Async operation that triggers when the read operation is complete. May retun null <a class="type-ref" href="b3d__PixelData.html">PixelData</a> if reading is not supported.</p>
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__RenderTexture.html">RenderTexture</a>&gt; Create(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderTextureCreateInformation.html">RenderTextureCreateInformation</a> &amp;createInformation)</div>
+	<p class="brief">Creates a new <a class="type-ref" href="b3d__RenderTexture.html#mem-protected-RenderTexture">RenderTexture</a> and automatically generates a single color surface and (optionally) a depth/stencil
+surface.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>colorDesc</dt><dd>Description of the color surface to create.</dd><dt>createDepth</dt><dd>Determines will a depth/stencil buffer of the same size as the color buffer be
+created for the render texture.</dd><dt>depthStencilFormat</dt><dd>Format of the depth/stencil buffer if enabled.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetColorTexture" class="member public method">
+	<h4 class="member-name">GetColorTexture</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; GetColorTexture(<span class="kw">u32</span> idx) <span class="kw">const</span></div>
+	<p class="brief">Returns a color surface texture you may bind as an input to an GPU program.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDepthStencilTexture" class="member public method">
+	<h4 class="member-name">GetDepthStencilTexture</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; GetDepthStencilTexture() <span class="kw">const</span></div>
+	<p class="brief">Returns a depth/stencil surface texture you may bind as an input to an GPU program.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-SyncFromCoreObject" class="member protected method">
+	<h4 class="member-name">SyncFromCoreObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncFromCoreObject(<span class="kw">const</span> <a class="type-ref" href="b3d__CoreSyncData.html">CoreSyncData</a> &amp;data, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Update internal data from provided memory buffer that was populated with data from the owning <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mColorSurfaces" class="member protected field">
+	<h4 class="member-name">mColorSurfaces</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__TextureView.html">TextureView</a>&gt;[8] mColorSurfaces</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDepthStencilSurface" class="member protected field">
+	<h4 class="member-name">mDepthStencilSurface</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__TextureView.html">TextureView</a>&gt; mDepthStencilSurface</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInformation" class="member protected field">
+	<h4 class="member-name">mInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderTextureInformation.html">RenderTextureInformation</a> mInformation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-ReportIfBuffersDontMatch" class="member private method">
+	<h4 class="member-name">ReportIfBuffersDontMatch</h4>
+	<div class="member-signature"><span class="kw">void</span> ReportIfBuffersDontMatch() <span class="kw">const</span></div>
+	<p class="brief">Throws an exception of the color and depth/stencil buffers aren't compatible.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

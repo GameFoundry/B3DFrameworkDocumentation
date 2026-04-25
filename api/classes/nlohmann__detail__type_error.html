@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::type_error — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">type_error</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-create">
+		<code><span class="kw">static</span> create(<span class="kw">int</span> id_, <span class="kw">const</span> std::string &amp;what_arg) -&gt; type_error</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-type_error">
+		<code>type_error(<span class="kw">int</span> id_, <span class="kw">const</span> <span class="kw">char</span> *what_arg)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>type_error</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::type_error</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="nlohmann__detail__exception.html">exception</a>
+				
+			</div>
+			
+			<div class="description"><p>exception indicating executing a member function with a wrong type</p>
+<p>This exception is thrown in case of a type error; that is, a library function is</p>
+<p>executed on a JSON value whose type does not match the expected semantics.</p>
+<p>Exceptions have ids 3xx.</p>
+<p>name / id                     | example message | description</p>
+<p>----------------------------- | --------------- | -------------------------</p>
+<p>json.exception.type_error.301 | cannot create object from initializer list | To create an object from an initializer list, the initializer list must consist only of a list of pairs whose first element is a string. When this constraint is violated, an array is created instead.</p>
+<p>json.exception.type_error.302 | type must be object, but is array | During implicit or explicit value conversion, the JSON type must be compatible to the target type. For instance, a JSON string can only be converted into string types, but not into numbers or boolean types.</p>
+<p>json.exception.type_error.303 | incompatible ReferenceType for get_ref, actual type is object | To retrieve a reference to a value stored in a
+object with
+the type of the reference must match the value type. For instance, for a JSON array, the
+must be
+| cannot use at() with string | The
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.305 | cannot use operator[] with string | The
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.306 | cannot use value() with string | The
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.307 | cannot use erase() with string | The
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.308 | cannot use push_back() with string | The
+and
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.309 | cannot use insert() with | The
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.310 | cannot use swap() with number | The
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.311 | cannot use emplace_back() with string | The
+member function can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.312 | cannot use update() with string | The
+member functions can only be executed for certain JSON types.</p>
+<p>json.exception.type_error.313 | invalid value to unflatten | The
+function converts an object whose keys are JSON Pointers back into an arbitrary nested JSON value. The JSON Pointers must not overlap, because then the resulting value would not be well defined.</p>
+<p>json.exception.type_error.314 | only objects can be unflattened | The
+function only works for an object whose keys are JSON Pointers.</p>
+<p>json.exception.type_error.315 | values in object must be primitive | The
+function only works for an object whose keys are JSON Pointers and whose values are primitive.</p>
+<p>json.exception.type_error.316 | invalid UTF-8 byte at index 10: 0x7E | The
+function only works with UTF-8 encoded strings; that is, if you assign a <code>std::string</code> to a JSON value, make sure it is UTF-8 encoded. |</p>
+<p>{The following code shows how a <code><a class="type-ref" href="nlohmann__detail__type_error.html#mem-private-type_error">type_error</a></code> exception can be</p>
+<p>caught.,type_error}</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="nlohmann__detail__type_error.html">type_error</a> create(<span class="kw">int</span> id_, <span class="kw">const</span> std::string &amp;what_arg)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-type_error" class="member private method">
+	<h4 class="member-name">type_error</h4>
+	<div class="member-signature">type_error(<span class="kw">int</span> id_, <span class="kw">const</span> <span class="kw">char</span> *what_arg)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

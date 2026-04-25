@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ManagedSceneGizmos — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ManagedSceneGizmos</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ManagedSceneGizmos">
+		<code>ManagedSceneGizmos(<span class="kw">const</span> SPtr&lt;EditorSceneInstance&gt; &amp;scene)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ManagedSceneGizmos">
+		<code>~ManagedSceneGizmos() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PrepareForDraw">
+		<code>PrepareForDraw(<span class="kw">const</span> HCamera &amp;camera) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ReloadAssemblyData">
+		<code>ReloadAssemblyData() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnSceneObjectSelectionChanged">
+		<code>DoOnSceneObjectSelectionChanged(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;sceneObjects, <span class="kw">bool</span> added) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsValidDrawGizmoMethod">
+		<code>IsValidDrawGizmoMethod(MonoMethod *method, MonoClass *&amp;componentType, <span class="kw">u32</span> &amp;drawGizmoFlags) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsValidOnSelectionChangedMethod">
+		<code>IsValidOnSelectionChangedMethod(MonoMethod *method, MonoClass *&amp;componentType) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScene">
+		<code>WeakSPtr&lt;EditorSceneInstance&gt; mScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnAssemblyRefreshAssembliesLoadedConnection">
+		<code>HEvent mOnAssemblyRefreshAssembliesLoadedConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionSceneObjectAddedConnection">
+		<code>HEvent mSelectionSceneObjectAddedConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionSceneObjectRemovedConnection">
+		<code>HEvent mSelectionSceneObjectRemovedConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDrawGizmoAttribute">
+		<code>MonoClass * mDrawGizmoAttribute</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFlagsField">
+		<code>MonoField * mFlagsField</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnSelectionChangedAttribute">
+		<code>MonoClass * mOnSelectionChangedAttribute</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGizmoDrawers">
+		<code>UnorderedMap&lt;String, TInlineArray&lt;GizmoData, 2&gt;&gt; mGizmoDrawers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionChangedCallbacks">
+		<code>Map&lt;String, SelectionChangedData&gt; mSelectionChangedCallbacks</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorScript.html">EditorScript</a>
+				
+			
+			/ <span>ManagedSceneGizmos</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ManagedSceneGizmos</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__SceneGizmos.html">SceneGizmos</a>
+				
+			</div>
+			
+			<div class="description"><p>Manages all active managed gizmo methods.</p>
+<p>Finds all gizmos methods in loaded assemblies, and calls them every frame.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ManagedSceneGizmos" class="member public method">
+	<h4 class="member-name">ManagedSceneGizmos</h4>
+	<div class="member-signature">ManagedSceneGizmos(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorSceneInstance.html">EditorSceneInstance</a>&gt; &amp;scene)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ManagedSceneGizmos" class="member public method">
+	<h4 class="member-name">~ManagedSceneGizmos</h4>
+	<div class="member-signature">~ManagedSceneGizmos() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-PrepareForDraw" class="member public method">
+	<h4 class="member-name">PrepareForDraw</h4>
+	<div class="member-signature"><span class="kw">void</span> PrepareForDraw(<span class="kw">const</span> HCamera &amp;camera) <span class="kw">override</span></div>
+	<p class="brief">Called just before rendering gizmos.</p>
+	<div class="description"><p>Allows derived classes to add gizmos for drawing.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-ReloadAssemblyData" class="member private method">
+	<h4 class="member-name">ReloadAssemblyData</h4>
+	<div class="member-signature"><span class="kw">void</span> ReloadAssemblyData()</div>
+	<p class="brief">Finds all gizmo methods (marked with the DrawGizmo attribute).</p>
+	<div class="description"><p>Clears any previously found methods.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DoOnSceneObjectSelectionChanged" class="member private method">
+	<h4 class="member-name">DoOnSceneObjectSelectionChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnSceneObjectSelectionChanged(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;sceneObjects, <span class="kw">bool</span> added)</div>
+	<p class="brief">Triggered when entries are added or removed from the selection.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>sceneObjects</dt><dd>Newly selected or deselected scene objects.</dd><dt>added</dt><dd>If true, the provided objects were added to the selection. If false, the provided
+objects were removed from the selection.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-IsValidDrawGizmoMethod" class="member private method">
+	<h4 class="member-name">IsValidDrawGizmoMethod</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsValidDrawGizmoMethod(MonoMethod *method, <a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *&amp;componentType, <span class="kw">u32</span> &amp;drawGizmoFlags)</div>
+	<p class="brief">Checks is the provided method a valid gizmo draw method and if it is, returns properties of that method.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>method</dt><dd>Method to check.</dd><dt>componentType</dt><dd>Output parameter containing the component the method is part of. Only valid if this
+method returns true.</dd><dt>drawGizmoFlags</dt><dd>Output parameters containing optional flags that control gizmo properties. Only
+valid if this method returns true.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the method is a valid draw gizmo method.</p>
+	
+</div><div id="mem-private-IsValidOnSelectionChangedMethod" class="member private method">
+	<h4 class="member-name">IsValidOnSelectionChangedMethod</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsValidOnSelectionChangedMethod(MonoMethod *method, <a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *&amp;componentType)</div>
+	<p class="brief">Checks is the provided method a valid selection changed callback method.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>method</dt><dd>Method to check.</dd><dt>componentType</dt><dd>Output parameter containing the component the method is part of. Only valid if this
+method returns true.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the method is a valid selection changed callback method.</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mScene" class="member private field">
+	<h4 class="member-name">mScene</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__EditorSceneInstance.html">EditorSceneInstance</a>&gt; mScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnAssemblyRefreshAssembliesLoadedConnection" class="member private field">
+	<h4 class="member-name">mOnAssemblyRefreshAssembliesLoadedConnection</h4>
+	<div class="member-signature">HEvent mOnAssemblyRefreshAssembliesLoadedConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionSceneObjectAddedConnection" class="member private field">
+	<h4 class="member-name">mSelectionSceneObjectAddedConnection</h4>
+	<div class="member-signature">HEvent mSelectionSceneObjectAddedConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionSceneObjectRemovedConnection" class="member private field">
+	<h4 class="member-name">mSelectionSceneObjectRemovedConnection</h4>
+	<div class="member-signature">HEvent mSelectionSceneObjectRemovedConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDrawGizmoAttribute" class="member private field">
+	<h4 class="member-name">mDrawGizmoAttribute</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> * mDrawGizmoAttribute</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFlagsField" class="member private field">
+	<h4 class="member-name">mFlagsField</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MonoField.html">MonoField</a> * mFlagsField</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnSelectionChangedAttribute" class="member private field">
+	<h4 class="member-name">mOnSelectionChangedAttribute</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> * mOnSelectionChangedAttribute</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGizmoDrawers" class="member private field">
+	<h4 class="member-name">mGizmoDrawers</h4>
+	<div class="member-signature">UnorderedMap&lt;String, TInlineArray&lt;<a class="type-ref" href="b3d__ManagedSceneGizmos__GizmoData.html">GizmoData</a>, 2&gt;&gt; mGizmoDrawers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionChangedCallbacks" class="member private field">
+	<h4 class="member-name">mSelectionChangedCallbacks</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__ManagedSceneGizmos__SelectionChangedData.html">SelectionChangedData</a>&gt; mSelectionChangedCallbacks</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

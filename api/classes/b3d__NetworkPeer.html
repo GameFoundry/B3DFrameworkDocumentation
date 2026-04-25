@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::NetworkPeer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">NetworkPeer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-NetworkPeer">
+		<code>NetworkPeer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--NetworkPeer">
+		<code>~NetworkPeer()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartServer">
+		<code>StartServer(<span class="kw">u16</span> port, <span class="kw">u32</span> maxConnections) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Connect">
+		<code>Connect(<span class="kw">const</span> NetworkAddress &amp;address) -&gt; ConnectionID</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Disconnect">
+		<code>Disconnect(ConnectionID connection) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DisconnectAll">
+		<code>DisconnectAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PollMessages">
+		<code>PollMessages(Vector&lt;NetworkMessage&gt; &amp;outMessages, <span class="kw">u32</span> maxMessages = 32) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SendMessage">
+		<code>SendMessage(ConnectionID connection, <span class="kw">const</span> <span class="kw">u8</span> *data, <span class="kw">u32</span> size, NetworkSendFlags flags = NetworkSendFlagBits::Reliable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BroadcastMessage">
+		<code>BroadcastMessage(<span class="kw">const</span> <span class="kw">u8</span> *data, <span class="kw">u32</span> size, NetworkSendFlags flags = NetworkSendFlagBits::Reliable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetConnectionInfo">
+		<code>GetConnectionInfo(ConnectionID connection, ConnectionInformation &amp;outInfo) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsConnected">
+		<code>IsConnected(ConnectionID connection) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetConnectionState">
+		<code>GetConnectionState(ConnectionID connection) <span class="kw">const</span> -&gt; ConnectionState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FreeMessage">
+		<code>FreeMessage(NetworkMessage &amp;message) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-m">
+		<code>Impl * m</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Network.html">Network</a>
+				
+			
+			/ <span>NetworkPeer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">NetworkPeer</code>
+			</h1>
+			
+			
+			<div class="description"><p>Represents a single peer in a network hierarchy.</p>
+<p>Allows you to create a server that listens for incoming
+connections, or connect as a client to a remote server. Supports sending and receiving messages with
+configurable reliability and ordering guarantees.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-NetworkPeer" class="member public method">
+	<h4 class="member-name">NetworkPeer</h4>
+	<div class="member-signature">NetworkPeer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--NetworkPeer" class="member public method">
+	<h4 class="member-name">~NetworkPeer</h4>
+	<div class="member-signature">~NetworkPeer()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-StartServer" class="member public method">
+	<h4 class="member-name">StartServer</h4>
+	<div class="member-signature"><span class="kw">bool</span> StartServer(<span class="kw">u16</span> port, <span class="kw">u32</span> maxConnections)</div>
+	<p class="brief">Starts the peer as a server, listening for incoming connections on the specified port.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>port</dt><dd>Port to listen on.</dd><dt>maxConnections</dt><dd>Maximum number of simultaneous connections allowed.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the server started successfully, false otherwise.</p>
+	
+</div><div id="mem-public-Connect" class="member public method">
+	<h4 class="member-name">Connect</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ConnectionID.html">ConnectionID</a> Connect(<span class="kw">const</span> <a class="type-ref" href="b3d__NetworkAddress.html">NetworkAddress</a> &amp;address)</div>
+	<p class="brief">Connects to a remote server as a client.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>address</dt><dd><a class="type-ref" href="b3d__Network.html">Network</a> address of the server to connect to.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Connection ID that will be valid once connection completes, or Invalid if the
+connection attempt failed to start.</p>
+	
+</div><div id="mem-public-Disconnect" class="member public method">
+	<h4 class="member-name">Disconnect</h4>
+	<div class="member-signature"><span class="kw">void</span> Disconnect(<a class="type-ref" href="b3d__ConnectionID.html">ConnectionID</a> connection)</div>
+	<p class="brief">Disconnects from a specific peer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>connection</dt><dd>Connection ID to disconnect.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DisconnectAll" class="member public method">
+	<h4 class="member-name">DisconnectAll</h4>
+	<div class="member-signature"><span class="kw">void</span> DisconnectAll()</div>
+	<p class="brief">Disconnects all connected peers and shuts down the peer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PollMessages" class="member public method">
+	<h4 class="member-name">PollMessages</h4>
+	<div class="member-signature"><span class="kw">void</span> PollMessages(Vector&lt;<a class="type-ref" href="b3d__NetworkMessage.html">NetworkMessage</a>&gt; &amp;outMessages, <span class="kw">u32</span> maxMessages = 32)</div>
+	<p class="brief">Polls for new messages received from the network.</p>
+	<div class="description"><p>Messages are appended to the provided container.</p>
+<p>Example:</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>outMessages</dt><dd>Container to fill with received messages. Will be cleared before filling.
+Users should maintain a persistent container to avoid per-frame allocations.</dd><dt>maxMessages</dt><dd>Maximum number of messages to retrieve in a single poll.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SendMessage" class="member public method">
+	<h4 class="member-name">SendMessage</h4>
+	<div class="member-signature"><span class="kw">void</span> SendMessage(<a class="type-ref" href="b3d__ConnectionID.html">ConnectionID</a> connection, <span class="kw">const</span> <span class="kw">u8</span> *data, <span class="kw">u32</span> size, NetworkSendFlags flags = <a class="type-ref" href="../enums/b3d__NetworkSendFlagBits.html#val-Reliable">NetworkSendFlagBits::Reliable</a>)</div>
+	<p class="brief">Sends a message to a specific connection.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>connection</dt><dd>Connection ID to send to.</dd><dt>data</dt><dd>Pointer to message data. First byte should be the message type.</dd><dt>size</dt><dd>Size of the message data in bytes.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> controlling send behavior (reliability, priority, etc.).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-BroadcastMessage" class="member public method">
+	<h4 class="member-name">BroadcastMessage</h4>
+	<div class="member-signature"><span class="kw">void</span> BroadcastMessage(<span class="kw">const</span> <span class="kw">u8</span> *data, <span class="kw">u32</span> size, NetworkSendFlags flags = <a class="type-ref" href="../enums/b3d__NetworkSendFlagBits.html#val-Reliable">NetworkSendFlagBits::Reliable</a>)</div>
+	<p class="brief">Broadcasts a message to all connected peers.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Pointer to message data. First byte should be the message type.</dd><dt>size</dt><dd>Size of the message data in bytes.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> controlling send behavior (reliability, priority, etc.).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetConnectionInfo" class="member public method">
+	<h4 class="member-name">GetConnectionInfo</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetConnectionInfo(<a class="type-ref" href="b3d__ConnectionID.html">ConnectionID</a> connection, <a class="type-ref" href="b3d__ConnectionInformation.html">ConnectionInformation</a> &amp;outInfo) <span class="kw">const</span></div>
+	<p class="brief">Retrieves connection quality information for a specific connection.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>connection</dt><dd>Connection to query.</dd><dt>outInfo</dt><dd>Structure to fill with connection information.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if connection info was retrieved successfully, false if connection is invalid.</p>
+	
+</div><div id="mem-public-IsConnected" class="member public method">
+	<h4 class="member-name">IsConnected</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsConnected(<a class="type-ref" href="b3d__ConnectionID.html">ConnectionID</a> connection) <span class="kw">const</span></div>
+	<p class="brief">Checks if a connection is currently active.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>connection</dt><dd>Connection to check.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if connected, false otherwise.</p>
+	
+</div><div id="mem-public-GetConnectionState" class="member public method">
+	<h4 class="member-name">GetConnectionState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__ConnectionState.html">ConnectionState</a> GetConnectionState(<a class="type-ref" href="b3d__ConnectionID.html">ConnectionID</a> connection) <span class="kw">const</span></div>
+	<p class="brief">Retrieves the current state of a connection.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>connection</dt><dd>Connection to query.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Current connection state.</p>
+	
+</div><div id="mem-public-FreeMessage" class="member public method">
+	<h4 class="member-name">FreeMessage</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeMessage(<a class="type-ref" href="b3d__NetworkMessage.html">NetworkMessage</a> &amp;message)</div>
+	<p class="brief">Frees a message received via <a class="type-ref" href="b3d__NetworkPeer.html#mem-public-PollMessages">PollMessages</a>.</p>
+	<div class="description"><p>Must be called for each message after processing.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>message</dt><dd>Message to free.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-m" class="member private field">
+	<h4 class="member-name">m</h4>
+	<div class="member-signature">Impl * m</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

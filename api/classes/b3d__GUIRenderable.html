@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIRenderable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIRenderable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIRenderable">
+		<code>GUIRenderable(String styleClass, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIRenderable-1">
+		<code>GUIRenderable(<span class="kw">const</span> <span class="kw">char</span> *styleClass, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUIRenderable">
+		<code>~GUIRenderable() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStyleSheetElement">
+		<code><span class="kw">virtual</span> GetStyleSheetElement() <span class="kw">const</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStyleSheetClass">
+		<code><span class="kw">virtual</span> GetStyleSheetClass() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStyleSheetId">
+		<code><span class="kw">virtual</span> GetStyleSheetId() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStyleSheetClass">
+		<code>SetStyleSheetClass(<span class="kw">const</span> String &amp;styleClass) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsUsingStyleSheets">
+		<code>IsUsingStyleSheets() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTint">
+		<code><span class="kw">virtual</span> SetTint(<span class="kw">const</span> Color &amp;color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTint">
+		<code>GetTint() <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ResetSizeConstraints">
+		<code>ResetSizeConstraints() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetRenderElements">
+		<code>GetRenderElements() <span class="kw">const</span> -&gt; <span class="kw">const</span> TInlineArray&lt;GUIRenderElement, 4&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-FillBuffer">
+		<code><span class="kw">virtual</span> FillBuffer(<span class="kw">u8</span> *vertices, <span class="kw">u32</span> *indices, <span class="kw">u32</span> vertexOffset, <span class="kw">u32</span> indexOffset, <span class="kw">const</span> Vector2I &amp;offset, <span class="kw">u32</span> maxVertexCount, <span class="kw">u32</span> maxIndexCount, <span class="kw">u32</span> renderElementIndex) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetRenderElementVertexAndIndexData">
+		<code><span class="kw">virtual</span> GetRenderElementVertexAndIndexData(<span class="kw">u32</span> renderElementIndex, <span class="kw">u32</span> vertexOffset, <span class="kw">u32</span> indexOffset, DataRange &amp;outPositions, DataRange &amp;outUVs, DataRange &amp;outIndices) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateRenderElements">
+		<code><span class="kw">virtual</span> UpdateRenderElements() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetElementDepth">
+		<code>SetElementDepth(<span class="kw">u8</span> depth) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetElementDepth">
+		<code>GetElementDepth() <span class="kw">const</span> -&gt; <span class="kw">u8</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetRenderElementDepthRange">
+		<code><span class="kw">virtual</span> GetRenderElementDepthRange() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RefreshStyle">
+		<code>RefreshStyle() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetDepth">
+		<code>GetDepth() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetMargins">
+		<code>GetMargins() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> RectOffset &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetPadding">
+		<code>GetPadding() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> RectOffset &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetLayoutData">
+		<code>SetLayoutData(<span class="kw">const</span> GUILayoutData &amp;data) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ChangeParentWidget">
+		<code>ChangeParentWidget(GUIWidget *widget) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyStyleChanged">
+		<code><span class="kw">virtual</span> NotifyStyleChanged() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetContentBounds">
+		<code><span class="kw">virtual</span> GetContentBounds() <span class="kw">const</span> -&gt; GUILogicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetScaledContentBounds">
+		<code>GetScaledContentBounds() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetAbsoluteContentBounds">
+		<code>GetAbsoluteContentBounds() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetContentOffset">
+		<code>GetContentOffset() <span class="kw">const</span> -&gt; GUILogicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetScaledContentOffset">
+		<code>GetScaledContentOffset() <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RegisterPseudoElement">
+		<code>RegisterPseudoElement(<span class="kw">const</span> <span class="kw">char</span> *name) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetPseudoElementStyleSheetRuleInformation">
+		<code>GetPseudoElementStyleSheetRuleInformation(<span class="kw">u32</span> pseudoElementIndex) <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIStyleSheetRuleInformation &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderElements">
+		<code>TInlineArray&lt;GUIRenderElement, 4&gt; mRenderElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStateFlags">
+		<code>GUIElementStateFlags mStateFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mColor">
+		<code>Color mColor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPseudoElementStyleSheetRules">
+		<code>TInlineArray&lt;GUIStyleSheetRuleInformation, 2&gt; mPseudoElementStyleSheetRules</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStyleSheetRuleInformation">
+		<code>GUIStyleSheetRuleInformation mStyleSheetRuleInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStyleClass">
+		<code>String mStyleClass</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIRenderable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIRenderable</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a>
+				
+			</div>
+			
+			<div class="description"><p>Represents a GUI element that can be rendered (i.e. has a visual representation).</p>
+<p><a class="type-ref" href="b3d__Renderable.html">Renderable</a> element can have a particular style, and provides
+one or multiple render elements to be drawn.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIRenderable" class="member public method">
+	<h4 class="member-name">GUIRenderable</h4>
+	<div class="member-signature">GUIRenderable(String styleClass, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GUIRenderable-1" class="member public method">
+	<h4 class="member-name">GUIRenderable</h4>
+	<div class="member-signature">GUIRenderable(<span class="kw">const</span> <span class="kw">char</span> *styleClass, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUIRenderable" class="member public method">
+	<h4 class="member-name">~GUIRenderable</h4>
+	<div class="member-signature">~GUIRenderable() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStyleSheetElement" class="member public method">
+	<h4 class="member-name">GetStyleSheetElement</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <span class="kw">char</span> *GetStyleSheetElement() <span class="kw">const</span></div>
+	<p class="brief">Returns the name of the GUI element type to be used for style lookup in the style sheet.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStyleSheetClass" class="member public method">
+	<h4 class="member-name">GetStyleSheetClass</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> String &amp;GetStyleSheetClass() <span class="kw">const</span></div>
+	<p class="brief">Returns a user-specified class that will be used for style lookup in the style sheet.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStyleSheetId" class="member public method">
+	<h4 class="member-name">GetStyleSheetId</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> String &amp;GetStyleSheetId() <span class="kw">const</span></div>
+	<p class="brief">Returns an user-specific ID will be used for style lookup in the style sheet.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetStyleSheetClass" class="member public method">
+	<h4 class="member-name">SetStyleSheetClass</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStyleSheetClass(<span class="kw">const</span> String &amp;styleClass)</div>
+	<p class="brief">Sets new style class to be used by the element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsUsingStyleSheets" class="member public method">
+	<h4 class="member-name">IsUsingStyleSheets</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsUsingStyleSheets() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the GUI elements wants to use the new style sheet approach for styling.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTint" class="member public method">
+	<h4 class="member-name">SetTint</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetTint(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color)</div>
+	<p class="brief">Sets the tint of the GUI element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTint" class="member public method">
+	<h4 class="member-name">GetTint</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> GetTint() <span class="kw">const</span></div>
+	<p class="brief">Returns the tint that is applied to the GUI element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ResetSizeConstraints" class="member public method">
+	<h4 class="member-name">ResetSizeConstraints</h4>
+	<div class="member-signature"><span class="kw">void</span> ResetSizeConstraints() <span class="kw">override</span></div>
+	<p class="brief">Resets element size constraints to their initial values dictated by the element's style.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetRenderElements" class="member internal method">
+	<h4 class="member-name">GetRenderElements</h4>
+	<div class="member-signature"><span class="kw">const</span> TInlineArray&lt;<a class="type-ref" href="b3d__GUIRenderElement.html">GUIRenderElement</a>, 4&gt; &amp;GetRenderElements() <span class="kw">const</span></div>
+	<p class="brief">Returns information about all renderable elements in this GUI element, including their mesh, material and
+general information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-FillBuffer" class="member internal method">
+	<h4 class="member-name">FillBuffer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> FillBuffer(<span class="kw">u8</span> *vertices, <span class="kw">u32</span> *indices, <span class="kw">u32</span> vertexOffset, <span class="kw">u32</span> indexOffset, <span class="kw">const</span> Vector2I &amp;offset, <span class="kw">u32</span> maxVertexCount, <span class="kw">u32</span> maxIndexCount, <span class="kw">u32</span> renderElementIndex) <span class="kw">const</span></div>
+	<p class="brief">Fill the pre-allocated vertex, uv and index buffers with the mesh data for the specified render element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>vertices</dt><dd>Previously allocated buffer where to store the vertices. Output is expected
+to match the <a class="type-ref" href="../enums/b3d__GUIMeshType.html">GUIMeshType</a> as returned by getRenderElements() for the specified
+element.</dd><dt>indices</dt><dd>Previously allocated buffer where to store the indices.</dd><dt>vertexOffset</dt><dd>At which vertex should the method start filling the buffer.</dd><dt>offset</dt><dd>Offset that should be applied to all output vertex positions.</dd><dt>indexOffset</dt><dd>At which index should the method start filling the buffer.</dd><dt>maxVertexCount</dt><dd>Total number of vertices the buffers were allocated for. Used only for memory
+safety.</dd><dt>maxIndexCount</dt><dd>Total number of indices the buffers were allocated for. Used only for memory
+safety.</dd><dt>renderElementIndex</dt><dd>Zero-based index of the render element.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-GetRenderElementVertexAndIndexData" class="member internal method">
+	<h4 class="member-name">GetRenderElementVertexAndIndexData</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> GetRenderElementVertexAndIndexData(<span class="kw">u32</span> renderElementIndex, <span class="kw">u32</span> vertexOffset, <span class="kw">u32</span> indexOffset, <a class="type-ref" href="b3d__DataRange.html">DataRange</a> &amp;outPositions, <a class="type-ref" href="b3d__DataRange.html">DataRange</a> &amp;outUVs, <a class="type-ref" href="b3d__DataRange.html">DataRange</a> &amp;outIndices) <span class="kw">const</span></div>
+	<p class="brief">Retrieves vertex and index data from GUI render element and outputs them to the provided buffers.</p>
+	<div class="description"><p>GUI render
+elements must have been previously populated by calling <a class="type-ref" href="b3d__GUIRenderable.html#mem-internal-UpdateRenderElements">UpdateRenderElements</a>().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>renderElementIndex</dt><dd>Zero-based index of the render element from which to retrieve the data.</dd><dt>vertexOffset</dt><dd>At which vertex should the method start writing to the output position/uv buffer.</dd><dt>indexOffset</dt><dd>At which index should the method start writing to the output index buffer.</dd><dt>outPositions</dt><dd>Previously allocated buffer where to store the vertex positions. Caller must ensure
+size and data type match the mesh type and vertex count retrieved from
+<a class="type-ref" href="b3d__GUIRenderable.html#mem-internal-GetRenderElements">GetRenderElements</a>() for the specified element.</dd><dt>outUVs</dt><dd>Previously allocated buffer where to store the vertex UVs. Caller must ensure
+size and data type match the mesh type and vertex count retrieved from
+<a class="type-ref" href="b3d__GUIRenderable.html#mem-internal-GetRenderElements">GetRenderElements</a>() for the specified element. Can be null if not needed.</dd><dt>outIndices</dt><dd>Previously allocated buffer where to store the indices. Caller must ensure
+size and data type match the mesh type and index count retrieved from
+<a class="type-ref" href="b3d__GUIRenderable.html#mem-internal-GetRenderElements">GetRenderElements</a>() for the specified element.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-UpdateRenderElements" class="member internal method">
+	<h4 class="member-name">UpdateRenderElements</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateRenderElements()</div>
+	<p class="brief">Recreates the internal render elements.</p>
+	<div class="description"><p>Must be called before <a class="type-ref" href="b3d__GUIRenderable.html#mem-internal-GetRenderElementVertexAndIndexData">GetRenderElementVertexAndIndexData</a>/<a class="type-ref" href="b3d__GUIRenderable.html#mem-internal-FillBuffer">FillBuffer</a> if element is dirty.
+Marks the element as non dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetElementDepth" class="member internal method">
+	<h4 class="member-name">SetElementDepth</h4>
+	<div class="member-signature"><span class="kw">void</span> SetElementDepth(<span class="kw">u8</span> depth)</div>
+	<p class="brief">Set element part of element depth.</p>
+	<div class="description"><p>Less significant than both widget and area depth.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetElementDepth" class="member internal method">
+	<h4 class="member-name">GetElementDepth</h4>
+	<div class="member-signature"><span class="kw">u8</span> GetElementDepth() <span class="kw">const</span></div>
+	<p class="brief">Retrieve element part of element depth.</p>
+	<div class="description"><p>Less significant than both widget and area depth.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetRenderElementDepthRange" class="member internal method">
+	<h4 class="member-name">GetRenderElementDepthRange</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u32</span> GetRenderElementDepthRange() <span class="kw">const</span></div>
+	<p class="brief">Returns the range of depths that the child elements can be rendered it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RefreshStyle" class="member internal method">
+	<h4 class="member-name">RefreshStyle</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshStyle()</div>
+	<p class="brief">Updates element style based on active GUI style sheet.</p>
+	<div class="description"><p>Call this after active style sheet changes, or element class/id changes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetDepth" class="member internal method">
+	<h4 class="member-name">GetDepth</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDepth() <span class="kw">const</span></div>
+	<p class="brief">Returns GUI element depth.</p>
+	<div class="description"><p>This includes widget and area depth, but does not include specific per-render-element
+depth.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetMargins" class="member internal method">
+	<h4 class="member-name">GetMargins</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__RectOffset.html">RectOffset</a> &amp;GetMargins() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns GUI element margins.</p>
+	<div class="description"><p>Margins are modified by changing element style and determines minimum distance
+between GUI element border and surrounding GUI elements.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetPadding" class="member internal method">
+	<h4 class="member-name">GetPadding</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__RectOffset.html">RectOffset</a> &amp;GetPadding() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns GUI element padding.</p>
+	<div class="description"><p>Padding is modified by changing element style and determines minimum distance
+between GUI element border and contents.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetLayoutData" class="member internal method">
+	<h4 class="member-name">SetLayoutData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLayoutData(<span class="kw">const</span> <a class="type-ref" href="b3d__GUILayoutData.html">GUILayoutData</a> &amp;data) <span class="kw">override</span></div>
+	<p class="brief">Updates layout data that determines GUI elements relative position, size and depth in the GUI widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ChangeParentWidget" class="member internal method">
+	<h4 class="member-name">ChangeParentWidget</h4>
+	<div class="member-signature"><span class="kw">void</span> ChangeParentWidget(<a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *widget) <span class="kw">override</span></div>
+	<p class="brief">Changes the active GUI element widget.</p>
+	<div class="description"><p>This allows you to move an element to a different viewport, or change
+element style by using a widget with a different skin. You are allowed to pass null here, but elements with no
+parent will be unmanaged. You will be responsible for deleting them manually, and they will not render anywhere.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-NotifyStyleChanged" class="member protected method">
+	<h4 class="member-name">NotifyStyleChanged</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyStyleChanged()</div>
+	<p class="brief">Method that gets triggered whenever element style changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetContentBounds" class="member protected method">
+	<h4 class="member-name">GetContentBounds</h4>
+	<div class="member-signature"><span class="kw">virtual</span> GUILogicalArea GetContentBounds() <span class="kw">const</span></div>
+	<p class="brief">Similar to <a class="type-ref" href="b3d__GUIRenderable.html#mem-protected-GetAbsoluteContentBounds">GetAbsoluteContentBounds</a>(), except the bounds are relative to the parent GUI element rather than the
+parent widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetScaledContentBounds" class="member protected method">
+	<h4 class="member-name">GetScaledContentBounds</h4>
+	<div class="member-signature">GUIPhysicalArea GetScaledContentBounds() <span class="kw">const</span></div>
+	<p class="brief">Similar to <a class="type-ref" href="b3d__GUIRenderable.html#mem-protected-GetContentBounds">GetContentBounds</a>(), but scaling has been applied to the position/size.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetAbsoluteContentBounds" class="member protected method">
+	<h4 class="member-name">GetAbsoluteContentBounds</h4>
+	<div class="member-signature">GUIPhysicalArea GetAbsoluteContentBounds() <span class="kw">const</span></div>
+	<p class="brief">Returns bounds of the content contained within the GUI element.</p>
+	<div class="description"><p>This will be the bounds returned by GetAbsoluteBounds(),
+minus the border and the padding. Relative to parent widget.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetContentOffset" class="member protected method">
+	<h4 class="member-name">GetContentOffset</h4>
+	<div class="member-signature">GUILogicalPoint GetContentOffset() <span class="kw">const</span></div>
+	<p class="brief">Calculates the offset from the origin of the GUI element to the area containing content (combined border + padding offsets).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetScaledContentOffset" class="member protected method">
+	<h4 class="member-name">GetScaledContentOffset</h4>
+	<div class="member-signature">GUIPhysicalPoint GetScaledContentOffset() <span class="kw">const</span></div>
+	<p class="brief">Similar to <a class="type-ref" href="b3d__GUIRenderable.html#mem-protected-GetContentOffset">GetContentOffset</a>(), but scaling has been applied.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RegisterPseudoElement" class="member protected method">
+	<h4 class="member-name">RegisterPseudoElement</h4>
+	<div class="member-signature"><span class="kw">u32</span> RegisterPseudoElement(<span class="kw">const</span> <span class="kw">char</span> *name)</div>
+	<p class="brief">Registers a new pseudo-element for the GUI element.</p>
+	<div class="description"><p>Pseudo-element can be used for providing additional style sheet rules for a GUI element.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the pseudo-element. This will correspond to the pseudo-element in the style sheet (e.g. <code>toggle::checkmark</code> will
+provide a <code>checkmark</code> pseudo-element for the <code>toggle</code> GUI element).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Index you can use to retrieve pseudo-element style information from <a class="type-ref" href="b3d__GUIRenderable.html#mem-protected-GetPseudoElementStyleSheetRuleInformation">GetPseudoElementStyleSheetRuleInformation</a>().</p>
+	
+</div><div id="mem-protected-GetPseudoElementStyleSheetRuleInformation" class="member protected method">
+	<h4 class="member-name">GetPseudoElementStyleSheetRuleInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GUIStyleSheetRuleInformation.html">GUIStyleSheetRuleInformation</a> &amp;GetPseudoElementStyleSheetRuleInformation(<span class="kw">u32</span> pseudoElementIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns style information for a pseudo-element at the specified index.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mRenderElements" class="member protected field">
+	<h4 class="member-name">mRenderElements</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__GUIRenderElement.html">GUIRenderElement</a>, 4&gt; mRenderElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStateFlags" class="member protected field">
+	<h4 class="member-name">mStateFlags</h4>
+	<div class="member-signature">GUIElementStateFlags mStateFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mColor" class="member protected field">
+	<h4 class="member-name">mColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> mColor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPseudoElementStyleSheetRules" class="member protected field">
+	<h4 class="member-name">mPseudoElementStyleSheetRules</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__GUIStyleSheetRuleInformation.html">GUIStyleSheetRuleInformation</a>, 2&gt; mPseudoElementStyleSheetRules</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStyleSheetRuleInformation" class="member protected field">
+	<h4 class="member-name">mStyleSheetRuleInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIStyleSheetRuleInformation.html">GUIStyleSheetRuleInformation</a> mStyleSheetRuleInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStyleClass" class="member protected field">
+	<h4 class="member-name">mStyleClass</h4>
+	<div class="member-signature">String mStyleClass</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

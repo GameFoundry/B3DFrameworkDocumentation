@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TestResultCollector — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TestResultCollector</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TestResultCollector">
+		<code>~TestResultCollector() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DoOnSuiteStart">
+		<code>DoOnSuiteStart(<span class="kw">const</span> String &amp;suiteName) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DoOnSuiteEnd">
+		<code>DoOnSuiteEnd(<span class="kw">const</span> String &amp;suiteName, <span class="kw">u32</span> totalTestCount, <span class="kw">u32</span> passedTestCount, <span class="kw">u32</span> failedTestCount, <span class="kw">u64</span> durationUs) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DoOnTestStart">
+		<code>DoOnTestStart(<span class="kw">const</span> String &amp;testName) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DoOnTestEnd">
+		<code>DoOnTestEnd(<span class="kw">const</span> String &amp;testName, <span class="kw">bool</span> passed, <span class="kw">u64</span> durationUs) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DoOnOutputFail">
+		<code>DoOnOutputFail(<span class="kw">const</span> String &amp;description, <span class="kw">const</span> String &amp;function, <span class="kw">const</span> String &amp;file, <span class="kw">long</span> line) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DoOnOutputSuccess">
+		<code>DoOnOutputSuccess(<span class="kw">const</span> String &amp;testName) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetResults">
+		<code>GetResults() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;TestSuiteResult&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasFailures">
+		<code>HasFailures() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetExitCode">
+		<code>GetExitCode() <span class="kw">const</span> -&gt; i32</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResults">
+		<code>Vector&lt;TestSuiteResult&gt; mResults</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentSuite">
+		<code>TestSuiteResult mCurrentSuite</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentTest">
+		<code>TestResult mCurrentTest</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHadFailures">
+		<code><span class="kw">bool</span> mHadFailures</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Testing.html">Testing</a>
+				
+			
+			/ <span>TestResultCollector</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TestResultCollector</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__TestOutput.html">TestOutput</a>
+				
+			</div>
+			
+			<div class="description"><p>Pure result accumulation without I/O.</p>
+<p>Implements <a class="type-ref" href="b3d__TestOutput.html">TestOutput</a> to collect test results
+that can later be written to various formats.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TestResultCollector" class="member public method">
+	<h4 class="member-name">~TestResultCollector</h4>
+	<div class="member-signature">~TestResultCollector() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-DoOnSuiteStart" class="member public method">
+	<h4 class="member-name">DoOnSuiteStart</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnSuiteStart(<span class="kw">const</span> String &amp;suiteName) <span class="kw">override</span></div>
+	<p class="brief">Triggered when a test suite starts executing.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>suiteName</dt><dd>Name of the test suite being executed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DoOnSuiteEnd" class="member public method">
+	<h4 class="member-name">DoOnSuiteEnd</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnSuiteEnd(<span class="kw">const</span> String &amp;suiteName, <span class="kw">u32</span> totalTestCount, <span class="kw">u32</span> passedTestCount, <span class="kw">u32</span> failedTestCount, <span class="kw">u64</span> durationUs) <span class="kw">override</span></div>
+	<p class="brief">Triggered when a test suite finishes executing.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>suiteName</dt><dd>Name of the test suite that finished.</dd><dt>totalTestCount</dt><dd>Total number of tests in the suite.</dd><dt>passedTestCount</dt><dd>Number of tests that passed.</dd><dt>failedTestCount</dt><dd>Number of tests that failed.</dd><dt>durationUs</dt><dd>Total execution time in microseconds.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DoOnTestStart" class="member public method">
+	<h4 class="member-name">DoOnTestStart</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnTestStart(<span class="kw">const</span> String &amp;testName) <span class="kw">override</span></div>
+	<p class="brief">Triggered when an individual test starts executing.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>testName</dt><dd>Name of the test being executed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DoOnTestEnd" class="member public method">
+	<h4 class="member-name">DoOnTestEnd</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnTestEnd(<span class="kw">const</span> String &amp;testName, <span class="kw">bool</span> passed, <span class="kw">u64</span> durationUs) <span class="kw">override</span></div>
+	<p class="brief">Triggered when an individual test finishes executing.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>testName</dt><dd>Name of the test that finished.</dd><dt>passed</dt><dd>True if the test passed, false if it failed.</dd><dt>durationUs</dt><dd>Execution time in microseconds.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DoOnOutputFail" class="member public method">
+	<h4 class="member-name">DoOnOutputFail</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnOutputFail(<span class="kw">const</span> String &amp;description, <span class="kw">const</span> String &amp;function, <span class="kw">const</span> String &amp;file, <span class="kw">long</span> line) <span class="kw">override</span></div>
+	<p class="brief">Triggered when a unit test fails.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>description</dt><dd>Reason why the unit test failed.</dd><dt>function</dt><dd>Name of the function the test failed in.</dd><dt>file</dt><dd>File the unit test failed in.</dd><dt>line</dt><dd><a class="type-ref" href="b3d__TextGeometry__Line.html">Line</a> of code the unit test failed on.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DoOnOutputSuccess" class="member public method">
+	<h4 class="member-name">DoOnOutputSuccess</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnOutputSuccess(<span class="kw">const</span> String &amp;testName) <span class="kw">override</span></div>
+	<p class="brief">Triggered when a unit test succeeds (optional to implement).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>testName</dt><dd>Name of the test that succeeded.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetResults" class="member public method">
+	<h4 class="member-name">GetResults</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__TestSuiteResult.html">TestSuiteResult</a>&gt; &amp;GetResults() <span class="kw">const</span></div>
+	<p class="brief">Returns all collected test suite results.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasFailures" class="member public method">
+	<h4 class="member-name">HasFailures</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasFailures() <span class="kw">const</span></div>
+	<p class="brief">Returns true if any test has failed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetExitCode" class="member public method">
+	<h4 class="member-name">GetExitCode</h4>
+	<div class="member-signature">i32 GetExitCode() <span class="kw">const</span></div>
+	<p class="brief">Returns 0 if all tests passed, 1 if any failed.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mResults" class="member private field">
+	<h4 class="member-name">mResults</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TestSuiteResult.html">TestSuiteResult</a>&gt; mResults</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentSuite" class="member private field">
+	<h4 class="member-name">mCurrentSuite</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TestSuiteResult.html">TestSuiteResult</a> mCurrentSuite</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentTest" class="member private field">
+	<h4 class="member-name">mCurrentTest</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TestResult.html">TestResult</a> mCurrentTest</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHadFailures" class="member private field">
+	<h4 class="member-name">mHadFailures</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHadFailures</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

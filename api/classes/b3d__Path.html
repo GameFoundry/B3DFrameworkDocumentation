@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Path — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Path</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Path">
+		<code>Path() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Path-1">
+		<code>Path(<span class="kw">const</span> String &amp;pathStr, PathType type = PathType::Default)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Path-2">
+		<code>Path(<span class="kw">const</span> <span class="kw">char</span> *pathStr, PathType type = PathType::Default)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Path-3">
+		<code>Path(<span class="kw">const</span> Path &amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Swap">
+		<code>Swap(Path &amp;path) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Assign">
+		<code>Assign(<span class="kw">const</span> Path &amp;path) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Assign-1">
+		<code>Assign(<span class="kw">const</span> String &amp;pathStr, PathType type = PathType::Default) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Assign-2">
+		<code>Assign(<span class="kw">const</span> <span class="kw">char</span> *pathStr, PathType type = PathType::Default) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ToString">
+		<code>ToString(PathType type = PathType::Default) <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ToPlatformString">
+		<code>ToPlatformString() <span class="kw">const</span> -&gt; WString</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDirectory">
+		<code>IsDirectory() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsFile">
+		<code>IsFile() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAbsolute">
+		<code>IsAbsolute() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParent">
+		<code>GetParent() <span class="kw">const</span> -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAbsolute">
+		<code>GetAbsolute(<span class="kw">const</span> Path &amp;base) <span class="kw">const</span> -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRelative">
+		<code>GetRelative(<span class="kw">const</span> Path &amp;base) <span class="kw">const</span> -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDirectory">
+		<code>GetDirectory() <span class="kw">const</span> -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeParent">
+		<code>MakeParent() -&gt; Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeAbsolute">
+		<code>MakeAbsolute(<span class="kw">const</span> Path &amp;base) -&gt; Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeRelative">
+		<code>MakeRelative(<span class="kw">const</span> Path &amp;base) -&gt; Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Append">
+		<code>Append(<span class="kw">const</span> Path &amp;path) -&gt; Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Includes">
+		<code>Includes(<span class="kw">const</span> Path &amp;child, <span class="kw">bool</span> caseSensitive = <span class="kw">false</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Equals">
+		<code>Equals(<span class="kw">const</span> Path &amp;other, <span class="kw">bool</span> caseSensitive = <span class="kw">false</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFilename">
+		<code>SetFilename(<span class="kw">const</span> String &amp;filename) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetBasename">
+		<code>SetBasename(<span class="kw">const</span> String &amp;basename) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetExtension">
+		<code>SetExtension(<span class="kw">const</span> String &amp;extension) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFilename">
+		<code>GetFilename() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFilename-1">
+		<code>GetFilename(<span class="kw">bool</span> extension) <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetExtension">
+		<code>GetExtension() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDirectoryCount">
+		<code>GetDirectoryCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDirectory-1">
+		<code>GetDirectory(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDevice">
+		<code>GetDevice() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNode">
+		<code>GetNode() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTail">
+		<code>GetTail() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PopTail">
+		<code>PopTail() -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSubPath">
+		<code>GetSubPath(<span class="kw">u32</span> directoryCount) <span class="kw">const</span> -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PushDirectory">
+		<code>PushDirectory(<span class="kw">const</span> String &amp;dir) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PopDirectory">
+		<code>PopDirectory() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEmpty">
+		<code>IsEmpty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ComparePathElem">
+		<code><span class="kw">static</span> ComparePathElem(<span class="kw">const</span> String &amp;left, <span class="kw">const</span> String &amp;right, <span class="kw">bool</span> caseSensitive = <span class="kw">false</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Combine">
+		<code><span class="kw">static</span> Combine(<span class="kw">const</span> Path &amp;left, <span class="kw">const</span> Path &amp;right) -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Combine-1">
+		<code><span class="kw">static</span> Combine(<span class="kw">const</span> Path &amp;left, <span class="kw">const</span> Path &amp;middle, <span class="kw">const</span> Path &amp;right) -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StripInvalid">
+		<code><span class="kw">static</span> StripInvalid(String &amp;path) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>Path &amp;operator=(<span class="kw">const</span> String &amp;pathStr)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>Path &amp;operator=(<span class="kw">const</span> <span class="kw">char</span> *pathStr)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--2">
+		<code>Path &amp;operator=(<span class="kw">const</span> Path &amp;path)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator==(<span class="kw">const</span> Path &amp;path) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">bool</span> operator!=(<span class="kw">const</span> Path &amp;path) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code><span class="kw">const</span> String &amp;operator[](<span class="kw">u32</span> index) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>Path operator+(<span class="kw">const</span> Path &amp;rhs) <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Path &amp;operator+=(<span class="kw">const</span> Path &amp;rhs)</code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Assign-3">
+		<code>Assign(<span class="kw">const</span> <span class="kw">char</span> *pathStr, <span class="kw">u32</span> characterCount, PathType type = PathType::Default) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetNode">
+		<code>SetNode(<span class="kw">const</span> String &amp;node) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetDevice">
+		<code>SetDevice(<span class="kw">const</span> String &amp;device) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-BuildWindows">
+		<code>BuildWindows() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-BuildUnix">
+		<code>BuildUnix() <span class="kw">const</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ReportInvalidPath">
+		<code>ReportInvalidPath(<span class="kw">const</span> String &amp;path) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirectories">
+		<code>Vector&lt;String&gt; mDirectories</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDevice">
+		<code>String mDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFilename">
+		<code>String mFilename</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNode">
+		<code>String mNode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsAbsolute">
+		<code><span class="kw">bool</span> mIsAbsolute</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Filesystem.html">File system</a>
+				
+			
+			/ <span>Path</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Path</code>
+			</h1>
+			
+			
+			<div class="description"><p>Class for storing and manipulating file paths.</p>
+<p><a class="type-ref" href="b3d__Paths.html">Paths</a> may be parsed from and to raw strings according to various
+platform specific path types.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Path" class="member public method">
+	<h4 class="member-name">Path</h4>
+	<div class="member-signature">Path() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Path-1" class="member public method">
+	<h4 class="member-name">Path</h4>
+	<div class="member-signature">Path(<span class="kw">const</span> String &amp;pathStr, <a class="type-ref" href="../enums/b3d__Path__PathType.html">PathType</a> type = <a class="type-ref" href="../enums/b3d__Path__PathType.html#val-Default">PathType::Default</a>)</div>
+	<p class="brief">Constructs a path by parsing the provided path string.</p>
+	<div class="description"><p>Throws exception if provided path is not valid.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>pathStr</dt><dd>String containing the path. Ideally this should be an UTF-8 encoded string in order to
+support non-ANSI characters in the path.</dd><dt>type</dt><dd>If set to default path will be parsed according to the rules of the platform the application
+is being compiled to. Otherwise it will be parsed according to provided type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Path-2" class="member public method">
+	<h4 class="member-name">Path</h4>
+	<div class="member-signature">Path(<span class="kw">const</span> <span class="kw">char</span> *pathStr, <a class="type-ref" href="../enums/b3d__Path__PathType.html">PathType</a> type = <a class="type-ref" href="../enums/b3d__Path__PathType.html#val-Default">PathType::Default</a>)</div>
+	<p class="brief">Constructs a path by parsing the provided path null terminated string.</p>
+	<div class="description"><p>Throws exception if provided path is
+not valid.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>pathStr</dt><dd>Null-terminated string containing the path. Ideally this should be an UTF-8 encoded string
+in order to support non-ANSI characters in the path.</dd><dt>type</dt><dd>If set to default path will be parsed according to the rules of the platform the application
+is being compiled to. Otherwise it will be parsed according to provided type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Path-3" class="member public method">
+	<h4 class="member-name">Path</h4>
+	<div class="member-signature">Path(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Swap" class="member public method">
+	<h4 class="member-name">Swap</h4>
+	<div class="member-signature"><span class="kw">void</span> Swap(<a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Path.html#mem-public-Swap">Swap</a> internal data with another <a class="type-ref" href="b3d__Path.html#mem-public-Path">Path</a> object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Assign" class="member public method">
+	<h4 class="member-name">Assign</h4>
+	<div class="member-signature"><span class="kw">void</span> Assign(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief">Create a path from another <a class="type-ref" href="b3d__Path.html#mem-public-Path">Path</a> object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Assign-1" class="member public method">
+	<h4 class="member-name">Assign</h4>
+	<div class="member-signature"><span class="kw">void</span> Assign(<span class="kw">const</span> String &amp;pathStr, <a class="type-ref" href="../enums/b3d__Path__PathType.html">PathType</a> type = <a class="type-ref" href="../enums/b3d__Path__PathType.html#val-Default">PathType::Default</a>)</div>
+	<p class="brief">Constructs a path by parsing the provided path string.</p>
+	<div class="description"><p>Throws exception if provided path is not valid.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>pathStr</dt><dd>String containing the path.</dd><dt>type</dt><dd>If set to default path will be parsed according to the rules of the platform the application
+is being compiled to. Otherwise it will be parsed according to provided type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Assign-2" class="member public method">
+	<h4 class="member-name">Assign</h4>
+	<div class="member-signature"><span class="kw">void</span> Assign(<span class="kw">const</span> <span class="kw">char</span> *pathStr, <a class="type-ref" href="../enums/b3d__Path__PathType.html">PathType</a> type = <a class="type-ref" href="../enums/b3d__Path__PathType.html#val-Default">PathType::Default</a>)</div>
+	<p class="brief">Constructs a path by parsing the provided path null terminated string.</p>
+	<div class="description"><p>Throws exception if provided path is not
+valid.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>pathStr</dt><dd>Null-terminated string containing the path.</dd><dt>type</dt><dd>If set to default path will be parsed according to the rules of the platform the
+application is being compiled to. Otherwise it will be parsed according to provided
+type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ToString" class="member public method">
+	<h4 class="member-name">ToString</h4>
+	<div class="member-signature">String ToString(<a class="type-ref" href="../enums/b3d__Path__PathType.html">PathType</a> type = <a class="type-ref" href="../enums/b3d__Path__PathType.html#val-Default">PathType::Default</a>) <span class="kw">const</span></div>
+	<p class="brief">Converts the path in a string according to platform path rules.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd>If set to default path will be parsed according to the rules of the platform the application is
+being compiled to. Otherwise it will be parsed according to provided type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> String representing the path using the <a class="type-ref" href="b3d__UTF8.html">UTF8</a> string encoding.</p>
+	
+</div><div id="mem-public-ToPlatformString" class="member public method">
+	<h4 class="member-name">ToPlatformString</h4>
+	<div class="member-signature">WString ToPlatformString() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsDirectory" class="member public method">
+	<h4 class="member-name">IsDirectory</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDirectory() <span class="kw">const</span></div>
+	<p class="brief">Checks is the path a directory (contains no file-name).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsFile" class="member public method">
+	<h4 class="member-name">IsFile</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsFile() <span class="kw">const</span></div>
+	<p class="brief">Checks does the path point to a file.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsAbsolute" class="member public method">
+	<h4 class="member-name">IsAbsolute</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAbsolute() <span class="kw">const</span></div>
+	<p class="brief">Checks is the contained path absolute.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParent" class="member public method">
+	<h4 class="member-name">GetParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> GetParent() <span class="kw">const</span></div>
+	<p class="brief">Returns parent path.</p>
+	<div class="description"><p>If current path points to a file the parent path will be the folder where the file is located.
+Or if it contains a directory the parent will be the parent directory. If no parent exists, same path will be
+returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetAbsolute" class="member public method">
+	<h4 class="member-name">GetAbsolute</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> GetAbsolute(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;base) <span class="kw">const</span></div>
+	<p class="brief">Returns an absolute path by appending the current path to the provided base.</p>
+	<div class="description"><p>If path was already absolute no
+changes are made and copy of current path is returned. If base is not absolute, then the returned path will be
+made relative to base, but will not be absolute.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRelative" class="member public method">
+	<h4 class="member-name">GetRelative</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> GetRelative(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;base) <span class="kw">const</span></div>
+	<p class="brief">Returns a relative path by making the current path relative to the provided base.</p>
+	<div class="description"><p>Base must be a part of the
+current path. If base is not a part of the path no changes are made and a copy of the current path is returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDirectory" class="member public method">
+	<h4 class="member-name">GetDirectory</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> GetDirectory() <span class="kw">const</span></div>
+	<p class="brief">Returns the path as a path to directory.</p>
+	<div class="description"><p>If path was pointing to a file, the filename is removed, otherwise no
+changes are made and exact copy is returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MakeParent" class="member public method">
+	<h4 class="member-name">MakeParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;MakeParent()</div>
+	<p class="brief">Makes the path the parent of the current path.</p>
+	<div class="description"><p>If current path points to a file the parent path will be the
+folder where the file is located. Or if it contains a directory the parent will be the parent directory. If no
+parent exists, same path will be returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MakeAbsolute" class="member public method">
+	<h4 class="member-name">MakeAbsolute</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;MakeAbsolute(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;base)</div>
+	<p class="brief">Makes the current path absolute by appending it to base.</p>
+	<div class="description"><p>If path was already absolute no changes are made and
+copy of current path is returned. If base is not absolute, then the returned path will be made relative to base,
+but will not be absolute.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MakeRelative" class="member public method">
+	<h4 class="member-name">MakeRelative</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;MakeRelative(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;base)</div>
+	<p class="brief">Makes the current path relative to the provided base.</p>
+	<div class="description"><p>Base must be a part of the current path. If base is not
+a part of the path no changes are made and a copy of the current path is returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Append" class="member public method">
+	<h4 class="member-name">Append</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;Append(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief">Appends another path to the end of this path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Includes" class="member public method">
+	<h4 class="member-name">Includes</h4>
+	<div class="member-signature"><span class="kw">bool</span> Includes(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;child, <span class="kw">bool</span> caseSensitive = <span class="kw">false</span>) <span class="kw">const</span></div>
+	<p class="brief">Checks if the current path contains the provided path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Equals" class="member public method">
+	<h4 class="member-name">Equals</h4>
+	<div class="member-signature"><span class="kw">bool</span> Equals(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;other, <span class="kw">bool</span> caseSensitive = <span class="kw">false</span>) <span class="kw">const</span></div>
+	<p class="brief">Compares two paths and returns true if they match.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFilename" class="member public method">
+	<h4 class="member-name">SetFilename</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFilename(<span class="kw">const</span> String &amp;filename)</div>
+	<p class="brief">Change or set the filename in the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetBasename" class="member public method">
+	<h4 class="member-name">SetBasename</h4>
+	<div class="member-signature"><span class="kw">void</span> SetBasename(<span class="kw">const</span> String &amp;basename)</div>
+	<p class="brief">Change or set the base name in the path.</p>
+	<div class="description"><p>Base name changes the filename by changing its base to the provided
+value but keeping extension intact.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetExtension" class="member public method">
+	<h4 class="member-name">SetExtension</h4>
+	<div class="member-signature"><span class="kw">void</span> SetExtension(<span class="kw">const</span> String &amp;extension)</div>
+	<p class="brief">Change or set the extension of the filename in the path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>extension</dt><dd>Extension with a leading &quot;.&quot;.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetFilename" class="member public method">
+	<h4 class="member-name">GetFilename</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetFilename() <span class="kw">const</span></div>
+	<p class="brief">Returns a filename with extension.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFilename-1" class="member public method">
+	<h4 class="member-name">GetFilename</h4>
+	<div class="member-signature">String GetFilename(<span class="kw">bool</span> extension) <span class="kw">const</span></div>
+	<p class="brief">Returns a filename in the path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>extension</dt><dd>If true, returned filename will contain an extension.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetExtension" class="member public method">
+	<h4 class="member-name">GetExtension</h4>
+	<div class="member-signature">String GetExtension() <span class="kw">const</span></div>
+	<p class="brief">Returns file extension with the leading &quot;.&quot;.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDirectoryCount" class="member public method">
+	<h4 class="member-name">GetDirectoryCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDirectoryCount() <span class="kw">const</span></div>
+	<p class="brief">Gets the number of directories in the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDirectory-1" class="member public method">
+	<h4 class="member-name">GetDirectory</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetDirectory(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Gets a directory name with the specified index from the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDevice" class="member public method">
+	<h4 class="member-name">GetDevice</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetDevice() <span class="kw">const</span></div>
+	<p class="brief">Returns path device (for example drive, volume, etc.) if one exists in the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNode" class="member public method">
+	<h4 class="member-name">GetNode</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetNode() <span class="kw">const</span></div>
+	<p class="brief">Returns path node (for example network name) if one exists in the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTail" class="member public method">
+	<h4 class="member-name">GetTail</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetTail() <span class="kw">const</span></div>
+	<p class="brief">Gets last element in the path, filename if it exists, otherwise the last directory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PopTail" class="member public method">
+	<h4 class="member-name">PopTail</h4>
+	<div class="member-signature">String PopTail()</div>
+	<p class="brief">Removes the last element in the path: filename if it exists, otherwise the last directory.</p>
+	<div class="description"><p>Returns the removed value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSubPath" class="member public method">
+	<h4 class="member-name">GetSubPath</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> GetSubPath(<span class="kw">u32</span> directoryCount) <span class="kw">const</span></div>
+	<p class="brief">Returns the portion of the path containing the first
+directories.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PushDirectory" class="member public method">
+	<h4 class="member-name">PushDirectory</h4>
+	<div class="member-signature"><span class="kw">void</span> PushDirectory(<span class="kw">const</span> String &amp;dir)</div>
+	<p class="brief">Add new directory to the end of the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PopDirectory" class="member public method">
+	<h4 class="member-name">PopDirectory</h4>
+	<div class="member-signature"><span class="kw">void</span> PopDirectory()</div>
+	<p class="brief">Removes the last directory from the end of the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Clears the path to nothing.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsEmpty" class="member public method">
+	<h4 class="member-name">IsEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEmpty() <span class="kw">const</span></div>
+	<p class="brief">Returns true if no path has been set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ComparePathElem" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ComparePathElem</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> ComparePathElem(<span class="kw">const</span> String &amp;left, <span class="kw">const</span> String &amp;right, <span class="kw">bool</span> caseSensitive = <span class="kw">false</span>)</div>
+	<p class="brief">Compares two path elements (filenames, directory names, etc.).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Combine" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Combine</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> Combine(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;left, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;right)</div>
+	<p class="brief">Combines two paths and returns the result.</p>
+	<div class="description"><p>Right path should be relative.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Combine-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Combine</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> Combine(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;left, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;middle, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;right)</div>
+	<p class="brief">Combines three paths and returns the result.</p>
+	<div class="description"><p>Right path should be relative.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-StripInvalid" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>StripInvalid</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> StripInvalid(String &amp;path)</div>
+	<p class="brief">Strips invalid characters from the provided string and replaces them with empty spaces.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;operator=(<span class="kw">const</span> String &amp;pathStr)</div>
+	<p class="brief">Assigns a path by parsing the provided path string.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Path.html#mem-public-Path">Path</a> will be parsed according to the rules of the platform
+the application is being compiled to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;operator=(<span class="kw">const</span> <span class="kw">char</span> *pathStr)</div>
+	<p class="brief">Assigns a path by parsing the provided path null terminated string.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Path.html#mem-public-Path">Path</a> will be parsed according to the rules
+of the platform the application is being compiled to.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-operator--2" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator==</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator==(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path) <span class="kw">const</span></div>
+	<p class="brief">Compares two paths and returns true if they match.</p>
+	<div class="description"><p>Comparison is case insensitive and paths will be compared
+as-is, without canonization.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator!=</h4>
+	<div class="member-signature"><span class="kw">bool</span> operator!=(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path) <span class="kw">const</span></div>
+	<p class="brief">Compares two paths and returns true if they don't match.</p>
+	<div class="description"><p>Comparison is case insensitive and paths will be
+compared as-is, without canonization.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;operator[](<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Gets a directory name with the specified index from the path.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator+</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> operator+(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;rhs) <span class="kw">const</span></div>
+	<p class="brief">Concatenates two paths.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator+=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> &amp;operator+=(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;rhs)</div>
+	<p class="brief">Concatenates two paths.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Assign-3" class="member private method">
+	<h4 class="member-name">Assign</h4>
+	<div class="member-signature"><span class="kw">void</span> Assign(<span class="kw">const</span> <span class="kw">char</span> *pathStr, <span class="kw">u32</span> characterCount, <a class="type-ref" href="../enums/b3d__Path__PathType.html">PathType</a> type = <a class="type-ref" href="../enums/b3d__Path__PathType.html#val-Default">PathType::Default</a>)</div>
+	<p class="brief">Constructs a path by parsing the provided raw string data.</p>
+	<div class="description"><p>Throws exception if provided path is not valid.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>pathStr</dt><dd>String containing the path.</dd><dt>characterCount</dt><dd>Number of character in the provided path string.</dd><dt>type</dt><dd>If set to default path will be parsed according to the rules of the platform the
+application is being compiled to. Otherwise it will be parsed according to provided
+type.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SetNode" class="member private method">
+	<h4 class="member-name">SetNode</h4>
+	<div class="member-signature"><span class="kw">void</span> SetNode(<span class="kw">const</span> String &amp;node)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetDevice" class="member private method">
+	<h4 class="member-name">SetDevice</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDevice(<span class="kw">const</span> String &amp;device)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-BuildWindows" class="member private method">
+	<h4 class="member-name">BuildWindows</h4>
+	<div class="member-signature">String BuildWindows() <span class="kw">const</span></div>
+	<p class="brief">Build a Windows path string from internal path data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-BuildUnix" class="member private method">
+	<h4 class="member-name">BuildUnix</h4>
+	<div class="member-signature">String BuildUnix() <span class="kw">const</span></div>
+	<p class="brief">Build a Unix path string from internal path data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ReportInvalidPath" class="member private method">
+	<h4 class="member-name">ReportInvalidPath</h4>
+	<div class="member-signature"><span class="kw">void</span> ReportInvalidPath(<span class="kw">const</span> String &amp;path) <span class="kw">const</span></div>
+	<p class="brief">Logs a fatal error for an incorrectly formatted path.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDirectories" class="member private field">
+	<h4 class="member-name">mDirectories</h4>
+	<div class="member-signature">Vector&lt;String&gt; mDirectories</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDevice" class="member private field">
+	<h4 class="member-name">mDevice</h4>
+	<div class="member-signature">String mDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFilename" class="member private field">
+	<h4 class="member-name">mFilename</h4>
+	<div class="member-signature">String mFilename</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNode" class="member private field">
+	<h4 class="member-name">mNode</h4>
+	<div class="member-signature">String mNode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsAbsolute" class="member private field">
+	<h4 class="member-name">mIsAbsolute</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsAbsolute</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

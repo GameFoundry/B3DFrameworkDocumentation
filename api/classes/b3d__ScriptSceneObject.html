@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ScriptSceneObject — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ScriptSceneObject</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScriptSceneObject">
+		<code>ScriptSceneObject(<span class="kw">const</span> HSceneObject &amp;nativeObject)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAssemblyName">
+		<code><span class="kw">static</span> GetAssemblyName() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNamespace">
+		<code><span class="kw">static</span> GetNamespace() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeName">
+		<code><span class="kw">static</span> GetTypeName() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNativeObject">
+		<code>GetNativeObject() <span class="kw">const</span> -&gt; SceneObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetupScriptBindings">
+		<code><span class="kw">static</span> SetupScriptBindings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateScriptObject">
+		<code><span class="kw">static</span> CreateScriptObject(<span class="kw">bool</span> construct) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShouldPersistScriptReload">
+		<code>ShouldPersistScriptReload() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLifetimeTrackingMode">
+		<code>GetLifetimeTrackingMode() <span class="kw">const</span> <span class="kw">override</span> -&gt; ScriptObjectLifetimeTrackingMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNativeObjectAsShared">
+		<code>GetNativeObjectAsShared() <span class="kw">const</span> -&gt; SPtr&lt;NativeType&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNativeObjectAsHandle">
+		<code>GetNativeObjectAsHandle() <span class="kw">const</span> -&gt; TGameObjectHandle&lt;NativeType&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateScriptObjectAndWrapper">
+		<code><span class="kw">static</span> CreateScriptObjectAndWrapper(<span class="kw">const</span> HGameObject &amp;nativeObject) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScriptExportable">
+		<code><span class="kw">static</span> GetScriptExportable(IReflectable *nativeObject) -&gt; IScriptExportable *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOrCreateScriptObject">
+		<code><span class="kw">static</span> GetOrCreateScriptObject(<span class="kw">const</span> TGameObjectHandle&lt;NativeType&gt; &amp;nativeObject) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TScriptObjectWrapper-SelfType--BaseType-">
+		<code><span class="kw">virtual</span> ~TScriptObjectWrapper&lt;SelfType, BaseType&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RecreateScriptObjectAfterScriptReload">
+		<code>RecreateScriptObjectAfterScriptReload() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScriptObjectWrapper">
+		<code><span class="kw">static</span> GetScriptObjectWrapper(MonoObject *scriptObject) -&gt; SelfType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMetaData">
+		<code><span class="kw">static</span> GetMetaData() -&gt; <span class="kw">const</span> ScriptTypeMetaData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InitializeMetaDataAtLoadTime">
+		<code><span class="kw">static</span> InitializeMetaDataAtLoadTime() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitializeAdditionalMetaData">
+		<code><span class="kw">static</span> InitializeAdditionalMetaData(ScriptTypeMetaData &amp;metaData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-BindToScriptObject">
+		<code>BindToScriptObject(MonoObject *scriptObject) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalCreateInstance">
+		<code><span class="kw">static</span> InternalCreateInstance(MonoObject *scriptObject, MonoString *name, <span class="kw">u32</span> flags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetName">
+		<code><span class="kw">static</span> InternalSetName(ScriptSceneObject *self, MonoString *name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetName">
+		<code><span class="kw">static</span> InternalGetName(ScriptSceneObject *self) -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetActive">
+		<code><span class="kw">static</span> InternalSetActive(ScriptSceneObject *self, <span class="kw">bool</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetActive">
+		<code><span class="kw">static</span> InternalGetActive(ScriptSceneObject *self) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalHasFlag">
+		<code><span class="kw">static</span> InternalHasFlag(ScriptSceneObject *self, <span class="kw">u32</span> flag) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetMobility">
+		<code><span class="kw">static</span> InternalSetMobility(ScriptSceneObject *self, <span class="kw">int</span> value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetMobility">
+		<code><span class="kw">static</span> InternalGetMobility(ScriptSceneObject *self) -&gt; <span class="kw">int</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetParent">
+		<code><span class="kw">static</span> InternalSetParent(ScriptSceneObject *self, MonoObject *parent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetParent">
+		<code><span class="kw">static</span> InternalGetParent(ScriptSceneObject *self) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetScene">
+		<code><span class="kw">static</span> InternalGetScene(ScriptSceneObject *self) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalBreakPrefabLink">
+		<code><span class="kw">static</span> InternalBreakPrefabLink(ScriptSceneObject *self) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalIsPrefabInstance">
+		<code><span class="kw">static</span> InternalIsPrefabInstance(ScriptSceneObject *self) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetPrefabInstanceRoot">
+		<code><span class="kw">static</span> InternalGetPrefabInstanceRoot(ScriptSceneObject *self) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetPrefabResourceId">
+		<code><span class="kw">static</span> InternalGetPrefabResourceId(ScriptSceneObject *self, UUID *uuid) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetNumChildren">
+		<code><span class="kw">static</span> InternalGetNumChildren(ScriptSceneObject *self, <span class="kw">u32</span> *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetChild">
+		<code><span class="kw">static</span> InternalGetChild(ScriptSceneObject *self, <span class="kw">u32</span> childIndex) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalFindChild">
+		<code><span class="kw">static</span> InternalFindChild(ScriptSceneObject *self, MonoString *name, <span class="kw">bool</span> recursive) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalFindChildren">
+		<code><span class="kw">static</span> InternalFindChildren(ScriptSceneObject *self, MonoString *name, <span class="kw">bool</span> recursive) -&gt; MonoArray *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetPosition">
+		<code><span class="kw">static</span> InternalGetPosition(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetLocalPosition">
+		<code><span class="kw">static</span> InternalGetLocalPosition(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetRotation">
+		<code><span class="kw">static</span> InternalGetRotation(ScriptSceneObject *self, Quaternion *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetLocalRotation">
+		<code><span class="kw">static</span> InternalGetLocalRotation(ScriptSceneObject *self, Quaternion *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetScale">
+		<code><span class="kw">static</span> InternalGetScale(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetLocalScale">
+		<code><span class="kw">static</span> InternalGetLocalScale(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetPosition">
+		<code><span class="kw">static</span> InternalSetPosition(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetLocalPosition">
+		<code><span class="kw">static</span> InternalSetLocalPosition(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetRotation">
+		<code><span class="kw">static</span> InternalSetRotation(ScriptSceneObject *self, Quaternion *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetLocalRotation">
+		<code><span class="kw">static</span> InternalSetLocalRotation(ScriptSceneObject *self, Quaternion *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetLocalScale">
+		<code><span class="kw">static</span> InternalSetLocalScale(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetLocalTransform">
+		<code><span class="kw">static</span> InternalGetLocalTransform(ScriptSceneObject *self, Matrix4 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetWorldTransform">
+		<code><span class="kw">static</span> InternalGetWorldTransform(ScriptSceneObject *self, Matrix4 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalLookAt">
+		<code><span class="kw">static</span> InternalLookAt(ScriptSceneObject *self, Vector3 *direction, Vector3 *up) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalMove">
+		<code><span class="kw">static</span> InternalMove(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalMoveLocal">
+		<code><span class="kw">static</span> InternalMoveLocal(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalRotate">
+		<code><span class="kw">static</span> InternalRotate(ScriptSceneObject *self, Quaternion *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalRoll">
+		<code><span class="kw">static</span> InternalRoll(ScriptSceneObject *self, Radian *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalYaw">
+		<code><span class="kw">static</span> InternalYaw(ScriptSceneObject *self, Radian *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalPitch">
+		<code><span class="kw">static</span> InternalPitch(ScriptSceneObject *self, Radian *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetForward">
+		<code><span class="kw">static</span> InternalSetForward(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetForward">
+		<code><span class="kw">static</span> InternalGetForward(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetUp">
+		<code><span class="kw">static</span> InternalGetUp(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetRight">
+		<code><span class="kw">static</span> InternalGetRight(ScriptSceneObject *self, Vector3 *value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalDestroy">
+		<code><span class="kw">static</span> InternalDestroy(ScriptSceneObject *self, <span class="kw">bool</span> immediate) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ScriptInteropEngine.html">Interop</a>
+				
+			
+			/ <span>ScriptSceneObject</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ScriptSceneObject</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__TScriptGameObjectWrapper.html">TScriptGameObjectWrapper&lt;SceneObject, ScriptSceneObject&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Interop class between C++</p>
+<p>&amp;
+CLR for <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ScriptSceneObject" class="member public method">
+	<h4 class="member-name">ScriptSceneObject</h4>
+	<div class="member-signature">ScriptSceneObject(<span class="kw">const</span> HSceneObject &amp;nativeObject)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetAssemblyName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetAssemblyName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetAssemblyName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNamespace" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetNamespace</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetNamespace()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetTypeName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNativeObject" class="member public method">
+	<h4 class="member-name">GetNativeObject</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SceneObject.html">SceneObject</a> *GetNativeObject() <span class="kw">const</span></div>
+	<p class="brief">Retrieves the underlying native object cast to the correct type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetupScriptBindings" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>SetupScriptBindings</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> SetupScriptBindings()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateScriptObject" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateScriptObject</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateScriptObject(<span class="kw">bool</span> construct)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ShouldPersistScriptReload" class="member public method">
+	<h4 class="member-name">ShouldPersistScriptReload</h4>
+	<div class="member-signature"><span class="kw">bool</span> ShouldPersistScriptReload() <span class="kw">const</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLifetimeTrackingMode" class="member public method">
+	<h4 class="member-name">GetLifetimeTrackingMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__ScriptObjectLifetimeTrackingMode.html">ScriptObjectLifetimeTrackingMode</a> GetLifetimeTrackingMode() <span class="kw">const</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNativeObjectAsShared" class="member public method">
+	<h4 class="member-name">GetNativeObjectAsShared</h4>
+	<div class="member-signature">SPtr&lt;NativeType&gt; GetNativeObjectAsShared() <span class="kw">const</span></div>
+	<p class="brief">Returns the wrapped native object as a shared pointer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNativeObjectAsHandle" class="member public method">
+	<h4 class="member-name">GetNativeObjectAsHandle</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TGameObjectHandle.html">TGameObjectHandle</a>&lt;NativeType&gt; GetNativeObjectAsHandle() <span class="kw">const</span></div>
+	<p class="brief">Returns the wrapped native object as a handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateScriptObjectAndWrapper" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateScriptObjectAndWrapper</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *CreateScriptObjectAndWrapper(<span class="kw">const</span> HGameObject &amp;nativeObject)</div>
+	<p class="brief">Creates a new script object and a script object wrapper of ,
+and associates them with the provided native object.</p>
+	<div class="description"><p>Should not be called if
+already has an associated script object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetScriptExportable" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetScriptExportable</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> *GetScriptExportable(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *nativeObject)</div>
+	<p class="brief">Casts the reflectable object to script exportable.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetOrCreateScriptObject" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetOrCreateScriptObject</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *GetOrCreateScriptObject(<span class="kw">const</span> <a class="type-ref" href="b3d__TGameObjectHandle.html">TGameObjectHandle</a>&lt;NativeType&gt; &amp;nativeObject)</div>
+	<p class="brief">Attempts to retrieve an existing associated script object from the provided native object.</p>
+	<div class="description"><p>If one doesn't exist, a new script
+object and the associated script wrapper will be created.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public--TScriptObjectWrapper-SelfType--BaseType-" class="member public method">
+	<h4 class="member-name">~TScriptObjectWrapper&lt;SelfType, BaseType&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__TScriptObjectWrapper.html">TScriptObjectWrapper</a>&lt;SelfType, BaseType&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RecreateScriptObjectAfterScriptReload" class="member public method">
+	<h4 class="member-name">RecreateScriptObjectAfterScriptReload</h4>
+	<div class="member-signature"><span class="kw">void</span> RecreateScriptObjectAfterScriptReload() <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScriptObjectWrapper" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetScriptObjectWrapper</h4>
+	<div class="member-signature"><span class="kw">static</span> SelfType *GetScriptObjectWrapper(MonoObject *scriptObject)</div>
+	<p class="brief">Returns the script object wrapper associated with the provided script object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMetaData" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetMetaData</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> *GetMetaData()</div>
+	<p class="brief">Returns the meta-data storing information about the script type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-InitializeMetaDataAtLoadTime" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InitializeMetaDataAtLoadTime</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InitializeMetaDataAtLoadTime()</div>
+	<p class="brief">Takes care of initializing the meta-data when the application first load.</p>
+	<div class="description"><p>The meta-data will be registered with a global manager that will ensure
+it is kept up-to-date after operations such as assembly (re)load.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-InitializeAdditionalMetaData" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InitializeAdditionalMetaData</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InitializeAdditionalMetaData(<a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> &amp;metaData)</div>
+	<p class="brief">Initialize RTTI type ID and callback used to create the script object/script object wrapper.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-BindToScriptObject" class="member protected method">
+	<h4 class="member-name">BindToScriptObject</h4>
+	<div class="member-signature"><span class="kw">void</span> BindToScriptObject(MonoObject *scriptObject) <span class="kw">override</span></div>
+	<p class="brief">Stores a pointer to itself in the script object.</p>
+	<div class="description"><p>This ensures that calls to GetScriptObjectWrapper() can return the script object wrapper associated with the script object.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-InternalCreateInstance" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalCreateInstance</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalCreateInstance(MonoObject *scriptObject, MonoString *name, <span class="kw">u32</span> flags)</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetName" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetName(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, MonoString *name)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetName" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetName</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetName(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetActive" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetActive</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetActive(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, <span class="kw">bool</span> value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetActive" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetActive</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> InternalGetActive(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalHasFlag" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalHasFlag</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> InternalHasFlag(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, <span class="kw">u32</span> flag)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetMobility" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetMobility</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetMobility(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, <span class="kw">int</span> value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetMobility" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetMobility</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">int</span> InternalGetMobility(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetParent" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetParent</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetParent(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, MonoObject *parent)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetParent" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetParent</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *InternalGetParent(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetScene" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetScene</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *InternalGetScene(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalBreakPrefabLink" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalBreakPrefabLink</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalBreakPrefabLink(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalIsPrefabInstance" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalIsPrefabInstance</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> InternalIsPrefabInstance(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetPrefabInstanceRoot" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetPrefabInstanceRoot</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *InternalGetPrefabInstanceRoot(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetPrefabResourceId" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetPrefabResourceId</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetPrefabResourceId(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, <a class="type-ref" href="b3d__UUID.html">UUID</a> *uuid)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetNumChildren" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetNumChildren</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetNumChildren(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, <span class="kw">u32</span> *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetChild" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetChild</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *InternalGetChild(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, <span class="kw">u32</span> childIndex)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalFindChild" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalFindChild</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *InternalFindChild(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, MonoString *name, <span class="kw">bool</span> recursive)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalFindChildren" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalFindChildren</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoArray *InternalFindChildren(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, MonoString *name, <span class="kw">bool</span> recursive)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetPosition" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetPosition</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetPosition(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetLocalPosition" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetLocalPosition</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetLocalPosition(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetRotation" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetRotation</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetRotation(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Quaternion *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetLocalRotation" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetLocalRotation</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetLocalRotation(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Quaternion *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetScale" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetScale</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetScale(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetLocalScale" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetLocalScale</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetLocalScale(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetPosition" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetPosition</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetPosition(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetLocalPosition" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetLocalPosition</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetLocalPosition(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetRotation" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetRotation</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetRotation(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Quaternion *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetLocalRotation" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetLocalRotation</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetLocalRotation(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Quaternion *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetLocalScale" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetLocalScale</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetLocalScale(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetLocalTransform" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetLocalTransform</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetLocalTransform(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Matrix4 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetWorldTransform" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetWorldTransform</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetWorldTransform(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Matrix4 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalLookAt" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalLookAt</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalLookAt(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *direction, Vector3 *up)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalMove" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalMove</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalMove(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalMoveLocal" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalMoveLocal</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalMoveLocal(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalRotate" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalRotate</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalRotate(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Quaternion *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalRoll" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalRoll</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalRoll(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Radian *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalYaw" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalYaw</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalYaw(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Radian *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalPitch" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalPitch</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalPitch(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Radian *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetForward" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetForward</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetForward(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetForward" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetForward</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetForward(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetUp" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetUp(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetRight" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetRight</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalGetRight(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, Vector3 *value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalDestroy" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalDestroy</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalDestroy(<a class="type-ref" href="b3d__ScriptSceneObject.html">ScriptSceneObject</a> *self, <span class="kw">bool</span> immediate)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

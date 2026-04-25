@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIScrollBar — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIScrollBar</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetScrollHandlePosition">
+		<code>SetScrollHandlePosition(<span class="kw">float</span> pct) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScrollHandlePosition">
+		<code>GetScrollHandlePosition() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetScrollHandleSize">
+		<code>SetScrollHandleSize(<span class="kw">float</span> pct) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScrollHandleSize">
+		<code>GetScrollHandleSize() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Scroll">
+		<code>Scroll(<span class="kw">float</span> amount) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScrollableSize">
+		<code>GetScrollableSize() <span class="kw">const</span> -&gt; GUIPhysicalUnit</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTint">
+		<code>SetTint(<span class="kw">const</span> Color &amp;color) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsInInteractionBounds">
+		<code>IsInInteractionBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnScrollOrResize">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">float</span>, <span class="kw">float</span>)&gt; OnScrollOrResize</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetStyleSheetElement">
+		<code>GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetHandleSizeInternal">
+		<code>SetHandleSizeInternal(<span class="kw">float</span> pct) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetScrollPosInternal">
+		<code>SetScrollPosInternal(<span class="kw">float</span> pct) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateUnconstrainedOptimalSize">
+		<code>CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUILogicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateLayoutForChildren">
+		<code>UpdateLayoutForChildren() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GUIScrollBar">
+		<code>GUIScrollBar(<span class="kw">bool</span> horizontal, <span class="kw">bool</span> resizable, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> GUISizeConstraints &amp;dimensions)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUIScrollBar">
+		<code><span class="kw">virtual</span> ~GUIScrollBar() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateRenderElements">
+		<code>UpdateRenderElements() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetRenderElementDepthRange">
+		<code>GetRenderElementDepthRange() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-HandleMoved">
+		<code>HandleMoved(<span class="kw">float</span> handlePct, <span class="kw">float</span> sizePct) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpButtonClicked">
+		<code>UpButtonClicked() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DownButtonClicked">
+		<code>DownButtonClicked() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLayout">
+		<code>GUILayout * mLayout</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBackgroundSprite">
+		<code>GUIBackgroundSprite mBackgroundSprite</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUpBtn">
+		<code>GUIButton * mUpBtn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDownBtn">
+		<code>GUIButton * mDownBtn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHandleBtn">
+		<code>GUISliderHandle * mHandleBtn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHorizontal">
+		<code><span class="kw">bool</span> mHorizontal</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIScrollBar</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIScrollBar</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a>
+				
+			</div>
+			
+			<div class="description"><p>GUI element representing an element with a draggable handle of a variable size.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetScrollHandlePosition" class="member public method">
+	<h4 class="member-name">SetScrollHandlePosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScrollHandlePosition(<span class="kw">float</span> pct)</div>
+	<p class="brief">Position of the scroll handle in percent (ranging [0, 1]).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScrollHandlePosition" class="member public method">
+	<h4 class="member-name">GetScrollHandlePosition</h4>
+	<div class="member-signature"><span class="kw">float</span> GetScrollHandlePosition() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetScrollHandleSize" class="member public method">
+	<h4 class="member-name">SetScrollHandleSize</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScrollHandleSize(<span class="kw">float</span> pct)</div>
+	<p class="brief">Size of the scroll handle in percent (ranging [0, 1]) of the total scroll bar area.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScrollHandleSize" class="member public method">
+	<h4 class="member-name">GetScrollHandleSize</h4>
+	<div class="member-signature"><span class="kw">float</span> GetScrollHandleSize() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Scroll" class="member public method">
+	<h4 class="member-name">Scroll</h4>
+	<div class="member-signature"><span class="kw">void</span> Scroll(<span class="kw">float</span> amount)</div>
+	<p class="brief">Moves the handle by some amount.</p>
+	<div class="description"><p>Amount is specified in the percentage of the entire scrollable area. Values out
+of range will be clamped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetScrollableSize" class="member public method">
+	<h4 class="member-name">GetScrollableSize</h4>
+	<div class="member-signature">GUIPhysicalUnit GetScrollableSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the maximum scrollable size the handle can move within (for example scroll bar length).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTint" class="member public method">
+	<h4 class="member-name">SetTint</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTint(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color) <span class="kw">override</span></div>
+	<p class="brief">Sets the tint of the GUI element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsInInteractionBounds" class="member public method">
+	<h4 class="member-name">IsInInteractionBounds</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsInInteractionBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks is the specified position within interactable bounds of a GUI element.</p>
+	<div class="description"><p>These are the bounds that will be used for hit tests for e.g. mouse cursor.
+By default this is the same as the absolute clipped bounds of the GUI element. Position is relative to parent GUI widget.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnScrollOrResize" class="member public field">
+	<h4 class="member-name">OnScrollOrResize</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">float</span>, <span class="kw">float</span>)&gt; OnScrollOrResize</div>
+	<p class="brief">Triggered whenever the scrollbar handle is moved or resized.</p>
+	<div class="description"><p>Values provided are the handle position and size
+in percent (ranging [0, 1]).</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetStyleSheetElement" class="member internal method">
+	<h4 class="member-name">GetStyleSheetElement</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> *GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the name of the GUI element type to be used for style lookup in the style sheet.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetHandleSizeInternal" class="member internal method">
+	<h4 class="member-name">SetHandleSizeInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> SetHandleSizeInternal(<span class="kw">float</span> pct)</div>
+	<p class="brief">Sets the size of the handle in percent (ranging [0, 1]) of the total scroll bar area.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetScrollPosInternal" class="member internal method">
+	<h4 class="member-name">SetScrollPosInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScrollPosInternal(<span class="kw">float</span> pct)</div>
+	<p class="brief">Sets the position of the scroll handle in percent (ranging [0, 1]).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CalculateUnconstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateLayoutForChildren" class="member internal method">
+	<h4 class="member-name">UpdateLayoutForChildren</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateLayoutForChildren() <span class="kw">override</span></div>
+	<p class="brief">Calculates sizes and relative positions for all child elements.</p>
+	<div class="description"><p>Should be preceded with a call to UpdateOptimalLayoutSizes().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GUIScrollBar" class="member protected method">
+	<h4 class="member-name">GUIScrollBar</h4>
+	<div class="member-signature">GUIScrollBar(<span class="kw">bool</span> horizontal, <span class="kw">bool</span> resizable, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;dimensions)</div>
+	<p class="brief">Constructs a new scrollbar.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>horizontal</dt><dd>If true the scroll bar will have a horizontal moving handle, otherwise it will be a
+vertical one.</dd><dt>resizable</dt><dd>If true the scrollbar will have additional handles that allow the scroll handle to be
+resized. This allows you to adjust the size of the visible scroll area.</dd><dt>styleName</dt><dd>Optional style to use for the element. Style will be retrieved from GUISkin of the
+<a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> the element is used on. If not specified default style is used.</dd><dt>dimensions</dt><dd>Determines valid dimensions (size) of the element.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUIScrollBar" class="member protected method">
+	<h4 class="member-name">~GUIScrollBar</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUIScrollBar() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateRenderElements" class="member protected method">
+	<h4 class="member-name">UpdateRenderElements</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateRenderElements() <span class="kw">override</span></div>
+	<p class="brief">Recreates the internal render elements.</p>
+	<div class="description"><p>Must be called before GetRenderElementVertexAndIndexData/FillBuffer if element is dirty.
+Marks the element as non dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetRenderElementDepthRange" class="member protected method">
+	<h4 class="member-name">GetRenderElementDepthRange</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRenderElementDepthRange() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the range of depths that the child elements can be rendered it.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-HandleMoved" class="member private method">
+	<h4 class="member-name">HandleMoved</h4>
+	<div class="member-signature"><span class="kw">void</span> HandleMoved(<span class="kw">float</span> handlePct, <span class="kw">float</span> sizePct)</div>
+	<p class="brief">Triggered whenever the scroll handle moves.</p>
+	<div class="description"><p>Provided value represents the new position and size of the handle
+in percent (ranging [0, 1]).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-UpButtonClicked" class="member private method">
+	<h4 class="member-name">UpButtonClicked</h4>
+	<div class="member-signature"><span class="kw">void</span> UpButtonClicked()</div>
+	<p class="brief">Triggered when scroll up button is clicked.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DownButtonClicked" class="member private method">
+	<h4 class="member-name">DownButtonClicked</h4>
+	<div class="member-signature"><span class="kw">void</span> DownButtonClicked()</div>
+	<p class="brief">Triggered when scroll down button is clicked.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLayout" class="member private field">
+	<h4 class="member-name">mLayout</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayout.html">GUILayout</a> * mLayout</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBackgroundSprite" class="member private field">
+	<h4 class="member-name">mBackgroundSprite</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIBackgroundSprite.html">GUIBackgroundSprite</a> mBackgroundSprite</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUpBtn" class="member private field">
+	<h4 class="member-name">mUpBtn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIButton.html">GUIButton</a> * mUpBtn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDownBtn" class="member private field">
+	<h4 class="member-name">mDownBtn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIButton.html">GUIButton</a> * mDownBtn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHandleBtn" class="member private field">
+	<h4 class="member-name">mHandleBtn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUISliderHandle.html">GUISliderHandle</a> * mHandleBtn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHorizontal" class="member private field">
+	<h4 class="member-name">mHorizontal</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHorizontal</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

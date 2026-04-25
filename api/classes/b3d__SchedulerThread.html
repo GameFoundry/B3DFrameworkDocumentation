@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SchedulerThread — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SchedulerThread</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SchedulerThread">
+		<code>SchedulerThread(Scheduler *scheduler, Mode mode, <span class="kw">u32</span> id)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetThread">
+		<code>GetThread() <span class="kw">const</span> -&gt; <span class="kw">const</span> Thread &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMessageQueue">
+		<code>GetMessageQueue() <span class="kw">const</span> -&gt; SingleConsumerQueue &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Post">
+		<code>Post(SchedulerTask &amp;&amp;task) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCurrentFiber">
+		<code>GetCurrentFiber() <span class="kw">const</span> -&gt; Fiber *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get">
+		<code><span class="kw">static</span> Get() -&gt; <span class="kw">const</span> SPtr&lt;SchedulerThread&gt; &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Id">
+		<code><span class="kw">const</span> <span class="kw">u32</span> Id</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Start">
+		<code>Start() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Stop">
+		<code>Stop() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Wait">
+		<code>Wait(Lock &amp;lock, <span class="kw">const</span> TimePoint *timeout, <span class="kw">const</span> Function&lt;<span class="kw">bool</span> ()&gt; &amp;predicate) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Wait-1">
+		<code>Wait(<span class="kw">const</span> TimePoint *timeout) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WaitWithoutLocking">
+		<code>WaitWithoutLocking(<span class="kw">const</span> TimePoint *timeout) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Enqueue">
+		<code>Enqueue(Fiber *fiber) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Enqueue-1">
+		<code>Enqueue(SchedulerTask &amp;&amp;task) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryLockForEnqueue">
+		<code>TryLockForEnqueue() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-EnqueueAndUnlock">
+		<code>EnqueueAndUnlock(SchedulerTask &amp;&amp;task) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RunUntilShutdown">
+		<code>RunUntilShutdown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryStealTask">
+		<code>TryStealTask(SchedulerTask &amp;outTask) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Run">
+		<code>Run() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateWorkerFiber">
+		<code>CreateWorkerFiber() -&gt; Fiber *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SwitchExecutionToFiber">
+		<code>SwitchExecutionToFiber(Fiber *other) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RunUntilIdle">
+		<code>RunUntilIdle() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WaitForWork">
+		<code>WaitForWork() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SpinForWork">
+		<code>SpinForWork() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateWaitingFibers">
+		<code>UpdateWaitingFibers() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WaitOnAddedSignal">
+		<code>WaitOnAddedSignal(<span class="kw">const</span> Function&lt;<span class="kw">bool</span> ()&gt; &amp;predicate) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMode">
+		<code><span class="kw">const</span> Mode mMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOwnerScheduler">
+		<code>Scheduler *<span class="kw">const</span> mOwnerScheduler</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMainFiber">
+		<code>UPtr&lt;Fiber&gt; mMainFiber</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentFiber">
+		<code>Fiber * mCurrentFiber</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThread">
+		<code>Thread mThread</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRandomNumberGenerator">
+		<code>Random mRandomNumberGenerator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMessageQueue">
+		<code>SingleConsumerQueue * mMessageQueue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mReadyOperationCount">
+		<code>std::atomic&lt;<span class="kw">u64</span>&gt; mReadyOperationCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBlockedFiberCount">
+		<code><span class="kw">u64</span> mBlockedFiberCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPendingTasks">
+		<code>Deque&lt;SchedulerTask&gt; mPendingTasks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mReadyFibers">
+		<code>Deque&lt;Fiber *&gt; mReadyFibers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWaitingFibers">
+		<code>WaitingFibers mWaitingFibers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTriggerNotifyOnAdd">
+		<code><span class="kw">bool</span> mTriggerNotifyOnAdd</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAddedSignal">
+		<code>ConditionVariable mAddedSignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeFibers">
+		<code>UnorderedSet&lt;Fiber *&gt; mFreeFibers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAllFibers">
+		<code>TInlineArray&lt;UPtr&lt;Fiber&gt;, 16&gt; mAllFibers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsShutdownRequested">
+		<code><span class="kw">bool</span> mIsShutdownRequested</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Threading.html">Threading</a>
+				
+			
+			/ <span>SchedulerThread</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SchedulerThread</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					std::enable_shared_from_this&lt;SchedulerThread&gt;
+				
+			</div>
+			
+			<div class="description"><p>Represents a single worker thread within <a class="type-ref" href="b3d__Scheduler.html">Scheduler</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SchedulerThread" class="member public method">
+	<h4 class="member-name">SchedulerThread</h4>
+	<div class="member-signature">SchedulerThread(<a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> *scheduler, <a class="type-ref" href="../enums/b3d__SchedulerThread__Mode.html">Mode</a> mode, <span class="kw">u32</span> id)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetThread" class="member public method">
+	<h4 class="member-name">GetThread</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__Thread.html">Thread</a> &amp;GetThread() <span class="kw">const</span></div>
+	<p class="brief">Returns the underlying thread object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMessageQueue" class="member public method">
+	<h4 class="member-name">GetMessageQueue</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SingleConsumerQueue.html">SingleConsumerQueue</a> &amp;GetMessageQueue() <span class="kw">const</span></div>
+	<p class="brief">Returns a message queue that may be used for posting messages to this thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Post" class="member public method">
+	<h4 class="member-name">Post</h4>
+	<div class="member-signature"><span class="kw">void</span> Post(<a class="type-ref" href="b3d__SchedulerTask.html">SchedulerTask</a> &amp;&amp;task)</div>
+	<p class="brief">Queues a new task for execution on this thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCurrentFiber" class="member public method">
+	<h4 class="member-name">GetCurrentFiber</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Fiber.html">Fiber</a> *GetCurrentFiber() <span class="kw">const</span></div>
+	<p class="brief">Returns the fiber currently being executed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Get" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Get</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SchedulerThread.html">SchedulerThread</a>&gt; &amp;Get()</div>
+	<p class="brief">Returns the scheduler thread bound to the current thread.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-Id" class="member public field">
+	<h4 class="member-name">Id</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">u32</span> Id</div>
+	<p class="brief">Unique identifier of the scheduler thread.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Start" class="member private method">
+	<h4 class="member-name">Start</h4>
+	<div class="member-signature"><span class="kw">void</span> Start()</div>
+	<p class="brief">Starts execution of the thread.</p>
+	<div class="description"><p>Must be called before enqueuing any work.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Stop" class="member private method">
+	<h4 class="member-name">Stop</h4>
+	<div class="member-signature"><span class="kw">void</span> Stop()</div>
+	<p class="brief">Stops execution of the thread.</p>
+	<div class="description"><p>This will block until all pending tasks have finished. Must be called before shutdown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Wait" class="member private method">
+	<h4 class="member-name">Wait</h4>
+	<div class="member-signature"><span class="kw">bool</span> Wait(Lock &amp;lock, <span class="kw">const</span> TimePoint *timeout, <span class="kw">const</span> Function&lt;<span class="kw">bool</span> ()&gt; &amp;predicate)</div>
+	<p class="brief">Suspends execution of the current task until the task is woken up via a call to <a class="type-ref" href="b3d__SchedulerThread.html#mem-private-Enqueue">Enqueue</a>() or timeout expires.</p>
+	<div class="description"><p>See <a class="type-ref" href="b3d__Fiber.html#mem-public-Wait">Fiber::Wait</a>() overloads for more information.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Wait-1" class="member private method">
+	<h4 class="member-name">Wait</h4>
+	<div class="member-signature"><span class="kw">bool</span> Wait(<span class="kw">const</span> TimePoint *timeout)</div>
+	<p class="brief">Suspends execution of the current task until the task is woken up via a call to <a class="type-ref" href="b3d__SchedulerThread.html#mem-private-Enqueue">Enqueue</a>() or timeout expires.</p>
+	<div class="description"><p>See <a class="type-ref" href="b3d__Fiber.html#mem-public-Wait">Fiber::Wait</a>() overloads for more information.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-WaitWithoutLocking" class="member private method">
+	<h4 class="member-name">WaitWithoutLocking</h4>
+	<div class="member-signature"><span class="kw">void</span> WaitWithoutLocking(<span class="kw">const</span> TimePoint *timeout)</div>
+	<p class="brief">Suspends execution of the current task until the task is woken up via a call to <a class="type-ref" href="b3d__SchedulerThread.html#mem-private-Enqueue">Enqueue</a>() or timeout expires.</p>
+	<div class="description"><p>See <a class="type-ref" href="b3d__Fiber.html#mem-public-Wait">Fiber::Wait</a>() overloads for more information. Mutex must be locked when this is called.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Enqueue" class="member private method">
+	<h4 class="member-name">Enqueue</h4>
+	<div class="member-signature"><span class="kw">void</span> Enqueue(<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *fiber)</div>
+	<p class="brief">Enqueues a suspended fiber to continue execution.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Enqueue-1" class="member private method">
+	<h4 class="member-name">Enqueue</h4>
+	<div class="member-signature"><span class="kw">void</span> Enqueue(<a class="type-ref" href="b3d__SchedulerTask.html">SchedulerTask</a> &amp;&amp;task)</div>
+	<p class="brief">Enqueues a new unstarted task.</p>
+	<div class="description"><p>Only safe to use if mode is SingleThreaded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryLockForEnqueue" class="member private method">
+	<h4 class="member-name">TryLockForEnqueue</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryLockForEnqueue()</div>
+	<p class="brief">Attempts to lock the object for task enqueuing.</p>
+	<div class="description"><p>Returns true if the lock was successful, after which caller must call <a class="type-ref" href="b3d__SchedulerThread.html#mem-private-EnqueueAndUnlock">EnqueueAndUnlock</a>. You should use this instead of <a class="type-ref" href="b3d__SchedulerThread.html#mem-private-Enqueue">Enqueue</a>() if the mode is MultiThreaded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-EnqueueAndUnlock" class="member private method">
+	<h4 class="member-name">EnqueueAndUnlock</h4>
+	<div class="member-signature"><span class="kw">void</span> EnqueueAndUnlock(<a class="type-ref" href="b3d__SchedulerTask.html">SchedulerTask</a> &amp;&amp;task)</div>
+	<p class="brief">Enqueues a task and unlocks the lock acquired via TryLock().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RunUntilShutdown" class="member private method">
+	<h4 class="member-name">RunUntilShutdown</h4>
+	<div class="member-signature"><span class="kw">void</span> RunUntilShutdown()</div>
+	<p class="brief">Processes all tasks and fibers until there are no more and shutdown flag is set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryStealTask" class="member private method">
+	<h4 class="member-name">TryStealTask</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryStealTask(<a class="type-ref" href="b3d__SchedulerTask.html">SchedulerTask</a> &amp;outTask)</div>
+	<p class="brief">Attempts to steal a Task from another worker.</p>
+	<div class="description"><p>Returns true if a task was successfully stolen.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Run" class="member private method">
+	<h4 class="member-name">Run</h4>
+	<div class="member-signature"><span class="kw">void</span> Run()</div>
+	<p class="brief">Processes all tasks until <a class="type-ref" href="b3d__SchedulerThread.html#mem-private-Stop">Stop</a>() is called.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CreateWorkerFiber" class="member private method">
+	<h4 class="member-name">CreateWorkerFiber</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Fiber.html">Fiber</a> *CreateWorkerFiber()</div>
+	<p class="brief">Creates a new fiber that calls <a class="type-ref" href="b3d__SchedulerThread.html#mem-private-Run">Run</a>().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SwitchExecutionToFiber" class="member private method">
+	<h4 class="member-name">SwitchExecutionToFiber</h4>
+	<div class="member-signature"><span class="kw">void</span> SwitchExecutionToFiber(<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *other)</div>
+	<p class="brief">Switches execution to the provided fiber.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RunUntilIdle" class="member private method">
+	<h4 class="member-name">RunUntilIdle</h4>
+	<div class="member-signature"><span class="kw">void</span> RunUntilIdle()</div>
+	<p class="brief">Executes all pending tasks and returns.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-WaitForWork" class="member private method">
+	<h4 class="member-name">WaitForWork</h4>
+	<div class="member-signature"><span class="kw">void</span> WaitForWork()</div>
+	<p class="brief">Waits until some work is available, first spinning and then potentially yielding the thread to the OS.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SpinForWork" class="member private method">
+	<h4 class="member-name">SpinForWork</h4>
+	<div class="member-signature"><span class="kw">void</span> SpinForWork()</div>
+	<p class="brief">Attempts to steal work from another Worker, and keeps the thread awake for a short duration, hoping to find some work before we need to yield to OS.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateWaitingFibers" class="member private method">
+	<h4 class="member-name">UpdateWaitingFibers</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateWaitingFibers()</div>
+	<p class="brief">Enqueues any fibers that have finished waiting.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-WaitOnAddedSignal" class="member private method">
+	<h4 class="member-name">WaitOnAddedSignal</h4>
+	<div class="member-signature"><span class="kw">void</span> WaitOnAddedSignal(<span class="kw">const</span> Function&lt;<span class="kw">bool</span> ()&gt; &amp;predicate)</div>
+	<p class="brief">Waits until the mAddedSignal is notified and predicate returns true.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mMode" class="member private field">
+	<h4 class="member-name">mMode</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="../enums/b3d__SchedulerThread__Mode.html">Mode</a> mMode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOwnerScheduler" class="member private field">
+	<h4 class="member-name">mOwnerScheduler</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> *<span class="kw">const</span> mOwnerScheduler</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMainFiber" class="member private field">
+	<h4 class="member-name">mMainFiber</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a>&gt; mMainFiber</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentFiber" class="member private field">
+	<h4 class="member-name">mCurrentFiber</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Fiber.html">Fiber</a> * mCurrentFiber</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mThread" class="member private field">
+	<h4 class="member-name">mThread</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Thread.html">Thread</a> mThread</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRandomNumberGenerator" class="member private field">
+	<h4 class="member-name">mRandomNumberGenerator</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Random.html">Random</a> mRandomNumberGenerator</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMessageQueue" class="member private field">
+	<h4 class="member-name">mMessageQueue</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SingleConsumerQueue.html">SingleConsumerQueue</a> * mMessageQueue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mReadyOperationCount" class="member private field">
+	<h4 class="member-name">mReadyOperationCount</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">u64</span>&gt; mReadyOperationCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBlockedFiberCount" class="member private field">
+	<h4 class="member-name">mBlockedFiberCount</h4>
+	<div class="member-signature"><span class="kw">u64</span> mBlockedFiberCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPendingTasks" class="member private field">
+	<h4 class="member-name">mPendingTasks</h4>
+	<div class="member-signature">Deque&lt;<a class="type-ref" href="b3d__SchedulerTask.html">SchedulerTask</a>&gt; mPendingTasks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mReadyFibers" class="member private field">
+	<h4 class="member-name">mReadyFibers</h4>
+	<div class="member-signature">Deque&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *&gt; mReadyFibers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWaitingFibers" class="member private field">
+	<h4 class="member-name">mWaitingFibers</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SchedulerThread__WaitingFibers.html">WaitingFibers</a> mWaitingFibers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTriggerNotifyOnAdd" class="member private field">
+	<h4 class="member-name">mTriggerNotifyOnAdd</h4>
+	<div class="member-signature"><span class="kw">bool</span> mTriggerNotifyOnAdd</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAddedSignal" class="member private field">
+	<h4 class="member-name">mAddedSignal</h4>
+	<div class="member-signature">ConditionVariable mAddedSignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeFibers" class="member private field">
+	<h4 class="member-name">mFreeFibers</h4>
+	<div class="member-signature">UnorderedSet&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *&gt; mFreeFibers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAllFibers" class="member private field">
+	<h4 class="member-name">mAllFibers</h4>
+	<div class="member-signature">TInlineArray&lt;UPtr&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a>&gt;, 16&gt; mAllFibers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsShutdownRequested" class="member private field">
+	<h4 class="member-name">mIsShutdownRequested</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsShutdownRequested</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

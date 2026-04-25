@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::CoreObjectManager — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">CoreObjectManager</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-CoreObjectManager">
+		<code>CoreObjectManager()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--CoreObjectManager">
+		<code>~CoreObjectManager() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GenerateId">
+		<code><span class="kw">static</span> GenerateId() -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterObject">
+		<code>RegisterObject(CoreObject *object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterObject">
+		<code>UnregisterObject(CoreObject *object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyRenderProxyDirty">
+		<code>NotifyRenderProxyDirty(CoreObject *object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyDependenciesDirty">
+		<code>NotifyDependenciesDirty(CoreObject *object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncToRenderThread">
+		<code>SyncToRenderThread(<span class="kw">bool</span> swapBuffers) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncToRenderThread-1">
+		<code>SyncToRenderThread(CoreObject *object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SyncDownload">
+		<code>SyncDownload(FrameAllocator *allocator) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SyncUpload">
+		<code>SyncUpload() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateDependencies">
+		<code>UpdateDependencies(CoreObject *object, Vector&lt;CoreObject *&gt; *dependencies) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mObjects">
+		<code>Map&lt;<span class="kw">u64</span>, CoreObject *&gt; mObjects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyObjects">
+		<code>Map&lt;<span class="kw">u64</span>, DirtyObjectData&gt; mDirtyObjects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDependencies">
+		<code>Map&lt;<span class="kw">u64</span>, Vector&lt;CoreObject *&gt;&gt; mDependencies</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDependants">
+		<code>Map&lt;<span class="kw">u64</span>, Vector&lt;CoreObject *&gt;&gt; mDependants</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDestroyedSyncData">
+		<code>Vector&lt;PerObjectSyncData&gt; mDestroyedSyncData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPerFrameSyncData">
+		<code>List&lt;PerFrameSyncData&gt; mPerFrameSyncData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSyncAllocators">
+		<code>FrameAllocator *[3] mSyncAllocators</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveFrameAllocatorIndex">
+		<code><span class="kw">u32</span> mActiveFrameAllocatorIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mObjectsMutex">
+		<code>Mutex mObjectsMutex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/RenderThread.html">Render thread</a>
+				
+			
+			/ <span>CoreObjectManager</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">CoreObjectManager</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;CoreObjectManager&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Manager that keeps track of all active <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>s.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-CoreObjectManager" class="member public method">
+	<h4 class="member-name">CoreObjectManager</h4>
+	<div class="member-signature">CoreObjectManager()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--CoreObjectManager" class="member public method">
+	<h4 class="member-name">~CoreObjectManager</h4>
+	<div class="member-signature">~CoreObjectManager() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GenerateId" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GenerateId</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u64</span> GenerateId()</div>
+	<p class="brief">Generates a new unique ID for a core object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterObject" class="member public method">
+	<h4 class="member-name">RegisterObject</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterObject(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *object)</div>
+	<p class="brief">Registers a new <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> notifying the manager the object	is created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterObject" class="member public method">
+	<h4 class="member-name">UnregisterObject</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterObject(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *object)</div>
+	<p class="brief">Unregisters a <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> notifying the manager the object is destroyed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NotifyRenderProxyDirty" class="member public method">
+	<h4 class="member-name">NotifyRenderProxyDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyRenderProxyDirty(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *object)</div>
+	<p class="brief">Notifies the system that a <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>'s render proxy data is dirty and needs to be synced with the render thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NotifyDependenciesDirty" class="member public method">
+	<h4 class="member-name">NotifyDependenciesDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyDependenciesDirty(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *object)</div>
+	<p class="brief">Notifies the system that <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> dependencies are dirty and should be updated.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SyncToRenderThread" class="member public method">
+	<h4 class="member-name">SyncToRenderThread</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncToRenderThread(<span class="kw">bool</span> swapBuffers)</div>
+	<p class="brief">Synchronizes all CoreObjects with dirty render proxy data with the render thread.</p>
+	<div class="description"><p>Their dirty data will be allocated using the global
+frame allocator and then queued for update using the render thread queue for the calling thread.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>swapBuffers</dt><dd>Switch ownership of the current buffer from the main thread to the render thread. All data written during sync download
+will now become owned by the render thread, and a new buffer will be made available on the main thread. Note that
+there is a limited number of buffers (as specified by RenderThread::kSyncBufferCount), and the caller must ensure
+that the render thread is still not using the oldest buffer. Generally this is done by ensuring that the render thread
+never runs more than <code>RenderThread::kSyncBufferCount - 1</code> frames ahead of the main thread).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SyncToRenderThread-1" class="member public method">
+	<h4 class="member-name">SyncToRenderThread</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncToRenderThread(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *object)</div>
+	<p class="brief">Synchronizes an individual dirty <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> with the render thread.</p>
+	<div class="description"><p>Its dirty data will be allocated using the
+global frame allocator and then queued for update the render thread queue for the calling thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SyncDownload" class="member private method">
+	<h4 class="member-name">SyncDownload</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncDownload(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> *allocator)</div>
+	<p class="brief">Stores all syncable data from dirty core objects into memory allocated by the provided allocator.</p>
+	<div class="description"><p>Additional
+meta-data is stored internally to be used by call to <a class="type-ref" href="b3d__CoreObjectManager.html#mem-private-SyncUpload">SyncUpload</a>().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>allocator</dt><dd>Allocator to use for allocating memory for stored data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SyncUpload" class="member private method">
+	<h4 class="member-name">SyncUpload</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncUpload()</div>
+	<p class="brief">Copies all the data stored by previous call to <a class="type-ref" href="b3d__CoreObjectManager.html#mem-private-SyncDownload">SyncDownload</a>() into destination render proxies.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateDependencies" class="member private method">
+	<h4 class="member-name">UpdateDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateDependencies(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *object, Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt; *dependencies)</div>
+	<p class="brief">Updates the cached list of dependencies and dependants for the specified object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Object to update dependencies for.</dd><dt>dependencies</dt><dd>New set of dependencies, or null to clear all dependencies.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mObjects" class="member private field">
+	<h4 class="member-name">mObjects</h4>
+	<div class="member-signature">Map&lt;<span class="kw">u64</span>, <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt; mObjects</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyObjects" class="member private field">
+	<h4 class="member-name">mDirtyObjects</h4>
+	<div class="member-signature">Map&lt;<span class="kw">u64</span>, <a class="type-ref" href="b3d__CoreObjectManager__DirtyObjectData.html">DirtyObjectData</a>&gt; mDirtyObjects</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDependencies" class="member private field">
+	<h4 class="member-name">mDependencies</h4>
+	<div class="member-signature">Map&lt;<span class="kw">u64</span>, Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt;&gt; mDependencies</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDependants" class="member private field">
+	<h4 class="member-name">mDependants</h4>
+	<div class="member-signature">Map&lt;<span class="kw">u64</span>, Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt;&gt; mDependants</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDestroyedSyncData" class="member private field">
+	<h4 class="member-name">mDestroyedSyncData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__CoreObjectManager__PerObjectSyncData.html">PerObjectSyncData</a>&gt; mDestroyedSyncData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPerFrameSyncData" class="member private field">
+	<h4 class="member-name">mPerFrameSyncData</h4>
+	<div class="member-signature">List&lt;<a class="type-ref" href="b3d__CoreObjectManager__PerFrameSyncData.html">PerFrameSyncData</a>&gt; mPerFrameSyncData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSyncAllocators" class="member private field">
+	<h4 class="member-name">mSyncAllocators</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> *[3] mSyncAllocators</div>
+	<p class="brief">Allocators used for passing temporary data from main thread to the render thread every frame.</p>
+	<div class="description"><p>As external code
+guarantees that render thread will never go more than RenderThread::kSyncBufferCount frames ahead of the main thread,
+we use a ring-buffer of allocators. We use one extra buffer as one buffer could currently be in progress of
+being passed from main to render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-mActiveFrameAllocatorIndex" class="member private field">
+	<h4 class="member-name">mActiveFrameAllocatorIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mActiveFrameAllocatorIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mObjectsMutex" class="member private field">
+	<h4 class="member-name">mObjectsMutex</h4>
+	<div class="member-signature">Mutex mObjectsMutex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

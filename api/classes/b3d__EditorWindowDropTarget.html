@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::EditorWindowDropTarget — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">EditorWindowDropTarget</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-EditorWindowDropTarget">
+		<code>EditorWindowDropTarget(<span class="kw">const</span> SPtr&lt;IEditorWindow&gt; &amp;parentWindow, <span class="kw">const</span> GUIPhysicalArea &amp;area)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--EditorWindowDropTarget">
+		<code>~EditorWindowDropTarget() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFileList">
+		<code>GetFileList() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;Path&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetArea">
+		<code>SetArea(<span class="kw">const</span> GUIPhysicalArea &amp;area) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAbsoluteDropTargetArea">
+		<code>GetAbsoluteDropTargetArea() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnDragOver">
+		<code>Event&lt;<span class="kw">void</span> (i32, i32)&gt; OnDragOver</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnDrop">
+		<code>Event&lt;<span class="kw">void</span> (i32, i32)&gt; OnDrop</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnEnter">
+		<code>Event&lt;<span class="kw">void</span> (i32, i32)&gt; OnEnter</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnLeave">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnLeave</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetDropTarget">
+		<code>SetDropTarget(<span class="kw">const</span> SPtr&lt;RenderWindow&gt; &amp;parentWindow, <span class="kw">const</span> GUIPhysicalArea &amp;area) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnWindowParentTabGroupChanged">
+		<code>DoOnWindowParentTabGroupChanged(EditorWindowTabGroup *parentTabGroup) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnWidgetResized">
+		<code>DoOnWidgetResized(<span class="kw">const</span> GUIPhysicalSize &amp;size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnWidgetMoved">
+		<code>DoOnWidgetMoved(<span class="kw">const</span> GUIPhysicalPoint &amp;point) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLowLevelDropTarget">
+		<code>SPtr&lt;DropTarget&gt; mLowLevelDropTarget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParentWindowArea">
+		<code>GUIPhysicalArea mParentWindowArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRelativeDropTargetArea">
+		<code>GUIPhysicalArea mRelativeDropTargetArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWindowParentTabGroupChangedConnection">
+		<code>HEvent mWindowParentTabGroupChangedConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParentWindowMovedConnection">
+		<code>HEvent mParentWindowMovedConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParentWindowResizedConnection">
+		<code>HEvent mParentWindowResizedConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDropTargetEnterConnection">
+		<code>HEvent mDropTargetEnterConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDropTargetMoveConnection">
+		<code>HEvent mDropTargetMoveConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDropTargetLeaveConnection">
+		<code>HEvent mDropTargetLeaveConnection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDropTargetDroppedConnection">
+		<code>HEvent mDropTargetDroppedConnection</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorScript.html">EditorScript</a>
+				
+			
+			/ <span>EditorWindowDropTarget</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">EditorWindowDropTarget</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Drop target associated with a particular editor window.</p>
+<p>Drop target window and bounds will be updated if the parent window
+is re-docked or moved around the screen.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-EditorWindowDropTarget" class="member public method">
+	<h4 class="member-name">EditorWindowDropTarget</h4>
+	<div class="member-signature">EditorWindowDropTarget(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IEditorWindow.html">IEditorWindow</a>&gt; &amp;parentWindow, <span class="kw">const</span> GUIPhysicalArea &amp;area)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--EditorWindowDropTarget" class="member public method">
+	<h4 class="member-name">~EditorWindowDropTarget</h4>
+	<div class="member-signature">~EditorWindowDropTarget() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFileList" class="member public method">
+	<h4 class="member-name">GetFileList</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__Path.html">Path</a>&gt; &amp;GetFileList() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of files received by the drop target.</p>
+	<div class="description"><p>Only valid after a drop of FileList type has been triggered.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetArea" class="member public method">
+	<h4 class="member-name">SetArea</h4>
+	<div class="member-signature"><span class="kw">void</span> SetArea(<span class="kw">const</span> GUIPhysicalArea &amp;area)</div>
+	<p class="brief">Updates the area of the drop target, relative to the parent editor window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAbsoluteDropTargetArea" class="member public method">
+	<h4 class="member-name">GetAbsoluteDropTargetArea</h4>
+	<div class="member-signature">GUIPhysicalArea GetAbsoluteDropTargetArea() <span class="kw">const</span></div>
+	<p class="brief">Returns the bounds of the drop target, relative to the screen origin.</p>
+	<div class="description"><p>This depends of set bounds using
+SetBounds() and the current position and size of the parent editor window.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy()</div>
+	<p class="brief">Makes the drop target inactive.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnDragOver" class="member public field">
+	<h4 class="member-name">OnDragOver</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (i32, i32)&gt; OnDragOver</div>
+	<p class="brief">Triggered when a pointer is being dragged over the drop area.</p>
+	<div class="description"><p>Provides window coordinates of the pointer position.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnDrop" class="member public field">
+	<h4 class="member-name">OnDrop</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (i32, i32)&gt; OnDrop</div>
+	<p class="brief">Triggered when the user completes a drop while pointer is over the drop area.</p>
+	<div class="description"><p>Provides window coordinates of the
+pointer position.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnEnter" class="member public field">
+	<h4 class="member-name">OnEnter</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (i32, i32)&gt; OnEnter</div>
+	<p class="brief">Triggered when a pointer enters the drop area.</p>
+	<div class="description"><p>Provides window coordinates of the pointer position.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnLeave" class="member public field">
+	<h4 class="member-name">OnLeave</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnLeave</div>
+	<p class="brief">Triggered when a pointer leaves the drop area.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SetDropTarget" class="member private method">
+	<h4 class="member-name">SetDropTarget</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDropTarget(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; &amp;parentWindow, <span class="kw">const</span> GUIPhysicalArea &amp;area)</div>
+	<p class="brief">Creates an internal native drop target over the specified window.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> previous drop target is overwritten.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>parentWindow</dt><dd>Window the drop target is located on.</dd><dt>area</dt><dd>Area of the drop target, relative to the parent window.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-DoOnWindowParentTabGroupChanged" class="member private method">
+	<h4 class="member-name">DoOnWindowParentTabGroupChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnWindowParentTabGroupChanged(<a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> *parentTabGroup)</div>
+	<p class="brief">Triggered when editor window parent tab group changes.</p>
+	<div class="description"><p>This might mean we need to re-create
+the drop target as the parent render window might have changed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DoOnWidgetResized" class="member private method">
+	<h4 class="member-name">DoOnWidgetResized</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnWidgetResized(<span class="kw">const</span> GUIPhysicalSize &amp;size)</div>
+	<p class="brief">Triggered when the parent editor window is resized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DoOnWidgetMoved" class="member private method">
+	<h4 class="member-name">DoOnWidgetMoved</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnWidgetMoved(<span class="kw">const</span> GUIPhysicalPoint &amp;point)</div>
+	<p class="brief">Triggered when the parent editor window is moved.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLowLevelDropTarget" class="member private field">
+	<h4 class="member-name">mLowLevelDropTarget</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DropTarget.html">DropTarget</a>&gt; mLowLevelDropTarget</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParentWindowArea" class="member private field">
+	<h4 class="member-name">mParentWindowArea</h4>
+	<div class="member-signature">GUIPhysicalArea mParentWindowArea</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRelativeDropTargetArea" class="member private field">
+	<h4 class="member-name">mRelativeDropTargetArea</h4>
+	<div class="member-signature">GUIPhysicalArea mRelativeDropTargetArea</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWindowParentTabGroupChangedConnection" class="member private field">
+	<h4 class="member-name">mWindowParentTabGroupChangedConnection</h4>
+	<div class="member-signature">HEvent mWindowParentTabGroupChangedConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParentWindowMovedConnection" class="member private field">
+	<h4 class="member-name">mParentWindowMovedConnection</h4>
+	<div class="member-signature">HEvent mParentWindowMovedConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParentWindowResizedConnection" class="member private field">
+	<h4 class="member-name">mParentWindowResizedConnection</h4>
+	<div class="member-signature">HEvent mParentWindowResizedConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDropTargetEnterConnection" class="member private field">
+	<h4 class="member-name">mDropTargetEnterConnection</h4>
+	<div class="member-signature">HEvent mDropTargetEnterConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDropTargetMoveConnection" class="member private field">
+	<h4 class="member-name">mDropTargetMoveConnection</h4>
+	<div class="member-signature">HEvent mDropTargetMoveConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDropTargetLeaveConnection" class="member private field">
+	<h4 class="member-name">mDropTargetLeaveConnection</h4>
+	<div class="member-signature">HEvent mDropTargetLeaveConnection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDropTargetDroppedConnection" class="member private field">
+	<h4 class="member-name">mDropTargetDroppedConnection</h4>
+	<div class="member-signature">HEvent mDropTargetDroppedConnection</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

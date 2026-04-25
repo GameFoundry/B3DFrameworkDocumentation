@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::MorphChannel — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MorphChannel</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code>GetName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShapeCount">
+		<code>GetShapeCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShape">
+		<code>GetShape(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; SPtr&lt;MorphShape&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShapes">
+		<code>GetShapes() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;SPtr&lt;MorphShape&gt;&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector&lt;SPtr&lt;MorphShape&gt;&gt; &amp;shapes) -&gt; SPtr&lt;MorphChannel&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateEmpty">
+		<code><span class="kw">static</span> CreateEmpty() -&gt; SPtr&lt;MorphChannel&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-MorphChannel">
+		<code>MorphChannel() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MorphChannel-1">
+		<code>MorphChannel(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector&lt;SPtr&lt;MorphShape&gt;&gt; &amp;shapes)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mShapes">
+		<code>Vector&lt;SPtr&lt;MorphShape&gt;&gt; mShapes</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Animation.html">Animation</a>
+				
+			
+			/ <span>MorphChannel</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">MorphChannel</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>A collection of morph shapes that are sequentially blended together.</p>
+<p>Each shape has a weight in range [0, 1] which
+determines at what point is that shape blended. As the channel percent moves from 0 to 1, different shapes will be
+blended with those before or after them, depending on their weight.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetName() <span class="kw">const</span></div>
+	<p class="brief">Returns the unique name of the channel.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShapeCount" class="member public method">
+	<h4 class="member-name">GetShapeCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetShapeCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of available morph shapes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShape" class="member public method">
+	<h4 class="member-name">GetShape</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__MorphShape.html">MorphShape</a>&gt; GetShape(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns the morph shape at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShapes" class="member public method">
+	<h4 class="member-name">GetShapes</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MorphShape.html">MorphShape</a>&gt;&gt; &amp;GetShapes() <span class="kw">const</span></div>
+	<p class="brief">Returns all morph shapes within this channel, in order from lowest to highest.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__MorphChannel.html">MorphChannel</a>&gt; Create(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MorphShape.html">MorphShape</a>&gt;&gt; &amp;shapes)</div>
+	<p class="brief">Creates a new channel from a set of morph shapes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateEmpty" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateEmpty</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__MorphChannel.html">MorphChannel</a>&gt; CreateEmpty()</div>
+	<p class="brief">Creates <a class="type-ref" href="b3d__MorphShapes.html">MorphShapes</a> with no data.</p>
+	<div class="description"><p>You must populate its data manually.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-MorphChannel" class="member private method">
+	<h4 class="member-name">MorphChannel</h4>
+	<div class="member-signature">MorphChannel() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-MorphChannel-1" class="member private method">
+	<h4 class="member-name">MorphChannel</h4>
+	<div class="member-signature">MorphChannel(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MorphShape.html">MorphShape</a>&gt;&gt; &amp;shapes)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mName" class="member private field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mShapes" class="member private field">
+	<h4 class="member-name">mShapes</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MorphShape.html">MorphShape</a>&gt;&gt; mShapes</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Font — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Font</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Font">
+		<code><span class="kw">virtual</span> ~Font() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBitmap">
+		<code>GetBitmap(<span class="kw">float</span> size) <span class="kw">const</span> -&gt; SPtr&lt;FontBitmapInformation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClosestExistingBitmapSize">
+		<code>GetClosestExistingBitmapSize(<span class="kw">float</span> size) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPointSizeForGlyphThatFitsArea">
+		<code>GetPointSizeForGlyphThatFitsArea(<span class="kw">u32</span> glyphId, <span class="kw">const</span> Size2I &amp;size) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindCharacterInformation">
+		<code>FindCharacterInformation(<span class="kw">u32</span> characterId, <span class="kw">float</span> sizeInPoints) <span class="kw">const</span> -&gt; <span class="kw">const</span> CharacterInformation *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPage">
+		<code>GetPage(<span class="kw">u32</span> pageIndex) <span class="kw">const</span> -&gt; <span class="kw">const</span> FontBitmapPage &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderGlyphs">
+		<code>RenderGlyphs(<span class="kw">float</span> sizeInPoints, <span class="kw">const</span> TArrayView&lt;<span class="kw">u32</span>&gt; &amp;characterIds, <span class="kw">bool</span> bake = <span class="kw">false</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearGlyphs">
+		<code>ClearGlyphs(<span class="kw">bool</span> onlyRuntime = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearGlyphs-1">
+		<code>ClearGlyphs(<span class="kw">float</span> size, <span class="kw">bool</span> onlyRuntime = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> FontCreateInformation &amp;createInformation) -&gt; HFont</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ClearGlyphs-2">
+		<code>ClearGlyphs(FontBitmapInformation &amp;bitmapInformation, <span class="kw">bool</span> onlyRuntime = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RemovePage">
+		<code>RemovePage(<span class="kw">u32</span> pageIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateShared">
+		<code><span class="kw">static</span> CreateShared(<span class="kw">const</span> FontCreateInformation &amp;createInformation) -&gt; SPtr&lt;Font&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateEmpty">
+		<code><span class="kw">static</span> CreateEmpty() -&gt; SPtr&lt;Font&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetQuantizedFontSize">
+		<code><span class="kw">static</span> GetQuantizedFontSize(<span class="kw">float</span> size) -&gt; <span class="kw">float</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Font">
+		<code>Font(<span class="kw">const</span> FontCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InitializeFontRenderer">
+		<code>InitializeFontRenderer() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DestroyFontRenderer">
+		<code>DestroyFontRenderer() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetCoreDependencies">
+		<code>GetCoreDependencies(Vector&lt;CoreObject *&gt; &amp;dependencies) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInformation">
+		<code>FontInformation mInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCharactersByPointSize">
+		<code>UnorderedMap&lt;<span class="kw">float</span>, SPtr&lt;FontBitmapInformation&gt;&gt; mCharactersByPointSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFontPages">
+		<code>Vector&lt;FontBitmapPage&gt; mFontPages</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mImplementation">
+		<code>Implementation * mImplementation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Text.html">Text</a>
+				
+			
+			/ <span>Font</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Font</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Resource.html">Resource</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Font.html#mem-protected-Font">Font</a> resource containing data about textual characters and how to render text.</p>
+<p>Contains one or multiple font
+bitmaps, each for a specific size.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Font" class="member public method">
+	<h4 class="member-name">~Font</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~Font() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBitmap" class="member public method">
+	<h4 class="member-name">GetBitmap</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__FontBitmapInformation.html">FontBitmapInformation</a>&gt; GetBitmap(<span class="kw">float</span> size) <span class="kw">const</span></div>
+	<p class="brief">Returns font bitmap information for a specific font size.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>size</dt><dd>Size of the font in points.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Bitmap object if it exists, false otherwise.</p>
+	
+</div><div id="mem-public-GetClosestExistingBitmapSize" class="member public method">
+	<h4 class="member-name">GetClosestExistingBitmapSize</h4>
+	<div class="member-signature"><span class="kw">float</span> GetClosestExistingBitmapSize(<span class="kw">float</span> size) <span class="kw">const</span></div>
+	<p class="brief">Finds a rendered bitmap closest to the provided size.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>size</dt><dd>Size of the bitmap in points.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Nearest available bitmap size.</p>
+	
+</div><div id="mem-public-GetPointSizeForGlyphThatFitsArea" class="member public method">
+	<h4 class="member-name">GetPointSizeForGlyphThatFitsArea</h4>
+	<div class="member-signature"><span class="kw">float</span> GetPointSizeForGlyphThatFitsArea(<span class="kw">u32</span> glyphId, <span class="kw">const</span> Size2I &amp;size) <span class="kw">const</span></div>
+	<p class="brief">Calculates the required font size (in points) in order to render a glyph that fits within an area of
+pixels, without stretching or cropping.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-FindCharacterInformation" class="member public method">
+	<h4 class="member-name">FindCharacterInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__CharacterInformation.html">CharacterInformation</a> *FindCharacterInformation(<span class="kw">u32</span> characterId, <span class="kw">float</span> sizeInPoints) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find information about a character with the specified id and size.</p>
+	<div class="description"><p>Returns null if character was not yet rendered via <a class="type-ref" href="b3d__Font.html#mem-public-RenderGlyphs">RenderGlyphs</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetPage" class="member public method">
+	<h4 class="member-name">GetPage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__FontBitmapPage.html">FontBitmapPage</a> &amp;GetPage(<span class="kw">u32</span> pageIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns a font page information for a page at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RenderGlyphs" class="member public method">
+	<h4 class="member-name">RenderGlyphs</h4>
+	<div class="member-signature"><span class="kw">bool</span> RenderGlyphs(<span class="kw">float</span> sizeInPoints, <span class="kw">const</span> <a class="type-ref" href="b3d__TArrayView.html">TArrayView</a>&lt;<span class="kw">u32</span>&gt; &amp;characterIds, <span class="kw">bool</span> bake = <span class="kw">false</span>)</div>
+	<p class="brief">Renders glyphs for particular characters in a particular size.</p>
+	<div class="description"><p>The rendered glyphs will be added to the first free texture page,
+or new texture page(s) will be allocated. Returns true if successful.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sizeInPoints</dt><dd>Size of the glyph in points.</dd><dt>characterIds</dt><dd>UTF32 character identifiers of the characters to render.</dd><dt>bake</dt><dd>If true the rendered glyph will be saved with the font the next time it is serialized, so it doesn't
+need to be re-rendered the next time its loaded.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ClearGlyphs" class="member public method">
+	<h4 class="member-name">ClearGlyphs</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearGlyphs(<span class="kw">bool</span> onlyRuntime = <span class="kw">true</span>)</div>
+	<p class="brief">Clears all the rendered glyph information.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>onlyRuntime</dt><dd>If true, only data for runtime rendered glyphs will be cleared, baked data will remain.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ClearGlyphs-1" class="member public method">
+	<h4 class="member-name">ClearGlyphs</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearGlyphs(<span class="kw">float</span> size, <span class="kw">bool</span> onlyRuntime = <span class="kw">true</span>)</div>
+	<p class="brief">Clears all the rendered glyph information for a specific font size.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>size</dt><dd><a class="type-ref" href="b3d__Font.html#mem-protected-Font">Font</a> size in points.</dd><dt>onlyRuntime</dt><dd>If true, only data for runtime rendered glyphs will be cleared, baked data will remain.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> HFont Create(<span class="kw">const</span> <a class="type-ref" href="b3d__FontCreateInformation.html">FontCreateInformation</a> &amp;createInformation)</div>
+	<p class="brief">Creates a new font.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-ClearGlyphs-2" class="member internal method">
+	<h4 class="member-name">ClearGlyphs</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearGlyphs(<a class="type-ref" href="b3d__FontBitmapInformation.html">FontBitmapInformation</a> &amp;bitmapInformation, <span class="kw">bool</span> onlyRuntime = <span class="kw">true</span>)</div>
+	<p class="brief">Clears all the rendered glyph information from the provided bitmap information.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>bitmapInformation</dt><dd>Structure containing all character and other information for a particular font size.</dd><dt>onlyRuntime</dt><dd>If true, only data for runtime rendered glyphs will be cleared, baked data will remain.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-RemovePage" class="member internal method">
+	<h4 class="member-name">RemovePage</h4>
+	<div class="member-signature"><span class="kw">void</span> RemovePage(<span class="kw">u32</span> pageIndex)</div>
+	<p class="brief">Removes a page at the specified index and updates all the existing character information to point to the next page.</p>
+	<div class="description"><p>All characters referencing this particular
+page must have been removed before calling this method.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-Initialize" class="member internal method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-Destroy" class="member internal method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief">Frees all the data held by this object.</p>
+	<div class="description"><p>If the object has a render proxy, the internal reference to the render proxy will be released, but the
+proxy will not be destroyed unless this was the last reference. If render proxy destruction does happen, it
+is not immediate, but rather queued for destruction on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-CreateShared" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateShared</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Font.html">Font</a>&gt; CreateShared(<span class="kw">const</span> <a class="type-ref" href="b3d__FontCreateInformation.html">FontCreateInformation</a> &amp;createInformation)</div>
+	<p class="brief">Creates a new font as a pointer instead of a resource handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CreateEmpty" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateEmpty</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Font.html">Font</a>&gt; CreateEmpty()</div>
+	<p class="brief">Creates a <a class="type-ref" href="b3d__Font.html#mem-protected-Font">Font</a> without initializing it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetQuantizedFontSize" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>GetQuantizedFontSize</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">float</span> GetQuantizedFontSize(<span class="kw">float</span> size)</div>
+	<p class="brief">Retrieves font size that is quantized in a way we can use it to perform bitmap lookup.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-Font" class="member protected method">
+	<h4 class="member-name">Font</h4>
+	<div class="member-signature">Font(<span class="kw">const</span> <a class="type-ref" href="b3d__FontCreateInformation.html">FontCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-InitializeFontRenderer" class="member protected method">
+	<h4 class="member-name">InitializeFontRenderer</h4>
+	<div class="member-signature"><span class="kw">bool</span> InitializeFontRenderer()</div>
+	<p class="brief">Creates the font renderer for the currently assigned font data.</p>
+	<div class="description"><p>This must be called before RenderGlyph() is called.
+Returns false if the renderer cannot be initialized (usually means the font data is missing, or the renderer is already initialized).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DestroyFontRenderer" class="member protected method">
+	<h4 class="member-name">DestroyFontRenderer</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyFontRenderer()</div>
+	<p class="brief">Destroys the font renderer created in <a class="type-ref" href="b3d__Font.html#mem-protected-InitializeFontRenderer">InitializeFontRenderer</a>().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetCoreDependencies" class="member protected method">
+	<h4 class="member-name">GetCoreDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> GetCoreDependencies(Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt; &amp;dependencies) <span class="kw">override</span></div>
+	<p class="brief">Populates the provided array with all core objects that this core object depends upon.</p>
+	<div class="description"><p>Dependencies are required
+for syncing to the render thread, so the system can be aware to update the dependant objects if a dependency is
+marked as dirty (for example updating a camera's viewport should also trigger an update on camera so it has
+a chance to potentially update its data).</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mInformation" class="member private field">
+	<h4 class="member-name">mInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__FontInformation.html">FontInformation</a> mInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCharactersByPointSize" class="member private field">
+	<h4 class="member-name">mCharactersByPointSize</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">float</span>, SPtr&lt;<a class="type-ref" href="b3d__FontBitmapInformation.html">FontBitmapInformation</a>&gt;&gt; mCharactersByPointSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFontPages" class="member private field">
+	<h4 class="member-name">mFontPages</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__FontBitmapPage.html">FontBitmapPage</a>&gt; mFontPages</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mImplementation" class="member private field">
+	<h4 class="member-name">mImplementation</h4>
+	<div class="member-signature">Implementation * mImplementation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

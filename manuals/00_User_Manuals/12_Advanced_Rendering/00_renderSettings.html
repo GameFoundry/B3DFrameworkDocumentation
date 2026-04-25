@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Render settings — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li class="active"><a href="00_renderSettings.html">Render settings</a></li>
+	<li><a href="01_skybox.html">Skybox</a></li>
+	<li><a href="02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="04_decals.html">Decals</a></li>
+	<li><a href="05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="08_windows.html">Windows</a></li>
+	<li><a href="09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Render settings</h1>
+		<p><a href="../../../api/classes/b3d__RenderSettings.html" class="api-ref"><code>RenderSettings</code></a> is an object present on every <strong>Camera</strong> object. It can be retrieved through <code>Camera::GetRenderSettings</code>() and allows you to customize what rendering effects are executed when rendering the scene through that view.</p>
+<p>For complete list of tweakable properties check the API reference, and here we'll just cover the main points.</p>
+<p>Note that after you change any of the properties in <strong>RenderSettings</strong> you must call <code>Camera::SetRenderSettings</code>() to apply the changes to the camera.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+
+// Tweak the render settings by disabling some effects
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+renderSettings-&gt;ScreenSpaceReflections.Enabled = false;
+renderSettings-&gt;AmbientOcclusion.Enabled = false;
+renderSettings-&gt;EnableIndirectLighting = false;
+renderSettings-&gt;EnableFxaa = false;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="hdr-and-tonemapping">HDR and tonemapping</h1>
+<p>HDR stands for high-dynamic range, and it allows the lights in the scene to use a large range of intensity values that can more closely approximate a real-world scene. Lighting information is first written to a floating point texture that can store a wider range of values than a normal RGB texture. These high range lighting values are then used throughout the calculations in the engine, ensuring a higher quality final result. You can toggle HDR rendering through <code>RenderSettings::EnableHdr</code>.</p>
+<p>Before the image is output to the screen it goes through the process called tonemapping, which converts the high range values into low range that a normal output device (like a monitor or a TV) can display. Tonemapping can be toggled through <code>RenderSettings::EnableTonemapping</code>, but this is generally something you always want to have on when HDR rendering is enabled.</p>
+<p><code>RenderSettings::Tonemapping</code> provides you with a variety of tweakable options on how is tonemapping performed. Tonemapping operators are a complex topic, but it's enough to know that these options affect the feel and tone of the final image, and it is generally something you will tweak to suit the best look for your project.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable HDR and tonemapping
+renderSettings-&gt;EnableHdr = true;
+renderSettings-&gt;EnableTonemapping = true;
+
+// Customize tonemapping settings
+renderSettings-&gt;Tonemapping.FilmicCurveShoulderStrength = 0.22f;
+renderSettings-&gt;Tonemapping.FilmicCurveLinearStrength = 0.3f;
+renderSettings-&gt;Tonemapping.FilmicCurveLinearAngle = 0.1f;
+renderSettings-&gt;Tonemapping.FilmicCurveToeStrength = 0.2f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p>HDR and tonemapping is also closely related to exposure, which we'll cover next.</p>
+<h1 id="exposure">Exposure</h1>
+<p>Exposure determines which part of the high range image should be converted to low range (e.g. the very bright parts, the very dark parts, or somewhere in the middle). Generally this is a property you will only use when HDR is enabled, as LDR doesn't offer a high enough range for this property to be relevant.</p>
+<p>By default the system will calculate the exposure automatically, based on how the human eye determines exposure. Generally this means if you are in a very bright area, it will be hard to see into darker areas (imagine standing outside in sunlight and looking into house lit only by artifical light), or when in a very dark area the bright areas will be overexposed. As you move between areas of different light intensity the exposure will slowly adjust accordingly. You can tweak automatic exposure options through <code>RenderSettings::AutoExposure</code> (similar to human eyes - imagine walking into a house on a brightly Sun-lit day, it takes a while for your eyes to adjust).</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable automatic exposure
+renderSettings-&gt;EnableAutoExposure = true;
+
+// Customize auto exposure settings
+renderSettings-&gt;AutoExposure.HistogramLog2Min = -8.0f;
+renderSettings-&gt;AutoExposure.HistogramLog2Max = 4.0f;
+renderSettings-&gt;AutoExposure.MinEyeAdaptation = 0.003f;
+renderSettings-&gt;AutoExposure.MaxEyeAdaptation = 2.0f;
+renderSettings-&gt;AutoExposure.EyeAdaptationSpeedUp = 3.0f;
+renderSettings-&gt;AutoExposure.EyeAdaptationSpeedDown = 3.0f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p>Automatic exposure can be disabled through <code>RenderSettings::EnableAutoExposure</code>. In this case you will want to set the exposure manually through <code>RenderSettings::ExposureScale</code>. This allows for more control over the exposure, which is sometimes required.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Disable automatic exposure and set manual exposure
+renderSettings-&gt;EnableAutoExposure = false;
+renderSettings-&gt;ExposureScale = 1.25f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p><a href="">TODO_IMAGE</a>
+Image with different exposure levels</p>
+<h1 id="white-balance">White balance</h1>
+<p>White balance is a process that occurs during tonemapping and therefore requires tonemapping to be enabled. It is intended to emulate the effect of human vision called 'chromatic adaptation', where our eyes are able to adjust to different lighting conditions while still being able to tell actual colors of a surface (e.g. a blue car illuminated by a strong red light still looks blue).</p>
+<p>When it comes to virtual lighting our eyes cannot perform the same adapation, as they will adjust to the real-world environment instead of the in-game environment (e.g. to the room where your screen is) . The white balance process converts in-game lighting to some real-world lighting, ensuring this adjustment process is emulated as if you were in the in-game lighting environment.</p>
+<p>By default the real-world lighting is assumed to be a room lit by daylight, but the exact environment can be controlled through <code>RenderSettings::WhiteBalance</code>. Since you cannot assume the lighting environment your application will be viewed under, this might be best left for the user to tweak.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Customize white balance settings
+renderSettings-&gt;WhiteBalance.Temperature = 6500.0f;
+renderSettings-&gt;WhiteBalance.Tint = 0.0f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p><a href="">TODO_IMAGE</a>
+Image with different white balance lighting environments</p>
+<h1 id="color-grading">Color grading</h1>
+<p>Color grading allows you to perform additional artistic control over the final image and tweak settings like contrast and saturation. These effects are not physically based in nature and can be tweaked for purely artistic control.</p>
+<p>The relevant options are present in <code>RenderSettings::ColorGrading</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Customize color grading settings
+renderSettings-&gt;ColorGrading.Saturation = Vector3(1.2f, 1.2f, 1.2f);
+renderSettings-&gt;ColorGrading.Contrast = Vector3(1.1f, 1.1f, 1.1f);
+renderSettings-&gt;ColorGrading.Gain = Vector3::kOne;
+renderSettings-&gt;ColorGrading.Offset = Vector3::kZero;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p><a href="">TODO_IMAGE</a>
+Image with and without custom color grading</p>
+<h1 id="screen-space-reflections-ssr">Screen space reflections (SSR)</h1>
+<p>This effect provides high quality, real-time reflections at a fairly low performance impact. The main limitation effect is that it is performed in screen-space, and therefore cannot reflect an object that's not currently on the screen. When reflection cannot be found the system will fall back onto reflection probes. The effect is also generally not suitable for perfect mirror-like reflections due to limited precision.</p>
+<p>You can control and toggle the effect through <code>RenderSettings::ScreenSpaceReflections</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize screen space reflections
+renderSettings-&gt;ScreenSpaceReflections.Enabled = true;
+renderSettings-&gt;ScreenSpaceReflections.Quality = 2;
+renderSettings-&gt;ScreenSpaceReflections.Intensity = 1.0f;
+renderSettings-&gt;ScreenSpaceReflections.MaxRoughness = 0.8f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p><a href="">TODO_IMAGE</a>
+Left - SSR disabled, Right - SSR enabled</p>
+<h1 id="screen-space-ambient-occlusion-ssao">Screen space ambient occlusion (SSAO)</h1>
+<p>This effect estimates ambient occlusion using screen-space information. The ambient occlusion is approximated by sampling the nearby geometry and determining the occlusion amount. More nearby geometry results in a higher occlusion value, and therefore the surface receiving less light. This produces more realistic lighting. Note that SSAO is by default applied only to indirect lighting, and as such it is mostly visible in shadows.</p>
+<p>You can control and toggle the effect through <code>RenderSettings::AmbientOcclusion</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize ambient occlusion
+renderSettings-&gt;AmbientOcclusion.Enabled = true;
+renderSettings-&gt;AmbientOcclusion.Radius = 1.5f;
+renderSettings-&gt;AmbientOcclusion.Bias = 1.0f;
+renderSettings-&gt;AmbientOcclusion.Intensity = 1.0f;
+renderSettings-&gt;AmbientOcclusion.Power = 4.0f;
+renderSettings-&gt;AmbientOcclusion.Quality = 3;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p><a href="">TODO_IMAGE</a>
+Left - SSAO disabled, Right - SSAO enabled</p>
+<h1 id="depth-of-field">Depth of field</h1>
+<p>By default the virtual camera focuses perfectly on all parts of the scene it views, but this is not the case with real-world cameras. Real-world cameras can instead set a focus distance at which the captured image will be perfectly in focus. Anything closer or further away from that distance will get progressively more out of focus (blurry). Depth of field effect emulates this functionality of the camera, allowing you to set a focus distance while blurring the near and/or far parts of the scene.</p>
+<p>Depth of field options can be tweaked through <code>RenderSettings::DepthOfField</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize depth of field with Gaussian blur
+renderSettings-&gt;DepthOfField.Enabled = true;
+renderSettings-&gt;DepthOfField.Type = DepthOfFieldType::Gaussian;
+renderSettings-&gt;DepthOfField.FocalDistance = 0.75f;
+renderSettings-&gt;DepthOfField.FocalRange = 0.75f;
+renderSettings-&gt;DepthOfField.NearTransitionRange = 0.25f;
+renderSettings-&gt;DepthOfField.FarTransitionRange = 0.25f;
+renderSettings-&gt;DepthOfField.NearBlurAmount = 0.02f;
+renderSettings-&gt;DepthOfField.FarBlurAmount = 0.02f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p>For more advanced depth of field effects, you can use the Bokeh type which allows you to control the shape of the blur using a texture.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable Bokeh depth of field
+renderSettings-&gt;DepthOfField.Enabled = true;
+renderSettings-&gt;DepthOfField.Type = DepthOfFieldType::Bokeh;
+renderSettings-&gt;DepthOfField.FocalDistance = 0.75f;
+renderSettings-&gt;DepthOfField.FocalRange = 0.0f;
+renderSettings-&gt;DepthOfField.MaxBokehSize = 0.025f;
+renderSettings-&gt;DepthOfField.ApertureSize = 50.0f;
+renderSettings-&gt;DepthOfField.FocalLength = 50.0f;
+renderSettings-&gt;DepthOfField.SensorSize = Vector2(22.2f, 14.8f);
+renderSettings-&gt;DepthOfField.BokehOcclusion = true;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p><a href="">TODO_IMAGE</a>
+Left - DOF disabled, Right - DOF enabled</p>
+<h1 id="motion-blur">Motion blur</h1>
+<p>Motion blur simulates the effect of objects or the camera moving quickly, creating a streak effect that can enhance the sense of motion and speed. The effect can be applied to camera movement, object movement, or both.</p>
+<p>Motion blur options can be tweaked through <code>RenderSettings::MotionBlur</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize motion blur
+renderSettings-&gt;MotionBlur.Enabled = true;
+renderSettings-&gt;MotionBlur.Domain = MotionBlurDomain::CameraAndObject;
+renderSettings-&gt;MotionBlur.Filter = MotionBlurFilter::Reconstruction;
+renderSettings-&gt;MotionBlur.Quality = MotionBlurQuality::Medium;
+renderSettings-&gt;MotionBlur.MaximumRadius = 0.01f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="temporal-anti-aliasing-taa">Temporal anti-aliasing (TAA)</h1>
+<p>Temporal anti-aliasing is an advanced anti-aliasing technique that uses information from previous frames to reduce aliasing artifacts. It provides better quality than FXAA while being more performant than traditional MSAA.</p>
+<p>Temporal anti-aliasing options can be tweaked through <code>RenderSettings::TemporalAa</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize temporal anti-aliasing
+renderSettings-&gt;TemporalAa.Enabled = true;
+renderSettings-&gt;TemporalAa.JitteredPositionCount = 8;
+renderSettings-&gt;TemporalAa.Sharpness = 1.0f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="fast-approximate-anti-aliasing-fxaa">Fast approximate anti-aliasing (FXAA)</h1>
+<p>This is a screen space effect that reduces the aliasing artifacts known as 'jaggies'. These artifacts occur when there are discontinuities while rendering a pixel, for example when a pixel contains an edge between two surfaces. This effect is an alternative to other anti-aliasing methods like MSAA or TAA. It is significantly faster than MSAA but can result in lower quality and greater overall bluriness of the resulting image.</p>
+<p>It can be toggled through <code>RenderSettings::EnableFxaa</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable FXAA
+renderSettings-&gt;EnableFxaa = true;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><p><a href="">TODO_IMAGE</a>
+Image without FXAA</p>
+<p><a href="">TODO_IMAGE</a>
+Image with FXAA</p>
+<h1 id="gamma">Gamma</h1>
+<p>Tweaks the gamma value that's applied to the image before being sent to the output device. Mainly affects the brightness of the image.</p>
+<p>Controlled through <code>RenderSettings::Gamma</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Set gamma value
+renderSettings-&gt;Gamma = 2.2f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="shadows">Shadows</h1>
+<p>Shadow rendering for a specific view can be completely disabled through <code>RenderSettings::EnableShadows</code>. Shadow options that are view-specific can be controlled through <code>RenderSettings::ShadowSettings</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable shadows and customize settings
+renderSettings-&gt;EnableShadows = true;
+renderSettings-&gt;ShadowSettings.DirectionalShadowDistance = 250.0f;
+renderSettings-&gt;ShadowSettings.NumCascades = 4;
+renderSettings-&gt;ShadowSettings.CascadeDistributionExponent = 3.0f;
+renderSettings-&gt;ShadowSettings.ShadowFilteringQuality = 4;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="indirect-lighting">Indirect lighting</h1>
+<p>Indirect lighting provided by <strong>LightProbeVolume</strong> can be fully disabled for a view through <code>RenderSettings::EnableIndirectLighting</code>.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable or disable indirect lighting
+renderSettings-&gt;EnableIndirectLighting = true;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="bloom">Bloom</h1>
+<p>Bloom provides an extra highlight to already bright areas of the scene, simulating the real-world camera effect where an extremely bright light overwhelms the camera. The effect produces a fringe extending from the borders of the bright areas of the image. This effect is only used if tonemapping and HDR is enabled.</p>
+<p><img src="../../Images/BloomOffSmall.png" alt="Image without bloom" />
+<img src="../../Images/BloomOnSmall.png" alt="Image with bloom" /></p>
+<p>You can enable/disable, as well as tweak the effect through <code>RenderSettings::Bloom</code>. You can control the intensity treshold at which bloom will be shown, as well as tweak the global intensity and tint, along with a quality setting for performance/quality tradeoff.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize bloom
+renderSettings-&gt;Bloom.Enabled = true;
+renderSettings-&gt;Bloom.Quality = 2;
+renderSettings-&gt;Bloom.Threshold = 1.0f;
+renderSettings-&gt;Bloom.Intensity = 0.5f;
+renderSettings-&gt;Bloom.Tint = Color::kWhite;
+renderSettings-&gt;Bloom.FilterSize = 0.15f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="screen-space-lens-flare">Screen space lens flare</h1>
+<p>This effect simulates lens flare artifacts that occur in real-world cameras when bright light sources are visible. The effect can add ghost features and halos to enhance the cinematic look of your scene.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize lens flare
+renderSettings-&gt;ScreenSpaceLensFlare.Enabled = true;
+renderSettings-&gt;ScreenSpaceLensFlare.DownsampleCount = 4;
+renderSettings-&gt;ScreenSpaceLensFlare.Threshold = 32.0f;
+renderSettings-&gt;ScreenSpaceLensFlare.GhostCount = 2;
+renderSettings-&gt;ScreenSpaceLensFlare.GhostSpacing = 0.5f;
+renderSettings-&gt;ScreenSpaceLensFlare.Brightness = 0.05f;
+renderSettings-&gt;ScreenSpaceLensFlare.Halo = true;
+renderSettings-&gt;ScreenSpaceLensFlare.HaloRadius = 0.35f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="chromatic-aberration">Chromatic aberration</h1>
+<p>Chromatic aberration simulates the lens distortion effect where colors are separated at the edges of high-contrast areas. This can add a cinematic or stylized look to your scene.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize chromatic aberration
+renderSettings-&gt;ChromaticAberration.Enabled = true;
+renderSettings-&gt;ChromaticAberration.Type = ChromaticAberrationType::Simple;
+renderSettings-&gt;ChromaticAberration.ShiftAmount = 0.05f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="film-grain">Film grain</h1>
+<p>Film grain adds a time-varying noise effect over the entire image, simulating the grain pattern found in analog film photography.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+// Enable and customize film grain
+renderSettings-&gt;FilmGrain.Enabled = true;
+renderSettings-&gt;FilmGrain.Intensity = 16.0f;
+renderSettings-&gt;FilmGrain.Speed = 10.0f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h1 id="additional-settings">Additional settings</h1>
+<h2 id="lighting">Lighting</h2>
+<p>Scene lighting can be completely disabled through <code>RenderSettings::EnableLighting</code>. When disabled, objects will be rendered using only their albedo texture with no lighting applied.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+renderSettings-&gt;EnableLighting = true;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h2 id="skybox">Skybox</h2>
+<p>The camera can be configured to use the skybox for rendering the background through <code>RenderSettings::EnableSkybox</code>. When disabled, the camera will use the clear color for rendering the background.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+renderSettings-&gt;EnableSkybox = true;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre><h2 id="cull-distance">Cull distance</h2>
+<p>The cull distance determines at what distance objects will no longer be rendered. This can improve performance by not rendering distant objects.</p>
+<pre class="code"><code class="language-cpp">HCamera camera = ...;
+SPtr&lt;RenderSettings&gt; renderSettings = camera-&gt;GetRenderSettings();
+
+renderSettings-&gt;CullDistance = 500.0f;
+
+camera-&gt;SetRenderSettings(renderSettings);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

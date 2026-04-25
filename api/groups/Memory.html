@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<article class="group-page">
+	<nav class="crumbs">
+		<a href="../index.html">API</a> / <span>Memory</span>
+	</nav>
+	<h1>Memory</h1>
+	<p class="group-desc">Allocators, deallocators and memory manipulation.</p>
+
+	
+
+	
+
+	
+
+	
+	<section>
+		<h2>Classes</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__DefaultAllocatorTag.html">DefaultAllocatorTag</a></code>
+				<span class="brief">— General allocator provided by the OS.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__FrameAllocator.html">FrameAllocator</a></code>
+				<span class="brief">— Frame allocator.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TFrameAllocator.html">TFrameAllocator</a></code>
+				<span class="brief">— Version of <a class="type-ref" href="../classes/b3d__FrameAllocator.html">FrameAllocator</a> that allows blocks size to be provided through the template argument instead of the
+constructor.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__StdFrameAlloc.html">StdFrameAlloc</a></code>
+				<span class="brief">— Allocator for the standard library that internally uses a frame allocator.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">StdFrameAlloc::</span><a href="../classes/b3d__StdFrameAlloc__rebind.html">rebind</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TShared.html">TShared</a></code>
+				<span class="brief">— Reference counted object pointer that will keep the underlying object alive as long as the reference count is above 0.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TWeak.html">TWeak</a></code>
+				<span class="brief">— References an object owned by a <a class="type-ref" href="../classes/b3d__TShared.html">TShared</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ISharedFromThis.html">ISharedFromThis</a></code>
+				<span class="brief">— Interface that allows a shared pointer to be retrieved from the this pointer.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__PoolAlloc.html">PoolAlloc</a></code>
+				<span class="brief">— A memory allocator that allocates elements of the same size.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__StaticPoolAlloc.html">StaticPoolAlloc</a></code>
+				<span class="brief">— Helper class used by <a class="type-ref" href="../classes/b3d__GlobalPoolAlloc.html">GlobalPoolAlloc</a> that allocates a static pool allocator.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__GlobalPoolAlloc.html">GlobalPoolAlloc</a></code>
+				<span class="brief">— Specializable template that allows users to implement globally accessible pool allocators for custom types.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Any.html">Any</a></code>
+				<span class="brief">— Class capable of storing any general type, and safely extracting the proper type from the internal data.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">Any::</span><a href="../classes/b3d__Any__Data.html">Data</a></code>
+				
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Structs</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Deleter.html">Deleter</a></code>
+				<span class="brief">— Callable struct that acts as a proxy for <a class="type-ref" href="Memory.html#fn-B3DDelete">B3DDelete</a></span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__StackMemory.html">StackMemory</a></code>
+				<span class="brief">— Allocates memory on the stack and automatically frees it when it goes out of scope.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__FrameAllocatorScope.html">FrameAllocatorScope</a></code>
+				<span class="brief">— Opens a frame scope on construction and closes it on destruction.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__DataRange.html">DataRange</a></code>
+				<span class="brief">— Represents a range of memory containing sequential elements.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TRange.html">TRange</a></code>
+				<span class="brief">— Represents a range between two values.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">GlobalPoolAlloc::</span><a href="../classes/b3d__GlobalPoolAlloc__AlwaysFalse.html">AlwaysFalse</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__DataBlob.html">DataBlob</a></code>
+				<span class="brief">— Serializable blob of raw memory.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+
+	
+	<section>
+		<h2>Free functions</h2>
+		
+		
+		<div id="fn-B3DAllocate" class="member free-function">
+			<h3>B3DAllocate</h3>
+			<pre class="signature"><code>void *B3DAllocate(size_t count)</code></pre>
+			<p class="brief">Allocates the specified number of bytes.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DAllocate-1" class="member free-function">
+			<h3>B3DAllocate</h3>
+			<pre class="signature"><code>T *B3DAllocate()</code></pre>
+			<p class="brief">Allocates enough bytes to hold the specified type, but doesn't construct it.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DNewMultiple" class="member free-function">
+			<h3>B3DNewMultiple</h3>
+			<pre class="signature"><code>T *B3DNewMultiple(size_t count)</code></pre>
+			<p class="brief">Creates and constructs an array of
+elements.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DNew" class="member free-function">
+			<h3>B3DNew</h3>
+			<pre class="signature"><code>Type *B3DNew(Args &amp;&amp;...args)</code></pre>
+			<p class="brief">Create a new object with the specified allocator and the specified parameters.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFree" class="member free-function">
+			<h3>B3DFree</h3>
+			<pre class="signature"><code>void B3DFree(void *ptr)</code></pre>
+			<p class="brief">Frees all the bytes allocated at the specified location.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DDelete" class="member free-function">
+			<h3>B3DDelete</h3>
+			<pre class="signature"><code>void B3DDelete(T *ptr)</code></pre>
+			<p class="brief">Destructs and frees the specified object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DDeleteMultiple" class="member free-function">
+			<h3>B3DDeleteMultiple</h3>
+			<pre class="signature"><code>void B3DDeleteMultiple(T *ptr, size_t count)</code></pre>
+			<p class="brief">Destructs and frees the specified array of objects.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DAllocate-2" class="member free-function">
+			<h3>B3DAllocate</h3>
+			<pre class="signature"><code>inline void *B3DAllocate(size_t count)</code></pre>
+			<p class="brief">Allocates the specified number of bytes.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DAllocate-3" class="member free-function">
+			<h3>B3DAllocate</h3>
+			<pre class="signature"><code>T *B3DAllocate()</code></pre>
+			<p class="brief">Allocates enough bytes to hold the specified type, but doesn't construct it.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DAllocateAligned" class="member free-function">
+			<h3>B3DAllocateAligned</h3>
+			<pre class="signature"><code>inline void *B3DAllocateAligned(size_t count, size_t align)</code></pre>
+			<p class="brief">Allocates the specified number of bytes aligned to the provided boundary.</p>
+			<div class="description"><p>Boundary is in bytes and must be a power
+of two.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DAllocateAligned16" class="member free-function">
+			<h3>B3DAllocateAligned16</h3>
+			<pre class="signature"><code>inline void *B3DAllocateAligned16(size_t count)</code></pre>
+			<p class="brief">Allocates the specified number of bytes aligned to a 16 bytes boundary.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DAllocateMultiple" class="member free-function">
+			<h3>B3DAllocateMultiple</h3>
+			<pre class="signature"><code>T *B3DAllocateMultiple(size_t count)</code></pre>
+			<p class="brief">Allocates enough bytes to hold an array of
+elements the specified type, but doesn't construct them.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DNewMultiple-1" class="member free-function">
+			<h3>B3DNewMultiple</h3>
+			<pre class="signature"><code>T *B3DNewMultiple(size_t count)</code></pre>
+			<p class="brief">Creates and constructs an array of
+elements.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DNew-1" class="member free-function">
+			<h3>B3DNew</h3>
+			<pre class="signature"><code>Type *B3DNew(Args &amp;&amp;...args)</code></pre>
+			<p class="brief">Create a new object with the specified allocator and the specified parameters.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFree-1" class="member free-function">
+			<h3>B3DFree</h3>
+			<pre class="signature"><code>inline void B3DFree(void *ptr)</code></pre>
+			<p class="brief">Frees all the bytes allocated at the specified location.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFreeAligned" class="member free-function">
+			<h3>B3DFreeAligned</h3>
+			<pre class="signature"><code>inline void B3DFreeAligned(void *ptr)</code></pre>
+			<p class="brief">Frees memory previously allocated with <a class="type-ref" href="Memory.html#fn-B3DAllocateAligned">B3DAllocateAligned</a>().</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFreeAligned16" class="member free-function">
+			<h3>B3DFreeAligned16</h3>
+			<pre class="signature"><code>inline void B3DFreeAligned16(void *ptr)</code></pre>
+			<p class="brief">Frees memory previously allocated with <a class="type-ref" href="Memory.html#fn-B3DAllocateAligned16">B3DAllocateAligned16</a>().</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackAllocate" class="member free-function">
+			<h3>B3DStackAllocate</h3>
+			<pre class="signature"><code>inline void *B3DStackAllocate(u32 amount)</code></pre>
+			<p class="brief">Allocates the given amount of memory on the stack.</p>
+			
+			
+			
+				<dl class="params">
+				<dt>amount</dt><dd>The amount to allocate in bytes.</dd>
+				</dl>
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackAllocate-1" class="member free-function">
+			<h3>B3DStackAllocate</h3>
+			<pre class="signature"><code>T *B3DStackAllocate()</code></pre>
+			<p class="brief">Allocates enough memory to hold the specified type, on the stack, but does not initialize the object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackAllocate-2" class="member free-function">
+			<h3>B3DStackAllocate</h3>
+			<pre class="signature"><code>T *B3DStackAllocate(u32 amount)</code></pre>
+			<p class="brief">Allocates enough memory to hold N objects of the specified type, on the stack, but does not initialize the objects.</p>
+			
+			
+			
+				<dl class="params">
+				<dt>amount</dt><dd>Number of entries of the requested type to allocate.</dd>
+				</dl>
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackNew" class="member free-function">
+			<h3>B3DStackNew</h3>
+			<pre class="signature"><code>T *B3DStackNew(u32 count = 0)</code></pre>
+			<p class="brief">Allocates enough memory to hold the specified type, on the stack, and constructs the object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackNew-1" class="member free-function">
+			<h3>B3DStackNew</h3>
+			<pre class="signature"><code>T *B3DStackNew(Args &amp;&amp;...args, u32 count = 0)</code></pre>
+			<p class="brief">Allocates enough memory to hold the specified type, on the stack, and constructs the object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackDelete" class="member free-function">
+			<h3>B3DStackDelete</h3>
+			<pre class="signature"><code>void B3DStackDelete(T *data)</code></pre>
+			<p class="brief">Destructs and deallocates last allocated entry currently located on stack.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackDelete-1" class="member free-function">
+			<h3>B3DStackDelete</h3>
+			<pre class="signature"><code>void B3DStackDelete(T *data, u32 count)</code></pre>
+			<p class="brief">Destructs an array of objects and deallocates last allocated entry currently located on stack.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStackFree" class="member free-function">
+			<h3>B3DStackFree</h3>
+			<pre class="signature"><code>inline void B3DStackFree(void *data)</code></pre>
+			<p class="brief">Deallocates the given memory.</p>
+			<div class="description"><p><a class="type-ref" href="../classes/b3d__Any__Data.html">Data</a> must be deallocated in opposite order then when it was allocated.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetFrameAllocator" class="member free-function">
+			<h3>GetFrameAllocator</h3>
+			<pre class="signature"><code>FrameAllocator &amp;GetFrameAllocator()</code></pre>
+			<p class="brief">Returns a global, application wide <a class="type-ref" href="../classes/b3d__FrameAllocator.html">FrameAllocator</a>.</p>
+			<div class="description"><p>Each thread gets its own frame allocator.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameAllocate" class="member free-function">
+			<h3>B3DFrameAllocate</h3>
+			<pre class="signature"><code>u8 *B3DFrameAllocate(u32 byteCount)</code></pre>
+			<p class="brief">Allocates some memory using the global frame allocator.</p>
+			
+			
+			
+				<dl class="params">
+				<dt>byteCount</dt><dd>Number of bytes to allocate.</dd>
+				</dl>
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameAllocateAligned" class="member free-function">
+			<h3>B3DFrameAllocateAligned</h3>
+			<pre class="signature"><code>u8 *B3DFrameAllocateAligned(u32 count, u32 align)</code></pre>
+			<p class="brief">Allocates the specified number of bytes aligned to the provided boundary, using the global frame allocator.</p>
+			<div class="description"><p>Boundary
+is in bytes and must be a power of two.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameFree" class="member free-function">
+			<h3>B3DFrameFree</h3>
+			<pre class="signature"><code>void B3DFrameFree(void *data)</code></pre>
+			<p class="brief">Deallocates memory allocated with the global frame allocator.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameFreeAligned" class="member free-function">
+			<h3>B3DFrameFreeAligned</h3>
+			<pre class="signature"><code>void B3DFrameFreeAligned(void *data)</code></pre>
+			<p class="brief">Frees memory previously allocated with <a class="type-ref" href="Memory.html#fn-B3DFrameAllocateAligned">B3DFrameAllocateAligned</a>().</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameAllocate-1" class="member free-function">
+			<h3>B3DFrameAllocate</h3>
+			<pre class="signature"><code>T *B3DFrameAllocate()</code></pre>
+			<p class="brief">Allocates enough memory to hold the object of specified type using the global frame allocator, but does not
+construct the object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameAllocate-2" class="member free-function">
+			<h3>B3DFrameAllocate</h3>
+			<pre class="signature"><code>T *B3DFrameAllocate(u32 elementCount)</code></pre>
+			<p class="brief">Allocates enough memory to hold N objects of specified type using the global frame allocator, but does not
+construct the object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameNew" class="member free-function">
+			<h3>B3DFrameNew</h3>
+			<pre class="signature"><code>T *B3DFrameNew(u32 elementCount = 0)</code></pre>
+			<p class="brief">Allocates enough memory to hold the object(s) of specified type using the global frame allocator,
+and constructs them.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameNew-1" class="member free-function">
+			<h3>B3DFrameNew</h3>
+			<pre class="signature"><code>T *B3DFrameNew(Args &amp;&amp;...args, u32 elementCount = 0)</code></pre>
+			<p class="brief">Allocates enough memory to hold the object(s) of specified type using the global frame allocator, and constructs them.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameDelete" class="member free-function">
+			<h3>B3DFrameDelete</h3>
+			<pre class="signature"><code>void B3DFrameDelete(T *data)</code></pre>
+			<p class="brief">Destructs and deallocates an object allocated with the global frame allocator.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DFrameDelete-1" class="member free-function">
+			<h3>B3DFrameDelete</h3>
+			<pre class="signature"><code>void B3DFrameDelete(T *data, u32 elementCount)</code></pre>
+			<p class="brief">Destructs and deallocates an array of objects allocated with the global frame allocator.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DMarkAllocatorFrame" class="member free-function">
+			<h3>B3DMarkAllocatorFrame</h3>
+			<pre class="signature"><code>void B3DMarkAllocatorFrame()</code></pre>
+			<p class="brief">Marks the beginning of a new frame scope.</p>
+			<div class="description"><p>Increments the frame depth counter.
+The next call to Clear() will only clear memory allocated past this point.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DClearAllocatorFrame" class="member free-function">
+			<h3>B3DClearAllocatorFrame</h3>
+			<pre class="signature"><code>void B3DClearAllocatorFrame()</code></pre>
+			<p class="brief">Deallocates all allocated memory since the last call to MarkFrame() (or all the memory if there was no call
+to MarkFrame()).</p>
+			<div class="description"><p>Decrements the frame depth counter.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DZeroOut" class="member free-function">
+			<h3>B3DZeroOut</h3>
+			<pre class="signature"><code>void B3DZeroOut(T &amp;s)</code></pre>
+			<p class="brief">Sets contents of a struct to zero.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DZeroOut-1" class="member free-function">
+			<h3>B3DZeroOut</h3>
+			<pre class="signature"><code>void B3DZeroOut(T (&amp;arr)[N])</code></pre>
+			<p class="brief">Sets contents of a static array to zero.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DZeroOut-2" class="member free-function">
+			<h3>B3DZeroOut</h3>
+			<pre class="signature"><code>void B3DZeroOut(T *arr, size_t count)</code></pre>
+			<p class="brief">Sets contents of a block of memory to zero.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DCopy" class="member free-function">
+			<h3>B3DCopy</h3>
+			<pre class="signature"><code>void B3DCopy(T (&amp;dst)[N], T (&amp;src)[N], size_t count)</code></pre>
+			<p class="brief">Copies the contents of one array to another.</p>
+			<div class="description"><p>Automatically accounts for array element size.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DCopy-1" class="member free-function">
+			<h3>B3DCopy</h3>
+			<pre class="signature"><code>void B3DCopy(T *dst, const T *src, size_t count)</code></pre>
+			<p class="brief">Copies the contents of one array to another.</p>
+			<div class="description"><p>Automatically accounts for array element size.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DSize" class="member free-function">
+			<h3>B3DSize</h3>
+			<pre class="signature"><code>constexpr size_t B3DSize(const T (&amp;array)[N])</code></pre>
+			<p class="brief">Returns the size of the provided static array.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DSwapAndErase" class="member free-function">
+			<h3>B3DSwapAndErase</h3>
+			<pre class="signature"><code>bool B3DSwapAndErase(Vector&lt;T, A&gt; &amp;container, const typename Vector&lt;T, A&gt;::iterator iter)</code></pre>
+			<p class="brief">Erases the provided element from the container, but first swaps the element so its located at the end of the
+container, making the erase operation cheaper at the cost of an extra move operation.</p>
+			<div class="description"><p>Doesn't preserve ordering
+within the element. Returns true if a swap occurred, or false if the element was already at the end of the container.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DSwapAndErase-1" class="member free-function">
+			<h3>B3DSwapAndErase</h3>
+			<pre class="signature"><code>bool B3DSwapAndErase(Vector&lt;T, A&gt; &amp;container, u32 index)</code></pre>
+			<p class="brief">Erases the provided element from the container, but first swaps the element so its located at the end of the
+container, making the erase operation cheaper at the cost of an extra move operation.</p>
+			<div class="description"><p>Doesn't preserve ordering
+within the element. Returns true if a swap occurred, or false if the element was already at the end of the container.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DMakeShared2" class="member free-function">
+			<h3>B3DMakeShared2</h3>
+			<pre class="signature"><code>TShared&lt;Type2, ThreadSafety2&gt; B3DMakeShared2(ArgumentType &amp;&amp;...argument)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStaticPointerCast" class="member free-function">
+			<h3>B3DStaticPointerCast</h3>
+			<pre class="signature"><code>TShared&lt;T, ThreadSafety&gt; B3DStaticPointerCast(const TShared&lt;U, ThreadSafety&gt; &amp;other)</code></pre>
+			<p class="brief">Cast a shared pointer from one type to another.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DStaticPointerCast-1" class="member free-function">
+			<h3>B3DStaticPointerCast</h3>
+			<pre class="signature"><code>TShared&lt;T, ThreadSafety&gt; B3DStaticPointerCast(TShared&lt;U, ThreadSafety&gt; &amp;&amp;other)</code></pre>
+			<p class="brief">Cast a shared pointer from one type to another.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DMakeShared2-1" class="member free-function">
+			<h3>B3DMakeShared2</h3>
+			<pre class="signature"><code>TShared&lt;Type, ThreadSafety&gt; B3DMakeShared2(ArgumentType &amp;&amp;...argument)</code></pre>
+			<p class="brief">Constructs a shared pointer where the referenced object and the shader pointer control block are both allocated via a single memory allocation.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DPoolAllocate" class="member free-function">
+			<h3>B3DPoolAllocate</h3>
+			<pre class="signature"><code>T *B3DPoolAllocate()</code></pre>
+			<p class="brief">Allocates a new object of type T using the global pool allocator, without constructing it.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DPoolNew" class="member free-function">
+			<h3>B3DPoolNew</h3>
+			<pre class="signature"><code>T *B3DPoolNew(Args &amp;&amp;...args)</code></pre>
+			<p class="brief">Allocates and constructs a new object of type T using the global pool allocator.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DPoolFree" class="member free-function">
+			<h3>B3DPoolFree</h3>
+			<pre class="signature"><code>void B3DPoolFree(T *ptr)</code></pre>
+			<p class="brief">Frees the provided object using its global pool allocator, without destructing it.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DPoolDelete" class="member free-function">
+			<h3>B3DPoolDelete</h3>
+			<pre class="signature"><code>void B3DPoolDelete(T *ptr)</code></pre>
+			<p class="brief">Frees and destructs the provided object using its global pool allocator.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCast" class="member free-function">
+			<h3>AnyCast</h3>
+			<pre class="signature"><code>ValueType *AnyCast(Any *)</code></pre>
+			<p class="brief">Returns a pointer to the internal data of the specified type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCastUnsafe" class="member free-function">
+			<h3>AnyCastUnsafe</h3>
+			<pre class="signature"><code>ValueType *AnyCastUnsafe(Any *)</code></pre>
+			<p class="brief">Casts a type without performing any kind of checks.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCast-1" class="member free-function">
+			<h3>AnyCast</h3>
+			<pre class="signature"><code>const ValueType *AnyCast(const Any *operand)</code></pre>
+			<p class="brief">Returns a const pointer to the internal data of the specified type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCast-2" class="member free-function">
+			<h3>AnyCast</h3>
+			<pre class="signature"><code>ValueType AnyCast(const Any &amp;operand)</code></pre>
+			<p class="brief">Returns a copy of the internal data of the specified type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCast-3" class="member free-function">
+			<h3>AnyCast</h3>
+			<pre class="signature"><code>ValueType AnyCast(Any &amp;operand)</code></pre>
+			<p class="brief">Returns a copy of the internal data of the specified type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCastRef" class="member free-function">
+			<h3>AnyCastRef</h3>
+			<pre class="signature"><code>const ValueType &amp;AnyCastRef(const Any &amp;operand)</code></pre>
+			<p class="brief">Returns a reference to the internal data of the specified type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCastRef-1" class="member free-function">
+			<h3>AnyCastRef</h3>
+			<pre class="signature"><code>ValueType &amp;AnyCastRef(Any &amp;operand)</code></pre>
+			<p class="brief">Returns a reference to the internal data of the specified type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AnyCastUnsafe-1" class="member free-function">
+			<h3>AnyCastUnsafe</h3>
+			<pre class="signature"><code>const ValueType *AnyCastUnsafe(const Any *operand)</code></pre>
+			<p class="brief">Casts a type without performing any kind of checks.</p>
+			
+			
+			
+			
+		</div>
+		
+	
+	</section>
+	
+
+	
+	<section class="internal-section">
+		<h2>Internal</h2>
+		<p class="group-desc">Symbols intended for engine-internal use. Not part of the public API.</p>
+		
+		<section>
+			<h3>Classes</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">FrameAllocator::</span><a href="../classes/b3d__FrameAllocator__MemoryBlock.html">MemoryBlock</a></code>
+				<span class="brief">— A single block of memory within a frame allocator.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">PoolAlloc::</span><a href="../classes/b3d__PoolAlloc__MemBlock.html">MemBlock</a></code>
+				<span class="brief">— A single block able to hold ElemsPerBlock elements.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">Any::</span><a href="../classes/b3d__Any__DataBase.html">DataBase</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__MemoryCounter.html">MemoryCounter</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Thread.html">Thread</a> safe class used for storing total number of memory allocations and deallocations, primarily for statistic
+purposes.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__MemoryAllocatorBase.html">MemoryAllocatorBase</a></code>
+				<span class="brief">— Base class all memory allocators need to inherit.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__MemoryAllocator.html">MemoryAllocator</a></code>
+				<span class="brief">— Memory allocator providing a generic implementation.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__StdAlloc.html">StdAlloc</a></code>
+				<span class="brief">— Allocator for the standard library that internally uses bsf memory allocator.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">StdAlloc::</span><a href="../classes/b3d__StdAlloc__rebind.html">rebind</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__MemStackInternal.html">MemStackInternal</a></code>
+				<span class="brief">— Describes a memory stack of a certain block capacity.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">MemStackInternal::</span><a href="../classes/b3d__MemStackInternal__MemBlock.html">MemBlock</a></code>
+				<span class="brief">— A single block of memory of BlockCapacity size.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__MemStack.html">MemStack</a></code>
+				<span class="brief">— One of the fastest, but also very limiting type of allocator.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__StackAllocatorTag.html">StackAllocatorTag</a></code>
+				<span class="brief">— Allows use of a stack allocator by using normal new/delete/free/dealloc operators.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__FreeAlloc.html">FreeAlloc</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__FreeAlloc.html#mem-public-Free">Free</a> allocator with no limitations, using traditional malloc/free under the hood.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__StaticAlloc.html">StaticAlloc</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__ecs__Static.html">Static</a> allocator that attempts to perform zero heap (dynamic) allocations by always keeping an active preallocated
+buffer.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">StaticAlloc::</span><a href="../classes/b3d__StaticAlloc__MemBlock.html">MemBlock</a></code>
+				<span class="brief">— A single block of memory within a static allocator.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__StdStaticAlloc.html">StdStaticAlloc</a></code>
+				<span class="brief">— Allocator for the standard library that internally uses a static allocator.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">StdStaticAlloc::</span><a href="../classes/b3d__StdStaticAlloc__rebind.html">rebind</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__ProfilerAllocatorTag.html">ProfilerAllocatorTag</a></code>
+				<span class="brief">— Specialized allocator for profiler so we can avoid tracking internal profiler memory allocations which would skew
+profiler results.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__DefaultContainerAllocator.html">DefaultContainerAllocator</a></code>
+				<span class="brief">— Default allocator that will be used by containers such as arrays.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">DefaultContainerAllocator::</span><a href="../classes/b3d__DefaultContainerAllocator__ForElementType.html">ForElementType</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__InlineContainerAllocator.html">InlineContainerAllocator</a></code>
+				<span class="brief">— Allocator that will allocate</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">InlineContainerAllocator::</span><a href="../classes/b3d__InlineContainerAllocator__ForElementType.html">ForElementType</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__CompressedPair.html">CompressedPair</a></code>
+				<span class="brief">— Stores two types, where the first type is guaranteed to have zero size if the type is empty.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TSharedCommon.html">TSharedCommon</a></code>
+				<span class="brief">— Base class class for <a class="type-ref" href="../classes/b3d__TShared.html">TShared</a>/<a class="type-ref" href="../classes/b3d__TWeak.html">TWeak</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__GroupAllocator.html">GroupAllocator</a></code>
+				<span class="brief">— Provides an easy way to group multiple allocations under a single (actual) allocation.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Structs</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TSharedControlBlock.html">TSharedControlBlock</a></code>
+				<span class="brief">— Common based class for <a class="type-ref" href="../classes/b3d__TShared.html">TShared</a>/<a class="type-ref" href="../classes/b3d__TWeak.html">TWeak</a> control blocks.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TSharedControlBlockWithDefaultDeleter.html">TSharedControlBlockWithDefaultDeleter</a></code>
+				<span class="brief">— Shared control block that deletes the references object using the default deleter.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TSharedControlBlockWithCustomDeleter.html">TSharedControlBlockWithCustomDeleter</a></code>
+				<span class="brief">— Shared control block that deletes the references object using a user provided deleter.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TSharedControlBlockWithObject.html">TSharedControlBlockWithObject</a></code>
+				<span class="brief">— Shared control block that stores the referenced object within the control block itself.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TSupportsSharedFromThis.html">TSupportsSharedFromThis</a></code>
+				
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		
+		<section>
+			<h3>Free functions</h3>
+			
+		
+		<div id="fn-PlatformAlignedAlloc16" class="member free-function internal">
+			<h3>PlatformAlignedAlloc16</h3>
+			<pre class="signature"><code>inline void *PlatformAlignedAlloc16(size_t size)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-PlatformAlignedFree16" class="member free-function internal">
+			<h3>PlatformAlignedFree16</h3>
+			<pre class="signature"><code>inline void PlatformAlignedFree16(void *ptr)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-PlatformAlignedAlloc" class="member free-function internal">
+			<h3>PlatformAlignedAlloc</h3>
+			<pre class="signature"><code>inline void *PlatformAlignedAlloc(size_t size, size_t alignment)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-PlatformAlignedFree" class="member free-function internal">
+			<h3>PlatformAlignedFree</h3>
+			<pre class="signature"><code>inline void PlatformAlignedFree(void *ptr)</code></pre>
+			
+			
+			
+			
+			
+		</div>
+		
+	
+		</section>
+		
+	</section>
+	
+</article>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

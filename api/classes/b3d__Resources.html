@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Resources — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Resources</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Resources">
+		<code>Resources() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Resources">
+		<code>~Resources() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Load">
+		<code>Load(<span class="kw">const</span> Path &amp;resourcePath, <span class="kw">const</span> ResourceLoadOptions &amp;loadOptions) -&gt; HResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Load-1">
+		<code>Load(<span class="kw">const</span> UUID &amp;resourceId, <span class="kw">const</span> ResourceLoadOptions &amp;loadOptions) -&gt; HResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Exists">
+		<code>Exists(<span class="kw">const</span> Path &amp;resourcePath) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Exists-1">
+		<code>Exists(<span class="kw">const</span> UUID &amp;resourceId) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReleaseInternalReference">
+		<code>ReleaseInternalReference(<span class="kw">const</span> HResource &amp;resource) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReleaseInternalReference-1">
+		<code>ReleaseInternalReference(ResourceHandle &amp;resource) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnloadAllUnused">
+		<code>UnloadAllUnused() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnloadAll">
+		<code>UnloadAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveAsSinglePackage">
+		<code>SaveAsSinglePackage(<span class="kw">const</span> HResource &amp;resource, <span class="kw">const</span> Path &amp;folder, <span class="kw">const</span> String &amp;name, <span class="kw">const</span> ResourceSaveOptions &amp;saveOptions = ResourceSaveOptions()) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsLoaded">
+		<code>IsLoaded(<span class="kw">const</span> UUID &amp;uuid, <span class="kw">bool</span> checkInProgress = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLoadProgress">
+		<code>GetLoadProgress(<span class="kw">const</span> HResource &amp;resource) -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnResourceLoaded">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> HResource &amp;)&gt; OnResourceLoaded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnResourceDestroyed">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> UUID &amp;)&gt; OnResourceDestroyed</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnResourceModified">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> HResource &amp;)&gt; OnResourceModified</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateResourceHandle">
+		<code>CreateResourceHandle(<span class="kw">const</span> SPtr&lt;Resource&gt; &amp;resource) -&gt; HResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateResourceHandle-1">
+		<code>CreateResourceHandle(<span class="kw">const</span> SPtr&lt;Resource&gt; &amp;resource, <span class="kw">const</span> UUID &amp;resourceId) -&gt; HResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetOrCreateResourceHandle">
+		<code>GetOrCreateResourceHandle(<span class="kw">const</span> UUID &amp;resourceId) -&gt; HResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateResourcesFromPackage">
+		<code>UpdateResourcesFromPackage(<span class="kw">const</span> UPtr&lt;PackageWriteLock&gt; &amp;packageWriteLock) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateHandle">
+		<code>UpdateHandle(HResource &amp;handle, <span class="kw">const</span> SPtr&lt;Resource&gt; &amp;resource) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DestroyHandleData">
+		<code>DestroyHandleData(ResourceHandleData &amp;handleData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetLoadProgressRecursive">
+		<code>GetLoadProgressRecursive(<span class="kw">const</span> HResource &amp;resource, UnorderedMap&lt;UUID, LoadProgress&gt; &amp;loadProgressMap) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-LoadFromPackage">
+		<code>LoadFromPackage(UPtr&lt;PackageReadLock&gt; packageReadLock, <span class="kw">const</span> UUID &amp;resourceId, <span class="kw">const</span> ResourceLoadOptions &amp;loadOptions) -&gt; HResource</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryFinalizeLoad">
+		<code>TryFinalizeLoad(<span class="kw">const</span> SPtr&lt;InProgressLoadInformation&gt; &amp;inProgressLoadInformation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Destroy">
+		<code>Destroy(ResourceHandleData &amp;handleData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLoadedResourceMutex">
+		<code>Mutex mLoadedResourceMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResourceHandleMutex">
+		<code>Mutex mResourceHandleMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHandles">
+		<code>UnorderedMap&lt;UUID, ResourceHandleData *&gt; mHandles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLoadedResourceInformation">
+		<code>UnorderedMap&lt;UUID, UPtr&lt;LoadedResourceInformation&gt;&gt; mLoadedResourceInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInProgressLoadInformation">
+		<code>UnorderedMap&lt;UUID, TInlineArray&lt;SPtr&lt;InProgressLoadInformation&gt;, 1&gt;&gt; mInProgressLoadInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDependantResourceLoads">
+		<code>UnorderedMap&lt;UUID, TInlineArray&lt;SPtr&lt;InProgressLoadInformation&gt;, 4&gt;&gt; mDependantResourceLoads</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Resources.html">Resources</a>
+				
+			
+			/ <span>Resources</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Resources</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;Resources&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Manager for dealing with all engine resources.</p>
+<p>It allows you to save new resources and load existing ones.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Resources" class="member public method">
+	<h4 class="member-name">Resources</h4>
+	<div class="member-signature">Resources() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Resources" class="member public method">
+	<h4 class="member-name">~Resources</h4>
+	<div class="member-signature">~Resources() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Load" class="member public method">
+	<h4 class="member-name">Load</h4>
+	<div class="member-signature">HResource Load(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;resourcePath, <span class="kw">const</span> <a class="type-ref" href="b3d__ResourceLoadOptions.html">ResourceLoadOptions</a> &amp;loadOptions)</div>
+	<p class="brief">Loads a resource at the specified path.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Resources.html#mem-public-Resources">Resources</a> are searched in all currently loaded packages within the <a class="type-ref" href="b3d__PackageManager.html">PackageManager</a>,
+as well as any in-memory resources registered with the <a class="type-ref" href="b3d__Resources.html#mem-public-Resources">Resources</a> manager.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>resourcePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the resource. This may be a virtual or physical path. e.g.:
+Virtual path: '/game/textures/path/to/resource'
+Physical path: 'D:/path/to/package.b3d/path/to/resource'</dd><dt>loadOptions</dt><dd>Options to control the loading process.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Handle to the resource. Note if performing async loading this method will return immediately, but
+the resource may not yet be loaded. Returns null if resource cannot be loaded, and logs why it failed.</p>
+	
+</div><div id="mem-public-Load-1" class="member public method">
+	<h4 class="member-name">Load</h4>
+	<div class="member-signature">HResource Load(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId, <span class="kw">const</span> <a class="type-ref" href="b3d__ResourceLoadOptions.html">ResourceLoadOptions</a> &amp;loadOptions)</div>
+	<p class="brief">Loads a resource with the specified ID.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Resources.html#mem-public-Resources">Resources</a> are searched in all currently loaded packages within the <a class="type-ref" href="b3d__PackageManager.html">PackageManager</a>,
+as well as any in-memory resources registered with the <a class="type-ref" href="b3d__Resources.html#mem-public-Resources">Resources</a> manager.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>resourceId</dt><dd>ID of the resource.</dd><dt>loadOptions</dt><dd>Options to control the loading process.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Handle to the resource. Note if performing async loading this method will return immediately, but
+the resource may not yet be loaded. Returns null if resource cannot be loaded, and logs why it failed.</p>
+	
+</div><div id="mem-public-Exists" class="member public method">
+	<h4 class="member-name">Exists</h4>
+	<div class="member-signature"><span class="kw">bool</span> Exists(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;resourcePath) <span class="kw">const</span></div>
+	<p class="brief">Checks if the resource at the provided path exists.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resourcePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the resource. This may be a virtual or physical path. e.g.:
+Virtual path: '/game/textures/path/to/resource'
+Physical path: 'D:/path/to/package.b3d/path/to/resource'</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the resource can be located, false otherwise.</p>
+	
+</div><div id="mem-public-Exists-1" class="member public method">
+	<h4 class="member-name">Exists</h4>
+	<div class="member-signature"><span class="kw">bool</span> Exists(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId) <span class="kw">const</span></div>
+	<p class="brief">Checks if the resource with the provided ID exists.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resourceId</dt><dd>ID of the resource.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the resource can be located, false otherwise.</p>
+	
+</div><div id="mem-public-ReleaseInternalReference" class="member public method">
+	<h4 class="member-name">ReleaseInternalReference</h4>
+	<div class="member-signature"><span class="kw">void</span> ReleaseInternalReference(<span class="kw">const</span> HResource &amp;resource)</div>
+	<p class="brief">Releases an internal reference to the resource held by the resources system.</p>
+	<div class="description"><p>This allows the resource to be
+unloaded when it goes out of scope, if the resource was loaded with
+option.</p>
+<p>Alternatively you can also skip manually calling <a class="type-ref" href="b3d__Resources.html#mem-public-ReleaseInternalReference">ReleaseInternalReference</a>() and call <a class="type-ref" href="b3d__Resources.html#mem-public-UnloadAllUnused">UnloadAllUnused</a>() which will unload all
+resources that do not have any external references, but you lose the fine grained control of what will be
+unloaded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReleaseInternalReference-1" class="member public method">
+	<h4 class="member-name">ReleaseInternalReference</h4>
+	<div class="member-signature"><span class="kw">void</span> ReleaseInternalReference(<a class="type-ref" href="b3d__ResourceHandle.html">ResourceHandle</a> &amp;resource)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnloadAllUnused" class="member public method">
+	<h4 class="member-name">UnloadAllUnused</h4>
+	<div class="member-signature"><span class="kw">void</span> UnloadAllUnused()</div>
+	<p class="brief">Finds all resources that aren't being referenced outside of the resources system and unloads them.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnloadAll" class="member public method">
+	<h4 class="member-name">UnloadAll</h4>
+	<div class="member-signature"><span class="kw">void</span> UnloadAll()</div>
+	<p class="brief">Forces unload of all resources, whether they are being used or not.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SaveAsSinglePackage" class="member public method">
+	<h4 class="member-name">SaveAsSinglePackage</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveAsSinglePackage(<span class="kw">const</span> HResource &amp;resource, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;folder, <span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="b3d__ResourceSaveOptions.html">ResourceSaveOptions</a> &amp;saveOptions = <a class="type-ref" href="b3d__ResourceSaveOptions.html">ResourceSaveOptions</a>())</div>
+	<p class="brief">Saves a resource into its own package.</p>
+	<div class="description"><p>The package will be created in ,
+with
+as the package name. There will
+be a single resource in the package, also named .</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>resource</dt><dd><a class="type-ref" href="b3d__Resource.html">Resource</a> to save.</dd><dt>folder</dt><dd>Absolute path to a folder in which to create the package.</dd><dt>name</dt><dd>Name of the package to create, as well as the name of the resource within the package.</dd><dt>saveOptions</dt><dd>Options to control the save operation.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsLoaded" class="member public method">
+	<h4 class="member-name">IsLoaded</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsLoaded(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;uuid, <span class="kw">bool</span> checkInProgress = <span class="kw">true</span>)</div>
+	<p class="brief">Checks is the resource with the specified <a class="type-ref" href="b3d__UUID.html">UUID</a> loaded.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>uuid</dt><dd><a class="type-ref" href="b3d__UUID.html">UUID</a> of the resource to check.</dd><dt>checkInProgress</dt><dd>Should this method also check resources that are in progress of being
+asynchronously loaded.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if loaded or loading in progress, false otherwise.</p>
+	
+</div><div id="mem-public-GetLoadProgress" class="member public method">
+	<h4 class="member-name">GetLoadProgress</h4>
+	<div class="member-signature"><span class="kw">float</span> GetLoadProgress(<span class="kw">const</span> HResource &amp;resource)</div>
+	<p class="brief">Returns the loading progress of a resource that's being loaded</p>
+	
+	
+	
+	<dl class="params">
+	<dt>resource</dt><dd><a class="type-ref" href="b3d__Resource.html">Resource</a> whose load progress to check.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Resources.html#mem-public-Load">Load</a> progress in range [0, 1].</p>
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnResourceLoaded" class="member public field">
+	<h4 class="member-name">OnResourceLoaded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> HResource &amp;)&gt; OnResourceLoaded</div>
+	<p class="brief">Called when the resource has been successfully loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnResourceDestroyed" class="member public field">
+	<h4 class="member-name">OnResourceDestroyed</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;)&gt; OnResourceDestroyed</div>
+	<p class="brief">Called when the resource has been destroyed.</p>
+	<div class="description"><p>Provides <a class="type-ref" href="b3d__UUID.html">UUID</a> of the destroyed resource.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnResourceModified" class="member public field">
+	<h4 class="member-name">OnResourceModified</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> HResource &amp;)&gt; OnResourceModified</div>
+	<p class="brief">Called when the internal resource the handle is pointing to has changed.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-CreateResourceHandle" class="member internal method">
+	<h4 class="member-name">CreateResourceHandle</h4>
+	<div class="member-signature">HResource CreateResourceHandle(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Resource.html">Resource</a>&gt; &amp;resource)</div>
+	<p class="brief">Creates a new resource handle from a resource pointer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CreateResourceHandle-1" class="member internal method">
+	<h4 class="member-name">CreateResourceHandle</h4>
+	<div class="member-signature">HResource CreateResourceHandle(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Resource.html">Resource</a>&gt; &amp;resource, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId)</div>
+	<p class="brief">Creates a new resource handle from a resource pointer, with a user defined <a class="type-ref" href="b3d__UUID.html">UUID</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetOrCreateResourceHandle" class="member internal method">
+	<h4 class="member-name">GetOrCreateResourceHandle</h4>
+	<div class="member-signature">HResource GetOrCreateResourceHandle(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId)</div>
+	<p class="brief">Returns an existing handle for the specified <a class="type-ref" href="b3d__UUID.html">UUID</a> if one exists, or creates a new one.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateResourcesFromPackage" class="member internal method">
+	<h4 class="member-name">UpdateResourcesFromPackage</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateResourcesFromPackage(<span class="kw">const</span> UPtr&lt;<a class="type-ref" href="b3d__PackageWriteLock.html">PackageWriteLock</a>&gt; &amp;packageWriteLock)</div>
+	<p class="brief">Updates all resources from the resource data in the package locked by the provided write lock.</p>
+	<div class="description"><p>This means if a resource is already loaded by the resource system, the
+resource will be retrieved from the package and handle to the resource updated with the new resource. This may involve loading the resource, if the new package doesn't
+have the resource loaded. If the resource is loaded in the package, but not marked as loaded by the resource system, it will be unloaded from the package.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateHandle" class="member internal method">
+	<h4 class="member-name">UpdateHandle</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateHandle(HResource &amp;handle, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Resource.html">Resource</a>&gt; &amp;resource)</div>
+	<p class="brief">Updates an existing resource handle with a new resource.</p>
+	<div class="description"><p>Caller must ensure that new resource type matches the original resource type.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-DestroyHandleData" class="member internal method">
+	<h4 class="member-name">DestroyHandleData</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyHandleData(<a class="type-ref" href="b3d__ResourceHandleData.html">ResourceHandleData</a> &amp;handleData)</div>
+	<p class="brief">Triggered when the last resource handle for a particular resource goes out of scope.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetLoadProgressRecursive" class="member private method">
+	<h4 class="member-name">GetLoadProgressRecursive</h4>
+	<div class="member-signature"><span class="kw">void</span> GetLoadProgressRecursive(<span class="kw">const</span> HResource &amp;resource, UnorderedMap&lt;UUID, <a class="type-ref" href="b3d__Resources__LoadProgress.html">LoadProgress</a>&gt; &amp;loadProgressMap)</div>
+	<p class="brief">Calculates the load progress of the provided resource and appends the progress information to the .</p>
+	<div class="description"><p>Then calls this method recursively for any in-progress dependency loads. If the resource is already fully loaded, or
+not being loaded at all the <a class="type-ref" href="b3d__Resources__LoadProgress.html">LoadProgress</a> structure will not contain a valid size value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-LoadFromPackage" class="member private method">
+	<h4 class="member-name">LoadFromPackage</h4>
+	<div class="member-signature">HResource LoadFromPackage(UPtr&lt;<a class="type-ref" href="b3d__PackageReadLock.html">PackageReadLock</a>&gt; packageReadLock, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId, <span class="kw">const</span> <a class="type-ref" href="b3d__ResourceLoadOptions.html">ResourceLoadOptions</a> &amp;loadOptions)</div>
+	<p class="brief">Performs a load of the provided resource from the package locked by the write lock.</p>
+	<div class="description"><p>If requested this will also trigger a load
+of all dependencies of the resource. Triggers <a class="type-ref" href="b3d__Resources.html#mem-private-TryFinalizeLoad">TryFinalizeLoad</a>() when a resource or any of its dependencies complete loading.</p>
+<p>This is an internal method to be shared by public <a class="type-ref" href="b3d__Resources.html#mem-public-Load">Load</a>() overloads.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryFinalizeLoad" class="member private method">
+	<h4 class="member-name">TryFinalizeLoad</h4>
+	<div class="member-signature"><span class="kw">void</span> TryFinalizeLoad(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Resources__InProgressLoadInformation.html">InProgressLoadInformation</a>&gt; &amp;inProgressLoadInformation)</div>
+	<p class="brief">Checks if the provided in-progress load has completed any finalizes the operation.</p>
+	<div class="description"><p>Operation is deemed complete once its primary resource and
+all dependencies (and their dependencies) have finished loading. At that point we will clear the in-progress load map and add the resource
+into the loaded resource map. External code will be notified that load completed, and if any other resource is waiting on this resource to
+finish loading, they will be notified so they may try to finalize their operations as well.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Destroy" class="member private method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy(<a class="type-ref" href="b3d__ResourceHandleData.html">ResourceHandleData</a> &amp;handleData)</div>
+	<p class="brief">Destroys a resource, freeing its memory.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLoadedResourceMutex" class="member private field">
+	<h4 class="member-name">mLoadedResourceMutex</h4>
+	<div class="member-signature">Mutex mLoadedResourceMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mResourceHandleMutex" class="member private field">
+	<h4 class="member-name">mResourceHandleMutex</h4>
+	<div class="member-signature">Mutex mResourceHandleMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHandles" class="member private field">
+	<h4 class="member-name">mHandles</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__ResourceHandleData.html">ResourceHandleData</a> *&gt; mHandles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLoadedResourceInformation" class="member private field">
+	<h4 class="member-name">mLoadedResourceInformation</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, UPtr&lt;<a class="type-ref" href="b3d__Resources__LoadedResourceInformation.html">LoadedResourceInformation</a>&gt;&gt; mLoadedResourceInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInProgressLoadInformation" class="member private field">
+	<h4 class="member-name">mInProgressLoadInformation</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, TInlineArray&lt;SPtr&lt;<a class="type-ref" href="b3d__Resources__InProgressLoadInformation.html">InProgressLoadInformation</a>&gt;, 1&gt;&gt; mInProgressLoadInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDependantResourceLoads" class="member private field">
+	<h4 class="member-name">mDependantResourceLoads</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, TInlineArray&lt;SPtr&lt;<a class="type-ref" href="b3d__Resources__InProgressLoadInformation.html">InProgressLoadInformation</a>&gt;, 4&gt;&gt; mDependantResourceLoads</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

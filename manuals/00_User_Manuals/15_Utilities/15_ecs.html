@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entity component system — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="00_containers.html">Containers</a></li>
+	<li><a href="01_strings.html">Strings</a></li>
+	<li><a href="02_memory.html">Memory allocation</a></li>
+	<li><a href="03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="04_events.html">Events</a></li>
+	<li><a href="05_fileSystem.html">File system</a></li>
+	<li><a href="06_math.html">Math</a></li>
+	<li><a href="07_logging.html">Logging messages</a></li>
+	<li><a href="08_time.html">Measuring time</a></li>
+	<li><a href="09_cursors.html">Cursors</a></li>
+	<li><a href="10_profiling.html">Profiling</a></li>
+	<li><a href="11_animCurves.html">Animation curves</a></li>
+	<li><a href="12_colorGradient.html">Color gradient</a></li>
+	<li><a href="13_distributions.html">Distributions</a></li>
+	<li><a href="14_prefabs.html">Prefabs</a></li>
+	<li class="active"><a href="15_ecs.html">Entity component system</a></li>
+	<li><a href="16_flags.html">Flags</a></li>
+	<li><a href="17_modules.html">Modules</a></li>
+	<li><a href="18_threading.html">Threading</a></li>
+	<li><a href="19_uuid.html">UUID</a></li>
+	<li><a href="20_result.html">Result and TResult</a></li>
+	<li><a href="21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="24_commandLine.html">Command line</a></li>
+	<li><a href="25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Entity component system</h1>
+		<p>The framework provides a low-level entity component system (ECS) that allows efficient storage and iteration of entities and their associated components. This manual covers the core ECS types and their usage.</p>
+<blockquote>
+<p><strong>Note:</strong> The framework's primary gameplay architecture uses <a href="../../../api/classes/b3d__SceneObject.html" class="api-ref"><code>SceneObject</code></a> and <a href="../../../api/classes/b3d__Component.html" class="api-ref"><code>Component</code></a> classes, which provide a higher-level interface built on different principles. The ECS system documented here is a low-level utility primarily used for systems that require maximum performance and cache efficiency. ECS can be combined with the high-level scene object/component system to create a powerful gameplay architecture.</p>
+</blockquote>
+<h1 id="what-is-ecs">What is ECS?</h1>
+<p>Entity Component System (ECS) is an architectural pattern that separates data (components) from entities. An <strong>entity</strong> is just a unique identifier, while <strong>components</strong> store the actual data. This separation allows for:</p>
+<ul>
+<li><strong>Cache-friendly iteration</strong> - Components are stored contiguously in memory</li>
+<li><strong>Composition over inheritance</strong> - Entities gain functionality by adding components</li>
+<li><strong>Fast queries</strong> - Quickly find all entities with specific component combinations</li>
+</ul>
+<h1 id="entities">Entities</h1>
+<p>An entity is represented by the <code>ecs::Entity</code> type, which contains both a unique identifier and a version number:</p>
+<pre class="code"><code class="language-cpp">using namespace b3d::ecs;
+
+// Entities are created by the registry
+Registry registry;
+Entity entity = registry.CreateEntity();
+
+// Entity contains identifier and version
+Entity::IdentifierType id = entity.GetIdentifier();
+Entity::VersionType version = entity.GetVersion();
+</code></pre><p>The version number allows the system to detect when an entity has been destroyed and its identifier reused. This prevents accessing stale entities.</p>
+<h2 id="special-entity-values">Special entity values</h2>
+<pre class="code"><code class="language-cpp">// Null entity (invalid identifier, any version)
+Entity nullEntity = kNullEntity;
+if (entity == kNullEntity)
+    B3D_LOG(Info, LogGeneric, &quot;Entity is null&quot;);
+
+// Invalid entity (any identifier, invalid version)
+Entity invalidEntity = kInvalidEntity;
+if (entity == kInvalidEntity)
+    B3D_LOG(Info, LogGeneric, &quot;Entity was destroyed&quot;);
+</code></pre><h1 id="registry">Registry</h1>
+<p>The <a href="../../../api/classes/b3d__ecs__Registry.html" class="api-ref"><code>ecs::Registry</code></a> is the central hub of the ECS system. It stores all entities and components and provides methods for creating, destroying, and querying them:</p>
+<pre class="code"><code class="language-cpp">Registry registry;
+
+// Create entities
+Entity player = registry.CreateEntity();
+Entity enemy1 = registry.CreateEntity();
+Entity enemy2 = registry.CreateEntity();
+
+// Destroy an entity (also removes all its components)
+registry.EraseEntity(enemy1);
+
+// Check if entity is still valid
+bool isValid = registry.IsEntityValid(player);
+</code></pre><h2 id="adding-components">Adding components</h2>
+<p>Components can be any C++ type. Add components to entities using <code>ecs::Registry::AddComponent</code>:</p>
+<pre class="code"><code class="language-cpp">struct Position
+{
+    float x, y, z;
+};
+
+struct Velocity
+{
+    float dx, dy, dz;
+};
+
+struct Health
+{
+    i32 current;
+    i32 maximum;
+};
+
+// Add components to entity
+Position&amp; pos = registry.AddComponent&lt;Position&gt;(player, 0.0f, 0.0f, 0.0f);
+Velocity&amp; vel = registry.AddComponent&lt;Velocity&gt;(player, 1.0f, 0.0f, 0.0f);
+Health&amp; health = registry.AddComponent&lt;Health&gt;(player, 100, 100);
+</code></pre><p>Components are constructed in-place, so you can pass constructor arguments directly.</p>
+<h2 id="retrieving-components">Retrieving components</h2>
+<p>Use <code>ecs::Registry::GetComponents</code> to retrieve components from an entity:</p>
+<pre class="code"><code class="language-cpp">// Get single component
+Position&amp; pos = registry.GetComponents&lt;Position&gt;(player);
+pos.x += 10.0f;
+
+// Get multiple components as tuple
+auto [position, velocity] = registry.GetComponents&lt;Position, Velocity&gt;(player);
+position.x += velocity.dx;
+
+// Safely get components (returns nullptr if not present)
+Position* pos = registry.TryGetComponents&lt;Position&gt;(player);
+if (pos != nullptr)
+    pos-&gt;x += 10.0f;
+</code></pre><h2 id="removing-components">Removing components</h2>
+<pre class="code"><code class="language-cpp">// Remove single component
+registry.RemoveComponents&lt;Velocity&gt;(player);
+
+// Remove multiple components
+registry.RemoveComponents&lt;Position, Velocity&gt;(player);
+
+// Check if entity has components
+if (registry.HasAllOf&lt;Position, Velocity&gt;(player))
+    B3D_LOG(Info, LogGeneric, &quot;Entity has position and velocity&quot;);
+
+if (registry.HasAnyOf&lt;Health, Shield&gt;(player))
+    B3D_LOG(Info, LogGeneric, &quot;Entity has health or shield&quot;);
+</code></pre><h1 id="views">Views</h1>
+<p>Views allow you to iterate over all entities that have specific components. They are lightweight, compile-time filtered queries:</p>
+<pre class="code"><code class="language-cpp">// Create a view for all entities with Position and Velocity
+auto view = registry.CreateView&lt;Position, Velocity&gt;();
+
+// Iterate using range-based for loop
+for (auto [entity, position, velocity] : view.Each())
+{
+    position.x += velocity.dx;
+    position.y += velocity.dy;
+    position.z += velocity.dz;
+}
+
+// Iterate using DoForEach
+view.DoForEach([](Entity entity, Position&amp; pos, Velocity&amp; vel)
+{
+    pos.x += vel.dx;
+    pos.y += vel.dy;
+    pos.z += vel.dz;
+});
+
+// Iterate over components only (faster)
+view.DoForEach([](Position&amp; pos, Velocity&amp; vel)
+{
+    pos.x += vel.dx;
+    pos.y += vel.dy;
+    pos.z += vel.dz;
+});
+</code></pre><h2 id="excluded-types">Excluded types</h2>
+<p>You can exclude entities that have certain components:</p>
+<pre class="code"><code class="language-cpp">// Find entities with Position but without Frozen component
+auto view = registry.CreateView&lt;Position&gt;(TExcludedTypes&lt;Frozen&gt;{});
+
+for (auto [entity, position] : view.Each())
+{
+    // Process all non-frozen positioned entities
+    position.y -= 9.8f; // Apply gravity
+}
+</code></pre><h2 id="view-operations">View operations</h2>
+<pre class="code"><code class="language-cpp">auto view = registry.CreateView&lt;Position, Velocity&gt;();
+
+// Get size estimate
+u64 estimatedSize = view.GetSizeEstimate();
+
+// Check if entity is in view
+if (view.Contains(entity))
+    B3D_LOG(Info, LogGeneric, &quot;Entity matches view filter&quot;);
+
+// Get specific components for entity
+auto [pos, vel] = view.Get&lt;Position, Velocity&gt;(entity);
+
+// Access first/last entity
+Entity first = view.Front();
+Entity last = view.Back();
+
+// Find entity in view
+auto it = view.Find(entity);
+if (it != view.End())
+    B3D_LOG(Info, LogGeneric, &quot;Found entity&quot;);
+</code></pre><h1 id="groups">Groups</h1>
+<p>Groups are similar to views but provide additional features:</p>
+<ul>
+<li><strong>Owned components</strong> - Tightly packed for maximum iteration speed</li>
+<li><strong>Sorting</strong> - Can sort entities based on components</li>
+<li><strong>Persistence</strong> - Groups are stored in the registry and updated automatically</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Create a group that owns Position and Velocity components
+auto group = registry.GetOrCreateGroup&lt;TOwnedTypes&lt;Position, Velocity&gt;&gt;();
+
+// Iterate (very fast - components are tightly packed)
+for (auto [entity, position, velocity] : group.Each())
+{
+    position.x += velocity.dx;
+    position.y += velocity.dy;
+    position.z += velocity.dz;
+}
+</code></pre><h2 id="owning-vs-non-owning-groups">Owning vs non-owning groups</h2>
+<p><strong>Owning groups</strong> reorganize component storage so owned components are tightly packed. This makes iteration very fast, but means a component can only be owned by one group:</p>
+<pre class="code"><code class="language-cpp">// Owning group - Position and Velocity are tightly packed
+auto group1 = registry.GetOrCreateGroup&lt;TOwnedTypes&lt;Position, Velocity&gt;&gt;();
+
+// This would fail - Position already owned by group1
+// auto group2 = registry.GetOrCreateGroup&lt;TOwnedTypes&lt;Position, Health&gt;&gt;();
+</code></pre><p><strong>Non-owning groups</strong> don't reorganize storage but still maintain a list of matching entities:</p>
+<pre class="code"><code class="language-cpp">// Non-owning group - just tracks entities with these components
+auto group = registry.GetOrCreateGroup&lt;TOwnedTypes&lt;&gt;&gt;(
+    TIncludedTypes&lt;Position, Velocity&gt;{});
+
+// Iterate over matched entities
+for (auto [entity, position, velocity] : group.Each())
+{
+    // Process entities
+}
+</code></pre><h2 id="sorting-groups">Sorting groups</h2>
+<p>Groups can be sorted, which is useful for rendering order or other priority-based systems:</p>
+<pre class="code"><code class="language-cpp">struct RenderOrder
+{
+    i32 layer;
+    float depth;
+};
+
+auto group = registry.GetOrCreateGroup&lt;TOwnedTypes&lt;Position, RenderOrder&gt;&gt;();
+
+// Sort by layer, then by depth
+group.Sort&lt;RenderOrder&gt;([](const RenderOrder&amp; lhs, const RenderOrder&amp; rhs)
+{
+    if (lhs.layer != rhs.layer)
+        return lhs.layer &lt; rhs.layer;
+    return lhs.depth &lt; rhs.depth;
+});
+
+// Iterate in sorted order
+for (auto [entity, position, renderOrder] : group.Each())
+{
+    // Entities are now in correct render order
+}
+</code></pre><p>You can sort by multiple components or by entity itself:</p>
+<pre class="code"><code class="language-cpp">// Sort by Entity identifier
+group.Sort&lt;&gt;([](Entity lhs, Entity rhs)
+{
+    return lhs.GetIdentifier() &lt; rhs.GetIdentifier();
+});
+
+// Sort by multiple components
+group.Sort&lt;Position, RenderOrder&gt;([](const auto&amp; lhsTuple, const auto&amp; rhsTuple)
+{
+    auto&amp; [lhsPos, lhsOrder] = lhsTuple;
+    auto&amp; [rhsPos, rhsOrder] = rhsTuple;
+    return lhsPos.x &lt; rhsPos.x;
+});
+</code></pre><h1 id="runtime-views">Runtime views</h1>
+<p>Unlike regular views which require component types at compile-time, runtime views allow dynamic component filtering:</p>
+<pre class="code"><code class="language-cpp">RuntimeView view;
+
+// Dynamically add include filters
+auto&amp; posStorage = registry.GetOrCreateStorage&lt;Position&gt;();
+auto&amp; velStorage = registry.GetOrCreateStorage&lt;Velocity&gt;();
+view.Include(posStorage);
+view.Include(velStorage);
+
+// Optionally add exclude filters
+auto&amp; frozenStorage = registry.GetOrCreateStorage&lt;Frozen&gt;();
+view.Exclude(frozenStorage);
+
+// Iterate over matching entities
+for (Entity entity : view)
+{
+    // Process entity
+    Position&amp; pos = registry.GetComponents&lt;Position&gt;(entity);
+    Velocity&amp; vel = registry.GetComponents&lt;Velocity&gt;(entity);
+
+    pos.x += vel.dx;
+}
+
+// Or use DoForEach
+view.DoForEach([&amp;registry](Entity entity)
+{
+    auto [pos, vel] = registry.GetComponents&lt;Position, Velocity&gt;(entity);
+    pos.x += vel.dx;
+});
+</code></pre><p>Runtime views are less performant than compile-time views but are useful when:</p>
+<ul>
+<li>Component types are determined at runtime</li>
+<li>Building dynamic query systems</li>
+<li>Implementing scripting interfaces</li>
+</ul>
+<h1 id="tags">Tags</h1>
+<p>Tags are empty components used to mark entities with specific properties:</p>
+<pre class="code"><code class="language-cpp">struct Player { };
+struct Enemy { };
+struct Dead { };
+
+// Add tags to entities
+registry.AddComponent&lt;Player&gt;(playerEntity);
+registry.AddComponent&lt;Enemy&gt;(enemy1);
+registry.AddComponent&lt;Dead&gt;(deadEntity);
+
+// Query by tags
+auto playerView = registry.CreateView&lt;Player&gt;();
+auto livingEnemies = registry.CreateView&lt;Enemy&gt;(TExcludedTypes&lt;Dead&gt;{});
+
+for (auto [entity] : playerView.Each())
+{
+    // Process player entities
+}
+</code></pre><p>Tags have zero memory overhead per entity - only the presence in storage is tracked.</p>
+<h1 id="component-storage">Component storage</h1>
+<p>The ECS uses <strong>sparse sets</strong> to store components efficiently. Understanding storage can help optimize performance.</p>
+<h2 id="storage-types">Storage types</h2>
+<p>Different component types use different storage implementations:</p>
+<ul>
+<li><strong>Empty types</strong> (tags) - No payload storage, uses <a href="../../../api/classes/b3d__ecs__TTagSparseSet.html" class="api-ref"><code>ecs::TTagSparseSet</code></a></li>
+<li><strong>Movable types</strong> - Uses <a href="../../../api/classes/b3d__ecs__TComponentSparseSet.html" class="api-ref"><code>ecs::TComponentSparseSet</code></a> with swap-and-erase deletion</li>
+<li><strong>Non-movable types</strong> - Uses <a href="../../../api/classes/b3d__ecs__TComponentSparseSet.html" class="api-ref"><code>ecs::TComponentSparseSet</code></a> with in-place deletion</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Tag storage (no payload)
+struct Frozen { };
+
+// Movable component storage
+struct Position { float x, y, z; };
+
+// Non-movable component storage
+struct NonMovable
+{
+    NonMovable() = default;
+    NonMovable(const NonMovable&amp;) = delete;
+    NonMovable(NonMovable&amp;&amp;) = delete;
+};
+</code></pre><h2 id="accessing-storage-directly">Accessing storage directly</h2>
+<p>You can access component storage directly for advanced operations:</p>
+<pre class="code"><code class="language-cpp">// Get storage for Position components
+auto* storage = registry.TryGetStorage&lt;Position&gt;();
+if (storage != nullptr)
+{
+    // Iterate over all positions directly (very fast)
+    for (Position&amp; pos : *storage)
+    {
+        pos.y -= 9.8f; // Apply gravity
+    }
+
+    // Get storage size
+    u64 count = storage-&gt;Size();
+
+    // Reserve capacity
+    storage-&gt;Reserve(10000);
+}
+</code></pre><h2 id="sorting-storage">Sorting storage</h2>
+<p>Component storage can be sorted independently:</p>
+<pre class="code"><code class="language-cpp">// Sort Position components by X coordinate
+registry.Sort&lt;Position&gt;([](const Entity&amp; lhs, const Entity&amp; rhs)
+{
+    // Note: This receives entities, you need to get components yourself
+    return lhs.GetIdentifier() &lt; rhs.GetIdentifier();
+});
+
+// Sort one storage based on another
+registry.SortAs&lt;Velocity, Position&gt;();
+</code></pre><h1 id="common-patterns">Common patterns</h1>
+<h2 id="systems">Systems</h2>
+<p>Organize logic into systems that process components:</p>
+<pre class="code"><code class="language-cpp">class MovementSystem
+{
+public:
+    void Update(Registry&amp; registry, float deltaTime)
+    {
+        auto view = registry.CreateView&lt;Position, Velocity&gt;();
+
+        view.DoForEach([deltaTime](Position&amp; pos, const Velocity&amp; vel)
+        {
+            pos.x += vel.dx * deltaTime;
+            pos.y += vel.dy * deltaTime;
+            pos.z += vel.dz * deltaTime;
+        });
+    }
+};
+
+class GravitySystem
+{
+public:
+    void Update(Registry&amp; registry, float deltaTime)
+    {
+        auto view = registry.CreateView&lt;Position, Velocity&gt;(
+            TExcludedTypes&lt;Frozen&gt;{});
+
+        view.DoForEach([deltaTime](Velocity&amp; vel)
+        {
+            vel.dy -= 9.8f * deltaTime;
+        });
+    }
+};
+
+// Usage
+MovementSystem movementSystem;
+GravitySystem gravitySystem;
+
+void GameLoop(Registry&amp; registry, float deltaTime)
+{
+    gravitySystem.Update(registry, deltaTime);
+    movementSystem.Update(registry, deltaTime);
+}
+</code></pre><h2 id="entity-construction">Entity construction</h2>
+<p>Helper functions for creating entities with components:</p>
+<pre class="code"><code class="language-cpp">Entity CreatePlayer(Registry&amp; registry, float x, float y, float z)
+{
+    Entity entity = registry.CreateEntity();
+    registry.AddComponent&lt;Player&gt;(entity);
+    registry.AddComponent&lt;Position&gt;(entity, x, y, z);
+    registry.AddComponent&lt;Velocity&gt;(entity, 0.0f, 0.0f, 0.0f);
+    registry.AddComponent&lt;Health&gt;(entity, 100, 100);
+    return entity;
+}
+
+Entity CreateProjectile(Registry&amp; registry, const Position&amp; pos, const Velocity&amp; vel)
+{
+    Entity entity = registry.CreateEntity();
+    registry.AddComponent&lt;Projectile&gt;(entity);
+    registry.AddComponent&lt;Position&gt;(entity, pos);
+    registry.AddComponent&lt;Velocity&gt;(entity, vel);
+    return entity;
+}
+</code></pre><h2 id="component-relationships">Component relationships</h2>
+<p>Use entity references in components to create relationships:</p>
+<pre class="code"><code class="language-cpp">struct Parent
+{
+    Entity parent;
+};
+
+struct Owner
+{
+    Entity owner;
+};
+
+// Create parent-child relationship
+Entity parent = registry.CreateEntity();
+Entity child = registry.CreateEntity();
+registry.AddComponent&lt;Parent&gt;(child, parent);
+
+// Query children of an entity
+auto childView = registry.CreateView&lt;Parent&gt;();
+for (auto [entity, parentComp] : childView.Each())
+{
+    if (parentComp.parent == parent)
+    {
+        // This entity is a child of parent
+    }
+}
+</code></pre><h1 id="performance-considerations">Performance considerations</h1>
+<h2 id="iteration-performance">Iteration performance</h2>
+<p>Views and groups have different performance characteristics:</p>
+<pre class="code"><code class="language-cpp">// Slower: Checks multiple storages per entity
+auto view = registry.CreateView&lt;Position, Velocity, Health&gt;();
+
+// Faster: Owns components for tight packing
+auto group = registry.GetOrCreateGroup&lt;TOwnedTypes&lt;Position, Velocity, Health&gt;&gt;();
+
+// Fastest: Direct storage iteration (single component)
+auto&amp; storage = registry.GetOrCreateStorage&lt;Position&gt;();
+for (Position&amp; pos : storage)
+{
+    // Very fast iteration
+}
+</code></pre><p><strong>Recommendations:</strong></p>
+<ul>
+<li>Use groups for frequently iterated component combinations</li>
+<li>Use views for occasional queries</li>
+<li>Use direct storage access when iterating single components</li>
+<li>Avoid creating temporary views in hot loops - cache them</li>
+</ul>
+<h2 id="memory-management">Memory management</h2>
+<pre class="code"><code class="language-cpp">// Reserve capacity upfront to avoid reallocations
+auto&amp; storage = registry.GetOrCreateStorage&lt;Position&gt;();
+storage.Reserve(10000);
+
+// Shrink storage to reduce memory usage
+storage.Shrink();
+
+// Clear all entities and components
+registry.Clear();
+
+// Clear specific component type
+registry.ClearStorage&lt;Position&gt;();
+</code></pre><h2 id="entity-recycling">Entity recycling</h2>
+<p>The registry automatically recycles entity identifiers. Destroyed entities have their identifiers reused with incremented versions:</p>
+<pre class="code"><code class="language-cpp">Entity entity1 = registry.CreateEntity();
+registry.EraseEntity(entity1);
+
+Entity entity2 = registry.CreateEntity();
+// entity2 may have same identifier as entity1 but different version
+
+// This is why version checking is important
+if (registry.IsEntityValid(entity1))
+{
+    // Will be false - version mismatch
+}
+</code></pre><h1 id="thread-safety">Thread safety</h1>
+<p>The ECS registry is <strong>not thread-safe</strong>. If you need concurrent access:</p>
+<ul>
+<li>Use one registry per thread</li>
+<li>Use external synchronization (mutexes)</li>
+<li>Process different component types in parallel (they use separate storage)</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Safe: Different component types can be modified concurrently
+ThreadPool::Execute([&amp;registry]()
+{
+    auto view = registry.CreateView&lt;Position&gt;();
+    view.DoForEach([](Position&amp; pos) { pos.x += 1.0f; });
+});
+
+ThreadPool::Execute([&amp;registry]()
+{
+    auto view = registry.CreateView&lt;Velocity&gt;();
+    view.DoForEach([](Velocity&amp; vel) { vel.dx *= 0.99f; });
+});
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

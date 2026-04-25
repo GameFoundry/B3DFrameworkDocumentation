@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ManagedComponent — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ManagedComponent</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ManagedComponent">
+		<code>~ManagedComponent() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetManagedInstance">
+		<code>GetManagedInstance() <span class="kw">const</span> -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClass">
+		<code>GetClass() <span class="kw">const</span> -&gt; MonoClass *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRuntimeType">
+		<code>GetRuntimeType() <span class="kw">const</span> -&gt; MonoReflectionType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetManagedNamespace">
+		<code>GetManagedNamespace() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetManagedTypeName">
+		<code>GetManagedTypeName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetManagedFullTypeName">
+		<code>GetManagedFullTypeName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Backup">
+		<code>Backup(<span class="kw">bool</span> clearExisting = <span class="kw">true</span>) -&gt; RawBackupData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Restore">
+		<code>Restore(<span class="kw">const</span> RawBackupData &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TriggerOnReset">
+		<code>TriggerOnReset() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TypeEquals">
+		<code>TypeEquals(<span class="kw">const</span> Component &amp;other) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateBounds">
+		<code>CalculateBounds(Bounds &amp;bounds) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ManagedComponent">
+		<code>ManagedComponent(<span class="kw">const</span> HSceneObject &amp;parent, MonoReflectionType *runtimeType)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ManagedComponent-1">
+		<code>ManagedComponent() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnCreated">
+		<code>OnCreated() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnBeginPlay">
+		<code>OnBeginPlay() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDestroyed">
+		<code>OnDestroyed() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnEnabled">
+		<code>OnEnabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDisabled">
+		<code>OnDisabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnTransformChanged">
+		<code>OnTransformChanged(TransformChangedFlags flags) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetupScriptBindings">
+		<code>SetupScriptBindings(<span class="kw">const</span> SPtr&lt;ManagedObjectInfo&gt; &amp;objectInformation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateScriptObject">
+		<code>CreateScriptObject(SPtr&lt;ManagedObjectInfo&gt; &amp;outObjectInformation) <span class="kw">const</span> -&gt; MonoObject *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mManagedClass">
+		<code>MonoClass * mManagedClass</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRuntimeType">
+		<code>MonoReflectionType * mRuntimeType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNamespace">
+		<code>String mNamespace</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTypeName">
+		<code>String mTypeName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFullTypeName">
+		<code>String mFullTypeName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRequiresReset">
+		<code><span class="kw">bool</span> mRequiresReset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMissingType">
+		<code><span class="kw">bool</span> mMissingType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSerializedObjectData">
+		<code>SPtr&lt;ManagedSerializableObject&gt; mSerializedObjectData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mObjInfo">
+		<code>SPtr&lt;ManagedObjectInfo&gt; mObjInfo</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnCreatedThunk">
+		<code>OnCreatedThunkDef mOnCreatedThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnInitializedThunk">
+		<code>OnInitializedThunkDef mOnInitializedThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnUpdateThunk">
+		<code>OnUpdateThunkDef mOnUpdateThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnResetThunk">
+		<code>OnResetThunkDef mOnResetThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnDestroyThunk">
+		<code>OnDestroyedThunkDef mOnDestroyThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnDisabledThunk">
+		<code>OnDisabledThunkDef mOnDisabledThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnEnabledThunk">
+		<code>OnEnabledThunkDef mOnEnabledThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnTransformChangedThunk">
+		<code>OnTransformChangedThunkDef mOnTransformChangedThunk</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCalculateBoundsMethod">
+		<code>MonoMethod * mCalculateBoundsMethod</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/bsfScript.html">EngineScript</a>
+				
+			
+			/ <span>ManagedComponent</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ManagedComponent</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Component.html">Component</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Component.html">Component</a> that internally wraps a Mono component object that can be of user-defined type.</p>
+<p>Acts as interop
+layer between native <a class="type-ref" href="b3d__Component.html">Component</a> and a Mono user defined component type since managed types cannot simply derive
+from <a class="type-ref" href="b3d__Component.html">Component</a> to implement its functionality.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ManagedComponent" class="member public method">
+	<h4 class="member-name">~ManagedComponent</h4>
+	<div class="member-signature">~ManagedComponent() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetManagedInstance" class="member public method">
+	<h4 class="member-name">GetManagedInstance</h4>
+	<div class="member-signature">MonoObject *GetManagedInstance() <span class="kw">const</span></div>
+	<p class="brief">Returns managed component object instance.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClass" class="member public method">
+	<h4 class="member-name">GetClass</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> *GetClass() <span class="kw">const</span></div>
+	<p class="brief">Returns managed class of the component.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRuntimeType" class="member public method">
+	<h4 class="member-name">GetRuntimeType</h4>
+	<div class="member-signature">MonoReflectionType *GetRuntimeType() <span class="kw">const</span></div>
+	<p class="brief">Returns managed type of the component.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetManagedNamespace" class="member public method">
+	<h4 class="member-name">GetManagedNamespace</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetManagedNamespace() <span class="kw">const</span></div>
+	<p class="brief">Returns namespace of the managed component.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetManagedTypeName" class="member public method">
+	<h4 class="member-name">GetManagedTypeName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetManagedTypeName() <span class="kw">const</span></div>
+	<p class="brief">Returns type name of the managed component.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetManagedFullTypeName" class="member public method">
+	<h4 class="member-name">GetManagedFullTypeName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetManagedFullTypeName() <span class="kw">const</span></div>
+	<p class="brief">Returns namespace and type name of the component in format &quot;namespace.typename&quot;.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Backup" class="member public method">
+	<h4 class="member-name">Backup</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RawBackupData.html">RawBackupData</a> Backup(<span class="kw">bool</span> clearExisting = <span class="kw">true</span>)</div>
+	<p class="brief">Serializes the internal managed component.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>clearExisting</dt><dd>Should the managed component handle be released. (Will trigger a finalizer if this
+is the last reference to it)</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> An object containing the serialized component. You can provide this to restore()
+method to re-create the original component.</p>
+	
+</div><div id="mem-public-Restore" class="member public method">
+	<h4 class="member-name">Restore</h4>
+	<div class="member-signature"><span class="kw">void</span> Restore(<span class="kw">const</span> <a class="type-ref" href="b3d__RawBackupData.html">RawBackupData</a> &amp;data)</div>
+	<p class="brief">Restores a component from previously serialized data.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Serialized managed component data that will be used for initializing the new managed instance.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-TriggerOnReset" class="member public method">
+	<h4 class="member-name">TriggerOnReset</h4>
+	<div class="member-signature"><span class="kw">void</span> TriggerOnReset()</div>
+	<p class="brief">Triggers the managed OnReset callback.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update() <span class="kw">override</span></div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Only called if the component is in Running state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-TypeEquals" class="member public method">
+	<h4 class="member-name">TypeEquals</h4>
+	<div class="member-signature"><span class="kw">bool</span> TypeEquals(<span class="kw">const</span> <a class="type-ref" href="b3d__Component.html">Component</a> &amp;other) <span class="kw">override</span></div>
+	<p class="brief">Checks if this and the provided component represent the same type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CalculateBounds" class="member public method">
+	<h4 class="member-name">CalculateBounds</h4>
+	<div class="member-signature"><span class="kw">bool</span> CalculateBounds(Bounds &amp;bounds) <span class="kw">override</span></div>
+	<p class="brief">Calculates bounds of the visible contents represented by this component (for example a mesh for <a class="type-ref" href="b3d__Renderable.html">Renderable</a>).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>bounds</dt><dd>Bounds of the contents in world space coordinates.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the component has bounds with non-zero volume, otherwise false.</p>
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-ManagedComponent" class="member protected method">
+	<h4 class="member-name">ManagedComponent</h4>
+	<div class="member-signature">ManagedComponent(<span class="kw">const</span> HSceneObject &amp;parent, MonoReflectionType *runtimeType)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-ManagedComponent-1" class="member protected method">
+	<h4 class="member-name">ManagedComponent</h4>
+	<div class="member-signature">ManagedComponent() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Initialize" class="member protected method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Construct any resources the component needs before use.</p>
+	<div class="description"><p>Called when the parent scene object is initialized.
+A non-initialized component shouldn't be used in a live scene (i.e. it should not receive any of the
+component logic updates or events).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnCreated" class="member protected method">
+	<h4 class="member-name">OnCreated</h4>
+	<div class="member-signature"><span class="kw">void</span> OnCreated() <span class="kw">override</span></div>
+	<p class="brief">Called once when the component has been created.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnBeginPlay" class="member protected method">
+	<h4 class="member-name">OnBeginPlay</h4>
+	<div class="member-signature"><span class="kw">void</span> OnBeginPlay() <span class="kw">override</span></div>
+	<p class="brief">Called once when the component first leaves the Stopped state.</p>
+	<div class="description"><p>This includes component creation if requirements
+for leaving Stopped state are met, in which case it is called after <a class="type-ref" href="b3d__ManagedComponent.html#mem-protected-OnCreated">OnCreated</a>. Note this is called even if
+the component is in disabled state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDestroyed" class="member protected method">
+	<h4 class="member-name">OnDestroyed</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDestroyed() <span class="kw">override</span></div>
+	<p class="brief">Called once just before the component is destroyed.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnEnabled" class="member protected method">
+	<h4 class="member-name">OnEnabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnEnabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component leaves the Stopped state, if the component is enabled.</p>
+	<div class="description"><p>This includes component creation
+if requirements for leaving the Stopped state are met. When called during creation it is called after <a class="type-ref" href="b3d__ManagedComponent.html#mem-protected-OnBeginPlay">OnBeginPlay</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDisabled" class="member protected method">
+	<h4 class="member-name">OnDisabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDisabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component is placed into the Stopped state.</p>
+	<div class="description"><p>This includes component destruction if component
+wasn't already in Stopped state during destruction. When called during destruction it is called before
+<a class="type-ref" href="b3d__ManagedComponent.html#mem-protected-OnDestroyed">OnDestroyed</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnTransformChanged" class="member protected method">
+	<h4 class="member-name">OnTransformChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> OnTransformChanged(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags) <span class="kw">override</span></div>
+	<p class="brief">Called when the component's parent scene object has changed.</p>
+	<div class="description"><p>Not called if the component is in Stopped state.
+Also only called if necessary notify flags are set via SetNotifyFlagsInternal().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SetupScriptBindings" class="member private method">
+	<h4 class="member-name">SetupScriptBindings</h4>
+	<div class="member-signature"><span class="kw">void</span> SetupScriptBindings(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; &amp;objectInformation)</div>
+	<p class="brief">Sets up script bindings between native and managed class.</p>
+	<div class="description"><p>Must be called after creating the script object wrapper, or after assembly is reloaded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-CreateScriptObject" class="member private method">
+	<h4 class="member-name">CreateScriptObject</h4>
+	<div class="member-signature">MonoObject *CreateScriptObject(SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; &amp;outObjectInformation) <span class="kw">const</span></div>
+	<p class="brief">Creates the script object of the correct type.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outObjectInformation</dt><dd>Information about the component type. Can be null in case the type does no longer exist.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Creates script object of the correct component type, or if type cannot be found, script object of missing type.</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mManagedClass" class="member private field">
+	<h4 class="member-name">mManagedClass</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MonoClass.html">MonoClass</a> * mManagedClass</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRuntimeType" class="member private field">
+	<h4 class="member-name">mRuntimeType</h4>
+	<div class="member-signature">MonoReflectionType * mRuntimeType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNamespace" class="member private field">
+	<h4 class="member-name">mNamespace</h4>
+	<div class="member-signature">String mNamespace</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTypeName" class="member private field">
+	<h4 class="member-name">mTypeName</h4>
+	<div class="member-signature">String mTypeName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFullTypeName" class="member private field">
+	<h4 class="member-name">mFullTypeName</h4>
+	<div class="member-signature">String mFullTypeName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRequiresReset" class="member private field">
+	<h4 class="member-name">mRequiresReset</h4>
+	<div class="member-signature"><span class="kw">bool</span> mRequiresReset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMissingType" class="member private field">
+	<h4 class="member-name">mMissingType</h4>
+	<div class="member-signature"><span class="kw">bool</span> mMissingType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSerializedObjectData" class="member private field">
+	<h4 class="member-name">mSerializedObjectData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedSerializableObject.html">ManagedSerializableObject</a>&gt; mSerializedObjectData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mObjInfo" class="member private field">
+	<h4 class="member-name">mObjInfo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ManagedObjectInfo.html">ManagedObjectInfo</a>&gt; mObjInfo</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnCreatedThunk" class="member private field">
+	<h4 class="member-name">mOnCreatedThunk</h4>
+	<div class="member-signature">OnCreatedThunkDef mOnCreatedThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnInitializedThunk" class="member private field">
+	<h4 class="member-name">mOnInitializedThunk</h4>
+	<div class="member-signature">OnInitializedThunkDef mOnInitializedThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnUpdateThunk" class="member private field">
+	<h4 class="member-name">mOnUpdateThunk</h4>
+	<div class="member-signature">OnUpdateThunkDef mOnUpdateThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnResetThunk" class="member private field">
+	<h4 class="member-name">mOnResetThunk</h4>
+	<div class="member-signature">OnResetThunkDef mOnResetThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnDestroyThunk" class="member private field">
+	<h4 class="member-name">mOnDestroyThunk</h4>
+	<div class="member-signature">OnDestroyedThunkDef mOnDestroyThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnDisabledThunk" class="member private field">
+	<h4 class="member-name">mOnDisabledThunk</h4>
+	<div class="member-signature">OnDisabledThunkDef mOnDisabledThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnEnabledThunk" class="member private field">
+	<h4 class="member-name">mOnEnabledThunk</h4>
+	<div class="member-signature">OnEnabledThunkDef mOnEnabledThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnTransformChangedThunk" class="member private field">
+	<h4 class="member-name">mOnTransformChangedThunk</h4>
+	<div class="member-signature">OnTransformChangedThunkDef mOnTransformChangedThunk</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCalculateBoundsMethod" class="member private field">
+	<h4 class="member-name">mCalculateBoundsMethod</h4>
+	<div class="member-signature">MonoMethod * mCalculateBoundsMethod</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

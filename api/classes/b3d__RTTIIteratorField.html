@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::RTTIIteratorField — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RTTIIteratorField</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RTTIIteratorField">
+		<code><span class="kw">virtual</span> ~RTTIIteratorField() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIterator">
+		<code><span class="kw">virtual</span> GetIterator(RTTIType *rttiTypeInstance, <span class="kw">void</span> *object, FrameAllocator &amp;frameAllocator) <span class="kw">const</span> = 0 -&gt; SPtr&lt;IRTTIIterator&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IteratorSupportsSeekToIndex">
+		<code><span class="kw">virtual</span> IteratorSupportsSeekToIndex() <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IteratorSupportsSeekToKey">
+		<code><span class="kw">virtual</span> IteratorSupportsSeekToKey() <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIteratorValue">
+		<code><span class="kw">virtual</span> GetIteratorValue(RTTIType *rttiTypeInstance, <span class="kw">void</span> *object, FrameAllocator &amp;frameAllocator, IRTTIIterator &amp;iterator) <span class="kw">const</span> = 0 -&gt; <span class="kw">const</span> <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIteratorValueCopy">
+		<code><span class="kw">virtual</span> GetIteratorValueCopy(RTTIType *rttiTypeInstance, <span class="kw">void</span> *object, FrameAllocator &amp;frameAllocator, IRTTIIterator &amp;iterator) <span class="kw">const</span> = 0 -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetIteratorValue">
+		<code><span class="kw">virtual</span> SetIteratorValue(RTTIType *rttiTypeInstance, <span class="kw">void</span> *object, FrameAllocator &amp;frameAllocator, IRTTIIterator &amp;iterator, <span class="kw">void</span> *value) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateEmptyFieldValue">
+		<code><span class="kw">virtual</span> CreateEmptyFieldValue(FrameAllocator &amp;frameAllocator) = 0 -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FreeFieldValue">
+		<code><span class="kw">virtual</span> FreeFieldValue(<span class="kw">void</span> *fieldValue, FrameAllocator &amp;frameAllocator) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadPlainTypeTupleFromStream">
+		<code><span class="kw">virtual</span> ReadPlainTypeTupleFromStream(<span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, Bitstream &amp;stream, <span class="kw">bool</span> useCompression) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WritePlainTypeTupleToStream">
+		<code><span class="kw">virtual</span> WritePlainTypeTupleToStream(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, Bitstream &amp;stream, <span class="kw">bool</span> useCompression) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetReflectablePointer">
+		<code><span class="kw">virtual</span> SetReflectablePointer(<span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;reflectable) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectablePointer">
+		<code><span class="kw">virtual</span> GetReflectablePointer(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex) = 0 -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetReflectable">
+		<code><span class="kw">virtual</span> SetReflectable(<span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">const</span> IReflectable &amp;reflectable) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectable">
+		<code><span class="kw">virtual</span> GetReflectable(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex) = 0 -&gt; <span class="kw">const</span> IReflectable &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPlainTypeSize">
+		<code><span class="kw">virtual</span> GetPlainTypeSize(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">bool</span> useCompression) = 0 -&gt; BitLength</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--RTTIField">
+		<code><span class="kw">virtual</span> ~RTTIField() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InitSchema">
+		<code><span class="kw">virtual</span> InitSchema() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CheckIsArray">
+		<code>CheckIsArray(<span class="kw">bool</span> array) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Name">
+		<code>String Name</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Schema">
+		<code>RTTIFieldSchema Schema</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Init">
+		<code>Init(String name, <span class="kw">const</span> RTTIFieldSchema &amp;schema) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+				
+					/ <a href="../groups/RTTI.html">RTTI</a>
+				
+			
+			/ <span>RTTIIteratorField</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">RTTIIteratorField</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RTTIField.html">RTTIField</a>
+				
+			</div>
+			
+			<div class="description"><p>Provides interface to be implemented by specializations of <a class="type-ref" href="b3d__TRTTIIteratorField.html">TRTTIIteratorField</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RTTIIteratorField" class="member public method">
+	<h4 class="member-name">~RTTIIteratorField</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RTTIIteratorField() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIterator" class="member public method">
+	<h4 class="member-name">GetIterator</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__IRTTIIterator.html">IRTTIIterator</a>&gt; GetIterator(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rttiTypeInstance, <span class="kw">void</span> *object, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;frameAllocator) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the iterator that can be used for iterating all entries in the field.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IteratorSupportsSeekToIndex" class="member public method">
+	<h4 class="member-name">IteratorSupportsSeekToIndex</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IteratorSupportsSeekToIndex() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns true if the iterator is allowed to seek to index.</p>
+	<div class="description"><p>True for iterators over arrays.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IteratorSupportsSeekToKey" class="member public method">
+	<h4 class="member-name">IteratorSupportsSeekToKey</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IteratorSupportsSeekToKey() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns true if the iterator is allowed to seek to key.</p>
+	<div class="description"><p>True for iterators over sets and maps.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetIteratorValue" class="member public method">
+	<h4 class="member-name">GetIteratorValue</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <span class="kw">void</span> *GetIteratorValue(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rttiTypeInstance, <span class="kw">void</span> *object, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;frameAllocator, <a class="type-ref" href="b3d__IRTTIIterator.html">IRTTIIterator</a> &amp;iterator) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the current value of the iterator.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIteratorValueCopy" class="member public method">
+	<h4 class="member-name">GetIteratorValueCopy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> *GetIteratorValueCopy(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rttiTypeInstance, <span class="kw">void</span> *object, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;frameAllocator, <a class="type-ref" href="b3d__IRTTIIterator.html">IRTTIIterator</a> &amp;iterator) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns a modifiable copy of the current value of the iterator.</p>
+	<div class="description"><p>Returned value must be freed via <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-FreeFieldValue">FreeFieldValue</a>() when done using it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetIteratorValue" class="member public method">
+	<h4 class="member-name">SetIteratorValue</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetIteratorValue(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *rttiTypeInstance, <span class="kw">void</span> *object, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;frameAllocator, <a class="type-ref" href="b3d__IRTTIIterator.html">IRTTIIterator</a> &amp;iterator, <span class="kw">void</span> *value) = 0</div>
+	<p class="brief">Inserts a new value before the iterator location.
+must have been created by a call to <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-CreateEmptyFieldValue">CreateEmptyFieldValue</a>() or
+<a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-GetIteratorValueCopy">GetIteratorValueCopy</a>(), using the same .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateEmptyFieldValue" class="member public method">
+	<h4 class="member-name">CreateEmptyFieldValue</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> *CreateEmptyFieldValue(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;frameAllocator) = 0</div>
+	<p class="brief">Creates a new empty field value.</p>
+	<div class="description"><p>This should be populated by calls to <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-WritePlainTypeTupleToStream">WritePlainTypeTupleToStream</a>(), <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-SetReflectablePointer">SetReflectablePointer</a>() or <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-SetReflectable">SetReflectable</a>(), then
+passed to <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-SetIteratorValue">SetIteratorValue</a>(), and finally freed via <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-FreeFieldValue">FreeFieldValue</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FreeFieldValue" class="member public method">
+	<h4 class="member-name">FreeFieldValue</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> FreeFieldValue(<span class="kw">void</span> *fieldValue, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;frameAllocator) = 0</div>
+	<p class="brief">Frees the field value created by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-CreateEmptyFieldValue">CreateEmptyFieldValue</a>() or <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-GetIteratorValueCopy">GetIteratorValueCopy</a>().</p>
+	<div class="description"><p>Same allocator must be provided as used for creating the field
+value.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadPlainTypeTupleFromStream" class="member public method">
+	<h4 class="member-name">ReadPlainTypeTupleFromStream</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ReadPlainTypeTupleFromStream(<span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;stream, <span class="kw">bool</span> useCompression) = 0</div>
+	<p class="brief">Reads into the provided field value from the stream.</p>
+	<div class="description"><p>If the field value represents a tuple (i.e. contains multiple sub-types, such as std::pair</p>
+<p>&lt;K</p>
+<p>, V&gt;),
+this reads just a single tuple element, as specified by .</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fieldValue</dt><dd>Field value to read into, as created by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-CreateEmptyFieldValue">CreateEmptyFieldValue</a>().</dd><dt>tupleElementIndex</dt><dd>Index of the tuple element in
+to read into. If
+doesn't represent a tuple, this should be 0.</dd><dt>stream</dt><dd>Stream from which to read from.</dd><dt>useCompression</dt><dd>If true, values will read as compressed where relevant. Must be set of the value was written with compression enabled.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-WritePlainTypeTupleToStream" class="member public method">
+	<h4 class="member-name">WritePlainTypeTupleToStream</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> WritePlainTypeTupleToStream(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;stream, <span class="kw">bool</span> useCompression) = 0</div>
+	<p class="brief">Writes the provided field value to the stream.</p>
+	<div class="description"><p>If the field value represents a tuple (i.e. contains multiple sub-types, such as std::pair</p>
+<p>&lt;K</p>
+<p>, V&gt;),
+this encodes just a single tuple element, as specified by .</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fieldValue</dt><dd>Field value to write, as returned by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-GetIteratorValue">GetIteratorValue</a>().</dd><dt>tupleElementIndex</dt><dd>Index of the tuple element in
+to write. If
+doesn't represent a tuple, this should be 0.</dd><dt>stream</dt><dd>Stream in which to write to.</dd><dt>useCompression</dt><dd>If true, values will attempt to be compressed where relevant. Must be decoded with this flag in the same state.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetReflectablePointer" class="member public method">
+	<h4 class="member-name">SetReflectablePointer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetReflectablePointer(<span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;reflectable) = 0</div>
+	<p class="brief">Assigns the reflectable pointer to the provided field value.</p>
+	<div class="description"><p>If the field value represents a tuple (i.e. contains multiple sub-types, such as std::pair</p>
+<p>&lt;K</p>
+<p>, V&gt;),
+this assigns a single element of the tuple, as specified by .
+If the field value is not a tuple,
+is simply assigned to .</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fieldValue</dt><dd>Field value in which to store the reflectable pointer, as created by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-CreateEmptyFieldValue">CreateEmptyFieldValue</a>().</dd><dt>tupleElementIndex</dt><dd>Index of the tuple element in
+in which to store the reflectable pointer. If
+doesn't represent a tuple, this should be 0.</dd><dt>reflectable</dt><dd>Reflectable pointer to assign to the field value.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetReflectablePointer" class="member public method">
+	<h4 class="member-name">GetReflectablePointer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; GetReflectablePointer(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex) = 0</div>
+	<p class="brief">Reads the reflectable pointer from the provided field value.</p>
+	<div class="description"><p>If the field value represents a tuple (i.e. contains multiple sub-types, such as std::pair</p>
+<p>&lt;K</p>
+<p>, V&gt;),
+this reads a single element of the tuple, as specified by .
+If the field value is not a tuple,
+is simply cast to a reflectable pointer type.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fieldValue</dt><dd>Field value containing the reflectable pointer, as returned by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-GetIteratorValue">GetIteratorValue</a>().</dd><dt>tupleElementIndex</dt><dd>Index of the tuple element in
+which contains the reflectable pointer. If
+doesn't represent a tuple, this should be 0.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Reflectable pointer.</p>
+	
+</div><div id="mem-public-SetReflectable" class="member public method">
+	<h4 class="member-name">SetReflectable</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetReflectable(<span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">const</span> <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;reflectable) = 0</div>
+	<p class="brief">Assigns the reflectable to the provided field value.</p>
+	<div class="description"><p>If the field value represents a tuple (i.e. contains multiple sub-types, such as std::pair</p>
+<p>&lt;K</p>
+<p>, V&gt;),
+this assigns a single element of the tuple, as specified by .
+If the field value is not a tuple,
+is simply assigned to .</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fieldValue</dt><dd>Field value in which to store the reflectable, as created by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-CreateEmptyFieldValue">CreateEmptyFieldValue</a>().</dd><dt>tupleElementIndex</dt><dd>Index of the tuple element in
+in which to store the reflectable. If
+doesn't represent a tuple, this should be 0.</dd><dt>reflectable</dt><dd>Reflectable to assign to the field value.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetReflectable" class="member public method">
+	<h4 class="member-name">GetReflectable</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;GetReflectable(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex) = 0</div>
+	<p class="brief">Reads the reflectable value from the provided field value.</p>
+	<div class="description"><p>If the field value represents a tuple (i.e. contains multiple sub-types, such as std::pair</p>
+<p>&lt;K</p>
+<p>, V&gt;),
+this reads a single element of the tuple, as specified by .
+If the field value is not a tuple,
+is simply cast to a reflectable type.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fieldValue</dt><dd>Field value containing the reflectable, as returned by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-GetIteratorValue">GetIteratorValue</a>().</dd><dt>tupleElementIndex</dt><dd>Index of the tuple element in
+which contains the reflectable. If
+doesn't represent a tuple, this should be 0.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Reflectable.</p>
+	
+</div><div id="mem-public-GetPlainTypeSize" class="member public method">
+	<h4 class="member-name">GetPlainTypeSize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__BitLength.html">BitLength</a> GetPlainTypeSize(<span class="kw">const</span> <span class="kw">void</span> *fieldValue, <span class="kw">u32</span> tupleElementIndex, <span class="kw">bool</span> useCompression) = 0</div>
+	<p class="brief">Returns the size of the plain type in the provided field value.</p>
+	<div class="description"><p>If the field value represents a tuple (i.e. contains multiple sub-types, such as std::pair</p>
+<p>&lt;K</p>
+<p>, V&gt;),
+this returns the size of just a single tuple element, as specified by .</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fieldValue</dt><dd>Field value to retrieve size from, as returned by <a class="type-ref" href="b3d__RTTIIteratorField.html#mem-public-GetIteratorValue">GetIteratorValue</a>().</dd><dt>tupleElementIndex</dt><dd>Index of the tuple element in
+to retrieve size for. If
+doesn't represent a tuple, this should be 0.</dd><dt>useCompression</dt><dd>If true, size will be compressed if possible.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public--RTTIField" class="member public method">
+	<h4 class="member-name">~RTTIField</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RTTIField() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-InitSchema" class="member public method">
+	<h4 class="member-name">InitSchema</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> InitSchema()</div>
+	<p class="brief">Initializes the field's RTTI schema.</p>
+	<div class="description"><p>Should be called once after construction.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CheckIsArray" class="member public method">
+	<h4 class="member-name">CheckIsArray</h4>
+	<div class="member-signature"><span class="kw">void</span> CheckIsArray(<span class="kw">bool</span> array) <span class="kw">const</span></div>
+	<p class="brief">Throws an exception depending if the field is or isn't an array.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>array</dt><dd>If true, then exception will be thrown if field is not an array.
+If false, then it will be thrown if field is an array.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-Name" class="member public field">
+	<h4 class="member-name">Name</h4>
+	<div class="member-signature">String Name</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Schema" class="member public field">
+	<h4 class="member-name">Schema</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIFieldSchema.html">RTTIFieldSchema</a> Schema</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Init" class="member protected method">
+	<h4 class="member-name">Init</h4>
+	<div class="member-signature"><span class="kw">void</span> Init(String name, <span class="kw">const</span> <a class="type-ref" href="b3d__RTTIFieldSchema.html">RTTIFieldSchema</a> &amp;schema)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

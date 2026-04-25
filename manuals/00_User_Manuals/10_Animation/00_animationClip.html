@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading animation clips — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li class="active"><a href="00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="01_animation.html">Playing animation</a></li>
+	<li><a href="02_bones.html">Bones</a></li>
+	<li><a href="03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Loading animation clips</h1>
+		<p>When it comes to animating 3D objects (meshes), framework supports two types of animation:</p>
+<ul>
+<li>Skeletal - Each vertex on the mesh is assigned to a bone using an index and a weight - this is called a skin. Each bone is part of a hierarchy which is called a skeleton. The bones are then animated using animation clips, and as the bones move, so do the vertices (skin) attached to them.</li>
+<li>Morph - Many different versions of the same mesh exist, representing different shapes of the mesh. By interpolating between the shapes animation is produced. This interpolation is also controlled by animation clips.</li>
+</ul>
+<p>In general it is preferred to use skeletal animation wherever possible, as it has lower memory requirements, allows interesting ways to combine animations and allows other objects to be attached to bones (as we'll show later). Morph animation is preferable for complex animations where bones just don't cut it (e.g. facial animation can sometimes benefit, as well as objects that have very soft structure without a clear way to set up the skeleton).</p>
+<p><a href="">TODO_IMAGE_SKELETAL_ANIM</a></p>
+<p><a href="">TODO_IMAGE_MORPH_ANIM</a></p>
+<p>Both animation types are controlled via <a href="../../../api/classes/b3d__AnimationClip.html" class="api-ref"><code>AnimationClip</code></a>%s.</p>
+<p>Animation clip consists of a set of animation curves, each animating either a bone or a set of morph shapes. Each animation curve has a set of keyframes (time and value pairs). As animation is playing, time moves forward and the system interpolates between those keyframes and applies the latest available value, which produces the animation. Knowledge of this internal structure is not necessary to play animation, but it will be useful to know when we explain some more advanced features below.</p>
+<h1 id="import">Import</h1>
+<p>Animation clips are imported from the same source file that contains the mesh object. The import process is similar to how we imported physics meshes, using <strong>Importer::ImportAll()</strong> to retrieve the clips.</p>
+<p>To enable animation clip import you must set <a href="../../../api/classes/b3d__MeshImportOptions.html#mem-public-ImportAnimation" class="api-ref"><code>MeshImportOptions::ImportAnimation</code></a> to true, import the mesh and retrieve the clip from the resulting resource array. Note that a source file could contain multiple animation clips (depending on how it was created).</p>
+<pre class="code"><code class="language-cpp">auto importOptions = MeshImportOptions::Create();
+importOptions-&gt;ImportAnimation = true;
+
+auto resources = GetImporter().ImportAll(&quot;humanAnimated.fbx&quot;, importOptions);
+HAnimationClip animationClip = static_resource_cast&lt;AnimationClip&gt;(resources[1].Value);
+</code></pre><p>We'll show how to use animation clips in the following chapter, while in this one we'll just focus on importing them.</p>
+<p>Aside from the animation clip you will also need to import additional data for the mesh itself. Depending on whether you're using skeletal or morph animation (or both), you need to enable <a href="../../../api/classes/b3d__MeshImportOptions.html#mem-public-ImportSkin" class="api-ref"><code>MeshImportOptions::ImportSkin</code></a> and/or <a href="../../../api/classes/b3d__MeshImportOptions.html#mem-public-ImportBlendShapes" class="api-ref"><code>MeshImportOptions::ImportBlendShapes</code></a>. This will import required additional per-vertex information, skeleton &amp; bone information, as well as morph shapes.</p>
+<pre class="code"><code class="language-cpp">importOptions-&gt;ImportSkin = true; // For skeletal animation
+importOptions-&gt;ImportBlendShapes = true; // For morph shapes
+</code></pre><blockquote>
+<p>These options add additional information to <strong>Mesh</strong>, accessible through <a href="../../../api/classes/b3d__Mesh.html#mem-public-GetSkeleton" class="api-ref"><code>Mesh::GetSkeleton</code></a> and <a href="../../../api/classes/b3d__Mesh.html#mem-public-GetMorphShapes" class="api-ref"><code>Mesh::GetMorphShapes</code></a>. This information will automatically be used by the animation system (you don't need to do anything but enable these flags on import), but can be accessed by the user if required for some special purpose.</p>
+</blockquote>
+<h1 id="animation-properties">Animation properties</h1>
+<p>Once imported the animation clip provides a few properties you can query. Use <a href="../../../api/classes/b3d__AnimationClip.html#mem-public-GetLength" class="api-ref"><code>AnimationClip::GetLength</code></a> to get the duration of the animation in seconds. Use <a href="../../../api/classes/b3d__AnimationClip.html#mem-public-GetCurves" class="api-ref"><code>AnimationClip::GetCurves</code></a> to retrieve all animation curves that are a part of the animation.</p>
+<pre class="code"><code class="language-cpp">float animationLength = animationClip-&gt;GetLength();
+B3D_LOG(Info, LogGeneric, &quot;Animation length: {0} seconds&quot;, animationLength);
+
+SPtr&lt;AnimationCurves&gt; animationCurves = animationClip-&gt;GetCurves();
+B3D_LOG(Info, LogGeneric, &quot;Position curves: {0}&quot;, animationCurves-&gt;Position.size());
+</code></pre><p>These aren't properties you need to access manually for normal animation playback, but it can be useful to know they're there. You can also manually assign custom animation curves by calling <a href="../../../api/classes/b3d__AnimationClip.html#mem-public-SetCurves" class="api-ref"><code>AnimationClip::SetCurves</code></a>. This allows you to create fully customized animations within the engine. Creation of animation curves is out of the scope of this manual but you can look up documentation for <a href="../../../api/classes/b3d__AnimationCurves.html" class="api-ref"><code>AnimationCurves</code></a> and related classes for more information.</p>
+<h1 id="advanced">Advanced</h1>
+<h2 id="splitting">Splitting</h2>
+<p>Often the creator of the animation will place several animations into the same set of animation curves, one playing after another. When imported in the framework this will result in a single continous animation clip. This is not useful and in such cases you can break up the animation into multiple clips by populating a set of <a href="../../../api/classes/b3d__AnimationSplitInfo.html" class="api-ref"><code>AnimationSplitInfo</code></a> structures, and providing them to <a href="../../../api/classes/b3d__MeshImportOptions.html#mem-public-AnimationSplits" class="api-ref"><code>MeshImportOptions::AnimationSplits</code></a>.</p>
+<p>Each of <strong>AnimationSplitInfo</strong> entries requires the starting and ending frame of the animation, as well as a name to make it easier to identify. Starting/ending frames are something you must receive from the animation creator, or guess from animation playback.</p>
+<pre class="code"><code class="language-cpp">Vector&lt;AnimationSplitInfo&gt; splitInfos(3);
+splitInfos[0].Name = &quot;Walk&quot;;
+splitInfos[0].StartFrame = 0;
+splitInfos[0].EndFrame = 120;
+
+splitInfos[1].Name = &quot;Run&quot;;
+splitInfos[1].StartFrame = 120;
+splitInfos[1].EndFrame = 240;
+
+splitInfos[2].Name = &quot;Wave&quot;;
+splitInfos[2].StartFrame = 240;
+splitInfos[2].EndFrame = 300;
+
+importOptions-&gt;AnimationSplits = splitInfos;
+auto resources = GetImporter().ImportAll(&quot;humanAnimated.fbx&quot;, importOptions);
+
+HAnimationClip walkClip, runClip, waveClip;
+for(auto&amp; entry : resources)
+{
+	if(entry.Name == &quot;Walk&quot;)
+		walkClip = entry.Value;
+	else if(entry.Name == &quot;Run&quot;)
+		runClip = entry.Value;
+	else if(entry.Name == &quot;Wave&quot;)
+		waveClip = entry.Value;
+}
+</code></pre><h2 id="keyframe-reduction">Keyframe reduction</h2>
+<p>Tools that create animation will often output a large set of animation keyframes, usually at a fixed rate (e.g. 60 per second). In most cases this amount of keyframes is not necessary as many of them are static and change very slowly. Additionally framework uses keyframe tangents to better approximate the animation curve, ensuring less keyframes need to be used.</p>
+<p>By enabling <a href="../../../api/classes/b3d__MeshImportOptions.html#mem-public-ReduceKeyFrames" class="api-ref"><code>MeshImportOptions::ReduceKeyFrames</code></a> you can ensure that bsf eliminates any keyframes it deems unnecessary. This can greately reduce the memory usage of animation clips, but might yield animation clips that don't look exactly as imagined by the creator. In most cases you should enable this unless you notice problems.</p>
+<pre class="code"><code class="language-cpp">importOptions-&gt;ReduceKeyFrames = true;
+</code></pre><h2 id="animation-events">Animation events</h2>
+<p>Often while animation is playing you might want to be notified when a certain point in an animation is reached. For example in a walk animation we might want a notification when the character's foot touches the ground, so we can play the footstep sound. These kind of notifications can be accomplished by using animation events.</p>
+<p>They are extremely simple, represented by <a href="../../../api/classes/b3d__AnimationEvent.html" class="api-ref"><code>AnimationEvent</code></a> structure, which consists of a name and a time. You can register animation events by calling <a href="../../../api/classes/b3d__AnimationClip.html#mem-public-SetEvents" class="api-ref"><code>AnimationClip::SetEvents</code></a>.</p>
+<pre class="code"><code class="language-cpp">Vector&lt;AnimationEvent&gt; events(2);
+events[0].Name = &quot;FootstepLeft&quot;;
+events[0].Time = 0.5f;
+events[1].Name = &quot;FootstepRight&quot;;
+events[1].Time = 1.5f;
+
+walkClip-&gt;SetEvents(events);
+</code></pre><p>We'll show how to receive event notifications in the following chapter.</p>
+<h2 id="root-motion">Root motion</h2>
+<p>Root motion represents an animation curve used for movement of the root bone in skeletal animation. This animation curve is useful for characters and objects that are animated and also move through the world in a dynamic way (like a user controller character or an AI controlled entity).</p>
+<p>By enabling root motion you ensure that the animation clip's root motion curve is removed, and you instead get access to the relevant curve directly. You can then use this curve to move the entity through the world. This results in motion that is more realistic and more in line with the animation, than if you just moved the entity in some linear fashion (e.g. a walking character would appear to be gliding, rather than actually walking, since humans and animals don't move at a constant pace).</p>
+<p>Enable root motion import by setting <a href="../../../api/classes/b3d__MeshImportOptions.html#mem-public-ImportRootMotion" class="api-ref"><code>MeshImportOptions::ImportRootMotion</code></a>. Then retrieve the root motion curve through <a href="../../../api/classes/b3d__AnimationClip.html#mem-public-GetRootMotion" class="api-ref"><code>AnimationClip::GetRootMotion</code></a>. This will return a <a href="../../../api/classes/b3d__RootMotion.html" class="api-ref"><code>RootMotion</code></a> object, which contains two animation curves, one for rotation, other for translation.</p>
+<p>Animation curves are represented through the <a href="../../../api/classes/b3d__TAnimationCurve.html" class="api-ref"><code>TAnimationCurve</code></a><T> object. You can evaluate the curve by calling <a href="../../../api/classes/b3d__TAnimationCurve.html" class="api-ref"><code>TAnimationCurve</code></a><T>::Evaluate with a specific time value.</p>
+<pre class="code"><code class="language-cpp">// Import animation with root motion
+importOptions-&gt;ImportRootMotion = true;
+
+auto resources = GetImporter().ImportAll(&quot;humanAnimated.fbx&quot;, importOptions);
+HAnimationClip animationClip = static_resource_cast&lt;AnimationClip&gt;(resources[1].Value);
+
+SPtr&lt;RootMotion&gt; rootMotion = animationClip-&gt;GetRootMotion();
+
+// Move a character using root motion
+Vector3 characterPosition(kZeroTag);
+
+// Get initial root translation
+Vector3 lastRootMotion = rootMotion-&gt;Position.Evaluate(0.0f);
+float time = 0.0f;
+
+// While W key is pressed move character forward
+if(GetInput().IsButtonHeld(BC_W))
+{
+	// Find out how much the animation changed between this and previous frame
+	Vector3 currentRootMotion = rootMotion-&gt;Position.Evaluate(time);
+	Vector3 movementDiff = currentRootMotion - lastRootMotion;
+
+	// Apply that change to actual movement
+	characterPosition += movementDiff;
+
+	time += GetTime().GetFrameDelta();
+	lastRootMotion = currentRootMotion;
+}
+</code></pre><h2 id="additive-animation">Additive animation</h2>
+<p>Additive animation is a special type of skeletal animation that is not meant to be played on its own. Instead it is animation that is meant to be played on top of another animation clip. For example if you had a walk/run/crawl animation for your character, and then wanted to add a wave animation to the game. Instead of creating separate versions of walk/run/crawl animations, you can instead create an additive wave animation. Such additive animation can then play on top of any other compatible animations, without having to modify any existing animations.</p>
+<p>Note that artist creating such animation needs to pay attention to two things:</p>
+<ul>
+<li>Bones not part of the additive animation should not have any animation curves, or if they do they should all have the same value.</li>
+<li>All animation curves animating the bone should have the same or similar 0th keyframe. This keyframe is used as a baseline and if they're too different added animations can make final animation look weird.</li>
+</ul>
+<p>Additive animations can only be enabled through <strong>AnimationSplitInfo</strong> info, by setting <strong>AnimationSplitInfo::IsAdditive</strong> to true.</p>
+<pre class="code"><code class="language-cpp">Vector&lt;AnimationSplitInfo&gt; splitInfo(1);
+splitInfo[0].Name = &quot;Walk&quot;;
+splitInfo[0].StartFrame = 0;
+splitInfo[0].EndFrame = 120;
+splitInfo[0].IsAdditive = true;
+
+importOptions-&gt;AnimationSplits = splitInfo;
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

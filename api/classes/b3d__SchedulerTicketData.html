@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::SchedulerTicketData — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SchedulerTicketData</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SchedulerTicketData">
+		<code><span class="kw">inline</span> ~SchedulerTicketData()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TransitionToDoneState">
+		<code>TransitionToDoneState() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TransitionToCalledState">
+		<code>TransitionToCalledState(Lock &amp;lock) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveFromLinkedList">
+		<code>RemoveFromLinkedList() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SharedData">
+		<code>SPtr&lt;SchedulerTicketQueueData&gt; SharedData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Next">
+		<code>SchedulerTicketData * Next</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Previous">
+		<code>SchedulerTicketData * Previous</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Callback">
+		<code>Function&lt;<span class="kw">void</span> ()&gt; Callback</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsCalled">
+		<code><span class="kw">bool</span> IsCalled</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDone">
+		<code>std::atomic&lt;<span class="kw">bool</span>&gt; IsDone</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsCalledSignal">
+		<code>Signal IsCalledSignal</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Uncategorized.html">Uncategorized</a>
+				
+			
+			/ <span>SchedulerTicketData</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">SchedulerTicketData</code>
+			</h1>
+			
+			
+			<div class="description"><p>Linked list entry storing information about one ticket, and links a ticket to its previous/next ticket.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SchedulerTicketData" class="member public method">
+	<h4 class="member-name">~SchedulerTicketData</h4>
+	<div class="member-signature"><span class="kw">inline</span> ~SchedulerTicketData()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TransitionToDoneState" class="member public method">
+	<h4 class="member-name">TransitionToDoneState</h4>
+	<div class="member-signature"><span class="kw">void</span> TransitionToDoneState()</div>
+	<p class="brief">Transitions the associated ticket into Done state.</p>
+	<div class="description"><p>If all previous tickets are also in Done state,
+moves the next ticket (if any) into Called state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-TransitionToCalledState" class="member public method">
+	<h4 class="member-name">TransitionToCalledState</h4>
+	<div class="member-signature"><span class="kw">void</span> TransitionToCalledState(Lock &amp;lock)</div>
+	<p class="brief">Transitions the ticket into Called state, and triggers the associated callback (if any).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>lock</dt><dd>Locked acquired from the ticket queue's shared mutex. Lock will be unlocked internally.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-RemoveFromLinkedList" class="member public method">
+	<h4 class="member-name">RemoveFromLinkedList</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveFromLinkedList()</div>
+	<p class="brief">Unlinks the record from the linked list.</p>
+	<div class="description"><p>This call must be guarded by a lock from the ticket queue's mutex.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-SharedData" class="member public field">
+	<h4 class="member-name">SharedData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SchedulerTicketQueueData.html">SchedulerTicketQueueData</a>&gt; SharedData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Next" class="member public field">
+	<h4 class="member-name">Next</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SchedulerTicketData.html">SchedulerTicketData</a> * Next</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Previous" class="member public field">
+	<h4 class="member-name">Previous</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SchedulerTicketData.html">SchedulerTicketData</a> * Previous</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Callback" class="member public field">
+	<h4 class="member-name">Callback</h4>
+	<div class="member-signature">Function&lt;<span class="kw">void</span> ()&gt; Callback</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsCalled" class="member public field">
+	<h4 class="member-name">IsCalled</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCalled</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsDone" class="member public field">
+	<h4 class="member-name">IsDone</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">bool</span>&gt; IsDone</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsCalledSignal" class="member public field">
+	<h4 class="member-name">IsCalledSignal</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Signal.html">Signal</a> IsCalledSignal</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

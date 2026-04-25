@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GizmoRenderer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GizmoRenderer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GizmoRenderer">
+		<code>GizmoRenderer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderGizmos">
+		<code>RenderGizmos(GpuCommandBuffer &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;RenderTarget&gt; &amp;renderTarget, <span class="kw">const</span> SPtr&lt;Camera&gt; &amp;camera, GizmoRenderData renderData, <span class="kw">bool</span> usePickingMaterial) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateData">
+		<code>UpdateData(<span class="kw">const</span> SPtr&lt;Camera&gt; &amp;camera, GizmoRenderData renderData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-PrepareForRender">
+		<code>PrepareForRender(GpuDevice &amp;device, <span class="kw">const</span> SPtr&lt;Camera&gt; &amp;camera, GizmoRenderData &amp;inOutRenderData, <span class="kw">bool</span> usePickingMaterial) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Initialize">
+		<code>Initialize(<span class="kw">const</span> Any &amp;data) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Check">
+		<code>Check(<span class="kw">const</span> Camera &amp;camera) <span class="kw">override</span> -&gt; RendererExtensionRequest</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Render">
+		<code>Render(<span class="kw">const</span> Camera &amp;camera, <span class="kw">const</span> RendererViewContext &amp;viewContext) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCamera">
+		<code>SPtr&lt;Camera&gt; mCamera</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderData">
+		<code>GizmoRenderData mRenderData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMeshMaterialParameterAdapters">
+		<code>Vector&lt;SPtr&lt;MaterialParameterAdapter&gt;&gt;[4] mMeshMaterialParameterAdapters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIconParameterAdapters">
+		<code>Vector&lt;SPtr&lt;MaterialParameterAdapter&gt;&gt; mIconParameterAdapters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPickingParameterAdapters">
+		<code>Vector&lt;SPtr&lt;MaterialParameterAdapter&gt;&gt;[2] mPickingParameterAdapters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMeshMaterials">
+		<code>SPtr&lt;Material&gt;[4] mMeshMaterials</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIconMaterial">
+		<code>SPtr&lt;Material&gt; mIconMaterial</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPickingMaterials">
+		<code>SPtr&lt;Material&gt;[2] mPickingMaterials</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene-Editor.html">Scene</a>
+				
+			
+			/ <span>GizmoRenderer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GizmoRenderer</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a>
+				
+			</div>
+			
+			<div class="description"><p>Performs rendering of gizmos on the render thread, as managed by the GizmoManager.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GizmoRenderer" class="member public method">
+	<h4 class="member-name">GizmoRenderer</h4>
+	<div class="member-signature">GizmoRenderer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-RenderGizmos" class="member public method">
+	<h4 class="member-name">RenderGizmos</h4>
+	<div class="member-signature"><span class="kw">void</span> RenderGizmos(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderTarget.html">RenderTarget</a>&gt; &amp;renderTarget, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Camera.html">Camera</a>&gt; &amp;camera, <a class="type-ref" href="b3d__GizmoRenderData.html">GizmoRenderData</a> renderData, <span class="kw">bool</span> usePickingMaterial)</div>
+	<p class="brief">Renders all provided meshes using the provided camera.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to record the render commands on.</dd><dt>renderTarget</dt><dd><a class="type-ref" href="b3d__render__GizmoRenderer.html#mem-private-Render">Render</a> target to render into.</dd><dt>camera</dt><dd>Sets the camera all rendering will be performed to.</dd><dt>renderData</dt><dd><a class="type-ref" href="b3d__Any__Data.html">Data</a> for rendering as generated by the gizmo manager.</dd><dt>usePickingMaterial</dt><dd>If true, meshes will be rendered using a special picking materials, otherwise
+they'll be rendered using normal drawing materials.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-UpdateData" class="member public method">
+	<h4 class="member-name">UpdateData</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateData(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Camera.html">Camera</a>&gt; &amp;camera, <a class="type-ref" href="b3d__GizmoRenderData.html">GizmoRenderData</a> renderData)</div>
+	<p class="brief">Updates the internal data that is used for rendering.</p>
+	<div class="description"><p>Normally you would call this after updating the camera or
+meshes on the main thread.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd>Sets the camera all rendering will be performed to.</dd><dt>renderData</dt><dd><a class="type-ref" href="b3d__Any__Data.html">Data</a> for rendering as generated by the gizmo manager.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-PrepareForRender" class="member private method">
+	<h4 class="member-name">PrepareForRender</h4>
+	<div class="member-signature"><span class="kw">void</span> PrepareForRender(<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;device, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Camera.html">Camera</a>&gt; &amp;camera, <a class="type-ref" href="b3d__GizmoRenderData.html">GizmoRenderData</a> &amp;inOutRenderData, <span class="kw">bool</span> usePickingMaterial)</div>
+	<p class="brief">Prepares the provided render data by creating/updating its internal GPU parameters.</p>
+	<div class="description"><p>Should be called before <a class="type-ref" href="b3d__render__GizmoRenderer.html#mem-private-Render">Render</a>().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>device</dt><dd>Device to use for preparing GPU resources.</dd><dt>camera</dt><dd>Sets the camera all rendering will be performed to.</dd><dt>inOutRenderData</dt><dd><a class="type-ref" href="b3d__Any__Data.html">Data</a> for rendering as generated by the gizmo manager.</dd><dt>usePickingMaterial</dt><dd>If true, meshes will be rendered using a special picking materials, otherwise
+they'll be rendered using normal drawing materials.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-Initialize" class="member private method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;data) <span class="kw">override</span></div>
+	<p class="brief">Called when the renderer extension is first initialized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Check" class="member private method">
+	<h4 class="member-name">Check</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RendererExtensionRequest.html">RendererExtensionRequest</a> Check(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera) <span class="kw">override</span></div>
+	<p class="brief">Returns true if the render() method should be called for the provided camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Render" class="member private method">
+	<h4 class="member-name">Render</h4>
+	<div class="member-signature"><span class="kw">void</span> Render(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera, <span class="kw">const</span> <a class="type-ref" href="b3d__render__RendererViewContext.html">RendererViewContext</a> &amp;viewContext) <span class="kw">override</span></div>
+	<p class="brief">Called at the point at which rendering should be performed for the provided camera.</p>
+	<div class="description"><p>Relevant render targets
+are guaranteed to be already bound to the render API, depending on the <a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>. Note that actual structure
+of the render targets depends on the active renderer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__render__Camera.html">Camera</a> through which the renderer is currently rendering.</dd><dt>viewContext</dt><dd>Additional information about the currently rendered view.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCamera" class="member private field">
+	<h4 class="member-name">mCamera</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Camera.html">Camera</a>&gt; mCamera</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderData" class="member private field">
+	<h4 class="member-name">mRenderData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GizmoRenderData.html">GizmoRenderData</a> mRenderData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMeshMaterialParameterAdapters" class="member private field">
+	<h4 class="member-name">mMeshMaterialParameterAdapters</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MaterialParameterAdapter.html">MaterialParameterAdapter</a>&gt;&gt;[4] mMeshMaterialParameterAdapters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIconParameterAdapters" class="member private field">
+	<h4 class="member-name">mIconParameterAdapters</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MaterialParameterAdapter.html">MaterialParameterAdapter</a>&gt;&gt; mIconParameterAdapters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPickingParameterAdapters" class="member private field">
+	<h4 class="member-name">mPickingParameterAdapters</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MaterialParameterAdapter.html">MaterialParameterAdapter</a>&gt;&gt;[2] mPickingParameterAdapters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMeshMaterials" class="member private field">
+	<h4 class="member-name">mMeshMaterials</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt;[4] mMeshMaterials</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIconMaterial" class="member private field">
+	<h4 class="member-name">mIconMaterial</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt; mIconMaterial</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPickingMaterials" class="member private field">
+	<h4 class="member-name">mPickingMaterials</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt;[2] mPickingMaterials</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

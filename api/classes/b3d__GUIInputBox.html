@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIInputBox — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIInputBox</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGuiTypeName">
+		<code><span class="kw">static</span> GetGuiTypeName() -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetText">
+		<code>SetText(<span class="kw">const</span> String &amp;text) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetText">
+		<code>GetText() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFilter">
+		<code>SetFilter(std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;)&gt; filter) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> ContentType &amp;contents, <span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> TInlineArray&lt;GUIOption, 4&gt; &amp;options) -&gt; GUIElementType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnValueChanged">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> String &amp;)&gt; OnValueChanged</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnConfirm">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnConfirm</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GUIInputBox">
+		<code>GUIInputBox(PrivatelyConstruct, <span class="kw">const</span> GUIInputBoxContent &amp;content, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateUnconstrainedOptimalSize">
+		<code>CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUILogicalSize</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUIInputBox">
+		<code><span class="kw">virtual</span> ~GUIInputBox() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetStyleSheetElement">
+		<code>GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateRenderElements">
+		<code>UpdateRenderElements() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnMouseEvent">
+		<code>DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnTextInputEvent">
+		<code>DoOnTextInputEvent(<span class="kw">const</span> GUITextInputEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnCommandEvent">
+		<code>DoOnCommandEvent(<span class="kw">const</span> GUICommandEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnVirtualButtonEvent">
+		<code>DoOnVirtualButtonEvent(<span class="kw">const</span> GUIVirtualButtonEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetRenderElementDepthRange">
+		<code>GetRenderElementDepthRange() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-HasCustomCursor">
+		<code>HasCustomCursor(<span class="kw">const</span> GUIPhysicalPoint &amp;position, CursorType &amp;type) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetContextMenu">
+		<code>GetContextMenu() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;GUIContextMenu&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-InsertString">
+		<code>InsertString(<span class="kw">u32</span> charIndex, <span class="kw">const</span> String &amp;string) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InsertChar">
+		<code>InsertChar(<span class="kw">u32</span> charIndex, <span class="kw">u32</span> charCode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-EraseChar">
+		<code>EraseChar(<span class="kw">u32</span> charIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DeleteSelectedText">
+		<code>DeleteSelectedText(<span class="kw">bool</span> internal = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetSelectedText">
+		<code>GetSelectedText() -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ShowCaret">
+		<code>ShowCaret() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-HideCaret">
+		<code>HideCaret() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ShowSelection">
+		<code>ShowSelection(<span class="kw">u32</span> anchorCaretPos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClearSelection">
+		<code>ClearSelection() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ScrollTextToCaret">
+		<code>ScrollTextToCaret() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClampScrollToBounds">
+		<code>ClampScrollToBounds(<span class="kw">const</span> GUIPhysicalArea &amp;unclippedTextBounds) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetTextOffset">
+		<code>GetTextOffset() <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CutText">
+		<code>CutText() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CopyText">
+		<code>CopyText() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PasteText">
+		<code>PasteText() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-BuildTextSpriteInformation">
+		<code>BuildTextSpriteInformation() <span class="kw">const</span> -&gt; TextSpriteInformation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBackgroundSprite">
+		<code>GUIBackgroundSprite mBackgroundSprite</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextSprite">
+		<code>GUIContentSprites mTextSprite</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsMultiline">
+		<code><span class="kw">bool</span> mIsMultiline</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextOffset">
+		<code>GUIPhysicalPoint mTextOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHasFocus">
+		<code><span class="kw">bool</span> mHasFocus</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFocusGainedFrame">
+		<code><span class="kw">u64</span> mFocusGainedFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsMouseOver">
+		<code><span class="kw">bool</span> mIsMouseOver</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mState">
+		<code>GUIElementState mState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mText">
+		<code>String mText</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCharCount">
+		<code><span class="kw">u32</span> mCharCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFilter">
+		<code>std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;)&gt; mFilter</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaretShown">
+		<code><span class="kw">bool</span> mCaretShown</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectionShown">
+		<code><span class="kw">bool</span> mSelectionShown</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragInProgress">
+		<code><span class="kw">bool</span> mDragInProgress</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIInputBox</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIInputBox</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a>, 
+				
+					<a class="type-ref" href="b3d__TGUIConstructionMethods.html">TGUIConstructionMethods&lt;GUIInputBox, GUIInputBoxContent&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Input.html">Input</a> box is a GUI element that accepts Unicode textual input.</p>
+<p>It can be single or multi-line and handles various
+types of text manipulation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetGuiTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGuiTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> String &amp;GetGuiTypeName()</div>
+	<p class="brief">Returns type name of the GUI element used for finding GUI element styles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetText" class="member public method">
+	<h4 class="member-name">SetText</h4>
+	<div class="member-signature"><span class="kw">void</span> SetText(<span class="kw">const</span> String &amp;text)</div>
+	<p class="brief">Determines the text inside the input box.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetText" class="member public method">
+	<h4 class="member-name">GetText</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetText() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFilter" class="member public method">
+	<h4 class="member-name">SetFilter</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFilter(std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;)&gt; filter)</div>
+	<p class="brief">Sets an optional filter that can control what is allowed to be entered into the input box.</p>
+	<div class="description"><p>Filter should return
+true if the provided string is valid and false otherwise. Set the filter to null to deactivate filtering.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> GUIElementType *Create(<span class="kw">const</span> ContentType &amp;contents, <span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> TInlineArray&lt;GUIOption, 4&gt; &amp;options)</div>
+	<p class="brief">Creates a new GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>contents</dt><dd>Structure describing the contents of the GUI element to create.</dd><dt>styleClass</dt><dd>Style class that will be used for determining GUI element visuals from the current style sheet. If no class is provided, default style is determined based on GUI element type.</dd><dt>options</dt><dd>Additional options that control GUI element size and position. This will override options set in the style sheet.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnValueChanged" class="member public field">
+	<h4 class="member-name">OnValueChanged</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> String &amp;)&gt; OnValueChanged</div>
+	<p class="brief">Triggered whenever input text has changed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnConfirm" class="member public field">
+	<h4 class="member-name">OnConfirm</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnConfirm</div>
+	<p class="brief">Triggered when the user hits the Enter key with the input box in focus.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-internal-GUIInputBox" class="member internal method">
+	<h4 class="member-name">GUIInputBox</h4>
+	<div class="member-signature">GUIInputBox(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIInputBoxContent.html">GUIInputBoxContent</a> &amp;content, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-CalculateUnconstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUIInputBox" class="member protected method">
+	<h4 class="member-name">~GUIInputBox</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUIInputBox() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetStyleSheetElement" class="member protected method">
+	<h4 class="member-name">GetStyleSheetElement</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> *GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the name of the GUI element type to be used for style lookup in the style sheet.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateRenderElements" class="member protected method">
+	<h4 class="member-name">UpdateRenderElements</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateRenderElements() <span class="kw">override</span></div>
+	<p class="brief">Recreates the internal render elements.</p>
+	<div class="description"><p>Must be called before GetRenderElementVertexAndIndexData/FillBuffer if element is dirty.
+Marks the element as non dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnMouseEvent" class="member protected method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnTextInputEvent" class="member protected method">
+	<h4 class="member-name">DoOnTextInputEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnTextInputEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUITextInputEvent.html">GUITextInputEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when some text is input and the GUI element has input focus.</p>
+	<div class="description"><p>Return true if you have processed the event
+and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnCommandEvent" class="member protected method">
+	<h4 class="member-name">DoOnCommandEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnCommandEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUICommandEvent.html">GUICommandEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when a command event is triggered.</p>
+	<div class="description"><p>Return true if you have processed the event and don't want other
+elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnVirtualButtonEvent" class="member protected method">
+	<h4 class="member-name">DoOnVirtualButtonEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnVirtualButtonEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIVirtualButtonEvent.html">GUIVirtualButtonEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when a virtual button is pressed/released and the GUI element has input focus.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetRenderElementDepthRange" class="member protected method">
+	<h4 class="member-name">GetRenderElementDepthRange</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRenderElementDepthRange() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the range of depths that the child elements can be rendered it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-HasCustomCursor" class="member protected method">
+	<h4 class="member-name">HasCustomCursor</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasCustomCursor(<span class="kw">const</span> GUIPhysicalPoint &amp;position, <a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> &amp;type) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks if the GUI element has a custom cursor and outputs the cursor type if it does.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetContextMenu" class="member protected method">
+	<h4 class="member-name">GetContextMenu</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUIContextMenu.html">GUIContextMenu</a>&gt; GetContextMenu() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns a context menu if a GUI element has one.</p>
+	<div class="description"><p>Otherwise returns nullptr.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-InsertString" class="member private method">
+	<h4 class="member-name">InsertString</h4>
+	<div class="member-signature"><span class="kw">void</span> InsertString(<span class="kw">u32</span> charIndex, <span class="kw">const</span> String &amp;string)</div>
+	<p class="brief">Inserts a new string into the current text at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InsertChar" class="member private method">
+	<h4 class="member-name">InsertChar</h4>
+	<div class="member-signature"><span class="kw">void</span> InsertChar(<span class="kw">u32</span> charIndex, <span class="kw">u32</span> charCode)</div>
+	<p class="brief">Inserts a new character into the current text at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-EraseChar" class="member private method">
+	<h4 class="member-name">EraseChar</h4>
+	<div class="member-signature"><span class="kw">void</span> EraseChar(<span class="kw">u32</span> charIndex)</div>
+	<p class="brief">Erases a single character at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DeleteSelectedText" class="member private method">
+	<h4 class="member-name">DeleteSelectedText</h4>
+	<div class="member-signature"><span class="kw">void</span> DeleteSelectedText(<span class="kw">bool</span> internal = <span class="kw">false</span>)</div>
+	<p class="brief">Deletes text that is currently selected.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>internal</dt><dd>If internal no filter will be applied after the text is deleted, and no event will be
+triggered either.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-GetSelectedText" class="member private method">
+	<h4 class="member-name">GetSelectedText</h4>
+	<div class="member-signature">String GetSelectedText()</div>
+	<p class="brief">Returns currently selected text.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ShowCaret" class="member private method">
+	<h4 class="member-name">ShowCaret</h4>
+	<div class="member-signature"><span class="kw">void</span> ShowCaret()</div>
+	<p class="brief">Shows the input caret.</p>
+	<div class="description"><p>You must position the caret manually after showing it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-HideCaret" class="member private method">
+	<h4 class="member-name">HideCaret</h4>
+	<div class="member-signature"><span class="kw">void</span> HideCaret()</div>
+	<p class="brief">Hides the input caret.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ShowSelection" class="member private method">
+	<h4 class="member-name">ShowSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> ShowSelection(<span class="kw">u32</span> anchorCaretPos)</div>
+	<p class="brief">Shows selection with the specified anchor position.</p>
+	<div class="description"><p>You must position selection start and end before selection
+will actually render. Anchor position determines selection behavior as the user moves the selection with the
+keyboard.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ClearSelection" class="member private method">
+	<h4 class="member-name">ClearSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearSelection()</div>
+	<p class="brief">Removes any active selection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ScrollTextToCaret" class="member private method">
+	<h4 class="member-name">ScrollTextToCaret</h4>
+	<div class="member-signature"><span class="kw">void</span> ScrollTextToCaret()</div>
+	<p class="brief">Adjusts the text offset (scroll) so that the caret is visible.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ClampScrollToBounds" class="member private method">
+	<h4 class="member-name">ClampScrollToBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> ClampScrollToBounds(<span class="kw">const</span> GUIPhysicalArea &amp;unclippedTextBounds)</div>
+	<p class="brief">Clamps the text offset (scroll)	so that the text fits in the provided bounds nicely with minimal white space.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetTextOffset" class="member private method">
+	<h4 class="member-name">GetTextOffset</h4>
+	<div class="member-signature">GUIPhysicalPoint GetTextOffset() <span class="kw">const</span></div>
+	<p class="brief">Returns offset at which to render the text.</p>
+	<div class="description"><p>Relative to parent widget.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-CutText" class="member private method">
+	<h4 class="member-name">CutText</h4>
+	<div class="member-signature"><span class="kw">void</span> CutText()</div>
+	<p class="brief">Cuts currently selected text to clipboard.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CopyText" class="member private method">
+	<h4 class="member-name">CopyText</h4>
+	<div class="member-signature"><span class="kw">void</span> CopyText()</div>
+	<p class="brief">Copies currently selected text to clipboard.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-PasteText" class="member private method">
+	<h4 class="member-name">PasteText</h4>
+	<div class="member-signature"><span class="kw">void</span> PasteText()</div>
+	<p class="brief">Inserts text from clipboard to current caret location.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-BuildTextSpriteInformation" class="member private method">
+	<h4 class="member-name">BuildTextSpriteInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TextSpriteInformation.html">TextSpriteInformation</a> BuildTextSpriteInformation() <span class="kw">const</span></div>
+	<p class="brief">Builds a structure describing the text, using the current text.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mBackgroundSprite" class="member private field">
+	<h4 class="member-name">mBackgroundSprite</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIBackgroundSprite.html">GUIBackgroundSprite</a> mBackgroundSprite</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextSprite" class="member private field">
+	<h4 class="member-name">mTextSprite</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIContentSprites.html">GUIContentSprites</a> mTextSprite</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsMultiline" class="member private field">
+	<h4 class="member-name">mIsMultiline</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsMultiline</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextOffset" class="member private field">
+	<h4 class="member-name">mTextOffset</h4>
+	<div class="member-signature">GUIPhysicalPoint mTextOffset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHasFocus" class="member private field">
+	<h4 class="member-name">mHasFocus</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHasFocus</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFocusGainedFrame" class="member private field">
+	<h4 class="member-name">mFocusGainedFrame</h4>
+	<div class="member-signature"><span class="kw">u64</span> mFocusGainedFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsMouseOver" class="member private field">
+	<h4 class="member-name">mIsMouseOver</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsMouseOver</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mState" class="member private field">
+	<h4 class="member-name">mState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIElementState.html">GUIElementState</a> mState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mText" class="member private field">
+	<h4 class="member-name">mText</h4>
+	<div class="member-signature">String mText</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCharCount" class="member private field">
+	<h4 class="member-name">mCharCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mCharCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFilter" class="member private field">
+	<h4 class="member-name">mFilter</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;)&gt; mFilter</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaretShown" class="member private field">
+	<h4 class="member-name">mCaretShown</h4>
+	<div class="member-signature"><span class="kw">bool</span> mCaretShown</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSelectionShown" class="member private field">
+	<h4 class="member-name">mSelectionShown</h4>
+	<div class="member-signature"><span class="kw">bool</span> mSelectionShown</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragInProgress" class="member private field">
+	<h4 class="member-name">mDragInProgress</h4>
+	<div class="member-signature"><span class="kw">bool</span> mDragInProgress</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

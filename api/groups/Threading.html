@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threading — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<article class="group-page">
+	<nav class="crumbs">
+		<a href="../index.html">API</a> / <span>Threading</span>
+	</nav>
+	<h1>Threading</h1>
+	<p class="group-desc"><a class="type-ref" href="../classes/b3d__Thread.html">Thread</a> manipulation and synchronization.</p>
+
+	
+
+	
+
+	
+
+	
+	<section>
+		<h2>Classes</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__SpinLock.html">SpinLock</a></code>
+				<span class="brief">— Synchronization primitive with low overhead.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ScopedSpinLock.html">ScopedSpinLock</a></code>
+				<span class="brief">— Provides a safer method for locking a spin lock as the lock will get automatically locked when this objected is
+created and unlocked as soon as it goes out of scope.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ThreadCoreMask.html">ThreadCoreMask</a></code>
+				<span class="brief">— Contains one or multiple logical CPU cores that a thread can run on.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ThreadAffinityPolicy.html">ThreadAffinityPolicy</a></code>
+				<span class="brief">— Assigns thread affinities to threads according to a particular policy.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__AnyOfThreadAffinityPolicy.html">AnyOfThreadAffinityPolicy</a></code>
+				<span class="brief">— Policy that returns affinity that allows a thread to execute on any of the cores
+provided to the policy.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__OneOfThreadAffinityPolicy.html">OneOfThreadAffinityPolicy</a></code>
+				<span class="brief">— Policy that returns an affinity that pins a thread to a single core.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Thread.html">Thread</a></code>
+				<span class="brief">— Wrapper for an OS thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__SchedulerTask.html">SchedulerTask</a></code>
+				<span class="brief">— Represents a function to execute using the <a class="type-ref" href="../classes/b3d__Scheduler.html">Scheduler</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Fiber.html">Fiber</a></code>
+				<span class="brief">— Fibers are light-weight alternatives to threads that allow for cooperative multitasking.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__SchedulerThread.html">SchedulerThread</a></code>
+				<span class="brief">— Represents a single worker thread within <a class="type-ref" href="../classes/b3d__Scheduler.html">Scheduler</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Scheduler.html">Scheduler</a></code>
+				<span class="brief">— Allows the caller to post tasks which will then be executed on one of the threads managed by the scheduler.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__Signal.html">Signal</a></code>
+				<span class="brief">— Similar to std::condition_variable, but also works with fibers in a way that allows waiting fibers to yield rather than blocking the thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__AsyncOp.html">AsyncOp</a></code>
+				<span class="brief">— Common base for all <a class="type-ref" href="../classes/b3d__TAsyncOp.html">TAsyncOp</a> specializations.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TAsyncOp.html">TAsyncOp</a></code>
+				<span class="brief">— Object you may use to check on the results of an asynchronous operation.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__PooledThread.html">PooledThread</a></code>
+				<span class="brief">— Wrapper around a thread that is used within <a class="type-ref" href="../classes/b3d__ThreadPool.html">ThreadPool</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TPooledThread.html">TPooledThread</a></code>
+				<span class="brief">— Wrapper around a thread that is used within <a class="type-ref" href="../classes/b3d__ThreadPool.html">ThreadPool</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__ThreadPool.html">ThreadPool</a></code>
+				<span class="brief">— Class that maintains a pool of threads we can easily retrieve and use for any task.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Structs</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__CPUCore.html">CPUCore</a></code>
+				<span class="brief">— Provides information about, and unique identifies a single CPU core.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">CPUCore::</span><a href="../classes/b3d__CPUCore__WindowsInformation.html">WindowsInformation</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">CPUCore::</span><a href="../classes/b3d__CPUCore__PthreadInformation.html">PthreadInformation</a></code>
+				
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__SchedulerInformation.html">SchedulerInformation</a></code>
+				<span class="brief">— Information describing a <a class="type-ref" href="../classes/b3d__Scheduler.html">Scheduler</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__SchedulerCreateInformation.html">SchedulerCreateInformation</a></code>
+				<span class="brief">— Information used for creating a new <a class="type-ref" href="../classes/b3d__Scheduler.html">Scheduler</a>.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Enums</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__SchedulerTaskFlag.html">SchedulerTaskFlag</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Flags.html">Flags</a> that control the behaviour of a <a class="type-ref" href="../classes/b3d__SchedulerTask.html">SchedulerTask</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">SchedulerThread::</span><a href="../enums/b3d__SchedulerThread__Mode.html">Mode</a></code>
+				<span class="brief">— Modes that the scheduler thread can be in.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+
+	
+	<section class="internal-section">
+		<h2>Internal</h2>
+		<p class="group-desc">Symbols intended for engine-internal use. Not part of the public API.</p>
+		
+		<section>
+			<h3>Classes</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__ThreadNoPolicy.html">ThreadNoPolicy</a></code>
+				<span class="brief">— Policy used for thread start
+
+&amp;
+end used by the <a class="type-ref" href="../classes/b3d__ThreadPool.html">ThreadPool</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TThreadPool.html">TThreadPool</a></code>
+				<span class="brief">— Class that maintains a pool of threads we can easily retrieve and use for any task.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Structs</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">SchedulerThread::</span><a href="../classes/b3d__SchedulerThread__WaitingFibers.html">WaitingFibers</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__SchedulerThread__WaitingFibers.html#mem-public-Contains">Contains</a> all fibers waiting for a timeout.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">SchedulerThread::WaitingFibers::</span><a href="../classes/b3d__SchedulerThread__WaitingFibers__WaitingFiber.html">WaitingFiber</a></code>
+				<span class="brief">— Contains information about a waiting fiber.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">detail::</span><a href="../classes/b3d__detail__NullMutex.html">NullMutex</a></code>
+				<span class="brief">— No-op mutex for ThreadUnsafe events.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">detail::</span><a href="../classes/b3d__detail__NullLock.html">NullLock</a></code>
+				<span class="brief">— No-op RAII lock guard for ThreadUnsafe events.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__AsyncOpEmpty.html">AsyncOpEmpty</a></code>
+				<span class="brief">— Flag used for creating async operations signaling that we want to create an empty <a class="type-ref" href="../classes/b3d__AsyncOp.html">AsyncOp</a> with no internal memory storage.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__AsyncOpDataBase.html">AsyncOpDataBase</a></code>
+				<span class="brief">— Base structure for <a class="type-ref" href="../classes/b3d__AsyncOp.html">AsyncOp</a> data storage.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TAsyncOpData.html">TAsyncOpData</a></code>
+				<span class="brief">— Typed data structure that stores the return value inline.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Enums</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">Fiber::</span><a href="../enums/b3d__Fiber__State.html">State</a></code>
+				<span class="brief">— Describes the state a fiber may be in.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+	</section>
+	
+</article>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

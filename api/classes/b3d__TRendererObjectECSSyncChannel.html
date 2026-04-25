@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::TRendererObjectECSSyncChannel — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TRendererObjectECSSyncChannel</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPacketCount">
+		<code>GetPacketCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDirtyCount">
+		<code><span class="kw">static</span> GetDirtyCount(ecs::Registry &amp;registry) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code>Read(ecs::Registry &amp;registry, FrameAllocator &amp;allocator, <span class="kw">u32</span> count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreePacketStorage">
+		<code>FreePacketStorage(FrameAllocator &amp;allocator) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AllocatePacketStorage">
+		<code>AllocatePacketStorage(FrameAllocator &amp;allocator, <span class="kw">u32</span> count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPacketCount">
+		<code><span class="kw">u32</span> mPacketCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaximumPacketCount">
+		<code><span class="kw">u32</span> mMaximumPacketCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPackets">
+		<code>PacketType * mPackets</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRendererIds">
+		<code>RendererId * mRendererIds</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>TRendererObjectECSSyncChannel</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">TRendererObjectECSSyncChannel</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename Derived, typename PacketType, typename DirtyTagType, typename ...FragmentTypes&gt;</code></div>
+			
+			
+			<div class="description"><p>CRTP interface that serves as a helper to synchronize data between the main and render thread.</p>
+<p>A single channel
+is used to synchronize data from one or multiple ECS fragments from the main thread, into a single packet struct which
+is then sent to the render thread to be applied.</p>
+<p>Different channels can be defined for different purposes. For example one channel might be used for only updating object
+transform (fast path), and other channel for more substantial updates (e.g. renderable mesh or material changed). Generally
+each channel type also requires its own ECS dirty tag.</p>
+<p>Derived types must provide:</p>
+<ul>
+<li>void CreateAndPopulatePacket(FragmentTypes</li>
+</ul>
+<p>&amp;</p>
+<p>... fragments, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a></p>
+<p>&amp;
+allocator)</p>
+<ul>
+<li>Must call CreatePacket() to create a packet with data to sync, then populate it with data from .</li>
+<li>void ApplyPacket(PacketType</li>
+</ul>
+<p>&amp;
+packet, PackedRendererId rendererId, StorageType</p>
+<p>&amp;
+storage)</p>
+<ul>
+<li>Use provided
+to access the render thread packed array data for the object from ,
+then
+update it to latest version using the data you stored in .</li>
+</ul>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>Derived</code></th><td><p>CRTP derived type.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>PacketType</code></th><td><p><a class="type-ref" href="b3d__Any__Data.html">Data</a> type that will store the intermediate data being transferred.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>DirtyTagType</code></th><td><p>ECS tag type used to mark dirty entities (e.g. <a class="type-ref" href="b3d__ecs__RenderableDirty.html">ecs::RenderableDirty</a>). CreateAndPopulatePacket() will be called for each dirty entity.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>FragmentTypes</code></th><td><p>ECS fragment types included in the view and passed to CreateAndPopulatePacket (e.g. <a class="type-ref" href="b3d__ecs__Renderable.html">ecs::Renderable</a>, <a class="type-ref" href="b3d__ecs__WorldTransform.html">ecs::WorldTransform</a>, <a class="type-ref" href="b3d__ecs__RenderableId.html">ecs::RenderableId</a>).</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetPacketCount" class="member public method">
+	<h4 class="member-name">GetPacketCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetPacketCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of packets that have been added to this channel.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDirtyCount" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetDirtyCount</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u32</span> GetDirtyCount(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry)</div>
+	<p class="brief">Returns the number of entities marked with DirtyTag in the registry.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name">Read</h4>
+	<div class="member-signature"><span class="kw">void</span> Read(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">u32</span> count)</div>
+	<p class="brief">Allocates the packet storage, iterates all dirty entities, populating packet data via Derived::CreateAndPopulatePacket().</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-FreePacketStorage" class="member private method">
+	<h4 class="member-name">FreePacketStorage</h4>
+	<div class="member-signature"><span class="kw">void</span> FreePacketStorage(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Frees the frame-allocated packet and renderer ID arrays.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AllocatePacketStorage" class="member private method">
+	<h4 class="member-name">AllocatePacketStorage</h4>
+	<div class="member-signature"><span class="kw">void</span> AllocatePacketStorage(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">u32</span> count)</div>
+	<p class="brief">Allocate internal arrays for
+of packet data and renderer ID entries using .</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mPacketCount" class="member private field">
+	<h4 class="member-name">mPacketCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mPacketCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaximumPacketCount" class="member private field">
+	<h4 class="member-name">mMaximumPacketCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mMaximumPacketCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPackets" class="member private field">
+	<h4 class="member-name">mPackets</h4>
+	<div class="member-signature">PacketType * mPackets</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRendererIds" class="member private field">
+	<h4 class="member-name">mRendererIds</h4>
+	<div class="member-signature">RendererId * mRendererIds</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

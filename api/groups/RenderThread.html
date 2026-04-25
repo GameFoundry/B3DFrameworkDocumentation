@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Render thread — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<article class="group-page">
+	<nav class="crumbs">
+		<a href="../index.html">API</a> / <span>Render thread</span>
+	</nav>
+	<h1>Render thread</h1>
+	<p class="group-desc">Core objects and interaction with the render thread.</p>
+
+	
+
+	
+
+	
+
+	
+	<section>
+		<h2>Classes</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__CoreSyncData.html">CoreSyncData</a></code>
+				<span class="brief">— Helper class for syncing dirty data from <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a> to <a class="type-ref" href="../classes/b3d__render__RenderProxy.html">RenderProxy</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RenderThread.html">RenderThread</a></code>
+				<span class="brief">— Manager for the render thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../classes/b3d__render__RenderProxy.html">RenderProxy</a></code>
+				<span class="brief">— Represents a partial copy of a <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a>,  meant to be used specifically on the render thread.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__CoreObject.html">CoreObject</a></code>
+				<span class="brief">— Provides a standardized way to initialize/destroy objects, a unique runtime ID for each object, and a way to specify dependant <a class="type-ref" href="../classes/b3d__CoreObject.html#mem-protected-CoreObject">CoreObject</a>s.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Structs</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a></code>
+				<span class="brief">— Packet containing data for synchronizing a <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a> with its <a class="type-ref" href="../classes/b3d__render__RenderProxy.html">RenderProxy</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">implementation::</span><a href="../classes/b3d__implementation__RenderProxySyncPacketType.html">RenderProxySyncPacketType</a></code>
+				<span class="brief">— Defines an intermediate type used for storing data of type T in a <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><span class="qname-ns">implementation::</span><a href="../classes/b3d__implementation__RenderProxySyncPacketTypeInitializeWithAllocator.html">RenderProxySyncPacketTypeInitializeWithAllocator</a></code>
+				<span class="brief">— Initializes an intermediate type used for storing data of type T in a <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> with an allocator if needed.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Enums</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><span class="qname-ns">render::</span><a href="../enums/b3d__render__RenderProxyFlag.html">RenderProxyFlag</a></code>
+				<span class="brief">— Represents the current state of a <a class="type-ref" href="../classes/b3d__render__RenderProxy.html">RenderProxy</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__CoreObjectFlag.html">CoreObjectFlag</a></code>
+				<span class="brief">— Represents the current state of a <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a>.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Free functions</h2>
+		
+		
+		<div id="fn-GetRenderThread" class="member free-function">
+			<h3>GetRenderThread</h3>
+			<pre class="signature"><code>RenderThread &amp;GetRenderThread()</code></pre>
+			<p class="brief">Returns the render thread manager used for dealing with the render thread from external threads.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AssertIfNotRenderThread" class="member free-function">
+			<h3>AssertIfNotRenderThread</h3>
+			<pre class="signature"><code>void AssertIfNotRenderThread()</code></pre>
+			<p class="brief">Throws an exception if current thread isn't the render thread.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-AssertIfRenderThread" class="member free-function">
+			<h3>AssertIfRenderThread</h3>
+			<pre class="signature"><code>void AssertIfRenderThread()</code></pre>
+			<p class="brief">Throws an exception if current thread is the render thread.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-EnsureRenderThread" class="member free-function">
+			<h3>EnsureRenderThread</h3>
+			<pre class="signature"><code>inline bool EnsureRenderThread()</code></pre>
+			<p class="brief">Returns false if currently not at the render thread, and triggers an ensure.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetRenderProxy" class="member free-function">
+			<h3>GetRenderProxy</h3>
+			<pre class="signature"><code>T &amp;&amp;GetRenderProxy(T &amp;&amp;value, std::enable_if_t&lt;!B3DIsSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value &amp;&amp; !B3DIsWeakSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value&gt; * = 0)</code></pre>
+			<p class="brief"><a class="type-ref" href="../classes/b3d__Pass.html">Pass</a> non-shared-pointers as is, they aren't core objects.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetRenderProxy-1" class="member free-function">
+			<h3>GetRenderProxy</h3>
+			<pre class="signature"><code>T &amp;&amp;GetRenderProxy(T &amp;&amp;value, std::enable_if_t&lt;(B3DIsSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value || B3DIsWeakSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value) &amp;&amp; !std::is_class&lt;std::decay_t&lt;typename std::decay_t&lt;T&gt;::element_type&gt;&gt;::value&gt; * = 0)</code></pre>
+			<p class="brief"><a class="type-ref" href="../classes/b3d__Pass.html">Pass</a> shared-pointers to non-classes as is, they aren't core objects.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetRenderProxy-2" class="member free-function">
+			<h3>GetRenderProxy</h3>
+			<pre class="signature"><code>T &amp;&amp;GetRenderProxy(T &amp;&amp;value, std::enable_if_t&lt;(B3DIsSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value || B3DIsWeakSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value) &amp;&amp; (std::is_class&lt;std::decay_t&lt;typename std::decay_t&lt;T&gt;::element_type&gt;&gt;::value &amp;&amp; !std::is_base_of&lt;CoreObject, std::decay_t&lt;typename std::decay_t&lt;T&gt;::element_type&gt;&gt;::value)&gt; * = 0)</code></pre>
+			<p class="brief"><a class="type-ref" href="../classes/b3d__Pass.html">Pass</a> shared-pointers to classes that don't derive from <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a> as is, they aren't core objects.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetRenderProxy-3" class="member free-function">
+			<h3>GetRenderProxy</h3>
+			<pre class="signature"><code>decltype(B3DGetRenderProxy(std::declval&lt;T&gt;())) GetRenderProxy(T &amp;&amp;value, std::enable_if_t&lt;B3DIsSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value &amp;&amp; (std::is_class&lt;std::decay_t&lt;typename std::decay_t&lt;T&gt;::element_type&gt;&gt;::value &amp;&amp; std::is_base_of&lt;CoreObject, std::decay_t&lt;typename std::decay_t&lt;T&gt;::element_type&gt;&gt;::value)&gt; * = 0)</code></pre>
+			<p class="brief">Convert shared-pointers with classes that derive from <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a> to their <a class="type-ref" href="../classes/b3d__render__RenderProxy.html">RenderProxy</a> variants.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetRenderProxy-4" class="member free-function">
+			<h3>GetRenderProxy</h3>
+			<pre class="signature"><code>decltype(B3DGetRenderProxy(std::declval&lt;T&gt;())) GetRenderProxy(T &amp;&amp;value, std::enable_if_t&lt;(B3DIsWeakSharedPointer&lt;std::decay_t&lt;T&gt;&gt;::value) &amp;&amp; (std::is_class&lt;std::decay_t&lt;typename std::decay_t&lt;T&gt;::element_type&gt;&gt;::value &amp;&amp; std::is_base_of&lt;CoreObject, std::decay_t&lt;typename std::decay_t&lt;T&gt;::element_type&gt;&gt;::value)&gt; * = 0)</code></pre>
+			<p class="brief">Convert shared-pointers with classes that derive from <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a> to their <a class="type-ref" href="../classes/b3d__render__RenderProxy.html">RenderProxy</a> variants.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RenderProxySyncField" class="member free-function">
+			<h3>RenderProxySyncField</h3>
+			<pre class="signature"><code>void RenderProxySyncField(FieldTypeA &amp;a, FieldTypeB &amp;b, std::enable_if_t&lt;!IsRenderProxy&gt; * = 0)</code></pre>
+			<p class="brief">Copies a field from the non-core object into the field in the <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RenderProxySyncField-1" class="member free-function">
+			<h3>RenderProxySyncField</h3>
+			<pre class="signature"><code>void RenderProxySyncField(FieldTypeA &amp;a, FieldTypeB &amp;b, std::enable_if_t&lt;IsRenderProxy&gt; * = 0)</code></pre>
+			<p class="brief">Copies a field from the <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> to a core object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RenderProxySyncField-2" class="member free-function">
+			<h3>RenderProxySyncField</h3>
+			<pre class="signature"><code>void RenderProxySyncField(RenderProxySyncVector&lt;FieldTypeA&gt; &amp;a, Vector&lt;FieldTypeB&gt; &amp;b, std::enable_if_t&lt;!IsRenderProxy&gt; * = 0)</code></pre>
+			<p class="brief">Copies an array from the non-core object into the field in the <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RenderProxySyncField-3" class="member free-function">
+			<h3>RenderProxySyncField</h3>
+			<pre class="signature"><code>void RenderProxySyncField(RenderProxySyncVector&lt;FieldTypeA&gt; &amp;a, Vector&lt;FieldTypeB&gt; &amp;b, std::enable_if_t&lt;IsRenderProxy&gt; * = 0)</code></pre>
+			<p class="brief">Copies an array from the <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> to a core object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RenderProxySyncField-4" class="member free-function">
+			<h3>RenderProxySyncField</h3>
+			<pre class="signature"><code>void RenderProxySyncField(RenderProxySyncVector&lt;FieldTypeA&gt; &amp;a, TInlineArray&lt;FieldTypeB, N&gt; &amp;b, std::enable_if_t&lt;!IsRenderProxy&gt; * = 0)</code></pre>
+			<p class="brief">Copies an array from the non-core object into the field in the <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-RenderProxySyncField-5" class="member free-function">
+			<h3>RenderProxySyncField</h3>
+			<pre class="signature"><code>void RenderProxySyncField(RenderProxySyncVector&lt;FieldTypeA&gt; &amp;a, TInlineArray&lt;FieldTypeB, N&gt; &amp;b, std::enable_if_t&lt;IsRenderProxy&gt; * = 0)</code></pre>
+			<p class="brief">Copies an array from the <a class="type-ref" href="../classes/b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> to a core object.</p>
+			
+			
+			
+			
+		</div>
+		
+	
+	</section>
+	
+
+	
+	<section class="internal-section">
+		<h2>Internal</h2>
+		<p class="group-desc">Symbols intended for engine-internal use. Not part of the public API.</p>
+		
+		<section>
+			<h3>Classes</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__CoreObjectManager.html">CoreObjectManager</a></code>
+				<span class="brief">— Manager that keeps track of all active <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a>s.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Structs</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">CoreObjectManager::</span><a href="../classes/b3d__CoreObjectManager__PerObjectSyncData.html">PerObjectSyncData</a></code>
+				<span class="brief">— Stores dirty data that is to be transferred from main thread to render thread part of a <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a>, for a single
+object.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">CoreObjectManager::</span><a href="../classes/b3d__CoreObjectManager__PerFrameSyncData.html">PerFrameSyncData</a></code>
+				<span class="brief">— Stores dirty data that is to be transferred from main thread to thread thread part of a <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a>, for all dirty
+objects in one frame.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">CoreObjectManager::</span><a href="../classes/b3d__CoreObjectManager__DirtyObjectData.html">DirtyObjectData</a></code>
+				<span class="brief">— Contains information about a dirty <a class="type-ref" href="../classes/b3d__CoreObject.html">CoreObject</a> that requires syncing to the render thread.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		
+	</section>
+	
+</article>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

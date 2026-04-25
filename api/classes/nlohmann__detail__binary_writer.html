@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::binary_writer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">binary_writer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-binary_writer-BasicJsonType--CharType-">
+		<code><span class="kw">explicit</span> binary_writer&lt;BasicJsonType, CharType&gt;(output_adapter_t&lt;CharType&gt; adapter)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-write_cbor">
+		<code>write_cbor(<span class="kw">const</span> BasicJsonType &amp;j) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-write_msgpack">
+		<code>write_msgpack(<span class="kw">const</span> BasicJsonType &amp;j) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-write_ubjson">
+		<code>write_ubjson(<span class="kw">const</span> BasicJsonType &amp;j, <span class="kw">const</span> <span class="kw">bool</span> use_count, <span class="kw">const</span> <span class="kw">bool</span> use_type, <span class="kw">const</span> <span class="kw">bool</span> add_prefix = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ubjson_prefix">
+		<code>ubjson_prefix(<span class="kw">const</span> BasicJsonType &amp;j) <span class="kw">const</span> <span class="kw">noexcept</span> -&gt; CharType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_cbor_float_prefix">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> get_cbor_float_prefix(<span class="kw">float</span>) -&gt; CharType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_cbor_float_prefix-1">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> get_cbor_float_prefix(<span class="kw">double</span>) -&gt; CharType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_msgpack_float_prefix">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> get_msgpack_float_prefix(<span class="kw">float</span>) -&gt; CharType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_msgpack_float_prefix-1">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> get_msgpack_float_prefix(<span class="kw">double</span>) -&gt; CharType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_float_prefix">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> get_ubjson_float_prefix(<span class="kw">float</span>) -&gt; CharType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_float_prefix-1">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> get_ubjson_float_prefix(<span class="kw">double</span>) -&gt; CharType</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-is_little_endian">
+		<code><span class="kw">const</span> <span class="kw">bool</span> is_little_endian</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-oa">
+		<code>output_adapter_t&lt;CharType&gt; oa</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>binary_writer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::binary_writer</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename BasicJsonType, typename CharType&gt;</code></div>
+			
+			
+			<div class="description"><p>serialization to CBOR and MessagePack values</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-binary_writer-BasicJsonType--CharType-" class="member public method">
+	<h4 class="member-name">binary_writer&lt;BasicJsonType, CharType&gt;</h4>
+	<div class="member-signature"><span class="kw">explicit</span> <a class="type-ref" href="nlohmann__detail__binary_writer.html">binary_writer</a>&lt;BasicJsonType, CharType&gt;(output_adapter_t&lt;CharType&gt; adapter)</div>
+	<p class="brief">create a binary writer</p>
+	
+	
+	
+	<dl class="params">
+	<dt>adapter</dt><dd>output adapter to write to</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-write_cbor" class="member public method">
+	<h4 class="member-name">write_cbor</h4>
+	<div class="member-signature"><span class="kw">void</span> write_cbor(<span class="kw">const</span> BasicJsonType &amp;j)</div>
+	<p class="brief">[in] j  JSON value to serialize</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-write_msgpack" class="member public method">
+	<h4 class="member-name">write_msgpack</h4>
+	<div class="member-signature"><span class="kw">void</span> write_msgpack(<span class="kw">const</span> BasicJsonType &amp;j)</div>
+	<p class="brief">[in] j  JSON value to serialize</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-write_ubjson" class="member public method">
+	<h4 class="member-name">write_ubjson</h4>
+	<div class="member-signature"><span class="kw">void</span> write_ubjson(<span class="kw">const</span> BasicJsonType &amp;j, <span class="kw">const</span> <span class="kw">bool</span> use_count, <span class="kw">const</span> <span class="kw">bool</span> use_type, <span class="kw">const</span> <span class="kw">bool</span> add_prefix = <span class="kw">true</span>)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>j</dt><dd>JSON value to serialize</dd><dt>use_count</dt><dd>whether to use '#' prefixes (optimized format)</dd><dt>use_type</dt><dd>whether to use '$' prefixes (optimized format)</dd><dt>add_prefix</dt><dd>whether prefixes need to be used for this value</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-ubjson_prefix" class="member private method">
+	<h4 class="member-name">ubjson_prefix</h4>
+	<div class="member-signature">CharType ubjson_prefix(<span class="kw">const</span> BasicJsonType &amp;j) <span class="kw">const</span> <span class="kw">noexcept</span></div>
+	<p class="brief">determine the type prefix of container values</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-get_cbor_float_prefix" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>get_cbor_float_prefix</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> CharType get_cbor_float_prefix(<span class="kw">float</span>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-get_cbor_float_prefix-1" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>get_cbor_float_prefix</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> CharType get_cbor_float_prefix(<span class="kw">double</span>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-get_msgpack_float_prefix" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>get_msgpack_float_prefix</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> CharType get_msgpack_float_prefix(<span class="kw">float</span>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-get_msgpack_float_prefix-1" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>get_msgpack_float_prefix</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> CharType get_msgpack_float_prefix(<span class="kw">double</span>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-get_ubjson_float_prefix" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>get_ubjson_float_prefix</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> CharType get_ubjson_float_prefix(<span class="kw">float</span>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-get_ubjson_float_prefix-1" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>get_ubjson_float_prefix</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> CharType get_ubjson_float_prefix(<span class="kw">double</span>)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-is_little_endian" class="member private field">
+	<h4 class="member-name">is_little_endian</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">bool</span> is_little_endian</div>
+	<p class="brief">whether we can assume little endianess</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-oa" class="member private field">
+	<h4 class="member-name">oa</h4>
+	<div class="member-signature">output_adapter_t&lt;CharType&gt; oa</div>
+	<p class="brief">the output</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

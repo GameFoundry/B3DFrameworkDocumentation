@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUICulling — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUICulling</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUICulling">
+		<code>GUICulling(<span class="kw">const</span> TArrayView&lt;GUIElement *&gt; &amp;elements, <span class="kw">float</span> maximumQuadTreeSize = 5.0E+4F)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RebuildQuadTree">
+		<code>RebuildQuadTree(<span class="kw">const</span> TArrayView&lt;GUIElement *&gt; &amp;elements) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateVisibleElements">
+		<code>UpdateVisibleElements(<span class="kw">const</span> Area2 &amp;bounds) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterElement">
+		<code>RegisterElement(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterElement">
+		<code>UnregisterElement(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearElements">
+		<code>ClearElements() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVisibleElements">
+		<code>GetVisibleElements() <span class="kw">const</span> -&gt; <span class="kw">const</span> TInlineArray&lt;GUIElement *, 4&gt; &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCullingQueryIndex">
+		<code><span class="kw">u8</span> mCullingQueryIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mQuadTree">
+		<code>UPtr&lt;GUIElementQuadTree&gt; mQuadTree</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNonCulledElements">
+		<code>UnorderedMap&lt;GUIElement *, GUIElementCullInformation&gt; mNonCulledElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVisibleElements">
+		<code>TInlineArray&lt;GUIElement *, 4&gt; mVisibleElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaximumQuadTreeSize">
+		<code><span class="kw">float</span> mMaximumQuadTreeSize</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUICulling</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUICulling</code>
+			</h1>
+			
+			
+			<div class="description"><p>Object that maintains a list of GUI elements visible within a certain area.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUICulling" class="member public method">
+	<h4 class="member-name">GUICulling</h4>
+	<div class="member-signature">GUICulling(<span class="kw">const</span> <a class="type-ref" href="b3d__TArrayView.html">TArrayView</a>&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *&gt; &amp;elements, <span class="kw">float</span> maximumQuadTreeSize = 5.0E+4F)</div>
+	<p class="brief">Builds a quad-tree from provided child elements and their current relative positions and size.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>elements</dt><dd>Elements to register into the quad-tree.</dd><dt>maximumQuadTreeSize</dt><dd>Maximum allowed bounds of the internal quad tree.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-RebuildQuadTree" class="member public method">
+	<h4 class="member-name">RebuildQuadTree</h4>
+	<div class="member-signature"><span class="kw">void</span> RebuildQuadTree(<span class="kw">const</span> <a class="type-ref" href="b3d__TArrayView.html">TArrayView</a>&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *&gt; &amp;elements)</div>
+	<p class="brief">Recreates the internal quad-tree and adds all the provided elements.</p>
+	<div class="description"><p>The elements should be the same as currently in the quad-tree.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UpdateVisibleElements" class="member public method">
+	<h4 class="member-name">UpdateVisibleElements</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateVisibleElements(<span class="kw">const</span> <a class="type-ref" href="b3d__simd__Area2.html">Area2</a> &amp;bounds)</div>
+	<p class="brief">Traverses the built oct-tree and tags all elements within the provided bounds as visible, and the remainder as invisible.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterElement" class="member public method">
+	<h4 class="member-name">RegisterElement</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Sets up necessary information for culling the provided element.</p>
+	<div class="description"><p>Should be called on every element added to the layout, if culling is enabled.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterElement" class="member public method">
+	<h4 class="member-name">UnregisterElement</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Removes the element from culling related data structures.</p>
+	<div class="description"><p>Should be called before the element is removed from the layout, if culling is enabled.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ClearElements" class="member public method">
+	<h4 class="member-name">ClearElements</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearElements()</div>
+	<p class="brief">Clears quad-tree IDs and culling flags from all the child elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVisibleElements" class="member public method">
+	<h4 class="member-name">GetVisibleElements</h4>
+	<div class="member-signature"><span class="kw">const</span> TInlineArray&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *, 4&gt; &amp;GetVisibleElements() <span class="kw">const</span></div>
+	<p class="brief">Returns currently visible elements.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCullingQueryIndex" class="member private field">
+	<h4 class="member-name">mCullingQueryIndex</h4>
+	<div class="member-signature"><span class="kw">u8</span> mCullingQueryIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mQuadTree" class="member private field">
+	<h4 class="member-name">mQuadTree</h4>
+	<div class="member-signature">UPtr&lt;GUIElementQuadTree&gt; mQuadTree</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNonCulledElements" class="member private field">
+	<h4 class="member-name">mNonCulledElements</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *, <a class="type-ref" href="b3d__GUICulling__GUIElementCullInformation.html">GUIElementCullInformation</a>&gt; mNonCulledElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVisibleElements" class="member private field">
+	<h4 class="member-name">mVisibleElements</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *, 4&gt; mVisibleElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaximumQuadTreeSize" class="member private field">
+	<h4 class="member-name">mMaximumQuadTreeSize</h4>
+	<div class="member-signature"><span class="kw">float</span> mMaximumQuadTreeSize</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

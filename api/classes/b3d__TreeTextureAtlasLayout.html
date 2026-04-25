@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TreeTextureAtlasLayout — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TreeTextureAtlasLayout</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TreeTextureAtlasLayout">
+		<code>TreeTextureAtlasLayout(<span class="kw">const</span> TreeTextureAtlasLayoutSettings &amp;settings = TreeTextureAtlasLayoutSettings())</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddElement">
+		<code>AddElement(<span class="kw">const</span> Size2UI &amp;size) -&gt; TOptional&lt;Allocation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveElement">
+		<code>RemoveElement(<span class="kw">u32</span> pageId, <span class="kw">u32</span> nodeId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Grow">
+		<code>Grow(<span class="kw">const</span> Size2UI &amp;newSize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEmpty">
+		<code>IsEmpty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPageEmpty">
+		<code>IsPageEmpty(<span class="kw">u32</span> pageId) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSize">
+		<code>GetSize() <span class="kw">const</span> -&gt; <span class="kw">const</span> Size2UI &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetFreeNodeBucketForSize">
+		<code>GetFreeNodeBucketForSize(Page &amp;page, <span class="kw">const</span> Size2UI &amp;size) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AlignSize">
+		<code>AlignSize(<span class="kw">const</span> Size2UI &amp;size) <span class="kw">const</span> -&gt; Size2UI</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PadSize">
+		<code>PadSize(<span class="kw">const</span> Size2UI &amp;size) <span class="kw">const</span> -&gt; Size2UI</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Split">
+		<code>Split(<span class="kw">const</span> Node &amp;nodeToSplit, <span class="kw">const</span> Size2UI &amp;requiredSize) <span class="kw">const</span> -&gt; NodeSplitResult</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FindBestFreeNode">
+		<code>FindBestFreeNode(Page &amp;page, <span class="kw">const</span> Size2UI &amp;size) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RegisterFreeNode">
+		<code>RegisterFreeNode(Page &amp;page, <span class="kw">u32</span> nodeId, <span class="kw">const</span> Size2UI &amp;size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AllocateNode">
+		<code>AllocateNode() -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreeNode">
+		<code>FreeNode(<span class="kw">u32</span> nodeId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AllocatePage">
+		<code>AllocatePage() -&gt; Page</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreePage">
+		<code>FreePage(<span class="kw">u32</span> pageId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MergeWithNextSibling">
+		<code>MergeWithNextSibling(<span class="kw">u32</span> nodeId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSettings">
+		<code>TreeTextureAtlasLayoutSettings mSettings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNodes">
+		<code>Vector&lt;Node&gt; mNodes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPages">
+		<code>TInlineArray&lt;Page, 2&gt; mPages</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUnusedNodeListHead">
+		<code><span class="kw">u32</span> mUnusedNodeListHead</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Image.html">Image</a>
+				
+			
+			/ <span>TreeTextureAtlasLayout</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TreeTextureAtlasLayout</code>
+			</h1>
+			
+			
+			<div class="description"><p>Organizes a set of textures into a single larger texture (an atlas) by minimizing empty space.</p>
+<p>Uses a tree structure to minimize wasted space. Elements
+can be dynamically added and removed from the layout.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-TreeTextureAtlasLayout" class="member public method">
+	<h4 class="member-name">TreeTextureAtlasLayout</h4>
+	<div class="member-signature">TreeTextureAtlasLayout(<span class="kw">const</span> <a class="type-ref" href="b3d__TreeTextureAtlasLayoutSettings.html">TreeTextureAtlasLayoutSettings</a> &amp;settings = <a class="type-ref" href="b3d__TreeTextureAtlasLayoutSettings.html">TreeTextureAtlasLayoutSettings</a>())</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-AddElement" class="member public method">
+	<h4 class="member-name">AddElement</h4>
+	<div class="member-signature">TOptional&lt;<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Allocation.html">Allocation</a>&gt; AddElement(<span class="kw">const</span> Size2UI &amp;size)</div>
+	<p class="brief">Attempts to add a new element in the layout.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>size</dt><dd>Size of the element to add, in pixels.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Location at which the element was stored, or null if no free space was located.</p>
+	
+</div><div id="mem-public-RemoveElement" class="member public method">
+	<h4 class="member-name">RemoveElement</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveElement(<span class="kw">u32</span> pageId, <span class="kw">u32</span> nodeId)</div>
+	<p class="brief">Removes an element from the provided node.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Grow" class="member public method">
+	<h4 class="member-name">Grow</h4>
+	<div class="member-signature"><span class="kw">void</span> Grow(<span class="kw">const</span> Size2UI &amp;newSize)</div>
+	<p class="brief">Grows the atlas without changing existing allocations.</p>
+	<div class="description"><p>New size cannot be smaller than existing size.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Removes all entries from the layout.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsEmpty" class="member public method">
+	<h4 class="member-name">IsEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEmpty() <span class="kw">const</span></div>
+	<p class="brief">Checks have any elements been added to the layout.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsPageEmpty" class="member public method">
+	<h4 class="member-name">IsPageEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPageEmpty(<span class="kw">u32</span> pageId) <span class="kw">const</span></div>
+	<p class="brief">Checks is a specific page empty.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSize" class="member public method">
+	<h4 class="member-name">GetSize</h4>
+	<div class="member-signature"><span class="kw">const</span> Size2UI &amp;GetSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of the atlas texture, in pixels.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetFreeNodeBucketForSize" class="member private method">
+	<h4 class="member-name">GetFreeNodeBucketForSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetFreeNodeBucketForSize(<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Page.html">Page</a> &amp;page, <span class="kw">const</span> Size2UI &amp;size) <span class="kw">const</span></div>
+	<p class="brief">Finds a bucket that stores nodes of the provided size.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AlignSize" class="member private method">
+	<h4 class="member-name">AlignSize</h4>
+	<div class="member-signature">Size2UI AlignSize(<span class="kw">const</span> Size2UI &amp;size) <span class="kw">const</span></div>
+	<p class="brief">Aligns the provided size to the alignment requested in layout settings.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-PadSize" class="member private method">
+	<h4 class="member-name">PadSize</h4>
+	<div class="member-signature">Size2UI PadSize(<span class="kw">const</span> Size2UI &amp;size) <span class="kw">const</span></div>
+	<p class="brief">Applies padding to the size as requested in layout settings.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Split" class="member private method">
+	<h4 class="member-name">Split</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TreeTextureAtlasLayout__NodeSplitResult.html">NodeSplitResult</a> Split(<span class="kw">const</span> <a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a> &amp;nodeToSplit, <span class="kw">const</span> Size2UI &amp;requiredSize) <span class="kw">const</span></div>
+	<p class="brief">Splits a node and returns leftover rectangles, if there are any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FindBestFreeNode" class="member private method">
+	<h4 class="member-name">FindBestFreeNode</h4>
+	<div class="member-signature"><span class="kw">u32</span> FindBestFreeNode(<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Page.html">Page</a> &amp;page, <span class="kw">const</span> Size2UI &amp;size)</div>
+	<p class="brief">Finds the index of the best fitting node that can be the provided area.</p>
+	<div class="description"><p>Returns ~0u if no such node can be found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-RegisterFreeNode" class="member private method">
+	<h4 class="member-name">RegisterFreeNode</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterFreeNode(<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Page.html">Page</a> &amp;page, <span class="kw">u32</span> nodeId, <span class="kw">const</span> Size2UI &amp;size)</div>
+	<p class="brief">Registers the node in the appropriate free node bucket.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AllocateNode" class="member private method">
+	<h4 class="member-name">AllocateNode</h4>
+	<div class="member-signature"><span class="kw">u32</span> AllocateNode()</div>
+	<p class="brief">Allocates a new mode in the nodes array and returns the allocated index.</p>
+	<div class="description"><p>This method will attempt to recycle unused nodes before allocating new nodes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-FreeNode" class="member private method">
+	<h4 class="member-name">FreeNode</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeNode(<span class="kw">u32</span> nodeId)</div>
+	<p class="brief">Marks the node as unused and frees it for re-allocation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AllocatePage" class="member private method">
+	<h4 class="member-name">AllocatePage</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TreeTextureAtlasLayout__Page.html">Page</a> AllocatePage()</div>
+	<p class="brief">Allocates a new atlas page.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FreePage" class="member private method">
+	<h4 class="member-name">FreePage</h4>
+	<div class="member-signature"><span class="kw">void</span> FreePage(<span class="kw">u32</span> pageId)</div>
+	<p class="brief">Frees a page.</p>
+	<div class="description"><p>Assumes the page contains only the root node.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-MergeWithNextSibling" class="member private method">
+	<h4 class="member-name">MergeWithNextSibling</h4>
+	<div class="member-signature"><span class="kw">void</span> MergeWithNextSibling(<span class="kw">u32</span> nodeId)</div>
+	<p class="brief">Attempts to merge the next sibling of the provided node into the node, if the sibling exists and is free.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSettings" class="member private field">
+	<h4 class="member-name">mSettings</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TreeTextureAtlasLayoutSettings.html">TreeTextureAtlasLayoutSettings</a> mSettings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNodes" class="member private field">
+	<h4 class="member-name">mNodes</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a>&gt; mNodes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPages" class="member private field">
+	<h4 class="member-name">mPages</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Page.html">Page</a>, 2&gt; mPages</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUnusedNodeListHead" class="member private field">
+	<h4 class="member-name">mUnusedNodeListHead</h4>
+	<div class="member-signature"><span class="kw">u32</span> mUnusedNodeListHead</div>
+	<p class="brief">Index into mNodex of the first unused node, stored as a linked list. ~0u if no unused nodes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

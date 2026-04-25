@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIManager — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIManager</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIManager">
+		<code>GUIManager()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUIManager">
+		<code>~GUIManager() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterWidget">
+		<code>RegisterWidget(GUIWidget *widget) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterWidget">
+		<code>UnregisterWidget(GUIWidget *widget) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-QueueForDestroy">
+		<code>QueueForDestroy(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProcessDestroyQueue">
+		<code>ProcessDestroyQueue() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFocus">
+		<code>SetFocus(GUIInteractable *element, <span class="kw">bool</span> focus, <span class="kw">bool</span> clear) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCaretColor">
+		<code>SetCaretColor(<span class="kw">const</span> Color &amp;color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTextSelectionColor">
+		<code>SetTextSelectionColor(<span class="kw">const</span> Color &amp;color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCaretTexture">
+		<code>GetCaretTexture() <span class="kw">const</span> -&gt; <span class="kw">const</span> HSpriteTexture &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTextSelectionTexture">
+		<code>GetTextSelectionTexture() <span class="kw">const</span> -&gt; <span class="kw">const</span> HSpriteTexture &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCaretBlinkState">
+		<code>GetCaretBlinkState() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInputCaretTool">
+		<code>GetInputCaretTool() <span class="kw">const</span> -&gt; GUIInputCaret *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInputSelectionTool">
+		<code>GetInputSelectionTool() <span class="kw">const</span> -&gt; GUIInputSelection *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVectorSpriteAtlas">
+		<code>GetVectorSpriteAtlas() <span class="kw">const</span> -&gt; GUIVectorSpriteAtlas &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetInputBridge">
+		<code>SetInputBridge(<span class="kw">const</span> SPtr&lt;RenderTexture&gt; &amp;renderTex, <span class="kw">const</span> GUIInteractable *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WindowToBridgedCoords">
+		<code>WindowToBridgedCoords(<span class="kw">const</span> SPtr&lt;RenderTarget&gt; &amp;target, <span class="kw">const</span> GUIPhysicalPoint &amp;windowPos) <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBridgeWindow">
+		<code>GetBridgeWindow(<span class="kw">const</span> SPtr&lt;RenderTexture&gt; &amp;target) <span class="kw">const</span> -&gt; SPtr&lt;RenderWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBridgedElements">
+		<code>GetBridgedElements(<span class="kw">const</span> GUIWidget *widget, TInlineArray&lt;std::pair&lt;<span class="kw">const</span> GUIInteractable *, SPtr&lt;<span class="kw">const</span> RenderTarget&gt;&gt;, 4&gt; &amp;elements) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWidgetWindow">
+		<code>GetWidgetWindow(<span class="kw">const</span> GUIWidget &amp;widget) <span class="kw">const</span> -&gt; <span class="kw">const</span> RenderWindow *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateCaretTexture">
+		<code>UpdateCaretTexture() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateTextSelectionTexture">
+		<code>UpdateTextSelectionTexture() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DestroyRenderer">
+		<code>DestroyRenderer(render::GUIRenderer *renderer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ProcessDestroyQueueIteration">
+		<code>ProcessDestroyQueueIteration() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FindElementUnderPointer">
+		<code>FindElementUnderPointer(<span class="kw">const</span> GUIPhysicalPoint &amp;screenMousePos, <span class="kw">bool</span> buttonStates[3], <span class="kw">bool</span> shift, <span class="kw">bool</span> control, <span class="kw">bool</span> alt) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnPointerMoved">
+		<code>OnPointerMoved(<span class="kw">const</span> PointerEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnPointerReleased">
+		<code>OnPointerReleased(<span class="kw">const</span> PointerEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnPointerPressed">
+		<code>OnPointerPressed(<span class="kw">const</span> PointerEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnPointerDoubleClick">
+		<code>OnPointerDoubleClick(<span class="kw">const</span> PointerEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnTextInput">
+		<code>OnTextInput(<span class="kw">const</span> TextInputEvent &amp;event) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnInputCommandEntered">
+		<code>OnInputCommandEntered(InputCommandType commandType) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnVirtualButtonDown">
+		<code>OnVirtualButtonDown(<span class="kw">const</span> VirtualButton &amp;button, <span class="kw">u32</span> deviceIdx) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnMouseDragEnded">
+		<code>OnMouseDragEnded(<span class="kw">const</span> PointerEvent &amp;event, DragCallbackInfo &amp;dragInfo) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnWindowFocusGained">
+		<code>OnWindowFocusGained(RenderWindow &amp;win) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnWindowFocusLost">
+		<code>OnWindowFocusLost(RenderWindow &amp;win) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnMouseLeftWindow">
+		<code>OnMouseLeftWindow(RenderWindow &amp;win) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ButtonToGuiButton">
+		<code>ButtonToGuiButton(PointerEventButton pointerButton) <span class="kw">const</span> -&gt; GUIMouseButton</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetWidgetRelativePos">
+		<code>GetWidgetRelativePos(<span class="kw">const</span> GUIWidget *widget, <span class="kw">const</span> GUIPhysicalPoint &amp;screenPos) <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-HideTooltip">
+		<code>HideTooltip() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TabFocusFirst">
+		<code>TabFocusFirst() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TabFocusNext">
+		<code>TabFocusNext() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SendMouseEvent">
+		<code>SendMouseEvent(GUIInteractable *element, <span class="kw">const</span> GUIMouseEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SendTextInputEvent">
+		<code>SendTextInputEvent(GUIInteractable *element, <span class="kw">const</span> GUITextInputEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SendCommandEvent">
+		<code>SendCommandEvent(GUIInteractable *element, <span class="kw">const</span> GUICommandEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SendVirtualButtonEvent">
+		<code>SendVirtualButtonEvent(GUIInteractable *element, <span class="kw">const</span> GUIVirtualButtonEvent &amp;event) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWidgets">
+		<code>Vector&lt;WidgetInfo&gt; mWidgets</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderer">
+		<code>SPtr&lt;render::GUIRenderer&gt; mRenderer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScheduledForDestruction">
+		<code>Stack&lt;GUIElement *&gt; mScheduledForDestruction</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mElementsUnderPointer">
+		<code>Vector&lt;ElementInfoUnderPointer&gt; mElementsUnderPointer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNewElementsUnderPointer">
+		<code>Vector&lt;ElementInfoUnderPointer&gt; mNewElementsUnderPointer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveMouseButton">
+		<code>GUIMouseButton mActiveMouseButton</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveElements">
+		<code>Vector&lt;ElementInfo&gt; mActiveElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNewActiveElements">
+		<code>Vector&lt;ElementInfo&gt; mNewActiveElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mElementsInFocus">
+		<code>Vector&lt;ElementFocusInfo&gt; mElementsInFocus</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNewElementsInFocus">
+		<code>Vector&lt;ElementFocusInfo&gt; mNewElementsInFocus</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSavedFocusElements">
+		<code>UnorderedMap&lt;RenderWindow *, Vector&lt;ElementFocusInfo&gt;&gt; mSavedFocusElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mForcedClearFocus">
+		<code><span class="kw">bool</span> mForcedClearFocus</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mForcedFocusElements">
+		<code>Vector&lt;ElementForcedFocusInfo&gt; mForcedFocusElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mShowTooltip">
+		<code><span class="kw">bool</span> mShowTooltip</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTooltipElementHoverStart">
+		<code><span class="kw">float</span> mTooltipElementHoverStart</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInputCaret">
+		<code>GUIInputCaret * mInputCaret</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInputSelection">
+		<code>GUIInputSelection * mInputSelection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastPointerScreenPos">
+		<code>Vector2I mLastPointerScreenPos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragState">
+		<code>DragState mDragState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastPointerClickPos">
+		<code>GUIPhysicalPoint mLastPointerClickPos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragStartPos">
+		<code>GUIPhysicalPoint mDragStartPos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseEvent">
+		<code>GUIMouseEvent mMouseEvent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextInputEvent">
+		<code>GUITextInputEvent mTextInputEvent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandEvent">
+		<code>GUICommandEvent mCommandEvent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVirtualButtonEvent">
+		<code>GUIVirtualButtonEvent mVirtualButtonEvent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaretImage">
+		<code>HSpriteTexture mCaretImage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaretColor">
+		<code>Color mCaretColor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaretBlinkInterval">
+		<code><span class="kw">float</span> mCaretBlinkInterval</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCaretLastBlinkTime">
+		<code><span class="kw">float</span> mCaretLastBlinkTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsCaretOn">
+		<code><span class="kw">bool</span> mIsCaretOn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveCursor">
+		<code>CursorType mActiveCursor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextSelectionImage">
+		<code>HSpriteTexture mTextSelectionImage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextSelectionColor">
+		<code>Color mTextSelectionColor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInputBridge">
+		<code>Map&lt;SPtr&lt;<span class="kw">const</span> RenderTexture&gt;, <span class="kw">const</span> GUIInteractable *&gt; mInputBridge</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVectorSpriteAtlas">
+		<code>UPtr&lt;GUIVectorSpriteAtlas&gt; mVectorSpriteAtlas</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnPointerMovedConn">
+		<code>HEvent mOnPointerMovedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnPointerPressedConn">
+		<code>HEvent mOnPointerPressedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnPointerReleasedConn">
+		<code>HEvent mOnPointerReleasedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnPointerDoubleClick">
+		<code>HEvent mOnPointerDoubleClick</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnTextInputConn">
+		<code>HEvent mOnTextInputConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnInputCommandConn">
+		<code>HEvent mOnInputCommandConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOnVirtualButtonDown">
+		<code>HEvent mOnVirtualButtonDown</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragEndedConn">
+		<code>HEvent mDragEndedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWindowGainedFocusConn">
+		<code>HEvent mWindowGainedFocusConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWindowLostFocusConn">
+		<code>HEvent mWindowLostFocusConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseLeftWindowConn">
+		<code>HEvent mMouseLeftWindowConn</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIManager</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIManager</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;GUIManager&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Manages the rendering and input of all GUI widgets in the scene.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIManager" class="member public method">
+	<h4 class="member-name">GUIManager</h4>
+	<div class="member-signature">GUIManager()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUIManager" class="member public method">
+	<h4 class="member-name">~GUIManager</h4>
+	<div class="member-signature">~GUIManager() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterWidget" class="member public method">
+	<h4 class="member-name">RegisterWidget</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterWidget(<a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *widget)</div>
+	<p class="brief">Registers a newly created widget with the GUI manager.</p>
+	<div class="description"><p>This should be called by every GUI widget on creation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterWidget" class="member public method">
+	<h4 class="member-name">UnregisterWidget</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterWidget(<a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *widget)</div>
+	<p class="brief">Unregisters a GUI widget from the GUI manager.</p>
+	<div class="description"><p>This should be called by every GUI widget before getting deleted.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called once per frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-QueueForDestroy" class="member public method">
+	<h4 class="member-name">QueueForDestroy</h4>
+	<div class="member-signature"><span class="kw">void</span> QueueForDestroy(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Queues the GUI element for destruction.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> will be destroyed during the next call to update().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ProcessDestroyQueue" class="member public method">
+	<h4 class="member-name">ProcessDestroyQueue</h4>
+	<div class="member-signature"><span class="kw">void</span> ProcessDestroyQueue()</div>
+	<p class="brief">Forces all GUI elements that are queued for destruction to be destroyed immediately.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFocus" class="member public method">
+	<h4 class="member-name">SetFocus</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFocus(<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> *element, <span class="kw">bool</span> focus, <span class="kw">bool</span> clear)</div>
+	<p class="brief">Change the GUI element focus state.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>element</dt><dd><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> whose focus state to change</dd><dt>focus</dt><dd>Give the element focus or take it away.</dd><dt>clear</dt><dd>If true the focus will be cleared from any elements currently in focus. Otherwise
+the element will just be appended to the in-focus list (if enabling focus).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetCaretColor" class="member public method">
+	<h4 class="member-name">SetCaretColor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCaretColor(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color)</div>
+	<p class="brief">Changes the color of the input caret used in input boxes and similar controls.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTextSelectionColor" class="member public method">
+	<h4 class="member-name">SetTextSelectionColor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTextSelectionColor(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color)</div>
+	<p class="brief">Changes the text selection highlight color used in input boxes and similar controls.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCaretTexture" class="member public method">
+	<h4 class="member-name">GetCaretTexture</h4>
+	<div class="member-signature"><span class="kw">const</span> HSpriteTexture &amp;GetCaretTexture() <span class="kw">const</span></div>
+	<p class="brief">Returns the default caret texture used for rendering the input caret sprite.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTextSelectionTexture" class="member public method">
+	<h4 class="member-name">GetTextSelectionTexture</h4>
+	<div class="member-signature"><span class="kw">const</span> HSpriteTexture &amp;GetTextSelectionTexture() <span class="kw">const</span></div>
+	<p class="brief">Returns the default selection highlight texture used for rendering the selection highlight sprites.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCaretBlinkState" class="member public method">
+	<h4 class="member-name">GetCaretBlinkState</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetCaretBlinkState() <span class="kw">const</span></div>
+	<p class="brief">Checks is the input caret visible this frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInputCaretTool" class="member public method">
+	<h4 class="member-name">GetInputCaretTool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInputCaret.html">GUIInputCaret</a> *GetInputCaretTool() <span class="kw">const</span></div>
+	<p class="brief">Returns input caret helper tool that allows you to easily position and show an input caret in your GUI controls.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInputSelectionTool" class="member public method">
+	<h4 class="member-name">GetInputSelectionTool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInputSelection.html">GUIInputSelection</a> *GetInputSelectionTool() <span class="kw">const</span></div>
+	<p class="brief">Returns input selection helper tool that allows you to easily position and show an input selection highlight in
+your GUI controls.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVectorSpriteAtlas" class="member public method">
+	<h4 class="member-name">GetVectorSpriteAtlas</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIVectorSpriteAtlas.html">GUIVectorSpriteAtlas</a> &amp;GetVectorSpriteAtlas() <span class="kw">const</span></div>
+	<p class="brief">Returns an atlas that vector paths are rasterized into.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> GUI element using vector paths will register the path in this atlas.
+GUI manager will then rasterize the shapes before they are needed in GUI rendering.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetInputBridge" class="member public method">
+	<h4 class="member-name">SetInputBridge</h4>
+	<div class="member-signature"><span class="kw">void</span> SetInputBridge(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderTexture.html">RenderTexture</a>&gt; &amp;renderTex, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> *element)</div>
+	<p class="brief">Allows you to bridge GUI input from a GUI element into another render target.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>renderTex</dt><dd>The render target to which to bridge the input.</dd><dt>element</dt><dd>The element from which to bridge input. <a class="type-ref" href="b3d__Input.html">Input</a> will be transformed according to this
+elements position and size. Provide nullptr if you want to remove a bridge for the
+specified widget.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-WindowToBridgedCoords" class="member public method">
+	<h4 class="member-name">WindowToBridgedCoords</h4>
+	<div class="member-signature">GUIPhysicalPoint WindowToBridgedCoords(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderTarget.html">RenderTarget</a>&gt; &amp;target, <span class="kw">const</span> GUIPhysicalPoint &amp;windowPos) <span class="kw">const</span></div>
+	<p class="brief">Converts window coordinates to coordinates relative to the specified bridged render target (target displayed
+with a GUI element).</p>
+	<div class="description"><p>Returned coordinates will be relative to the bridge element.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> If provided widget has no bridge, coordinates are returned as is.</p>
+	
+</div><div id="mem-public-GetBridgeWindow" class="member public method">
+	<h4 class="member-name">GetBridgeWindow</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; GetBridgeWindow(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderTexture.html">RenderTexture</a>&gt; &amp;target) <span class="kw">const</span></div>
+	<p class="brief">Returns the render window that holds the GUI element that displays the provided render texture.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>target</dt><dd>Render texture to find the bridged window for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Window that displays the GUI element with the render texture, or null if the render texture
+is not bridged.</p>
+	
+</div><div id="mem-public-GetBridgedElements" class="member public method">
+	<h4 class="member-name">GetBridgedElements</h4>
+	<div class="member-signature"><span class="kw">void</span> GetBridgedElements(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *widget, TInlineArray&lt;std::pair&lt;<span class="kw">const</span> GUIInteractable *, SPtr&lt;<span class="kw">const</span> RenderTarget&gt;&gt;, 4&gt; &amp;elements)</div>
+	<p class="brief">Returns all GUI elements that have input bridging set up and belong to the provided GUI widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWidgetWindow" class="member public method">
+	<h4 class="member-name">GetWidgetWindow</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> *GetWidgetWindow(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> &amp;widget) <span class="kw">const</span></div>
+	<p class="brief">Returns the parent render window of the specified widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-UpdateCaretTexture" class="member private method">
+	<h4 class="member-name">UpdateCaretTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateCaretTexture()</div>
+	<p class="brief">Recreates the input caret texture.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateTextSelectionTexture" class="member private method">
+	<h4 class="member-name">UpdateTextSelectionTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTextSelectionTexture()</div>
+	<p class="brief">Recreates the input text selection highlight texture.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DestroyRenderer" class="member private method">
+	<h4 class="member-name">DestroyRenderer</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyRenderer(<a class="type-ref" href="b3d__render__GUIRenderer.html">render::GUIRenderer</a> *renderer)</div>
+	<p class="brief">Destroys the render thread counterpart of the GUI manager.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>renderer</dt><dd>Previously constructed render thread GUI manager instance.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-ProcessDestroyQueueIteration" class="member private method">
+	<h4 class="member-name">ProcessDestroyQueueIteration</h4>
+	<div class="member-signature"><span class="kw">bool</span> ProcessDestroyQueueIteration()</div>
+	<p class="brief">Destroys any elements or widgets queued for destruction.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FindElementUnderPointer" class="member private method">
+	<h4 class="member-name">FindElementUnderPointer</h4>
+	<div class="member-signature"><span class="kw">bool</span> FindElementUnderPointer(<span class="kw">const</span> GUIPhysicalPoint &amp;screenMousePos, <span class="kw">bool</span> buttonStates[3], <span class="kw">bool</span> shift, <span class="kw">bool</span> control, <span class="kw">bool</span> alt)</div>
+	<p class="brief">Finds a GUI element under the pointer at the specified screen position.</p>
+	<div class="description"><p>This method will also trigger pointer
+move/hover/leave events.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>screenMousePos</dt><dd>Position of the pointer in screen coordinates.</dd><dt>buttonStates</dt><dd>States of the three mouse buttons (left, right, middle).</dd><dt>shift</dt><dd>Is shift key held.</dd><dt>control</dt><dd>Is control key held.</dd><dt>alt</dt><dd>Is alt key held.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-OnPointerMoved" class="member private method">
+	<h4 class="member-name">OnPointerMoved</h4>
+	<div class="member-signature"><span class="kw">void</span> OnPointerMoved(<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;event)</div>
+	<p class="brief">Called whenever a pointer (for example mouse cursor) is moved.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnPointerReleased" class="member private method">
+	<h4 class="member-name">OnPointerReleased</h4>
+	<div class="member-signature"><span class="kw">void</span> OnPointerReleased(<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;event)</div>
+	<p class="brief">Called whenever a pointer button (for example mouse button) is released.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnPointerPressed" class="member private method">
+	<h4 class="member-name">OnPointerPressed</h4>
+	<div class="member-signature"><span class="kw">void</span> OnPointerPressed(<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;event)</div>
+	<p class="brief">Called whenever a pointer button (for example mouse button) is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnPointerDoubleClick" class="member private method">
+	<h4 class="member-name">OnPointerDoubleClick</h4>
+	<div class="member-signature"><span class="kw">void</span> OnPointerDoubleClick(<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;event)</div>
+	<p class="brief">Called whenever a pointer button (for example mouse button) is double clicked.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnTextInput" class="member private method">
+	<h4 class="member-name">OnTextInput</h4>
+	<div class="member-signature"><span class="kw">void</span> OnTextInput(<span class="kw">const</span> <a class="type-ref" href="b3d__TextInputEvent.html">TextInputEvent</a> &amp;event)</div>
+	<p class="brief">Called whenever a text is input.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnInputCommandEntered" class="member private method">
+	<h4 class="member-name">OnInputCommandEntered</h4>
+	<div class="member-signature"><span class="kw">void</span> OnInputCommandEntered(<a class="type-ref" href="../enums/b3d__InputCommandType.html">InputCommandType</a> commandType)</div>
+	<p class="brief">Called whenever an input command is input.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnVirtualButtonDown" class="member private method">
+	<h4 class="member-name">OnVirtualButtonDown</h4>
+	<div class="member-signature"><span class="kw">void</span> OnVirtualButtonDown(<span class="kw">const</span> <a class="type-ref" href="b3d__VirtualButton.html">VirtualButton</a> &amp;button, <span class="kw">u32</span> deviceIdx)</div>
+	<p class="brief">Called whenever a virtual button is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnMouseDragEnded" class="member private method">
+	<h4 class="member-name">OnMouseDragEnded</h4>
+	<div class="member-signature"><span class="kw">void</span> OnMouseDragEnded(<span class="kw">const</span> <a class="type-ref" href="b3d__PointerEvent.html">PointerEvent</a> &amp;event, <a class="type-ref" href="b3d__DragCallbackInfo.html">DragCallbackInfo</a> &amp;dragInfo)</div>
+	<p class="brief">Called by the drag and drop managed to notify us the drag ended.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnWindowFocusGained" class="member private method">
+	<h4 class="member-name">OnWindowFocusGained</h4>
+	<div class="member-signature"><span class="kw">void</span> OnWindowFocusGained(<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> &amp;win)</div>
+	<p class="brief">Called when the specified window gains focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnWindowFocusLost" class="member private method">
+	<h4 class="member-name">OnWindowFocusLost</h4>
+	<div class="member-signature"><span class="kw">void</span> OnWindowFocusLost(<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> &amp;win)</div>
+	<p class="brief">Called when the specified window loses focus.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnMouseLeftWindow" class="member private method">
+	<h4 class="member-name">OnMouseLeftWindow</h4>
+	<div class="member-signature"><span class="kw">void</span> OnMouseLeftWindow(<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> &amp;win)</div>
+	<p class="brief">Called when the mouse leaves the specified window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ButtonToGuiButton" class="member private method">
+	<h4 class="member-name">ButtonToGuiButton</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> ButtonToGuiButton(<a class="type-ref" href="../enums/b3d__PointerEventButton.html">PointerEventButton</a> pointerButton) <span class="kw">const</span></div>
+	<p class="brief">Converts pointer buttons to mouse buttons.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetWidgetRelativePos" class="member private method">
+	<h4 class="member-name">GetWidgetRelativePos</h4>
+	<div class="member-signature">GUIPhysicalPoint GetWidgetRelativePos(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *widget, <span class="kw">const</span> GUIPhysicalPoint &amp;screenPos) <span class="kw">const</span></div>
+	<p class="brief">Converts screen coordinates to coordinates relative to the specified widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-HideTooltip" class="member private method">
+	<h4 class="member-name">HideTooltip</h4>
+	<div class="member-signature"><span class="kw">void</span> HideTooltip()</div>
+	<p class="brief">Hides the tooltip if any is shown.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-TabFocusFirst" class="member private method">
+	<h4 class="member-name">TabFocusFirst</h4>
+	<div class="member-signature"><span class="kw">void</span> TabFocusFirst()</div>
+	<p class="brief">Switches the focus to the first element in the tab group.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-TabFocusNext" class="member private method">
+	<h4 class="member-name">TabFocusNext</h4>
+	<div class="member-signature"><span class="kw">void</span> TabFocusNext()</div>
+	<p class="brief">Switches the focus to the next element in the tab group.</p>
+	<div class="description"><p>Usually triggered when the user hits Tab key.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SendMouseEvent" class="member private method">
+	<h4 class="member-name">SendMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> SendMouseEvent(<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> *element, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;event)</div>
+	<p class="brief">Sends a mouse event to the specified GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>element</dt><dd><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> to send the event to.</dd><dt>event</dt><dd><a class="type-ref" href="b3d__Event.html">Event</a> data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SendTextInputEvent" class="member private method">
+	<h4 class="member-name">SendTextInputEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> SendTextInputEvent(<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> *element, <span class="kw">const</span> <a class="type-ref" href="b3d__GUITextInputEvent.html">GUITextInputEvent</a> &amp;event)</div>
+	<p class="brief">Sends a text input event to the specified GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>element</dt><dd><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> to send the event to.</dd><dt>event</dt><dd><a class="type-ref" href="b3d__Event.html">Event</a> data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SendCommandEvent" class="member private method">
+	<h4 class="member-name">SendCommandEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> SendCommandEvent(<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> *element, <span class="kw">const</span> <a class="type-ref" href="b3d__GUICommandEvent.html">GUICommandEvent</a> &amp;event)</div>
+	<p class="brief">Sends a command event to the specified GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>element</dt><dd><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> to send the event to.</dd><dt>event</dt><dd><a class="type-ref" href="b3d__Event.html">Event</a> data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SendVirtualButtonEvent" class="member private method">
+	<h4 class="member-name">SendVirtualButtonEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> SendVirtualButtonEvent(<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> *element, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIVirtualButtonEvent.html">GUIVirtualButtonEvent</a> &amp;event)</div>
+	<p class="brief">Sends a virtual button event to the specified GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>element</dt><dd><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> to send the event to.</dd><dt>event</dt><dd><a class="type-ref" href="b3d__Event.html">Event</a> data.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mWidgets" class="member private field">
+	<h4 class="member-name">mWidgets</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__WidgetInfo.html">WidgetInfo</a>&gt; mWidgets</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderer" class="member private field">
+	<h4 class="member-name">mRenderer</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__GUIRenderer.html">render::GUIRenderer</a>&gt; mRenderer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mScheduledForDestruction" class="member private field">
+	<h4 class="member-name">mScheduledForDestruction</h4>
+	<div class="member-signature">Stack&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *&gt; mScheduledForDestruction</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mElementsUnderPointer" class="member private field">
+	<h4 class="member-name">mElementsUnderPointer</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementInfoUnderPointer.html">ElementInfoUnderPointer</a>&gt; mElementsUnderPointer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNewElementsUnderPointer" class="member private field">
+	<h4 class="member-name">mNewElementsUnderPointer</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementInfoUnderPointer.html">ElementInfoUnderPointer</a>&gt; mNewElementsUnderPointer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveMouseButton" class="member private field">
+	<h4 class="member-name">mActiveMouseButton</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIMouseButton.html">GUIMouseButton</a> mActiveMouseButton</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveElements" class="member private field">
+	<h4 class="member-name">mActiveElements</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementInfo.html">ElementInfo</a>&gt; mActiveElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNewActiveElements" class="member private field">
+	<h4 class="member-name">mNewActiveElements</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementInfo.html">ElementInfo</a>&gt; mNewActiveElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mElementsInFocus" class="member private field">
+	<h4 class="member-name">mElementsInFocus</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementFocusInfo.html">ElementFocusInfo</a>&gt; mElementsInFocus</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNewElementsInFocus" class="member private field">
+	<h4 class="member-name">mNewElementsInFocus</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementFocusInfo.html">ElementFocusInfo</a>&gt; mNewElementsInFocus</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSavedFocusElements" class="member private field">
+	<h4 class="member-name">mSavedFocusElements</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a> *, Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementFocusInfo.html">ElementFocusInfo</a>&gt;&gt; mSavedFocusElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mForcedClearFocus" class="member private field">
+	<h4 class="member-name">mForcedClearFocus</h4>
+	<div class="member-signature"><span class="kw">bool</span> mForcedClearFocus</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mForcedFocusElements" class="member private field">
+	<h4 class="member-name">mForcedFocusElements</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUIManager__ElementForcedFocusInfo.html">ElementForcedFocusInfo</a>&gt; mForcedFocusElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mShowTooltip" class="member private field">
+	<h4 class="member-name">mShowTooltip</h4>
+	<div class="member-signature"><span class="kw">bool</span> mShowTooltip</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTooltipElementHoverStart" class="member private field">
+	<h4 class="member-name">mTooltipElementHoverStart</h4>
+	<div class="member-signature"><span class="kw">float</span> mTooltipElementHoverStart</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInputCaret" class="member private field">
+	<h4 class="member-name">mInputCaret</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInputCaret.html">GUIInputCaret</a> * mInputCaret</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInputSelection" class="member private field">
+	<h4 class="member-name">mInputSelection</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIInputSelection.html">GUIInputSelection</a> * mInputSelection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastPointerScreenPos" class="member private field">
+	<h4 class="member-name">mLastPointerScreenPos</h4>
+	<div class="member-signature">Vector2I mLastPointerScreenPos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragState" class="member private field">
+	<h4 class="member-name">mDragState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIManager__DragState.html">DragState</a> mDragState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastPointerClickPos" class="member private field">
+	<h4 class="member-name">mLastPointerClickPos</h4>
+	<div class="member-signature">GUIPhysicalPoint mLastPointerClickPos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragStartPos" class="member private field">
+	<h4 class="member-name">mDragStartPos</h4>
+	<div class="member-signature">GUIPhysicalPoint mDragStartPos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseEvent" class="member private field">
+	<h4 class="member-name">mMouseEvent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> mMouseEvent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextInputEvent" class="member private field">
+	<h4 class="member-name">mTextInputEvent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUITextInputEvent.html">GUITextInputEvent</a> mTextInputEvent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandEvent" class="member private field">
+	<h4 class="member-name">mCommandEvent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUICommandEvent.html">GUICommandEvent</a> mCommandEvent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVirtualButtonEvent" class="member private field">
+	<h4 class="member-name">mVirtualButtonEvent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIVirtualButtonEvent.html">GUIVirtualButtonEvent</a> mVirtualButtonEvent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaretImage" class="member private field">
+	<h4 class="member-name">mCaretImage</h4>
+	<div class="member-signature">HSpriteTexture mCaretImage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaretColor" class="member private field">
+	<h4 class="member-name">mCaretColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> mCaretColor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaretBlinkInterval" class="member private field">
+	<h4 class="member-name">mCaretBlinkInterval</h4>
+	<div class="member-signature"><span class="kw">float</span> mCaretBlinkInterval</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCaretLastBlinkTime" class="member private field">
+	<h4 class="member-name">mCaretLastBlinkTime</h4>
+	<div class="member-signature"><span class="kw">float</span> mCaretLastBlinkTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsCaretOn" class="member private field">
+	<h4 class="member-name">mIsCaretOn</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsCaretOn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveCursor" class="member private field">
+	<h4 class="member-name">mActiveCursor</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__CursorType.html">CursorType</a> mActiveCursor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextSelectionImage" class="member private field">
+	<h4 class="member-name">mTextSelectionImage</h4>
+	<div class="member-signature">HSpriteTexture mTextSelectionImage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextSelectionColor" class="member private field">
+	<h4 class="member-name">mTextSelectionColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> mTextSelectionColor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInputBridge" class="member private field">
+	<h4 class="member-name">mInputBridge</h4>
+	<div class="member-signature">Map&lt;SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__RenderTexture.html">RenderTexture</a>&gt;, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a> *&gt; mInputBridge</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVectorSpriteAtlas" class="member private field">
+	<h4 class="member-name">mVectorSpriteAtlas</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__GUIVectorSpriteAtlas.html">GUIVectorSpriteAtlas</a>&gt; mVectorSpriteAtlas</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnPointerMovedConn" class="member private field">
+	<h4 class="member-name">mOnPointerMovedConn</h4>
+	<div class="member-signature">HEvent mOnPointerMovedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnPointerPressedConn" class="member private field">
+	<h4 class="member-name">mOnPointerPressedConn</h4>
+	<div class="member-signature">HEvent mOnPointerPressedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnPointerReleasedConn" class="member private field">
+	<h4 class="member-name">mOnPointerReleasedConn</h4>
+	<div class="member-signature">HEvent mOnPointerReleasedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnPointerDoubleClick" class="member private field">
+	<h4 class="member-name">mOnPointerDoubleClick</h4>
+	<div class="member-signature">HEvent mOnPointerDoubleClick</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnTextInputConn" class="member private field">
+	<h4 class="member-name">mOnTextInputConn</h4>
+	<div class="member-signature">HEvent mOnTextInputConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnInputCommandConn" class="member private field">
+	<h4 class="member-name">mOnInputCommandConn</h4>
+	<div class="member-signature">HEvent mOnInputCommandConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOnVirtualButtonDown" class="member private field">
+	<h4 class="member-name">mOnVirtualButtonDown</h4>
+	<div class="member-signature">HEvent mOnVirtualButtonDown</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragEndedConn" class="member private field">
+	<h4 class="member-name">mDragEndedConn</h4>
+	<div class="member-signature">HEvent mDragEndedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWindowGainedFocusConn" class="member private field">
+	<h4 class="member-name">mWindowGainedFocusConn</h4>
+	<div class="member-signature">HEvent mWindowGainedFocusConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWindowLostFocusConn" class="member private field">
+	<h4 class="member-name">mWindowLostFocusConn</h4>
+	<div class="member-signature">HEvent mWindowLostFocusConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseLeftWindowConn" class="member private field">
+	<h4 class="member-name">mMouseLeftWindowConn</h4>
+	<div class="member-signature">HEvent mMouseLeftWindowConn</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

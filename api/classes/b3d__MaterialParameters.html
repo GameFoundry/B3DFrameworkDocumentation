@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::MaterialParameters — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MaterialParameters</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-MaterialParameters">
+		<code>MaterialParameters(<span class="kw">const</span> HShader &amp;shader, <span class="kw">u64</span> initialParamVersion = 1)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MaterialParameters-1">
+		<code>MaterialParameters()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateSyncPacket">
+		<code>CreateSyncPacket(FrameAllocator &amp;allocator, <span class="kw">bool</span> forceAll) -&gt; SyncPacket *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetResourceDependencies">
+		<code>GetResourceDependencies(Vector&lt;HResource&gt; &amp;resources) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCoreObjectDependencies">
+		<code>GetCoreObjectDependencies(Vector&lt;CoreObject *&gt; &amp;coreObjects) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TMaterialParameters-IsRenderProxy-">
+		<code><span class="kw">virtual</span> ~TMaterialParameters&lt;IsRenderProxy&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStructData">
+		<code>GetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">void</span> *value, <span class="kw">u32</span> size, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStructData">
+		<code>SetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <span class="kw">void</span> *value, <span class="kw">u32</span> size, <span class="kw">u32</span> arrayIdx) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTexture">
+		<code>GetTexture(<span class="kw">const</span> String &amp;name, TextureType &amp;value, TextureSurface &amp;surface) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTexture">
+		<code>SetTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> TextureType &amp;value, <span class="kw">const</span> TextureSurface &amp;surface = TextureSurface::kComplete) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSpriteImage">
+		<code>GetSpriteImage(<span class="kw">const</span> String &amp;name, SpriteImageType &amp;value) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSpriteImage">
+		<code>SetSpriteImage(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SpriteImageType &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStorageTexture">
+		<code>GetStorageTexture(<span class="kw">const</span> String &amp;name, TextureType &amp;value, TextureSurface &amp;surface) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStorageTexture">
+		<code>SetStorageTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> TextureType &amp;value, <span class="kw">const</span> TextureSurface &amp;surface) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBuffer">
+		<code>GetBuffer(<span class="kw">const</span> String &amp;name, BufferType &amp;value) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetBuffer">
+		<code>SetBuffer(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> BufferType &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSamplerState">
+		<code>GetSamplerState(<span class="kw">const</span> String &amp;name, SPtr&lt;SamplerState&gt; &amp;value) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSamplerState">
+		<code>SetSamplerState(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SPtr&lt;SamplerState&gt; &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAnimated">
+		<code>IsAnimated(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStructSize">
+		<code>GetStructSize(<span class="kw">const</span> ParamData &amp;param) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTextureType">
+		<code>GetTextureType(<span class="kw">const</span> ParamData &amp;param) <span class="kw">const</span> -&gt; MateralParamTextureType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOwningSpriteImage">
+		<code>GetOwningSpriteImage(<span class="kw">const</span> ParamData &amp;param) <span class="kw">const</span> -&gt; SpriteImageType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultTexture">
+		<code>GetDefaultTexture(<span class="kw">const</span> ParamData &amp;param, TextureType &amp;value) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultSamplerState">
+		<code>GetDefaultSamplerState(<span class="kw">const</span> ParamData &amp;param, SPtr&lt;SamplerState&gt; &amp;value) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTextureParameters">
+		<code>TInlineArray&lt;ParamTextureDataType, 8&gt; mTextureParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBufferParameters">
+		<code>TInlineArray&lt;ParamBufferDataType, 4&gt; mBufferParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSamplerParameters">
+		<code>TInlineArray&lt;ParamSamplerStateDataType, 2&gt; mSamplerParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDefaultTextureParams">
+		<code>TextureType * mDefaultTextureParams</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDefaultSamplerStateParams">
+		<code>SPtr&lt;SamplerState&gt; * mDefaultSamplerStateParams</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastSyncVersion">
+		<code><span class="kw">u64</span> mLastSyncVersion</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>MaterialParameters</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">MaterialParameters</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>, 
+				
+					<a class="type-ref" href="b3d__TMaterialParameters.html">TMaterialParameters&lt;false&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains all parameter values set in a <a class="type-ref" href="b3d__Material.html">Material</a>.</p>
+<p>This is similar to <a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a> which also stores parameter values,
+however <a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a> objects are built for use on the GPU-side and don't store parameters that don't exist in a
+compiled GPU program. This object on the other hand stores all parameters defined in a shader, regardless or not if
+they actually exist in the GPU program.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-MaterialParameters" class="member public method">
+	<h4 class="member-name">MaterialParameters</h4>
+	<div class="member-signature">MaterialParameters(<span class="kw">const</span> HShader &amp;shader, <span class="kw">u64</span> initialParamVersion = 1)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MaterialParameters-1" class="member public method">
+	<h4 class="member-name">MaterialParameters</h4>
+	<div class="member-signature">MaterialParameters()</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-CreateSyncPacket" class="member public method">
+	<h4 class="member-name">CreateSyncPacket</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__AutoExposureSettings__SyncPacket.html">SyncPacket</a> *CreateSyncPacket(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">bool</span> forceAll)</div>
+	<p class="brief">Creates sync packet that can be used for bringing the render proxy up to date.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>allocator</dt><dd>Allocator with which to allocate the sync packet.</dd><dt>forceAll</dt><dd>By default only dirty parameter will be synced. If you wish to sync all parameters
+set this to true.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Sync packet if there are any dirty parameters, null otherwise.</p>
+	
+</div><div id="mem-public-GetResourceDependencies" class="member public method">
+	<h4 class="member-name">GetResourceDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> GetResourceDependencies(Vector&lt;HResource&gt; &amp;resources)</div>
+	<p class="brief">Appends any resources stored by this object to the provided vector.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCoreObjectDependencies" class="member public method">
+	<h4 class="member-name">GetCoreObjectDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> GetCoreObjectDependencies(Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt; &amp;coreObjects)</div>
+	<p class="brief">Appends any core objects stored by this object to the provided vector.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public--TMaterialParameters-IsRenderProxy-" class="member public method">
+	<h4 class="member-name">~TMaterialParameters&lt;IsRenderProxy&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__TMaterialParameters.html">TMaterialParameters</a>&lt;IsRenderProxy&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStructData" class="member public method">
+	<h4 class="member-name">GetStructData</h4>
+	<div class="member-signature"><span class="kw">void</span> GetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">void</span> *value, <span class="kw">u32</span> size, <span class="kw">u32</span> arrayIdx) <span class="kw">const</span></div>
+	<p class="brief">Returns the value of a shader structure parameter with the specified name at the specified array index.</p>
+	<div class="description"><p>If the
+parameter name, index or type is not valid a warning will be logged and output value will not be retrieved.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>Pre-allocated buffer of
+bytes where the value will be retrieved.</dd><dt>size</dt><dd>Size of the buffer into which to write the value. Must match parameter struct's size.</dd><dt>arrayIdx</dt><dd>If the parameter is an array, index of the entry to access.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetStructData" class="member public method">
+	<h4 class="member-name">SetStructData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStructData(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <span class="kw">void</span> *value, <span class="kw">u32</span> size, <span class="kw">u32</span> arrayIdx)</div>
+	<p class="brief">Sets the value of a shader structure parameter with the specified name at the specified array index.</p>
+	<div class="description"><p>If the
+parameter name, index or type is not valid a warning will be logged and output value will not be retrieved.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>Buffer of
+bytes containing the new value of the structure.</dd><dt>size</dt><dd>Size of the buffer from which to retrieve the value. Must match parameter struct's size.</dd><dt>arrayIdx</dt><dd>If the parameter is an array, index of the entry to access.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetTexture" class="member public method">
+	<h4 class="member-name">GetTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> GetTexture(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;value, <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface) <span class="kw">const</span></div>
+	<p class="brief">Returns the value of a shader texture parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or type is not
+valid a warning will be logged and output value will not be retrieved.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>Output value of the parameter.</dd><dt>surface</dt><dd>Surface describing which part of the texture is being accessed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetTexture" class="member public method">
+	<h4 class="member-name">SetTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;value, <span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface = TextureSurface::kComplete)</div>
+	<p class="brief">Sets the value of a shader texture parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or type is not
+valid a warning will be logged and output value will not be set.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>New value of the parameter.</dd><dt>surface</dt><dd>Surface describing which part of the texture is being accessed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetSpriteImage" class="member public method">
+	<h4 class="member-name">GetSpriteImage</h4>
+	<div class="member-signature"><span class="kw">void</span> GetSpriteImage(<span class="kw">const</span> String &amp;name, SpriteImageType &amp;value) <span class="kw">const</span></div>
+	<p class="brief">Returns the value of a shader texture parameter with the specified name as a sprite image.</p>
+	<div class="description"><p>If the parameter
+name or type is not valid a warning will be logged and output value will not be retrieved. If the assigned
+texture is not a sprite texture then this returns null and you should use one of the GetTexture() overloads
+instead.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>Output value of the parameter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetSpriteImage" class="member public method">
+	<h4 class="member-name">SetSpriteImage</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSpriteImage(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SpriteImageType &amp;value)</div>
+	<p class="brief">Assigns a sprite image to a shader texture parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or type
+is not valid a warning will be logged and output value will not be set.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>New value of the parameter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetStorageTexture" class="member public method">
+	<h4 class="member-name">GetStorageTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> GetStorageTexture(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;value, <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface) <span class="kw">const</span></div>
+	<p class="brief">Returns the value of a shader load/store texture parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or
+type is not valid a warning will be logged and output value will not be retrieved.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>Output value of the parameter.</dd><dt>surface</dt><dd>Surface describing which part of the texture is being accessed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetStorageTexture" class="member public method">
+	<h4 class="member-name">SetStorageTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStorageTexture(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;value, <span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface)</div>
+	<p class="brief">Sets the value of a shader load/store texture parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or
+type is not valid a warning will be logged and the value will not be set.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>New value of the parameter.</dd><dt>surface</dt><dd>Surface describing which part of the texture is being accessed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetBuffer" class="member public method">
+	<h4 class="member-name">GetBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> GetBuffer(<span class="kw">const</span> String &amp;name, BufferType &amp;value) <span class="kw">const</span></div>
+	<p class="brief">Returns the value of a shader buffer parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or type is not
+valid a warning will be logged and output value will not be retrieved.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>Output value of the parameter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetBuffer" class="member public method">
+	<h4 class="member-name">SetBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> SetBuffer(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> BufferType &amp;value)</div>
+	<p class="brief">Sets the value of a shader buffer parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or type is not
+valid a warning will be logged and output value will not be set.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>New value of the parameter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetSamplerState" class="member public method">
+	<h4 class="member-name">GetSamplerState</h4>
+	<div class="member-signature"><span class="kw">void</span> GetSamplerState(<span class="kw">const</span> String &amp;name, SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; &amp;value) <span class="kw">const</span></div>
+	<p class="brief">Sets the value of a shader sampler state parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or type is not
+valid a warning will be logged and output value will not be set.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>Output value of the parameter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetSamplerState" class="member public method">
+	<h4 class="member-name">SetSamplerState</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSamplerState(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; &amp;value)</div>
+	<p class="brief">Sets the value of a shader sampler state parameter with the specified name.</p>
+	<div class="description"><p>If the parameter name or type is not
+valid a warning will be logged and output value will not be set.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the shader parameter.</dd><dt>value</dt><dd>New value of the parameter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsAnimated" class="member public method">
+	<h4 class="member-name">IsAnimated</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAnimated(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> arrayIdx = 0)</div>
+	<p class="brief">Checks does the data parameter with the specified name currently contains animated data.</p>
+	<div class="description"><p>This could be
+an animation curve or a color gradient.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetStructSize" class="member public method">
+	<h4 class="member-name">GetStructSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetStructSize(<span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> &amp;param) <span class="kw">const</span></div>
+	<p class="brief">Returns a size of a struct parameter in bytes, using the internal parameter reference.</p>
+	<div class="description"><p>Caller must guarantee the
+parameter reference is valid and belongs to this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetTextureType" class="member public method">
+	<h4 class="member-name">GetTextureType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__MateralParamTextureType.html">MateralParamTextureType</a> GetTextureType(<span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> &amp;param) <span class="kw">const</span></div>
+	<p class="brief">Returns the type of texture that is currently assigned to the provided parameter.</p>
+	<div class="description"><p>This can only be called on
+on texture parameters. Caller must guarantee the parameter reference is valid, is of a texture type and
+belongs to this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetOwningSpriteImage" class="member public method">
+	<h4 class="member-name">GetOwningSpriteImage</h4>
+	<div class="member-signature">SpriteImageType GetOwningSpriteImage(<span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> &amp;param) <span class="kw">const</span></div>
+	<p class="brief">Returns a sprite texture that is used for populating the specified data parameter.</p>
+	<div class="description"><p>This is only relevant
+for data parameters marked with the <a class="type-ref" href="../enums/b3d__ShaderParamAttributeType.html#val-SpriteUV">ShaderParamAttributeType::SpriteUV</a> attribute.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultTexture" class="member public method">
+	<h4 class="member-name">GetDefaultTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> GetDefaultTexture(<span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> &amp;param, <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;value) <span class="kw">const</span></div>
+	<p class="brief">Returns the default texture (one assigned when no other is provided), if available for the specified parameter.</p>
+	<div class="description"><p>Parameter is represented using the internal parameter reference and the caller must guarantee the parameter
+eference is valid and belongs to this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultSamplerState" class="member public method">
+	<h4 class="member-name">GetDefaultSamplerState</h4>
+	<div class="member-signature"><span class="kw">void</span> GetDefaultSamplerState(<span class="kw">const</span> <a class="type-ref" href="b3d__StringFormat__ParamData.html">ParamData</a> &amp;param, SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; &amp;value) <span class="kw">const</span></div>
+	<p class="brief">Returns the default sampler state (one assigned when no other is provided), if available for the specified
+parameter.</p>
+	<div class="description"><p>Parameter is represented using the internal parameter reference and the caller must guarantee the
+parameter reference is valid and belongs to this object.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mTextureParameters" class="member protected field">
+	<h4 class="member-name">mTextureParameters</h4>
+	<div class="member-signature">TInlineArray&lt;ParamTextureDataType, 8&gt; mTextureParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mBufferParameters" class="member protected field">
+	<h4 class="member-name">mBufferParameters</h4>
+	<div class="member-signature">TInlineArray&lt;ParamBufferDataType, 4&gt; mBufferParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSamplerParameters" class="member protected field">
+	<h4 class="member-name">mSamplerParameters</h4>
+	<div class="member-signature">TInlineArray&lt;ParamSamplerStateDataType, 2&gt; mSamplerParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDefaultTextureParams" class="member protected field">
+	<h4 class="member-name">mDefaultTextureParams</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> * mDefaultTextureParams</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDefaultSamplerStateParams" class="member protected field">
+	<h4 class="member-name">mDefaultSamplerStateParams</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; * mDefaultSamplerStateParams</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLastSyncVersion" class="member private field">
+	<h4 class="member-name">mLastSyncVersion</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLastSyncVersion</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

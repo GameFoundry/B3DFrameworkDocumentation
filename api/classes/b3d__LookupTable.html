@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::LookupTable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">LookupTable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-LookupTable">
+		<code>LookupTable(Vector&lt;<span class="kw">float</span>&gt; values, <span class="kw">float</span> startTime = 0.F, <span class="kw">float</span> endTime = 1.F, uint32_t sampleSize = 1)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Evaluate">
+		<code>Evaluate(<span class="kw">float</span> t, <span class="kw">const</span> <span class="kw">float</span> *&amp;outLeft, <span class="kw">const</span> <span class="kw">float</span> *&amp;outRight, <span class="kw">float</span> &amp;outFraction) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSample">
+		<code>GetSample(uint32_t index) <span class="kw">const</span> -&gt; <span class="kw">const</span> <span class="kw">float</span> *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mValues">
+		<code>Vector&lt;<span class="kw">float</span>&gt; mValues</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSampleSize">
+		<code>uint32_t mSampleSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSampleCount">
+		<code>uint32_t mSampleCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTimeStart">
+		<code><span class="kw">float</span> mTimeStart</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTimeScale">
+		<code><span class="kw">float</span> mTimeScale</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/DataStructures.html">Data structures</a>
+				
+			
+			/ <span>LookupTable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">LookupTable</code>
+			</h1>
+			
+			
+			<div class="description"><p>Contains a set of samples resulting from sampling some function at equal intervals.</p>
+<p>The table can then be used
+for sampling that function at arbitrary time intervals. The sampling is fast but precision is limited to the number
+of samples.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-LookupTable" class="member public method">
+	<h4 class="member-name">LookupTable</h4>
+	<div class="member-signature">LookupTable(Vector&lt;<span class="kw">float</span>&gt; values, <span class="kw">float</span> startTime = 0.F, <span class="kw">float</span> endTime = 1.F, uint32_t sampleSize = 1)</div>
+	<p class="brief">Constructs a lookup table from the provided set of values.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>values</dt><dd>Buffer containing information about all the samples. Total buffer size must be divisble
+by .</dd><dt>startTime</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> at which the first provided sample has been evaluated at.</dd><dt>endTime</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> at which the last provided sample has been evaluate at. All samples in-between
+first and last are assumed to be evaluated to equal intervals in the
+[startTime, endTime] range.</dd><dt>sampleSize</dt><dd>Number of 'float's each sample requires. This number must divide the number of elements
+in the
+
+buffer.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Evaluate" class="member public method">
+	<h4 class="member-name">Evaluate</h4>
+	<div class="member-signature"><span class="kw">void</span> Evaluate(<span class="kw">float</span> t, <span class="kw">const</span> <span class="kw">float</span> *&amp;outLeft, <span class="kw">const</span> <span class="kw">float</span> *&amp;outRight, <span class="kw">float</span> &amp;outFraction) <span class="kw">const</span></div>
+	<p class="brief">Evaluates the lookup table at the specified time.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>t</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> to evaluate the lookup table at.</dd><dt>outLeft</dt><dd>Pointer to the set of values contained in the sample left to the time value.</dd><dt>outRight</dt><dd>Pointer to the set of values contained in the sample right to the time value.</dd><dt>outFraction</dt><dd>Fraction that determines how to interpolate between
+and
+values, where
+0 corresponds to the
+value, 1 to the
+value and values in-between
+interpolate linearly between the two.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetSample" class="member public method">
+	<h4 class="member-name">GetSample</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">float</span> *GetSample(uint32_t index) <span class="kw">const</span></div>
+	<p class="brief">Returns a sample at the specified index.</p>
+	<div class="description"><p>Returns last available sample if index is out of range.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mValues" class="member private field">
+	<h4 class="member-name">mValues</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">float</span>&gt; mValues</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSampleSize" class="member private field">
+	<h4 class="member-name">mSampleSize</h4>
+	<div class="member-signature">uint32_t mSampleSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSampleCount" class="member private field">
+	<h4 class="member-name">mSampleCount</h4>
+	<div class="member-signature">uint32_t mSampleCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTimeStart" class="member private field">
+	<h4 class="member-name">mTimeStart</h4>
+	<div class="member-signature"><span class="kw">float</span> mTimeStart</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTimeScale" class="member private field">
+	<h4 class="member-name">mTimeScale</h4>
+	<div class="member-signature"><span class="kw">float</span> mTimeScale</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

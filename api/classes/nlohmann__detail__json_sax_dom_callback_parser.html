@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::json_sax_dom_callback_parser — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">json_sax_dom_callback_parser</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-json_sax_dom_callback_parser-BasicJsonType-">
+		<code>json_sax_dom_callback_parser&lt;BasicJsonType&gt;(BasicJsonType &amp;r, <span class="kw">const</span> parser_callback_t cb, <span class="kw">const</span> <span class="kw">bool</span> allow_exceptions_ = <span class="kw">true</span>)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-null">
+		<code>null() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-boolean">
+		<code>boolean(<span class="kw">bool</span> val) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-number_integer">
+		<code>number_integer(number_integer_t val) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-number_unsigned">
+		<code>number_unsigned(number_unsigned_t val) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-number_float">
+		<code>number_float(number_float_t val, <span class="kw">const</span> string_t &amp;) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-string">
+		<code>string(string_t &amp;val) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-start_object">
+		<code>start_object(std::size_t len) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-key">
+		<code>key(string_t &amp;val) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end_object">
+		<code>end_object() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-start_array">
+		<code>start_array(std::size_t len) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end_array">
+		<code>end_array() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-parse_error">
+		<code>parse_error(std::size_t, <span class="kw">const</span> std::string &amp;, <span class="kw">const</span> detail::exception &amp;ex) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-is_errored">
+		<code><span class="kw">constexpr</span> is_errored() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-root">
+		<code>BasicJsonType &amp; root</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ref_stack">
+		<code>std::vector&lt;BasicJsonType *&gt; ref_stack</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-keep_stack">
+		<code>std::vector&lt;<span class="kw">bool</span>&gt; keep_stack</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-key_keep_stack">
+		<code>std::vector&lt;<span class="kw">bool</span>&gt; key_keep_stack</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-object_element">
+		<code>BasicJsonType * object_element</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-errored">
+		<code><span class="kw">bool</span> errored</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-callback">
+		<code><span class="kw">const</span> parser_callback_t callback</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-allow_exceptions">
+		<code><span class="kw">const</span> <span class="kw">bool</span> allow_exceptions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-discarded">
+		<code>BasicJsonType discarded</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>json_sax_dom_callback_parser</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::json_sax_dom_callback_parser</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename BasicJsonType&gt;</code></div>
+			
+			
+			
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-json_sax_dom_callback_parser-BasicJsonType-" class="member public method">
+	<h4 class="member-name">json_sax_dom_callback_parser&lt;BasicJsonType&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="nlohmann__detail__json_sax_dom_callback_parser.html">json_sax_dom_callback_parser</a>&lt;BasicJsonType&gt;(BasicJsonType &amp;r, <span class="kw">const</span> parser_callback_t cb, <span class="kw">const</span> <span class="kw">bool</span> allow_exceptions_ = <span class="kw">true</span>)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-null" class="member public method">
+	<h4 class="member-name">null</h4>
+	<div class="member-signature"><span class="kw">bool</span> null()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-boolean" class="member public method">
+	<h4 class="member-name">boolean</h4>
+	<div class="member-signature"><span class="kw">bool</span> boolean(<span class="kw">bool</span> val)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-number_integer" class="member public method">
+	<h4 class="member-name">number_integer</h4>
+	<div class="member-signature"><span class="kw">bool</span> number_integer(number_integer_t val)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-number_unsigned" class="member public method">
+	<h4 class="member-name">number_unsigned</h4>
+	<div class="member-signature"><span class="kw">bool</span> number_unsigned(number_unsigned_t val)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-number_float" class="member public method">
+	<h4 class="member-name">number_float</h4>
+	<div class="member-signature"><span class="kw">bool</span> number_float(number_float_t val, <span class="kw">const</span> string_t &amp;)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-string" class="member public method">
+	<h4 class="member-name">string</h4>
+	<div class="member-signature"><span class="kw">bool</span> string(string_t &amp;val)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-start_object" class="member public method">
+	<h4 class="member-name">start_object</h4>
+	<div class="member-signature"><span class="kw">bool</span> start_object(std::size_t len)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-key" class="member public method">
+	<h4 class="member-name">key</h4>
+	<div class="member-signature"><span class="kw">bool</span> key(string_t &amp;val)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end_object" class="member public method">
+	<h4 class="member-name">end_object</h4>
+	<div class="member-signature"><span class="kw">bool</span> end_object()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-start_array" class="member public method">
+	<h4 class="member-name">start_array</h4>
+	<div class="member-signature"><span class="kw">bool</span> start_array(std::size_t len)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end_array" class="member public method">
+	<h4 class="member-name">end_array</h4>
+	<div class="member-signature"><span class="kw">bool</span> end_array()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-parse_error" class="member public method">
+	<h4 class="member-name">parse_error</h4>
+	<div class="member-signature"><span class="kw">bool</span> parse_error(std::size_t, <span class="kw">const</span> std::string &amp;, <span class="kw">const</span> detail::exception &amp;ex)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-is_errored" class="member public method">
+	<h4 class="member-name">is_errored</h4>
+	<div class="member-signature"><span class="kw">constexpr</span> <span class="kw">bool</span> is_errored() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-root" class="member private field">
+	<h4 class="member-name">root</h4>
+	<div class="member-signature">BasicJsonType &amp; root</div>
+	<p class="brief">the parsed JSON value</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ref_stack" class="member private field">
+	<h4 class="member-name">ref_stack</h4>
+	<div class="member-signature">std::vector&lt;BasicJsonType *&gt; ref_stack</div>
+	<p class="brief">stack to model hierarchy of values</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-keep_stack" class="member private field">
+	<h4 class="member-name">keep_stack</h4>
+	<div class="member-signature">std::vector&lt;<span class="kw">bool</span>&gt; keep_stack</div>
+	<p class="brief">stack to manage which values to keep</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-key_keep_stack" class="member private field">
+	<h4 class="member-name">key_keep_stack</h4>
+	<div class="member-signature">std::vector&lt;<span class="kw">bool</span>&gt; key_keep_stack</div>
+	<p class="brief">stack to manage which object keys to keep</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-object_element" class="member private field">
+	<h4 class="member-name">object_element</h4>
+	<div class="member-signature">BasicJsonType * object_element</div>
+	<p class="brief">helper to hold the reference for the next object element</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-errored" class="member private field">
+	<h4 class="member-name">errored</h4>
+	<div class="member-signature"><span class="kw">bool</span> errored</div>
+	<p class="brief">whether a syntax error occurred</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-callback" class="member private field">
+	<h4 class="member-name">callback</h4>
+	<div class="member-signature"><span class="kw">const</span> parser_callback_t callback</div>
+	<p class="brief">callback function</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-allow_exceptions" class="member private field">
+	<h4 class="member-name">allow_exceptions</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">bool</span> allow_exceptions</div>
+	<p class="brief">whether to throw exceptions in case of errors</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-discarded" class="member private field">
+	<h4 class="member-name">discarded</h4>
+	<div class="member-signature">BasicJsonType discarded</div>
+	<p class="brief">a discarded value for the callback</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

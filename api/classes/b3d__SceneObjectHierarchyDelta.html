@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SceneObjectHierarchyDelta — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneObjectHierarchyDelta</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, SceneObjectHierarchyDeltaFlags flags = SceneObjectHierarchyDeltaFlag::None) -&gt; SPtr&lt;SceneObjectHierarchyDelta&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Apply">
+		<code>Apply(<span class="kw">const</span> HSceneObject &amp;original, SceneObjectHierarchyDeltaFlags flags = SceneObjectHierarchyDeltaFlag::None) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GenerateHierarchyDelta">
+		<code><span class="kw">static</span> GenerateHierarchyDelta(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, RTTIOperationContext &amp;context, SceneObjectHierarchyDeltaFlags flags, SPtr&lt;SceneObjectHierarchyDelta&gt; &amp;outDelta) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GenerateSceneObjectDelta">
+		<code><span class="kw">static</span> GenerateSceneObjectDelta(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, RTTIOperationContext &amp;context, SceneObjectHierarchyDeltaFlags flags, <span class="kw">bool</span> ignoreParent, SPtr&lt;SceneObjectHierarchyDelta&gt; &amp;outDelta) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GenerateComponentDelta">
+		<code><span class="kw">static</span> GenerateComponentDelta(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, RTTIOperationContext &amp;context, SceneObjectHierarchyDeltaFlags flags, SPtr&lt;SceneObjectHierarchyDelta&gt; &amp;outDelta) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Objects">
+		<code>UnorderedMap&lt;UUID, SPtr&lt;SceneObjectHierarchyDeltaObject&gt;&gt; Objects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddedComponents">
+		<code>Vector&lt;UUID&gt; AddedComponents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RemovedComponents">
+		<code>UnorderedSet&lt;UUID&gt; RemovedComponents</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddedSceneObjects">
+		<code>Vector&lt;UUID&gt; AddedSceneObjects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RemovedSceneObjects">
+		<code>Vector&lt;UUID&gt; RemovedSceneObjects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRTTIData">
+		<code>Any mRTTIData</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>SceneObjectHierarchyDelta</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SceneObjectHierarchyDelta</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains modifications between two scene object hierarchies.</p>
+<p>The modifications are a set of added/removed children or
+components and per-field deltas of their components.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; Create(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, SceneObjectHierarchyDeltaFlags flags = <a class="type-ref" href="../enums/b3d__SceneObjectHierarchyDeltaFlag.html#val-None">SceneObjectHierarchyDeltaFlag::None</a>)</div>
+	<p class="brief">Creates a new delta by recording changes present in ,
+compared to .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Apply" class="member public method">
+	<h4 class="member-name">Apply</h4>
+	<div class="member-signature"><span class="kw">void</span> Apply(<span class="kw">const</span> HSceneObject &amp;original, SceneObjectHierarchyDeltaFlags flags = <a class="type-ref" href="../enums/b3d__SceneObjectHierarchyDeltaFlag.html#val-None">SceneObjectHierarchyDeltaFlag::None</a>)</div>
+	<p class="brief">Applies the delta to the provided object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GenerateHierarchyDelta" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GenerateHierarchyDelta</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GenerateHierarchyDelta(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, SceneObjectHierarchyDeltaFlags flags, SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; &amp;outDelta)</div>
+	<p class="brief">Recursively generates differences between original and the modified version, for every scene object in the hierarchy.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GenerateSceneObjectDelta" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GenerateSceneObjectDelta</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> GenerateSceneObjectDelta(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, SceneObjectHierarchyDeltaFlags flags, <span class="kw">bool</span> ignoreParent, SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; &amp;outDelta)</div>
+	<p class="brief">Generates differences between the two provided scene objects.</p>
+	<div class="description"><p>If the object IDs match, a delta of their properties is recorded.
+If one of the scene objects is not valid, we record the relevant ID in the added or removed scene object list. Note this
+does not iterate over the child hierarchy.
+will be created if changes are found if not already created.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GenerateComponentDelta" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GenerateComponentDelta</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GenerateComponentDelta(<span class="kw">const</span> HSceneObject &amp;original, <span class="kw">const</span> HSceneObject &amp;modified, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context, SceneObjectHierarchyDeltaFlags flags, SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; &amp;outDelta)</div>
+	<p class="brief">Generates differences between components of the two provided scene objects.</p>
+	<div class="description"><p>If components with matching ids are found, a delta
+of their properties is recorded. Otherwise a component is registered in either the added or removed component list.
+will be created if changes are found, if not already created.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-Objects" class="member private field">
+	<h4 class="member-name">Objects</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDeltaObject.html">SceneObjectHierarchyDeltaObject</a>&gt;&gt; Objects</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-AddedComponents" class="member private field">
+	<h4 class="member-name">AddedComponents</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; AddedComponents</div>
+	<p class="brief">Ordered list of added components.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RemovedComponents" class="member private field">
+	<h4 class="member-name">RemovedComponents</h4>
+	<div class="member-signature">UnorderedSet&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; RemovedComponents</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-AddedSceneObjects" class="member private field">
+	<h4 class="member-name">AddedSceneObjects</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; AddedSceneObjects</div>
+	<p class="brief">Ordered list of added scene objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RemovedSceneObjects" class="member private field">
+	<h4 class="member-name">RemovedSceneObjects</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; RemovedSceneObjects</div>
+	<p class="brief">Ordered list of removed scene objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRTTIData" class="member private field">
+	<h4 class="member-name">mRTTIData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Any.html">Any</a> mRTTIData</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

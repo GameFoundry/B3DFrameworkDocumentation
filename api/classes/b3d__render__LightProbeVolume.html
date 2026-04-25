@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::LightProbeVolume — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">LightProbeVolume</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--LightProbeVolume">
+		<code>~LightProbeVolume() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRendererId">
+		<code>SetRendererId(<span class="kw">u32</span> id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRendererId">
+		<code>GetRendererId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWorldTransform">
+		<code>GetWorldTransform() <span class="kw">const</span> -&gt; <span class="kw">const</span> Transform &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetActiveProbeCount">
+		<code>GetActiveProbeCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLightProbePositions">
+		<code>GetLightProbePositions() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;Vector3&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLightProbeInfos">
+		<code>GetLightProbeInfos() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;LightProbeInfo&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProbeCoefficients">
+		<code>GetProbeCoefficients(Vector&lt;LightProbeCoefficientInfo&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCoefficientsTexture">
+		<code>GetCoefficientsTexture() <span class="kw">const</span> -&gt; SPtr&lt;Texture&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-LightProbeVolume">
+		<code>LightProbeVolume(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene, <span class="kw">const</span> UnorderedMap&lt;u32, LightProbeVolume::ProbeInfo&gt; &amp;probes)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncFromCoreObject">
+		<code>SyncFromCoreObject(<span class="kw">const</span> CoreSyncData &amp;data, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RenderProbes">
+		<code>RenderProbes(GpuCommandBuffer &amp;commandBuffer, <span class="kw">u32</span> maxProbeCount) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ResizeCoefficientTexture">
+		<code>ResizeCoefficientTexture(<span class="kw">u32</span> count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRendererId">
+		<code><span class="kw">u32</span> mRendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mProbeMap">
+		<code>UnorderedMap&lt;<span class="kw">u32</span>, <span class="kw">u32</span>&gt; mProbeMap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFirstDirtyProbe">
+		<code><span class="kw">u32</span> mFirstDirtyProbe</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mProbePositions">
+		<code>Vector&lt;Vector3&gt; mProbePositions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mProbeInfos">
+		<code>Vector&lt;LightProbeInfo&gt; mProbeInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCoefficients">
+		<code>SPtr&lt;Texture&gt; mCoefficients</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCoeffBufferSize">
+		<code><span class="kw">u32</span> mCoeffBufferSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInitCoefficients">
+		<code>Vector&lt;LightProbeSHCoefficients&gt; mInitCoefficients</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTransform">
+		<code>Transform mTransform</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mActive">
+		<code><span class="kw">bool</span> mActive</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSceneInstance">
+		<code>SPtr&lt;SceneInstance&gt; mSceneInstance</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>LightProbeVolume</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::LightProbeVolume</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>
+				
+			</div>
+			
+			<div class="description"><p>Render thread counterpart of <a class="type-ref" href="b3d__LightProbeVolume.html">LightProbeVolume</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--LightProbeVolume" class="member public method">
+	<h4 class="member-name">~LightProbeVolume</h4>
+	<div class="member-signature">~LightProbeVolume() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRendererId" class="member public method">
+	<h4 class="member-name">SetRendererId</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRendererId(<span class="kw">u32</span> id)</div>
+	<p class="brief">Sets an ID that can be used for uniquely identifying this object by the renderer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRendererId" class="member public method">
+	<h4 class="member-name">GetRendererId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRendererId() <span class="kw">const</span></div>
+	<p class="brief">Retrieves an ID that can be used for uniquely identifying this object by the renderer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWorldTransform" class="member public method">
+	<h4 class="member-name">GetWorldTransform</h4>
+	<div class="member-signature"><span class="kw">const</span> Transform &amp;GetWorldTransform() <span class="kw">const</span></div>
+	<p class="brief">Returns the world space transform for the volume.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetActiveProbeCount" class="member public method">
+	<h4 class="member-name">GetActiveProbeCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetActiveProbeCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of light probes that are active.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLightProbePositions" class="member public method">
+	<h4 class="member-name">GetLightProbePositions</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;Vector3&gt; &amp;GetLightProbePositions() <span class="kw">const</span></div>
+	<p class="brief">Returns a list of positions for all light probes.</p>
+	<div class="description"><p>Only the first getNumActiveProbes() entries are active.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetLightProbeInfos" class="member public method">
+	<h4 class="member-name">GetLightProbeInfos</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;<a class="type-ref" href="b3d__LightProbeInfo.html">LightProbeInfo</a>&gt; &amp;GetLightProbeInfos() <span class="kw">const</span></div>
+	<p class="brief">Returns non-positional information about all light probes.</p>
+	<div class="description"><p>Only the first getNumActiveProbes() entries are
+active.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetProbeCoefficients" class="member public method">
+	<h4 class="member-name">GetProbeCoefficients</h4>
+	<div class="member-signature"><span class="kw">void</span> GetProbeCoefficients(Vector&lt;<a class="type-ref" href="b3d__LightProbeCoefficientInfo.html">LightProbeCoefficientInfo</a>&gt; &amp;output) <span class="kw">const</span></div>
+	<p class="brief">Populates the vector with SH coefficients for each light probe.</p>
+	<div class="description"><p>Involves reading the GPU buffer.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetCoefficientsTexture" class="member public method">
+	<h4 class="member-name">GetCoefficientsTexture</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; GetCoefficientsTexture() <span class="kw">const</span></div>
+	<p class="brief">Returns the texture containing SH coefficients for all probes in the volume.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-LightProbeVolume" class="member protected method">
+	<h4 class="member-name">LightProbeVolume</h4>
+	<div class="member-signature">LightProbeVolume(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene, <span class="kw">const</span> UnorderedMap&lt;u32, <a class="type-ref" href="b3d__LightProbeVolume__ProbeInfo.html">LightProbeVolume::ProbeInfo</a>&gt; &amp;probes)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Initialize" class="member protected method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Called on the render thread when the object is first created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SyncFromCoreObject" class="member protected method">
+	<h4 class="member-name">SyncFromCoreObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncFromCoreObject(<span class="kw">const</span> <a class="type-ref" href="b3d__CoreSyncData.html">CoreSyncData</a> &amp;data, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Update internal data from provided memory buffer that was populated with data from the owning <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RenderProbes" class="member protected method">
+	<h4 class="member-name">RenderProbes</h4>
+	<div class="member-signature"><span class="kw">bool</span> RenderProbes(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">u32</span> maxProbeCount)</div>
+	<p class="brief">Renders dirty probes and updates their SH coefficients in the local GPU buffer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to encode the operations on.</dd><dt>maxProbeCount</dt><dd>Maximum number of probes to render. Set to zero to render all dirty probes. Limiting the
+number of probes allows the rendering to be distributed over multiple frames.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if there are no more dirty probes to process.</p>
+	
+</div><div id="mem-protected-ResizeCoefficientTexture" class="member protected method">
+	<h4 class="member-name">ResizeCoefficientTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> ResizeCoefficientTexture(<span class="kw">u32</span> count)</div>
+	<p class="brief">Resizes the internal texture that stores light probe SH coefficients, to the specified size (in the number
+of probes).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mRendererId" class="member protected field">
+	<h4 class="member-name">mRendererId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mRendererId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mProbeMap" class="member protected field">
+	<h4 class="member-name">mProbeMap</h4>
+	<div class="member-signature">UnorderedMap&lt;<span class="kw">u32</span>, <span class="kw">u32</span>&gt; mProbeMap</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFirstDirtyProbe" class="member protected field">
+	<h4 class="member-name">mFirstDirtyProbe</h4>
+	<div class="member-signature"><span class="kw">u32</span> mFirstDirtyProbe</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mProbePositions" class="member protected field">
+	<h4 class="member-name">mProbePositions</h4>
+	<div class="member-signature">Vector&lt;Vector3&gt; mProbePositions</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mProbeInfos" class="member protected field">
+	<h4 class="member-name">mProbeInfos</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__LightProbeInfo.html">LightProbeInfo</a>&gt; mProbeInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCoefficients" class="member protected field">
+	<h4 class="member-name">mCoefficients</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; mCoefficients</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCoeffBufferSize" class="member protected field">
+	<h4 class="member-name">mCoeffBufferSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> mCoeffBufferSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInitCoefficients" class="member protected field">
+	<h4 class="member-name">mInitCoefficients</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__LightProbeSHCoefficients.html">LightProbeSHCoefficients</a>&gt; mInitCoefficients</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTransform" class="member protected field">
+	<h4 class="member-name">mTransform</h4>
+	<div class="member-signature">Transform mTransform</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mActive" class="member protected field">
+	<h4 class="member-name">mActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> mActive</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSceneInstance" class="member protected field">
+	<h4 class="member-name">mSceneInstance</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; mSceneInstance</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ParticleScene — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ParticleScene</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ParticleScene">
+		<code>ParticleScene()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ParticleScene">
+		<code>~ParticleScene() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetOwner">
+		<code>SetOwner(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update(<span class="kw">const</span> EvaluatedAnimationData &amp;animData) -&gt; EvaluatedParticleData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Play">
+		<code>Play(ecs::ParticleSimulation &amp;simulation, <span class="kw">const</span> ParticleSystemSettings &amp;settings) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Pause">
+		<code>Pause(ecs::ParticleSimulation &amp;simulation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Stop">
+		<code>Stop(ecs::ParticleSimulation &amp;simulation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateBounds">
+		<code>CalculateBounds(<span class="kw">const</span> ecs::ParticleSimulation &amp;simulation) <span class="kw">const</span> -&gt; AABox</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateId">
+		<code>AllocateId() -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create() -&gt; SPtr&lt;ParticleScene&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-PreSimulate">
+		<code>PreSimulate(<span class="kw">const</span> ParticleSystemState &amp;state, <span class="kw">u32</span> startIndex, <span class="kw">u32</span> count, <span class="kw">bool</span> spacing, <span class="kw">float</span> spacingOffset) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Simulate">
+		<code>Simulate(<span class="kw">const</span> ParticleSystemState &amp;state, <span class="kw">u32</span> startIndex, <span class="kw">u32</span> count, <span class="kw">bool</span> spacing, <span class="kw">float</span> spacingOffset) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PostSimulate">
+		<code>PostSimulate(<span class="kw">const</span> ParticleSystemState &amp;state, <span class="kw">u32</span> startIndex, <span class="kw">u32</span> count, <span class="kw">bool</span> spacing, <span class="kw">float</span> spacingOffset) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AdvanceSimulation">
+		<code>AdvanceSimulation(ecs::ParticleSimulation &amp;simulation, <span class="kw">const</span> ecs::ParticleSystem &amp;config, <span class="kw">const</span> ecs::WorldTransform &amp;transform, <span class="kw">float</span> timeDelta, <span class="kw">const</span> EvaluatedAnimationData *animData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SortParticles">
+		<code>SortParticles(<span class="kw">const</span> ParticleSet &amp;set, ParticleSortMode sortMode, <span class="kw">const</span> Vector3 &amp;viewPoint, <span class="kw">u32</span> *indices) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOwner">
+		<code>WeakSPtr&lt;SceneInstance&gt; mOwner</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-m">
+		<code>Members * m</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextId">
+		<code><span class="kw">u32</span> mNextId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPaused">
+		<code><span class="kw">bool</span> mPaused</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSimulationData">
+		<code>EvaluatedParticleData[2] mSimulationData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mReadBufferIdx">
+		<code><span class="kw">u32</span> mReadBufferIdx</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWriteBufferIdx">
+		<code><span class="kw">u32</span> mWriteBufferIdx</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSwapBuffers">
+		<code><span class="kw">bool</span> mSwapBuffers</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Particles.html">Particles</a>
+				
+			
+			/ <span>ParticleScene</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ParticleScene</code>
+			</h1>
+			
+			
+			<div class="description"><p>Keeps track of all active <a class="type-ref" href="b3d__ParticleSystem.html">ParticleSystem</a>s in a particular scene and performs per-frame updates.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ParticleScene" class="member public method">
+	<h4 class="member-name">ParticleScene</h4>
+	<div class="member-signature">ParticleScene()</div>
+	<p class="brief">Default constructor.</p>
+	<div class="description"><p>Call <a class="type-ref" href="b3d__ParticleScene.html#mem-public-SetOwner">SetOwner</a>() after construction.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ParticleScene" class="member public method">
+	<h4 class="member-name">~ParticleScene</h4>
+	<div class="member-signature">~ParticleScene() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetOwner" class="member public method">
+	<h4 class="member-name">SetOwner</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOwner(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene)</div>
+	<p class="brief">Set the owning scene instance.</p>
+	<div class="description"><p>Must be called after construction.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__EvaluatedParticleData.html">EvaluatedParticleData</a> *Update(<span class="kw">const</span> <a class="type-ref" href="b3d__EvaluatedAnimationData.html">EvaluatedAnimationData</a> &amp;animData)</div>
+	<p class="brief">Advances the simulation for all particle systems using the current frame time delta.</p>
+	<div class="description"><p>Outputs a set of data
+that can be used for rendering</p>
+<p>&amp;
+updating every active particle system.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Play" class="member public method">
+	<h4 class="member-name">Play</h4>
+	<div class="member-signature"><span class="kw">void</span> Play(<a class="type-ref" href="b3d__ecs__ParticleSimulation.html">ecs::ParticleSimulation</a> &amp;simulation, <span class="kw">const</span> <a class="type-ref" href="b3d__ParticleSystemSettings.html">ParticleSystemSettings</a> &amp;settings)</div>
+	<p class="brief">Starts or resumes the particle system.</p>
+	<div class="description"><p>New particles will be emitted and existing particles will be evolved.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Pause" class="member public method">
+	<h4 class="member-name">Pause</h4>
+	<div class="member-signature"><span class="kw">void</span> Pause(<a class="type-ref" href="b3d__ecs__ParticleSimulation.html">ecs::ParticleSimulation</a> &amp;simulation)</div>
+	<p class="brief">Pauses the particle system.</p>
+	<div class="description"><p>New particles will stop being emitted and existing particle state will be frozen.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Stop" class="member public method">
+	<h4 class="member-name">Stop</h4>
+	<div class="member-signature"><span class="kw">void</span> Stop(<a class="type-ref" href="b3d__ecs__ParticleSimulation.html">ecs::ParticleSimulation</a> &amp;simulation)</div>
+	<p class="brief">Stops the particle system and resets it to initial state, clearing all particles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CalculateBounds" class="member public method">
+	<h4 class="member-name">CalculateBounds</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__simd__AABox.html">AABox</a> CalculateBounds(<span class="kw">const</span> <a class="type-ref" href="b3d__ecs__ParticleSimulation.html">ecs::ParticleSimulation</a> &amp;simulation) <span class="kw">const</span></div>
+	<p class="brief">Calculate current particle bounds.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AllocateId" class="member public method">
+	<h4 class="member-name">AllocateId</h4>
+	<div class="member-signature"><span class="kw">u32</span> AllocateId()</div>
+	<p class="brief">Allocates a unique particle system ID.</p>
+	<div class="description"><p>Used by the <a class="type-ref" href="b3d__ParticleSystem.html">ParticleSystem</a> component and ECS-only users.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__ParticleScene.html">ParticleScene</a>&gt; Create()</div>
+	<p class="brief">Creates a new empty particle scene.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-PreSimulate" class="member private method">
+	<h4 class="member-name">PreSimulate</h4>
+	<div class="member-signature"><span class="kw">void</span> PreSimulate(<span class="kw">const</span> <a class="type-ref" href="b3d__ParticleSystemState.html">ParticleSystemState</a> &amp;state, <span class="kw">u32</span> startIndex, <span class="kw">u32</span> count, <span class="kw">bool</span> spacing, <span class="kw">float</span> spacingOffset)</div>
+	<p class="brief">Decrements particle lifetime, kills expired particles and executes evolvers that need to run before
+the simulation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>state</dt><dd><a class="type-ref" href="../enums/b3d__Fiber__State.html">State</a> describing the current state of the simulation.</dd><dt>startIndex</dt><dd>Index of the first particle to update.</dd><dt>count</dt><dd>Number of particles to update, starting from .</dd><dt>spacing</dt><dd>When false all particles will use the same time-step. If true the time-step will
+be divided by
+
+so particles are uniformly distributed over the
+time-step.</dd><dt>spacingOffset</dt><dd>Extra offset that controls the starting position of the first particle when
+calculating spacing. Should be in range [0, 1). 0 = beginning of the current
+time step, 1 = start of next particle.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-Simulate" class="member private method">
+	<h4 class="member-name">Simulate</h4>
+	<div class="member-signature"><span class="kw">void</span> Simulate(<span class="kw">const</span> <a class="type-ref" href="b3d__ParticleSystemState.html">ParticleSystemState</a> &amp;state, <span class="kw">u32</span> startIndex, <span class="kw">u32</span> count, <span class="kw">bool</span> spacing, <span class="kw">float</span> spacingOffset)</div>
+	<p class="brief">Simulates particle properties, advancing the simulation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>state</dt><dd><a class="type-ref" href="../enums/b3d__Fiber__State.html">State</a> describing the current state of the simulation.</dd><dt>startIndex</dt><dd>Index of the first particle to update.</dd><dt>count</dt><dd>Number of particles to update, starting from .</dd><dt>spacing</dt><dd>When false all particles will use the same time-step. If true the time-step will
+be divided by
+
+so particles are uniformly distributed over the
+time-step.</dd><dt>spacingOffset</dt><dd>Extra offset that controls the starting position of the first particle when
+calculating spacing. Should be in range [0, 1). 0 = beginning of the current
+time step, 1 = start of next particle.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-PostSimulate" class="member private method">
+	<h4 class="member-name">PostSimulate</h4>
+	<div class="member-signature"><span class="kw">void</span> PostSimulate(<span class="kw">const</span> <a class="type-ref" href="b3d__ParticleSystemState.html">ParticleSystemState</a> &amp;state, <span class="kw">u32</span> startIndex, <span class="kw">u32</span> count, <span class="kw">bool</span> spacing, <span class="kw">float</span> spacingOffset)</div>
+	<p class="brief">Executes evolvers that need to run after the simulation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>state</dt><dd><a class="type-ref" href="../enums/b3d__Fiber__State.html">State</a> describing the current state of the simulation.</dd><dt>startIndex</dt><dd>Index of the first particle to update.</dd><dt>count</dt><dd>Number of particles to update, starting from .</dd><dt>spacing</dt><dd>When false all particles will use the same time-step. If true the time-step will
+be divided by
+
+so particles are uniformly distributed over the
+time-step.</dd><dt>spacingOffset</dt><dd>Extra offset that controls the starting position of the first particle when
+calculating spacing. Should be in range [0, 1). 0 = beginning of the current
+time step, 1 = start of next particle.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-AdvanceSimulation" class="member private method">
+	<h4 class="member-name">AdvanceSimulation</h4>
+	<div class="member-signature"><span class="kw">void</span> AdvanceSimulation(<a class="type-ref" href="b3d__ecs__ParticleSimulation.html">ecs::ParticleSimulation</a> &amp;simulation, <span class="kw">const</span> <a class="type-ref" href="b3d__ecs__ParticleSystem.html">ecs::ParticleSystem</a> &amp;config, <span class="kw">const</span> <a class="type-ref" href="b3d__ecs__WorldTransform.html">ecs::WorldTransform</a> &amp;transform, <span class="kw">float</span> timeDelta, <span class="kw">const</span> <a class="type-ref" href="b3d__EvaluatedAnimationData.html">EvaluatedAnimationData</a> *animData)</div>
+	<p class="brief">Advances the simulation for a single particle system by the given time delta.</p>
+	<div class="description"><p>Handles emitting, evolving,
+and integrating all particles.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SortParticles" class="member private method">
+	<h4 class="member-name">SortParticles</h4>
+	<div class="member-signature"><span class="kw">void</span> SortParticles(<span class="kw">const</span> ParticleSet &amp;set, <a class="type-ref" href="../enums/b3d__ParticleSortMode.html">ParticleSortMode</a> sortMode, <span class="kw">const</span> Vector3 &amp;viewPoint, <span class="kw">u32</span> *indices)</div>
+	<p class="brief">Sorts the particles in the provided
+the .</p>
+	<div class="description"><p>Sorted particle indices are placed in the</p>
+<p>array which is expected to be pre-allocated with enough space to hold an index for each particle
+in a set.
+is used as a reference point when using the Distance sort mode.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mOwner" class="member private field">
+	<h4 class="member-name">mOwner</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; mOwner</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-m" class="member private field">
+	<h4 class="member-name">m</h4>
+	<div class="member-signature">Members * m</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextId" class="member private field">
+	<h4 class="member-name">mNextId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPaused" class="member private field">
+	<h4 class="member-name">mPaused</h4>
+	<div class="member-signature"><span class="kw">bool</span> mPaused</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSimulationData" class="member private field">
+	<h4 class="member-name">mSimulationData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__EvaluatedParticleData.html">EvaluatedParticleData</a>[2] mSimulationData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mReadBufferIdx" class="member private field">
+	<h4 class="member-name">mReadBufferIdx</h4>
+	<div class="member-signature"><span class="kw">u32</span> mReadBufferIdx</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWriteBufferIdx" class="member private field">
+	<h4 class="member-name">mWriteBufferIdx</h4>
+	<div class="member-signature"><span class="kw">u32</span> mWriteBufferIdx</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSwapBuffers" class="member private field">
+	<h4 class="member-name">mSwapBuffers</h4>
+	<div class="member-signature"><span class="kw">bool</span> mSwapBuffers</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

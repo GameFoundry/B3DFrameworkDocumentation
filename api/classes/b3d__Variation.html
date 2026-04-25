@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Variation — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Variation</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Variation">
+		<code>Variation(<span class="kw">const</span> WeakSPtr&lt;Shader&gt; &amp;owner, <span class="kw">const</span> String &amp;language, <span class="kw">const</span> ShaderVariationParameters &amp;variationParameters, <span class="kw">const</span> TOptional&lt;PrecompiledVariationData&gt; &amp;precompiledData)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> WeakSPtr&lt;Shader&gt; &amp;owner, <span class="kw">const</span> String &amp;language, <span class="kw">const</span> ShaderVariationParameters &amp;variationParameters, <span class="kw">const</span> TOptional&lt;PrecompiledVariationData&gt; &amp;precompiledData = {}) -&gt; SPtr&lt;Variation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TVariation-IsRenderProxy-">
+		<code><span class="kw">virtual</span> ~TVariation&lt;IsRenderProxy&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPass">
+		<code>GetPass(<span class="kw">u32</span> passIndex) <span class="kw">const</span> -&gt; SPtr&lt;PassType&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPassCount">
+		<code>GetPassCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Compile">
+		<code>Compile() -&gt; TAsyncOp&lt;<span class="kw">bool</span>&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsCompiled">
+		<code>IsCompiled() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetCompiledPassData">
+		<code>SetCompiledPassData(TInlineArray&lt;SPtr&lt;PassType&gt;, 1&gt; compiledPasses) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetOwner">
+		<code>SetOwner(<span class="kw">const</span> WeakSPtr&lt;ShaderType&gt; &amp;owner) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxy">
+		<code>CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;render::RenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetCoreDependencies">
+		<code>GetCoreDependencies(Vector&lt;CoreObject *&gt; &amp;dependencies) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkRenderProxyDirty">
+		<code>MarkRenderProxyDirty(ShaderVariationDirtyFlags flags) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxySyncPacket">
+		<code>CreateRenderProxySyncPacket(FrameAllocator &amp;allocator, <span class="kw">u32</span> flags) <span class="kw">override</span> -&gt; RenderProxySyncPacket *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncToRenderProxy">
+		<code>SyncToRenderProxy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetSelf">
+		<code>GetSelf() <span class="kw">override</span> -&gt; SPtr&lt;Variation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateEmpty">
+		<code><span class="kw">static</span> CreateEmpty() -&gt; SPtr&lt;Variation&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mOwner">
+		<code>WeakSPtr&lt;ShaderType&gt; mOwner</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPasses">
+		<code>TInlineArray&lt;SPtr&lt;PassType&gt;, 1&gt; mPasses</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mHasPassData">
+		<code><span class="kw">bool</span> mHasPassData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsCompiled">
+		<code><span class="kw">bool</span> mIsCompiled</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Variation-1">
+		<code>Variation()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>Variation</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Variation</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>, 
+				
+					<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>, 
+				
+					<a class="type-ref" href="b3d__TVariation.html">TVariation&lt;false&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Variation.html#mem-public-Variation">Variation</a> is a set of shading passes bindable to the GPU pipeline.</p>
+<p>Each shader has at least one variation, but many have multiple.
+Each variation is typically compiled with different set of preprocessor defines enabling or disabling specific features of the shader.
+A shader may also have multiple variations for different rendering backends (e.g. DirectX, OpenGL, Vulkan, etc.).</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Variation" class="member public method">
+	<h4 class="member-name">Variation</h4>
+	<div class="member-signature">Variation(<span class="kw">const</span> WeakSPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;owner, <span class="kw">const</span> String &amp;language, <span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variationParameters, <span class="kw">const</span> TOptional&lt;PrecompiledVariationData&gt; &amp;precompiledData)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Variation.html">Variation</a>&gt; Create(<span class="kw">const</span> WeakSPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;owner, <span class="kw">const</span> String &amp;language, <span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variationParameters, <span class="kw">const</span> TOptional&lt;PrecompiledVariationData&gt; &amp;precompiledData = {})</div>
+	<p class="brief">Creates a new variation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>owner</dt><dd><a class="type-ref" href="b3d__Shader.html">Shader</a> that owns the variation.</dd><dt>language</dt><dd>Shading language used by the variation. The engine will not use this variation unless this language is supported by the render backend.</dd><dt>variationParameters</dt><dd><a class="type-ref" href="b3d__Variation.html#mem-public-Variation">Variation</a> parameters used for compiling this variation.</dd><dt>precompiledData</dt><dd>Optional set of precompiled variation data. If not provided, you must manually call Compile() on the variation before use.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Newly creted variation.</p>
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public--TVariation-IsRenderProxy-" class="member public method">
+	<h4 class="member-name">~TVariation&lt;IsRenderProxy&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__TVariation.html">TVariation</a>&lt;IsRenderProxy&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPass" class="member public method">
+	<h4 class="member-name">GetPass</h4>
+	<div class="member-signature">SPtr&lt;PassType&gt; GetPass(<span class="kw">u32</span> passIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns a pass with the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPassCount" class="member public method">
+	<h4 class="member-name">GetPassCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetPassCount() <span class="kw">const</span></div>
+	<p class="brief">Returns total number of passes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Compile" class="member public method">
+	<h4 class="member-name">Compile</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;<span class="kw">bool</span>&gt; Compile()</div>
+	<p class="brief">Compiles the variation in case it was not initialized with precompiled data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsCompiled" class="member public method">
+	<h4 class="member-name">IsCompiled</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCompiled() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the variation has been fully compiled.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SetCompiledPassData" class="member internal method">
+	<h4 class="member-name">SetCompiledPassData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCompiledPassData(TInlineArray&lt;SPtr&lt;PassType&gt;, 1&gt; compiledPasses)</div>
+	<p class="brief">Assigns a set of compiled passes to the variation.</p>
+	<div class="description"><p>This should be called only when a variation has not been initialized with precompiled pass data, and compilation for the variation finished.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetOwner" class="member internal method">
+	<h4 class="member-name">SetOwner</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOwner(<span class="kw">const</span> WeakSPtr&lt;ShaderType&gt; &amp;owner)</div>
+	<p class="brief">Sets the shader that owns this variation.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-CreateRenderProxy" class="member protected method">
+	<h4 class="member-name">CreateRenderProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates an object that contains render thread specific data and methods for this object.</p>
+	<div class="description"><p>Can be null if such
+object is not required.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetCoreDependencies" class="member protected method">
+	<h4 class="member-name">GetCoreDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> GetCoreDependencies(Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt; &amp;dependencies) <span class="kw">override</span></div>
+	<p class="brief">Populates the provided array with all core objects that this core object depends upon.</p>
+	<div class="description"><p>Dependencies are required
+for syncing to the render thread, so the system can be aware to update the dependant objects if a dependency is
+marked as dirty (for example updating a camera's viewport should also trigger an update on camera so it has
+a chance to potentially update its data).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-MarkRenderProxyDirty" class="member protected method">
+	<h4 class="member-name">MarkRenderProxyDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkRenderProxyDirty(ShaderVariationDirtyFlags flags) <span class="kw">override</span></div>
+	<p class="brief">Marks the contents as dirty, causing it to sync with the render thread object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderProxySyncPacket" class="member protected method">
+	<h4 class="member-name">CreateRenderProxySyncPacket</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> *CreateRenderProxySyncPacket(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">u32</span> flags) <span class="kw">override</span></div>
+	<p class="brief">Creates a data packet that will be used for syncing the core object with it's render proxy.</p>
+	<div class="description"><p>Caller must free the retrieved packet using the provided allocator when done using it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-SyncToRenderProxy" class="member protected method">
+	<h4 class="member-name">SyncToRenderProxy</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncToRenderProxy() <span class="kw">override</span></div>
+	<p class="brief">Ensures all dirty syncable data is send to the render proxy (if any).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetSelf" class="member protected method">
+	<h4 class="member-name">GetSelf</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Variation.html">Variation</a>&gt; GetSelf() <span class="kw">override</span></div>
+	<p class="brief">Returns a reference to itself using the most derived type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateEmpty" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>CreateEmpty</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Variation.html">Variation</a>&gt; CreateEmpty()</div>
+	<p class="brief">Creates a new variation but doesn't initialize it.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mOwner" class="member protected field">
+	<h4 class="member-name">mOwner</h4>
+	<div class="member-signature">WeakSPtr&lt;ShaderType&gt; mOwner</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPasses" class="member protected field">
+	<h4 class="member-name">mPasses</h4>
+	<div class="member-signature">TInlineArray&lt;SPtr&lt;PassType&gt;, 1&gt; mPasses</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mHasPassData" class="member protected field">
+	<h4 class="member-name">mHasPassData</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHasPassData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsCompiled" class="member protected field">
+	<h4 class="member-name">mIsCompiled</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsCompiled</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-Variation-1" class="member private method">
+	<h4 class="member-name">Variation</h4>
+	<div class="member-signature">Variation()</div>
+	<p class="brief">Serialization only constructor.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

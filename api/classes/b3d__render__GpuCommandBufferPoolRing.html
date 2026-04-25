@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GpuCommandBufferPoolRing — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuCommandBufferPoolRing</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GpuCommandBufferPoolRing">
+		<code>GpuCommandBufferPoolRing(GpuDevice &amp;gpuDevice, <span class="kw">const</span> GpuCommandBufferPoolCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuCommandBufferPoolRing">
+		<code>~GpuCommandBufferPoolRing()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCurrentPool">
+		<code>GetCurrentPool() <span class="kw">const</span> -&gt; GpuCommandBufferPool &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AdvanceFrame">
+		<code>AdvanceFrame() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPools">
+		<code>Array&lt;SPtr&lt;GpuCommandBufferPool&gt;, kPoolCount&gt; mPools</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentPoolIndex">
+		<code><span class="kw">u32</span> mCurrentPoolIndex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuCommandBufferPoolRing</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GpuCommandBufferPoolRing</code>
+			</h1>
+			
+			
+			<div class="description"><p>Ring buffer of command buffer pools for managing multiple in-flight frames.</p>
+<p>Maintains one pool per frame (kMaximumFramesInFlight pools).
+Cycles through pools as frames advance, resetting each pool when it comes back around.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GpuCommandBufferPoolRing" class="member public method">
+	<h4 class="member-name">GpuCommandBufferPoolRing</h4>
+	<div class="member-signature">GpuCommandBufferPoolRing(<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;gpuDevice, <span class="kw">const</span> <a class="type-ref" href="b3d__render__GpuCommandBufferPoolCreateInformation.html">GpuCommandBufferPoolCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuCommandBufferPoolRing" class="member public method">
+	<h4 class="member-name">~GpuCommandBufferPoolRing</h4>
+	<div class="member-signature">~GpuCommandBufferPoolRing()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy()</div>
+	<p class="brief">Destroys all pools.</p>
+	<div class="description"><p>Must be called before the GPU device is destroyed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetCurrentPool" class="member public method">
+	<h4 class="member-name">GetCurrentPool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__render__GpuCommandBufferPool.html">GpuCommandBufferPool</a> &amp;GetCurrentPool() <span class="kw">const</span></div>
+	<p class="brief">Returns the pool for the current frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AdvanceFrame" class="member public method">
+	<h4 class="member-name">AdvanceFrame</h4>
+	<div class="member-signature"><span class="kw">void</span> AdvanceFrame()</div>
+	<p class="brief">Advances to the next frame's pool and resets it.</p>
+	<div class="description"><p>Called at frame boundaries by the renderer after ensuring all command buffers
+from the target pool have completed execution.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mPools" class="member private field">
+	<h4 class="member-name">mPools</h4>
+	<div class="member-signature">Array&lt;SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBufferPool.html">GpuCommandBufferPool</a>&gt;, kPoolCount&gt; mPools</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentPoolIndex" class="member private field">
+	<h4 class="member-name">mCurrentPoolIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mCurrentPoolIndex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

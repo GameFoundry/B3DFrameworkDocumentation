@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SceneGrid — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneGrid</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneGrid">
+		<code>SceneGrid(<span class="kw">const</span> HCamera &amp;camera)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SceneGrid">
+		<code>~SceneGrid() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSize">
+		<code>SetSize(<span class="kw">u32</span> size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSpacing">
+		<code>SetSpacing(<span class="kw">float</span> spacing) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMode">
+		<code>SetMode(GridMode mode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSettings">
+		<code>SetSettings(<span class="kw">const</span> SPtr&lt;EditorSettings&gt; &amp;settings) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Draw">
+		<code>Draw() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateFromEditorSettings">
+		<code>UpdateFromEditorSettings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateGridMesh">
+		<code>UpdateGridMesh() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSpacing">
+		<code><span class="kw">float</span> mSpacing</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSize">
+		<code><span class="kw">u32</span> mSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMode">
+		<code>GridMode mMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderThreadDataDirty">
+		<code><span class="kw">bool</span> mRenderThreadDataDirty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSettings">
+		<code>SPtr&lt;EditorSettings&gt; mSettings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSettingsHash">
+		<code><span class="kw">u32</span> mSettingsHash</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGridMesh">
+		<code>HMesh mGridMesh</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVertexDesc">
+		<code>SPtr&lt;VertexDescription&gt; mVertexDesc</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderer">
+		<code>SPtr&lt;render::SceneGridRenderer&gt; mRenderer</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene-Editor.html">Scene</a>
+				
+			
+			/ <span>SceneGrid</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SceneGrid</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles rendering of the grid in the scene view.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SceneGrid" class="member public method">
+	<h4 class="member-name">SceneGrid</h4>
+	<div class="member-signature">SceneGrid(<span class="kw">const</span> HCamera &amp;camera)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SceneGrid" class="member public method">
+	<h4 class="member-name">~SceneGrid</h4>
+	<div class="member-signature">~SceneGrid() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSize" class="member public method">
+	<h4 class="member-name">SetSize</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSize(<span class="kw">u32</span> size)</div>
+	<p class="brief">Sets the total width/height of the grid in XZ plane.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSpacing" class="member public method">
+	<h4 class="member-name">SetSpacing</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSpacing(<span class="kw">float</span> spacing)</div>
+	<p class="brief">Sets the spacing between grid lines.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetMode" class="member public method">
+	<h4 class="member-name">SetMode</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMode(<a class="type-ref" href="../enums/b3d__GridMode.html">GridMode</a> mode)</div>
+	<p class="brief">Determines in what position and orientation is the grid drawn.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSettings" class="member public method">
+	<h4 class="member-name">SetSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSettings(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorSettings.html">EditorSettings</a>&gt; &amp;settings)</div>
+	<p class="brief">Changes the active editor settings.</p>
+	<div class="description"><p>Grid properties will be updated internally when editor settings change.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Draw" class="member public method">
+	<h4 class="member-name">Draw</h4>
+	<div class="member-signature"><span class="kw">void</span> Draw()</div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Queues commands to render the grid to the render thread.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-UpdateFromEditorSettings" class="member private method">
+	<h4 class="member-name">UpdateFromEditorSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateFromEditorSettings()</div>
+	<p class="brief">Updates internal grid parameters from the attached settings object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateGridMesh" class="member private method">
+	<h4 class="member-name">UpdateGridMesh</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateGridMesh()</div>
+	<p class="brief">Rebuilds the scene grid mesh.</p>
+	<div class="description"><p>Call this whenever grid parameters change.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSpacing" class="member private field">
+	<h4 class="member-name">mSpacing</h4>
+	<div class="member-signature"><span class="kw">float</span> mSpacing</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSize" class="member private field">
+	<h4 class="member-name">mSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMode" class="member private field">
+	<h4 class="member-name">mMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GridMode.html">GridMode</a> mMode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderThreadDataDirty" class="member private field">
+	<h4 class="member-name">mRenderThreadDataDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mRenderThreadDataDirty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSettings" class="member private field">
+	<h4 class="member-name">mSettings</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorSettings.html">EditorSettings</a>&gt; mSettings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSettingsHash" class="member private field">
+	<h4 class="member-name">mSettingsHash</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSettingsHash</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGridMesh" class="member private field">
+	<h4 class="member-name">mGridMesh</h4>
+	<div class="member-signature">HMesh mGridMesh</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVertexDesc" class="member private field">
+	<h4 class="member-name">mVertexDesc</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mVertexDesc</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderer" class="member private field">
+	<h4 class="member-name">mRenderer</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__SceneGridRenderer.html">render::SceneGridRenderer</a>&gt; mRenderer</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

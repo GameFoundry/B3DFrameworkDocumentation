@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUITabbedTitleBar — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUITabbedTitleBar</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGuiTypeName">
+		<code><span class="kw">static</span> GetGuiTypeName() -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create() -&gt; GUITabbedTitleBar *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create-1">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> GUIOptions &amp;options) -&gt; GUITabbedTitleBar *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddTab">
+		<code>AddTab(<span class="kw">const</span> HString &amp;name) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InsertTab">
+		<code>InsertTab(<span class="kw">u32</span> position, <span class="kw">const</span> HString &amp;name) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveTab">
+		<code>RemoveTab(<span class="kw">u32</span> tabId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetActive">
+		<code>SetActive(<span class="kw">u32</span> tabId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTabId">
+		<code>GetTabId(<span class="kw">u32</span> position) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTabCount">
+		<code>GetTabCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateTabName">
+		<code>UpdateTabName(<span class="kw">u32</span> tabId, <span class="kw">const</span> HString &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateDraggableAreas">
+		<code>CalculateDraggableAreas(<span class="kw">const</span> GUIPhysicalArea &amp;parentArea) <span class="kw">const</span> -&gt; Vector&lt;GUIPhysicalArea&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnTabActivated">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabActivated</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnTabClosed">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabClosed</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnTabMaximized">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabMaximized</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnTabDraggedOff">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabDraggedOff</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnTabDraggedOn">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabDraggedOn</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GUITabbedTitleBar">
+		<code>GUITabbedTitleBar(<span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUITabbedTitleBar">
+		<code><span class="kw">virtual</span> ~GUITabbedTitleBar() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CalculateUnconstrainedOptimalSize">
+		<code>CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUILogicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateLayoutForChildren">
+		<code>UpdateLayoutForChildren() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateAbsoluteCoordinatesForChildren">
+		<code>UpdateAbsoluteCoordinatesForChildren() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnMouseEvent">
+		<code>DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-StartDrag">
+		<code>StartDrag(<span class="kw">u32</span> sequentialIndex, <span class="kw">const</span> GUIPhysicalPoint &amp;startDragPosition) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-EndDrag">
+		<code>EndDrag() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TabToggled">
+		<code>TabToggled(<span class="kw">u32</span> tabId, <span class="kw">bool</span> toggledOn) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TabClosed">
+		<code>TabClosed() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TabMaximize">
+		<code>TabMaximize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TabDragged">
+		<code>TabDragged(<span class="kw">u32</span> tabId, <span class="kw">const</span> GUIPhysicalPoint &amp;dragPosition) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TabDragEnd">
+		<code>TabDragEnd(<span class="kw">u32</span> tabId, <span class="kw">const</span> GUIPhysicalPoint &amp;dragPosition) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TabIdToSequentialIndex">
+		<code>TabIdToSequentialIndex(<span class="kw">u32</span> tabId) <span class="kw">const</span> -&gt; i32</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTabButtons">
+		<code>Vector&lt;GUITabButton *&gt; mTabButtons</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mNextTabId">
+		<code><span class="kw">u32</span> mNextTabId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mActiveTabId">
+		<code><span class="kw">u32</span> mActiveTabId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBackgroundImage">
+		<code>GUITexture * mBackgroundImage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMaxBtn">
+		<code>GUIButton * mMaxBtn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCloseBtn">
+		<code>GUIButton * mCloseBtn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTabToggleGroup">
+		<code>SPtr&lt;GUIToggleGroup&gt; mTabToggleGroup</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTemporaryDraggedWindow">
+		<code>DockableEditorWindow * mTemporaryDraggedWindow</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTemporaryDraggedTabId">
+		<code><span class="kw">u32</span> mTemporaryDraggedTabId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDragInProgress">
+		<code><span class="kw">bool</span> mDragInProgress</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDraggedBtn">
+		<code>GUITabButton * mDraggedBtn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDragBtnOffset">
+		<code>GUILogicalUnit mDragBtnOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInitialDragOffset">
+		<code>GUIPhysicalUnit mInitialDragOffset</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI-Editor.html">GUI</a>
+				
+			
+			/ <span>GUITabbedTitleBar</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUITabbedTitleBar</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIElementContainer.html">GUIElementContainer</a>
+				
+			</div>
+			
+			<div class="description"><p>Tabbed title bar to be used in editor windows.</p>
+<p>Displays tabs that can be activated, reordered by dragging, or
+dragged off and on to/on other title bars.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetGuiTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGuiTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> String &amp;GetGuiTypeName()</div>
+	<p class="brief">Returns type name of the GUI element used for finding GUI element styles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__GUITabbedTitleBar.html">GUITabbedTitleBar</a> *Create()</div>
+	<p class="brief">Creates a new tabbed title bar GUI element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__GUITabbedTitleBar.html">GUITabbedTitleBar</a> *Create(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIOptions.html">GUIOptions</a> &amp;options)</div>
+	<p class="brief">Creates a new tabbed title bar GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>options</dt><dd>Options that allow you to control how is the element positioned and sized.
+This will override any similar options set by style.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-AddTab" class="member public method">
+	<h4 class="member-name">AddTab</h4>
+	<div class="member-signature"><span class="kw">u32</span> AddTab(<span class="kw">const</span> <a class="type-ref" href="b3d__HString.html">HString</a> &amp;name)</div>
+	<p class="brief">Adds a new tab to the end of the tab list.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Title to display on the tab button.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A unique ID (not sequential) that you may use for later identifying the tab.</p>
+	
+</div><div id="mem-public-InsertTab" class="member public method">
+	<h4 class="member-name">InsertTab</h4>
+	<div class="member-signature"><span class="kw">u32</span> InsertTab(<span class="kw">u32</span> position, <span class="kw">const</span> <a class="type-ref" href="b3d__HString.html">HString</a> &amp;name)</div>
+	<p class="brief">Inserts a new tab button at the specified position.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Sequential index to insert the tab button in. This will be clamped to a valid range.</dd><dt>name</dt><dd>Title to display on the tab button.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A unique ID (not sequential) that you may use for later identifying the tab.</p>
+	
+</div><div id="mem-public-RemoveTab" class="member public method">
+	<h4 class="member-name">RemoveTab</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveTab(<span class="kw">u32</span> tabId)</div>
+	<p class="brief">Removes the tab button with the specified ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetActive" class="member public method">
+	<h4 class="member-name">SetActive</h4>
+	<div class="member-signature"><span class="kw">void</span> SetActive(<span class="kw">u32</span> tabId)</div>
+	<p class="brief">Activates the tab button with the specified ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTabId" class="member public method">
+	<h4 class="member-name">GetTabId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTabId(<span class="kw">u32</span> position) <span class="kw">const</span></div>
+	<p class="brief">Finds the unique tab ID from the provided sequential tab position.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTabCount" class="member public method">
+	<h4 class="member-name">GetTabCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTabCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of display tab buttons.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateTabName" class="member public method">
+	<h4 class="member-name">UpdateTabName</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTabName(<span class="kw">u32</span> tabId, <span class="kw">const</span> <a class="type-ref" href="b3d__HString.html">HString</a> &amp;name)</div>
+	<p class="brief">Changes the displayed title for a tab with the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CalculateDraggableAreas" class="member public method">
+	<h4 class="member-name">CalculateDraggableAreas</h4>
+	<div class="member-signature">Vector&lt;GUIPhysicalArea&gt; CalculateDraggableAreas(<span class="kw">const</span> GUIPhysicalArea &amp;parentArea) <span class="kw">const</span></div>
+	<p class="brief">Calculates areas between the tab buttons and other GUI elements on the title bar.</p>
+	<div class="description"><p>These areas are normally used
+for setting up valid areas the user can click on and drag the window the title bar belongs to.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnTabActivated" class="member public field">
+	<h4 class="member-name">OnTabActivated</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabActivated</div>
+	<p class="brief">Triggered when the active tab changes.</p>
+	<div class="description"><p>Provided parameter is the unique ID of the activated tab.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnTabClosed" class="member public field">
+	<h4 class="member-name">OnTabClosed</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabClosed</div>
+	<p class="brief">Triggered when a tab is closed.</p>
+	<div class="description"><p>Provided parameter is the unique ID of the closed tab.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnTabMaximized" class="member public field">
+	<h4 class="member-name">OnTabMaximized</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabMaximized</div>
+	<p class="brief">Triggered when a tab maximize button is clicked.</p>
+	<div class="description"><p>Provided parameter is the unique ID of the
+maximized/restored tab.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnTabDraggedOff" class="member public field">
+	<h4 class="member-name">OnTabDraggedOff</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabDraggedOff</div>
+	<p class="brief">Triggered when a tab gets dragged off the title bar.</p>
+	<div class="description"><p>Provided parameter is the unique ID of the activated tab.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnTabDraggedOn" class="member public field">
+	<h4 class="member-name">OnTabDraggedOn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">u32</span>)&gt; OnTabDraggedOn</div>
+	<p class="brief">Triggered when a new tab gets dragged on the title bar.</p>
+	<div class="description"><p>Provided parameter is the sequential index of the
+activated tab.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GUITabbedTitleBar" class="member protected method">
+	<h4 class="member-name">GUITabbedTitleBar</h4>
+	<div class="member-signature">GUITabbedTitleBar(<span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUITabbedTitleBar" class="member protected method">
+	<h4 class="member-name">~GUITabbedTitleBar</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUITabbedTitleBar() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CalculateUnconstrainedOptimalSize" class="member protected method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateLayoutForChildren" class="member protected method">
+	<h4 class="member-name">UpdateLayoutForChildren</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateLayoutForChildren() <span class="kw">override</span></div>
+	<p class="brief">Calculates sizes and relative positions for all child elements.</p>
+	<div class="description"><p>Should be preceded with a call to UpdateOptimalLayoutSizes().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateAbsoluteCoordinatesForChildren" class="member protected method">
+	<h4 class="member-name">UpdateAbsoluteCoordinatesForChildren</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateAbsoluteCoordinatesForChildren() <span class="kw">override</span></div>
+	<p class="brief">Calls UpdateAbsoluteCoordinates() on all child elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnMouseEvent" class="member protected method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-StartDrag" class="member protected method">
+	<h4 class="member-name">StartDrag</h4>
+	<div class="member-signature"><span class="kw">void</span> StartDrag(<span class="kw">u32</span> sequentialIndex, <span class="kw">const</span> GUIPhysicalPoint &amp;startDragPosition)</div>
+	<p class="brief">Starts the internal drag and drop operation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>sequentialIndex</dt><dd>Sequential index of the dragged tab.</dd><dt>startDragPosition</dt><dd>Pointer position of where the drag originated, relative to parent widget.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-EndDrag" class="member protected method">
+	<h4 class="member-name">EndDrag</h4>
+	<div class="member-signature"><span class="kw">void</span> EndDrag()</div>
+	<p class="brief">Ends the internal drag and drop operation started with <a class="type-ref" href="b3d__GUITabbedTitleBar.html#mem-protected-StartDrag">StartDrag</a>().</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-TabToggled" class="member protected method">
+	<h4 class="member-name">TabToggled</h4>
+	<div class="member-signature"><span class="kw">void</span> TabToggled(<span class="kw">u32</span> tabId, <span class="kw">bool</span> toggledOn)</div>
+	<p class="brief">Triggered when a tab button is toggled on or off.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>tabId</dt><dd>Unique ID of the tab.</dd><dt>toggledOn</dt><dd>Whether the tab was activated or deactivated.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-TabClosed" class="member protected method">
+	<h4 class="member-name">TabClosed</h4>
+	<div class="member-signature"><span class="kw">void</span> TabClosed()</div>
+	<p class="brief">Triggered when the close button is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-TabMaximize" class="member protected method">
+	<h4 class="member-name">TabMaximize</h4>
+	<div class="member-signature"><span class="kw">void</span> TabMaximize()</div>
+	<p class="brief">Triggered when the maximize button is pressed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-TabDragged" class="member protected method">
+	<h4 class="member-name">TabDragged</h4>
+	<div class="member-signature"><span class="kw">void</span> TabDragged(<span class="kw">u32</span> tabId, <span class="kw">const</span> GUIPhysicalPoint &amp;dragPosition)</div>
+	<p class="brief">Triggered every frame while a tab button is being dragged.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>tabId</dt><dd>Unique ID of the dragged tab.</dd><dt>dragPosition</dt><dd>Position of the pointer, relative to parent widget.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-TabDragEnd" class="member protected method">
+	<h4 class="member-name">TabDragEnd</h4>
+	<div class="member-signature"><span class="kw">void</span> TabDragEnd(<span class="kw">u32</span> tabId, <span class="kw">const</span> GUIPhysicalPoint &amp;dragPosition)</div>
+	<p class="brief">Triggered when a drag operation on a tab button ends.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>tabId</dt><dd>Unique index of the dragged tab.</dd><dt>dragPosition</dt><dd>Position of the pointer, relative to parent widget.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-TabIdToSequentialIndex" class="member protected method">
+	<h4 class="member-name">TabIdToSequentialIndex</h4>
+	<div class="member-signature">i32 TabIdToSequentialIndex(<span class="kw">u32</span> tabId) <span class="kw">const</span></div>
+	<p class="brief">Converts unique tab ID to a sequential index corresponding to the tab's position in the title bar.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mTabButtons" class="member protected field">
+	<h4 class="member-name">mTabButtons</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GUITabButton.html">GUITabButton</a> *&gt; mTabButtons</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mNextTabId" class="member protected field">
+	<h4 class="member-name">mNextTabId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextTabId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mActiveTabId" class="member protected field">
+	<h4 class="member-name">mActiveTabId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mActiveTabId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mBackgroundImage" class="member protected field">
+	<h4 class="member-name">mBackgroundImage</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUITexture.html">GUITexture</a> * mBackgroundImage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMaxBtn" class="member protected field">
+	<h4 class="member-name">mMaxBtn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIButton.html">GUIButton</a> * mMaxBtn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCloseBtn" class="member protected field">
+	<h4 class="member-name">mCloseBtn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIButton.html">GUIButton</a> * mCloseBtn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTabToggleGroup" class="member protected field">
+	<h4 class="member-name">mTabToggleGroup</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GUIToggleGroup.html">GUIToggleGroup</a>&gt; mTabToggleGroup</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTemporaryDraggedWindow" class="member protected field">
+	<h4 class="member-name">mTemporaryDraggedWindow</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> * mTemporaryDraggedWindow</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTemporaryDraggedTabId" class="member protected field">
+	<h4 class="member-name">mTemporaryDraggedTabId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTemporaryDraggedTabId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDragInProgress" class="member protected field">
+	<h4 class="member-name">mDragInProgress</h4>
+	<div class="member-signature"><span class="kw">bool</span> mDragInProgress</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDraggedBtn" class="member protected field">
+	<h4 class="member-name">mDraggedBtn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUITabButton.html">GUITabButton</a> * mDraggedBtn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDragBtnOffset" class="member protected field">
+	<h4 class="member-name">mDragBtnOffset</h4>
+	<div class="member-signature">GUILogicalUnit mDragBtnOffset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInitialDragOffset" class="member protected field">
+	<h4 class="member-name">mInitialDragOffset</h4>
+	<div class="member-signature">GUIPhysicalUnit mInitialDragOffset</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

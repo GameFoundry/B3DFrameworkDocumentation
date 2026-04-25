@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ProjectLibraryReimportOperation — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ProjectLibraryReimportOperation</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProjectLibraryReimportOperation">
+		<code>ProjectLibraryReimportOperation(<span class="kw">const</span> ProjectLibraryOperationContext &amp;context, <span class="kw">const</span> Path &amp;relativePath, <span class="kw">const</span> SPtr&lt;ImportOptions&gt; &amp;importOptions = <span class="kw">nullptr</span>)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-PrepareOnMainThread">
+		<code>PrepareOnMainThread() <span class="kw">override</span> -&gt; Result</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RunOnWorkerThread">
+		<code>RunOnWorkerThread() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FinalizeOnMainThread">
+		<code>FinalizeOnMainThread() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRelativeResourcePath">
+		<code>Path mRelativeResourcePath</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSourceSubresourceName">
+		<code>String mSourceSubresourceName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mImportOptions">
+		<code>SPtr&lt;ImportOptions&gt; mImportOptions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mImportOperation">
+		<code>TAsyncOp&lt;Vector&lt;SubResourceRaw&gt;&gt; mImportOperation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Library.html">Library</a>
+				
+			
+			/ <span>ProjectLibraryReimportOperation</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ProjectLibraryReimportOperation</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__ProjectLibraryImportOperation.html">ProjectLibraryImportOperation</a>
+				
+			</div>
+			
+			<div class="description"><p>Project library operation that re-imports a single resource from a source resource that was previously imported via the non-synchronized import operation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ProjectLibraryReimportOperation" class="member public method">
+	<h4 class="member-name">ProjectLibraryReimportOperation</h4>
+	<div class="member-signature">ProjectLibraryReimportOperation(<span class="kw">const</span> <a class="type-ref" href="b3d__ProjectLibraryOperationContext.html">ProjectLibraryOperationContext</a> &amp;context, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;relativePath, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; &amp;importOptions = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Constructs the operation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>context</dt><dd>Project library context the operation is being executed in.</dd><dt>relativePath</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> where the existing resource is stored, relative to the project library imported resource folder.</dd><dt>importOptions</dt><dd>Import options to import the source resource with. Can be null, in which case previously used import options will be used.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-PrepareOnMainThread" class="member public method">
+	<h4 class="member-name">PrepareOnMainThread</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Result.html">Result</a> PrepareOnMainThread() <span class="kw">override</span></div>
+	<p class="brief">Performs the first stage of the operation.</p>
+	<div class="description"><p>Verifies the input parameters are correct, creates library database entries (if possible)
+and returns success if operation will proceed to execute. Executed on the main thread.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> Operation result and optional error message if failed.</p>
+	
+</div><div id="mem-public-RunOnWorkerThread" class="member public method">
+	<h4 class="member-name">RunOnWorkerThread</h4>
+	<div class="member-signature"><span class="kw">void</span> RunOnWorkerThread() <span class="kw">override</span></div>
+	<p class="brief">Performs the second stage of the operation.</p>
+	<div class="description"><p>Performs longer lasting tasks such as saving or loading a package, copying a file or
+generating preview icons. Executed on a worker thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FinalizeOnMainThread" class="member public method">
+	<h4 class="member-name">FinalizeOnMainThread</h4>
+	<div class="member-signature"><span class="kw">void</span> FinalizeOnMainThread() <span class="kw">override</span></div>
+	<p class="brief">Performs the last stage of the operation.</p>
+	<div class="description"><p>This will be called after the worker thread completes. Will ensure the entries in the
+project library database match to packages written by the worker thread.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mRelativeResourcePath" class="member private field">
+	<h4 class="member-name">mRelativeResourcePath</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> mRelativeResourcePath</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSourceSubresourceName" class="member private field">
+	<h4 class="member-name">mSourceSubresourceName</h4>
+	<div class="member-signature">String mSourceSubresourceName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mImportOptions" class="member private field">
+	<h4 class="member-name">mImportOptions</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; mImportOptions</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mImportOperation" class="member private field">
+	<h4 class="member-name">mImportOperation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;Vector&lt;<a class="type-ref" href="b3d__SubResourceRaw.html">SubResourceRaw</a>&gt;&gt; mImportOperation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::CoreObject — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">CoreObject</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code><span class="kw">virtual</span> Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code><span class="kw">virtual</span> Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsInitialized">
+		<code>IsInitialized() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDestroyed">
+		<code>IsDestroyed() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BlockUntilRenderProxyInitialized">
+		<code>BlockUntilRenderProxyInitialized() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInternalId">
+		<code>GetInternalId() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShared">
+		<code>GetShared() <span class="kw">const</span> -&gt; SPtr&lt;CoreObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRenderProxy">
+		<code>GetRenderProxy() <span class="kw">const</span> -&gt; SPtr&lt;render::RenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncToRenderProxy">
+		<code>SyncToRenderProxy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetShared">
+		<code>SetShared(SPtr&lt;CoreObject&gt; ptrThis) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CoreObject">
+		<code>CoreObject(<span class="kw">bool</span> createRenderProxy = <span class="kw">true</span>)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--CoreObject">
+		<code><span class="kw">virtual</span> ~CoreObject() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxy">
+		<code><span class="kw">virtual</span> CreateRenderProxy() <span class="kw">const</span> -&gt; SPtr&lt;render::RenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkRenderProxyDataDirty">
+		<code>MarkRenderProxyDataDirty(<span class="kw">u32</span> flags = 4294967295U) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkRenderProxyDataUpToDate">
+		<code>MarkRenderProxyDataUpToDate() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-MarkDependenciesDirty">
+		<code>MarkDependenciesDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsRenderProxyDataOutOfDate">
+		<code>IsRenderProxyDataOutOfDate() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetRenderProxyDirtyFlags">
+		<code>GetRenderProxyDirtyFlags() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxySyncPacket">
+		<code><span class="kw">virtual</span> CreateRenderProxySyncPacket(FrameAllocator &amp;allocator, <span class="kw">u32</span> flags) -&gt; RenderProxySyncPacket *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetCoreDependencies">
+		<code><span class="kw">virtual</span> GetCoreDependencies(Vector&lt;CoreObject *&gt; &amp;dependencies) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDependencyDirty">
+		<code><span class="kw">virtual</span> OnDependencyDirty(CoreObject *dependency, <span class="kw">u32</span> dirtyFlags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderProxy">
+		<code>SPtr&lt;render::RenderProxy&gt; mRenderProxy</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFlags">
+		<code>CoreObjectFlags mFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderProxyDirtyFlags">
+		<code><span class="kw">u32</span> mRenderProxyDirtyFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInternalID">
+		<code><span class="kw">u64</span> mInternalID</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThis">
+		<code>std::weak_ptr&lt;CoreObject&gt; mThis</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/RenderThread.html">Render thread</a>
+				
+			
+			/ <span>CoreObject</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">CoreObject</code>
+			</h1>
+			
+			
+			<div class="description"><p>Provides a standardized way to initialize/destroy objects, a unique runtime ID for each object, and a way to specify dependant <a class="type-ref" href="b3d__CoreObject.html#mem-protected-CoreObject">CoreObject</a>s.</p>
+<p>Optionally it may also be used to create render proxy objects for use by the render thread.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Destroy()</div>
+	<p class="brief">Frees all the data held by this object.</p>
+	<div class="description"><p>If the object has a render proxy, the internal reference to the render proxy will be released, but the
+proxy will not be destroyed unless this was the last reference. If render proxy destruction does happen, it
+is not immediate, but rather queued for destruction on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Initialize()</div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsInitialized" class="member public method">
+	<h4 class="member-name">IsInitialized</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsInitialized() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the object has been initialized.</p>
+	<div class="description"><p>Non-initialized object should not be used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsDestroyed" class="member public method">
+	<h4 class="member-name">IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDestroyed() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the object has been destroyed.</p>
+	<div class="description"><p>Destroyed object should not be used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-BlockUntilRenderProxyInitialized" class="member public method">
+	<h4 class="member-name">BlockUntilRenderProxyInitialized</h4>
+	<div class="member-signature"><span class="kw">void</span> BlockUntilRenderProxyInitialized() <span class="kw">const</span></div>
+	<p class="brief">Blocks the current thread until the render proxy is fully initialized on the render thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInternalId" class="member public method">
+	<h4 class="member-name">GetInternalId</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetInternalId() <span class="kw">const</span></div>
+	<p class="brief">Returns an unique identifier for this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShared" class="member public method">
+	<h4 class="member-name">GetShared</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>&gt; GetShared() <span class="kw">const</span></div>
+	<p class="brief">Returns a shared_ptr version of &quot;this&quot; pointer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRenderProxy" class="member public method">
+	<h4 class="member-name">GetRenderProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; GetRenderProxy() <span class="kw">const</span></div>
+	<p class="brief">Returns an object that contains render thread specific implementation of this <a class="type-ref" href="b3d__CoreObject.html#mem-protected-CoreObject">CoreObject</a>.</p>
+	<div class="description"><p>Null is a valid return
+value in case object requires no render thread implementation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SyncToRenderProxy" class="member public method">
+	<h4 class="member-name">SyncToRenderProxy</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncToRenderProxy()</div>
+	<p class="brief">Ensures all dirty syncable data is send to the render proxy (if any).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SetShared" class="member internal method">
+	<h4 class="member-name">SetShared</h4>
+	<div class="member-signature"><span class="kw">void</span> SetShared(SPtr&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>&gt; ptrThis)</div>
+	<p class="brief">Sets a shared this pointer to this object.</p>
+	<div class="description"><p>This must be called immediately after construction, but before
+<a class="type-ref" href="b3d__CoreObject.html#mem-public-Initialize">Initialize</a>().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-CoreObject" class="member protected method">
+	<h4 class="member-name">CoreObject</h4>
+	<div class="member-signature">CoreObject(<span class="kw">bool</span> createRenderProxy = <span class="kw">true</span>)</div>
+	<p class="brief">Constructs a new core object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createRenderProxy</dt><dd>Set to true if the object requires a <a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a> counter-part. Render proxies allow the object
+to be used from the render thread, using data syncing from the main thread object to keep up to date.
+If true, you class should override <a class="type-ref" href="b3d__CoreObject.html#mem-protected-CreateRenderProxy">CreateRenderProxy</a>() to create the proxy, and <a class="type-ref" href="b3d__CoreObject.html#mem-protected-CreateRenderProxySyncPacket">CreateRenderProxySyncPacket</a>()
+to provide the data for synchronization between the objects. <a class="type-ref" href="b3d__CoreObject.html#mem-protected-MarkRenderProxyDataDirty">MarkRenderProxyDataDirty</a>() should be used to notify
+the system data is dirty and render proxy needs updating.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--CoreObject" class="member protected method">
+	<h4 class="member-name">~CoreObject</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~CoreObject() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderProxy" class="member protected method">
+	<h4 class="member-name">CreateRenderProxy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; CreateRenderProxy() <span class="kw">const</span></div>
+	<p class="brief">Creates an object that contains render thread specific data and methods for this object.</p>
+	<div class="description"><p>Can be null if such
+object is not required.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-MarkRenderProxyDataDirty" class="member protected method">
+	<h4 class="member-name">MarkRenderProxyDataDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkRenderProxyDataDirty(<span class="kw">u32</span> flags = 4294967295U)</div>
+	<p class="brief">Marks the render proxy data as dirty.</p>
+	<div class="description"><p>This causes the <a class="type-ref" href="b3d__CoreObject.html#mem-public-SyncToRenderProxy">SyncToRenderProxy</a>() method to trigger the next time objects are synced
+to the render thread.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> in case you want to signal that only part of the internal data is dirty.
+<a class="type-ref" href="b3d__CoreObject.html#mem-public-SyncToRenderProxy">SyncToRenderProxy</a>() will be called regardless and it's up to the implementation to read
+the flags value if needed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-MarkRenderProxyDataUpToDate" class="member protected method">
+	<h4 class="member-name">MarkRenderProxyDataUpToDate</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkRenderProxyDataUpToDate()</div>
+	<p class="brief">Marks the render proxy data as up to date.</p>
+	<div class="description"><p>Normally called right after new data has been synced to the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-MarkDependenciesDirty" class="member protected method">
+	<h4 class="member-name">MarkDependenciesDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkDependenciesDirty()</div>
+	<p class="brief">Notifies the core object manager that this object is dependant on some other <a class="type-ref" href="b3d__CoreObject.html#mem-protected-CoreObject">CoreObject</a>(s), and the dependencies
+changed since the last call to this method.</p>
+	<div class="description"><p>This will trigger a call to <a class="type-ref" href="b3d__CoreObject.html#mem-protected-GetCoreDependencies">GetCoreDependencies</a>() to collect the
+new dependencies.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-IsRenderProxyDataOutOfDate" class="member protected method">
+	<h4 class="member-name">IsRenderProxyDataOutOfDate</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsRenderProxyDataOutOfDate() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the render proxy has out of date data and required a new data sync to be up to date.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetRenderProxyDirtyFlags" class="member protected method">
+	<h4 class="member-name">GetRenderProxyDirtyFlags</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRenderProxyDirtyFlags() <span class="kw">const</span></div>
+	<p class="brief">Returns flags that specify which portion of the render proxy is out of date with this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderProxySyncPacket" class="member protected method">
+	<h4 class="member-name">CreateRenderProxySyncPacket</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> *CreateRenderProxySyncPacket(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">u32</span> flags)</div>
+	<p class="brief">Creates a data packet that will be used for syncing the core object with it's render proxy.</p>
+	<div class="description"><p>Caller must free the retrieved packet using the provided allocator when done using it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetCoreDependencies" class="member protected method">
+	<h4 class="member-name">GetCoreDependencies</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> GetCoreDependencies(Vector&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *&gt; &amp;dependencies)</div>
+	<p class="brief">Populates the provided array with all core objects that this core object depends upon.</p>
+	<div class="description"><p>Dependencies are required
+for syncing to the render thread, so the system can be aware to update the dependant objects if a dependency is
+marked as dirty (for example updating a camera's viewport should also trigger an update on camera so it has
+a chance to potentially update its data).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDependencyDirty" class="member protected method">
+	<h4 class="member-name">OnDependencyDirty</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnDependencyDirty(<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> *dependency, <span class="kw">u32</span> dirtyFlags)</div>
+	<p class="brief">Gets called on an object when one of the dependencies (as returned from <a class="type-ref" href="b3d__CoreObject.html#mem-protected-GetCoreDependencies">GetCoreDependencies</a>()) is marked as
+dirty.</p>
+	<div class="description"><p>It gives the dependant object a chance to determine should it mark itself as dirty due to the dependency
+change. Dirty flags of the dependency object can be examined for more information on what part of the dependency
+was modified.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mRenderProxy" class="member protected field">
+	<h4 class="member-name">mRenderProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; mRenderProxy</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mFlags" class="member private field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">CoreObjectFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRenderProxyDirtyFlags" class="member private field">
+	<h4 class="member-name">mRenderProxyDirtyFlags</h4>
+	<div class="member-signature"><span class="kw">u32</span> mRenderProxyDirtyFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInternalID" class="member private field">
+	<h4 class="member-name">mInternalID</h4>
+	<div class="member-signature"><span class="kw">u64</span> mInternalID</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mThis" class="member private field">
+	<h4 class="member-name">mThis</h4>
+	<div class="member-signature">std::weak_ptr&lt;<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>&gt; mThis</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

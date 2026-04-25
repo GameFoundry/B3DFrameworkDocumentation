@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::IScriptObjectWrapper — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">IScriptObjectWrapper</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-IScriptObjectWrapper">
+		<code>IScriptObjectWrapper(IScriptExportable *nativeObject)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--IScriptObjectWrapper">
+		<code><span class="kw">virtual</span> ~IScriptObjectWrapper() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNativeObject">
+		<code>GetNativeObject() <span class="kw">const</span> -&gt; IScriptExportable *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyNativeObjectDestroyed">
+		<code><span class="kw">virtual</span> NotifyNativeObjectDestroyed() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyScriptObjectDestroyed">
+		<code><span class="kw">virtual</span> NotifyScriptObjectDestroyed(<span class="kw">bool</span> isDestroyedDueToScriptReload) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mNativeObject">
+		<code>IScriptExportable * mNativeObject</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ScriptExport.html">Script</a>
+				
+			
+			/ <span>IScriptObjectWrapper</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">IScriptObjectWrapper</code>
+			</h1>
+			
+			
+			<div class="description"><p>Provides interoperability between a native object and a script object.</p>
+<p>This interface in particular is responsible for tracking their lifetimes:</p>
+<ul>
+<li>If the script object goes out of scope, the native object might be released if nothing else is referencing it.
+<ul>
+<li>If the native object goes out of scope, this wrapper will be notified so it may either destroy the script object or safely fail method calls that try to use it in script.</li>
+</ul>
+</li>
+</ul>
+<p>It is expected each native class exported to script will implement its own version of the script object wrapper, which would provide</p>
+<p>methods to create the script object, and allow the script object to call methods and access data on the native object.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-IScriptObjectWrapper" class="member public method">
+	<h4 class="member-name">IScriptObjectWrapper</h4>
+	<div class="member-signature">IScriptObjectWrapper(<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> *nativeObject)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--IScriptObjectWrapper" class="member public method">
+	<h4 class="member-name">~IScriptObjectWrapper</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~IScriptObjectWrapper() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNativeObject" class="member public method">
+	<h4 class="member-name">GetNativeObject</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> *GetNativeObject() <span class="kw">const</span></div>
+	<p class="brief">Returns the native object that is linked to the script object managed by the wrapper.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NotifyNativeObjectDestroyed" class="member public method">
+	<h4 class="member-name">NotifyNativeObjectDestroyed</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyNativeObjectDestroyed()</div>
+	<p class="brief">Notifies the wrapper that the native object it is managing is about to be destroyed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NotifyScriptObjectDestroyed" class="member public method">
+	<h4 class="member-name">NotifyScriptObjectDestroyed</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyScriptObjectDestroyed(<span class="kw">bool</span> isDestroyedDueToScriptReload)</div>
+	<p class="brief">Notifies the wrapper that the script object is about to be destroyed.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mNativeObject" class="member protected field">
+	<h4 class="member-name">mNativeObject</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> * mNativeObject</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

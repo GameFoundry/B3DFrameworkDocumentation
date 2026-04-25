@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GameObjectHandle — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GameObjectHandle</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GameObjectHandle">
+		<code>GameObjectHandle()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDestroyed">
+		<code>IsDestroyed(<span class="kw">bool</span> checkQueued = <span class="kw">false</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsValid">
+		<code>IsValid() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetId">
+		<code>GetId() <span class="kw">const</span> -&gt; <span class="kw">const</span> UUID &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get">
+		<code>Get() <span class="kw">const</span> -&gt; GameObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShared">
+		<code>GetShared() <span class="kw">const</span> -&gt; SPtr&lt;GameObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>GameObject *operator-&gt;() <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>GameObject &amp;operator*() <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetSharedHandleData">
+		<code>GetSharedHandleData() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;GameObjectHandleData&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ClearObjectInstanceData">
+		<code>ClearObjectInstanceData() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetObjectInstanceData">
+		<code>SetObjectInstanceData(<span class="kw">const</span> SPtr&lt;GameObject&gt; &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetObjectInstanceData-1">
+		<code>SetObjectInstanceData(<span class="kw">const</span> GameObjectHandle &amp;other) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GameObjectHandle-1">
+		<code>GameObjectHandle(<span class="kw">const</span> SPtr&lt;GameObject&gt; &amp;object)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GameObjectHandle-2">
+		<code>GameObjectHandle(SPtr&lt;GameObjectHandleData&gt; sharedHandleData)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GameObjectHandle-3">
+		<code>GameObjectHandle(std::nullptr_t)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSharedHandleData">
+		<code>SPtr&lt;GameObjectHandleData&gt; mSharedHandleData</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>GameObjectHandle</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GameObjectHandle</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+				
+			</div>
+			
+			<div class="description"><p>A handle that can point to various types of game objects.</p>
+<p>It primarily keeps track if the object is still alive,
+so anything still referencing it doesn't accidentally use it.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GameObjectHandle" class="member public method">
+	<h4 class="member-name">GameObjectHandle</h4>
+	<div class="member-signature">GameObjectHandle()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-IsDestroyed" class="member public method">
+	<h4 class="member-name">IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDestroyed(<span class="kw">bool</span> checkQueued = <span class="kw">false</span>) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the object the handle is pointing to has been destroyed.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>checkQueued</dt><dd>Game objects can be queued for destruction but not actually destroyed yet, and still
+accessible. If this is false this method will return true only if the object is
+completely inaccessible (fully destroyed). If this is true this method will return true
+if object is completely inaccessible or if it is just queued for destruction.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsValid" class="member public method">
+	<h4 class="member-name">IsValid</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsValid() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the handle points to a non-null object and the object is not queued for destruction.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetId" class="member public method">
+	<h4 class="member-name">GetId</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;GetId() <span class="kw">const</span></div>
+	<p class="brief">Returns the globally unique ID of the object the handle is referencing.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Get" class="member public method">
+	<h4 class="member-name">Get</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GameObject.html">GameObject</a> *Get() <span class="kw">const</span></div>
+	<p class="brief">Returns pointer to the referenced <a class="type-ref" href="b3d__GameObject.html">GameObject</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetShared" class="member public method">
+	<h4 class="member-name">GetShared</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GameObject.html">GameObject</a>&gt; GetShared() <span class="kw">const</span></div>
+	<p class="brief">Returns the shared pointer to the referenced <a class="type-ref" href="b3d__GameObject.html">GameObject</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator-&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GameObject.html">GameObject</a> *operator-&gt;() <span class="kw">const</span></div>
+	<p class="brief">Returns pointer to the referenced <a class="type-ref" href="b3d__GameObject.html">GameObject</a>.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator*</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GameObject.html">GameObject</a> &amp;operator*() <span class="kw">const</span></div>
+	<p class="brief">Returns reference to the referenced <a class="type-ref" href="b3d__GameObject.html">GameObject</a>.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetSharedHandleData" class="member internal method">
+	<h4 class="member-name">GetSharedHandleData</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectHandleData.html">GameObjectHandleData</a>&gt; &amp;GetSharedHandleData() <span class="kw">const</span></div>
+	<p class="brief">Returns internal handle data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ClearObjectInstanceData" class="member internal method">
+	<h4 class="member-name">ClearObjectInstanceData</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearObjectInstanceData()</div>
+	<p class="brief">Clears the handle so it doesn't point to any object.</p>
+	<div class="description"><p>Note this will affect any other handles sharing the handle data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetObjectInstanceData" class="member internal method">
+	<h4 class="member-name">SetObjectInstanceData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetObjectInstanceData(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObject.html">GameObject</a>&gt; &amp;object)</div>
+	<p class="brief">Updates the handle so it points to the provided object.</p>
+	<div class="description"><p>Note this will affect any other handles sharing the handle data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetObjectInstanceData-1" class="member internal method">
+	<h4 class="member-name">SetObjectInstanceData</h4>
+	<div class="member-signature"><span class="kw">void</span> SetObjectInstanceData(<span class="kw">const</span> <a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;other)</div>
+	<p class="brief">Updates the handle so it points to the same object as the provided object.</p>
+	<div class="description"><p>Compared to the other overload of this method,
+this one has the advantage that its able to handle objects have been destroyed. The handle data will remain to be
+valid in case the object is later resurrected.</p>
+<p>Note this will affect any other handles sharing the handle data.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GameObjectHandle-1" class="member protected method">
+	<h4 class="member-name">GameObjectHandle</h4>
+	<div class="member-signature">GameObjectHandle(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObject.html">GameObject</a>&gt; &amp;object)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GameObjectHandle-2" class="member protected method">
+	<h4 class="member-name">GameObjectHandle</h4>
+	<div class="member-signature">GameObjectHandle(SPtr&lt;<a class="type-ref" href="b3d__GameObjectHandleData.html">GameObjectHandleData</a>&gt; sharedHandleData)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GameObjectHandle-3" class="member protected method">
+	<h4 class="member-name">GameObjectHandle</h4>
+	<div class="member-signature">GameObjectHandle(std::nullptr_t)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mSharedHandleData" class="member protected field">
+	<h4 class="member-name">mSharedHandleData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GameObjectHandleData.html">GameObjectHandleData</a>&gt; mSharedHandleData</div>
+	<p class="brief"><a class="type-ref" href="b3d__Any__Data.html">Data</a> shared between a set of handles pointing the referenced object.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

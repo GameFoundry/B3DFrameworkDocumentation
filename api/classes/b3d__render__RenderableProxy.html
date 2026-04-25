@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RenderableProxy — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RenderableProxy</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBounds">
+		<code>GetBounds() <span class="kw">const</span> -&gt; Bounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRendererId">
+		<code>SetRendererId(PackedRendererId id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRendererId">
+		<code>GetRendererId() <span class="kw">const</span> -&gt; PackedRendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAnimationId">
+		<code>GetAnimationId() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateAnimationBuffers">
+		<code>UpdateAnimationBuffers(<span class="kw">const</span> EvaluatedAnimationData &amp;animData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBoneMatrixBuffer">
+		<code>GetBoneMatrixBuffer() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPreviousBoneMatrixBuffer">
+		<code>GetPreviousBoneMatrixBuffer() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMorphShapeBuffer">
+		<code>GetMorphShapeBuffer() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMorphVertexDescription">
+		<code>GetMorphVertexDescription() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;VertexDescription&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWorldTransformMatrix">
+		<code>GetWorldTransformMatrix() <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWorldTransformMatrixWithoutScale">
+		<code>GetWorldTransformMatrixWithoutScale() <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMesh">
+		<code>GetMesh() <span class="kw">const</span> -&gt; MeshType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMaterial">
+		<code>GetMaterial(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; MaterialType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMaterials">
+		<code>GetMaterials() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;MaterialType&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWriteVelocity">
+		<code>GetWriteVelocity() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCullDistanceFactor">
+		<code>GetCullDistanceFactor() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLayer">
+		<code>GetLayer() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAnimType">
+		<code>GetAnimType() <span class="kw">const</span> -&gt; RenderableAnimType</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetRenderableData">
+		<code>GetRenderableData() <span class="kw">const</span> -&gt; <span class="kw">const</span> TRenderableData&lt;<span class="kw">true</span>&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateAnimationBuffers">
+		<code>CreateAnimationBuffers() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mData">
+		<code>TRenderableData&lt;<span class="kw">true</span>&gt; mData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRendererId">
+		<code>PackedRendererId mRendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAnimationId">
+		<code><span class="kw">u64</span> mAnimationId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMorphShapeVersion">
+		<code><span class="kw">u32</span> mMorphShapeVersion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBoneMatrixBuffer">
+		<code>SPtr&lt;GpuBuffer&gt; mBoneMatrixBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPreviousBoneMatrixBuffer">
+		<code>SPtr&lt;GpuBuffer&gt; mPreviousBoneMatrixBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMorphShapeBuffer">
+		<code>SPtr&lt;GpuBuffer&gt; mMorphShapeBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMorphVertexDescription">
+		<code>SPtr&lt;VertexDescription&gt; mMorphVertexDescription</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTransform">
+		<code>Transform mTransform</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWorldTransformMatrix">
+		<code>Matrix4 mWorldTransformMatrix</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWorldTransformMatrixWithoutScale">
+		<code>Matrix4 mWorldTransformMatrixWithoutScale</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RenderableProxy</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RenderableProxy</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__TRenderableGetters.html">TRenderableGetters&lt;RenderableProxy, true&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains data and functionality for the render-side representation of a <a class="type-ref" href="b3d__Renderable.html">Renderable</a> object.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetBounds" class="member public method">
+	<h4 class="member-name">GetBounds</h4>
+	<div class="member-signature">Bounds GetBounds() <span class="kw">const</span></div>
+	<p class="brief">Gets world bounds of the mesh rendered by this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRendererId" class="member public method">
+	<h4 class="member-name">SetRendererId</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRendererId(PackedRendererId id)</div>
+	<p class="brief">Sets an ID that can be used for uniquely identifying this object by the renderer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRendererId" class="member public method">
+	<h4 class="member-name">GetRendererId</h4>
+	<div class="member-signature">PackedRendererId GetRendererId() <span class="kw">const</span></div>
+	<p class="brief">Retrieves an ID that can be used for uniquely identifying this object by the renderer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAnimationId" class="member public method">
+	<h4 class="member-name">GetAnimationId</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetAnimationId() <span class="kw">const</span></div>
+	<p class="brief">Returns the identifier of the animation, if this object is animated using skeleton or blend shape animation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateAnimationBuffers" class="member public method">
+	<h4 class="member-name">UpdateAnimationBuffers</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateAnimationBuffers(<span class="kw">const</span> <a class="type-ref" href="b3d__EvaluatedAnimationData.html">EvaluatedAnimationData</a> &amp;animData)</div>
+	<p class="brief">Updates internal animation buffers from the contents of the provided animation data object.</p>
+	<div class="description"><p>Does nothing if
+renderable is not affected by animation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBoneMatrixBuffer" class="member public method">
+	<h4 class="member-name">GetBoneMatrixBuffer</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;GetBoneMatrixBuffer() <span class="kw">const</span></div>
+	<p class="brief">Returns the GPU buffer containing element's bone matrices, if it has any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPreviousBoneMatrixBuffer" class="member public method">
+	<h4 class="member-name">GetPreviousBoneMatrixBuffer</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;GetPreviousBoneMatrixBuffer() <span class="kw">const</span></div>
+	<p class="brief">Returns the GPU buffer containing element's bone matrices for the previous frame, if it has any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMorphShapeBuffer" class="member public method">
+	<h4 class="member-name">GetMorphShapeBuffer</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;GetMorphShapeBuffer() <span class="kw">const</span></div>
+	<p class="brief">Returns the vertex buffer containing element's morph shape vertices, if it has any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMorphVertexDescription" class="member public method">
+	<h4 class="member-name">GetMorphVertexDescription</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; &amp;GetMorphVertexDescription() <span class="kw">const</span></div>
+	<p class="brief">Returns vertex declaration used for rendering meshes containing morph shape information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWorldTransformMatrix" class="member public method">
+	<h4 class="member-name">GetWorldTransformMatrix</h4>
+	<div class="member-signature">Matrix4 GetWorldTransformMatrix() <span class="kw">const</span></div>
+	<p class="brief">Returns the transform matrix that is applied to the object when its being rendered.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWorldTransformMatrixWithoutScale" class="member public method">
+	<h4 class="member-name">GetWorldTransformMatrixWithoutScale</h4>
+	<div class="member-signature">Matrix4 GetWorldTransformMatrixWithoutScale() <span class="kw">const</span></div>
+	<p class="brief">Returns the transform matrix that is applied to the object when its being rendered.</p>
+	<div class="description"><p>This transform matrix does
+not include scale values.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMesh" class="member public method">
+	<h4 class="member-name">GetMesh</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__DrawHelper__MeshType.html">MeshType</a> GetMesh() <span class="kw">const</span></div>
+	<p class="brief">Determines the mesh to render.</p>
+	<div class="description"><p>All sub-meshes of the mesh will be rendered, and you may set individual materials
+for each sub-mesh.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMaterial" class="member public method">
+	<h4 class="member-name">GetMaterial</h4>
+	<div class="member-signature">MaterialType GetMaterial(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns the material used for rendering a sub-mesh with the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMaterials" class="member public method">
+	<h4 class="member-name">GetMaterials</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;MaterialType&gt; &amp;GetMaterials() <span class="kw">const</span></div>
+	<p class="brief">Determines all materials used for rendering this renderable.</p>
+	<div class="description"><p>Each of the materials is used for rendering a single
+sub-mesh. If number of materials is larger than number of sub-meshes, they will be ignored. If lower, the
+remaining materials will be removed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetWriteVelocity" class="member public method">
+	<h4 class="member-name">GetWriteVelocity</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetWriteVelocity() <span class="kw">const</span></div>
+	<p class="brief">If enabled this renderable will write per-pixel velocity information when rendered.</p>
+	<div class="description"><p>This is required for effects
+such as temporal anti-aliasing and motion blur, but comes with a minor performance overhead. If you are not using
+those effects you can disable this for a performance gain.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetCullDistanceFactor" class="member public method">
+	<h4 class="member-name">GetCullDistanceFactor</h4>
+	<div class="member-signature"><span class="kw">float</span> GetCullDistanceFactor() <span class="kw">const</span></div>
+	<p class="brief">Factor to be applied to the cull distance set in the camera's render settings.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLayer" class="member public method">
+	<h4 class="member-name">GetLayer</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetLayer() <span class="kw">const</span></div>
+	<p class="brief">Determines the layer bitfield that controls whether a renderable is considered visible in a specific camera.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Renderable.html">Renderable</a> layer must match camera layer in order for the camera to render the component.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetAnimType" class="member public method">
+	<h4 class="member-name">GetAnimType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RenderableAnimType.html">RenderableAnimType</a> GetAnimType() <span class="kw">const</span></div>
+	<p class="brief">Returns the type of animation influencing this renderable, if any.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-GetRenderableData" class="member protected method">
+	<h4 class="member-name">GetRenderableData</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TRenderableData.html">TRenderableData</a>&lt;<span class="kw">true</span>&gt; &amp;GetRenderableData() <span class="kw">const</span></div>
+	<p class="brief">Returns the renderable data.</p>
+	<div class="description"><p>Used by the CRTP getter interface.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CreateAnimationBuffers" class="member protected method">
+	<h4 class="member-name">CreateAnimationBuffers</h4>
+	<div class="member-signature"><span class="kw">void</span> CreateAnimationBuffers()</div>
+	<p class="brief">Creates any buffers required for renderable animation.</p>
+	<div class="description"><p>Should be called whenever animation properties change.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mData" class="member protected field">
+	<h4 class="member-name">mData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TRenderableData.html">TRenderableData</a>&lt;<span class="kw">true</span>&gt; mData</div>
+	<p class="brief"><a class="type-ref" href="b3d__Renderable.html">Renderable</a> data (mesh, materials, layer, etc.).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRendererId" class="member protected field">
+	<h4 class="member-name">mRendererId</h4>
+	<div class="member-signature">PackedRendererId mRendererId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAnimationId" class="member protected field">
+	<h4 class="member-name">mAnimationId</h4>
+	<div class="member-signature"><span class="kw">u64</span> mAnimationId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMorphShapeVersion" class="member protected field">
+	<h4 class="member-name">mMorphShapeVersion</h4>
+	<div class="member-signature"><span class="kw">u32</span> mMorphShapeVersion</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mBoneMatrixBuffer" class="member protected field">
+	<h4 class="member-name">mBoneMatrixBuffer</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; mBoneMatrixBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPreviousBoneMatrixBuffer" class="member protected field">
+	<h4 class="member-name">mPreviousBoneMatrixBuffer</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; mPreviousBoneMatrixBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMorphShapeBuffer" class="member protected field">
+	<h4 class="member-name">mMorphShapeBuffer</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; mMorphShapeBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMorphVertexDescription" class="member protected field">
+	<h4 class="member-name">mMorphVertexDescription</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mMorphVertexDescription</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTransform" class="member protected field">
+	<h4 class="member-name">mTransform</h4>
+	<div class="member-signature">Transform mTransform</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mWorldTransformMatrix" class="member protected field">
+	<h4 class="member-name">mWorldTransformMatrix</h4>
+	<div class="member-signature">Matrix4 mWorldTransformMatrix</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mWorldTransformMatrixWithoutScale" class="member protected field">
+	<h4 class="member-name">mWorldTransformMatrixWithoutScale</h4>
+	<div class="member-signature">Matrix4 mWorldTransformMatrixWithoutScale</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

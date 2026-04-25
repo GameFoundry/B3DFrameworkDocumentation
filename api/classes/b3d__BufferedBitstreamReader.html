@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::BufferedBitstreamReader — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">BufferedBitstreamReader</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-BufferedBitstreamReader">
+		<code>BufferedBitstreamReader(Bitstream *bitstream, <span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;dataStream, uint32_t preloadSize, uint32_t maxBufferSize)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadBits">
+		<code>ReadBits(Bitstream::QuantType *data, uint64_t count) -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadBytes">
+		<code>ReadBytes(Bitstream::QuantType *data, uint32_t count) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadVarInt">
+		<code>ReadVarInt(uint32_t &amp;value) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Skip">
+		<code>Skip(int64_t count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SkipBytes">
+		<code>SkipBytes(int32_t count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Seek">
+		<code>Seek(uint64_t pos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Tell">
+		<code>Tell() <span class="kw">const</span> -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Align">
+		<code>Align(uint32_t count = 1) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Preload">
+		<code>Preload(uint32_t count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearBuffered">
+		<code>ClearBuffered(<span class="kw">bool</span> force) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDataStream">
+		<code>GetDataStream() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;DataStream&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBitstream">
+		<code>GetBitstream() <span class="kw">const</span> -&gt; Bitstream &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCursor">
+		<code>uint64_t mCursor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBufferedRangeStart">
+		<code>uint64_t mBufferedRangeStart</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBufferedRangeEnd">
+		<code>uint64_t mBufferedRangeEnd</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBitstream">
+		<code>Bitstream * mBitstream</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDataStream">
+		<code>SPtr&lt;DataStream&gt; mDataStream</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMemBitstream">
+		<code>Bitstream mMemBitstream</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLength">
+		<code>uint64_t mLength</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPreloadSize">
+		<code>uint64_t mPreloadSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaxBufferSize">
+		<code>uint64_t mMaxBufferSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsMapped">
+		<code><span class="kw">bool</span> mIsMapped</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>BufferedBitstreamReader</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">BufferedBitstreamReader</code>
+			</h1>
+			
+			
+			<div class="description"><p>Wraps a <a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> and a <a class="type-ref" href="b3d__DataStream.html">DataStream</a>.</p>
+<p>Buffers the data from the data stream into the bit stream as required
+and then reads from the bitstream.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-BufferedBitstreamReader" class="member public method">
+	<h4 class="member-name">BufferedBitstreamReader</h4>
+	<div class="member-signature">BufferedBitstreamReader(<a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> *bitstream, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;dataStream, uint32_t preloadSize, uint32_t maxBufferSize)</div>
+	<p class="brief">Constructs a new instance of the object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>bitstream</dt><dd><a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> into which to load the buffered data.</dd><dt>dataStream</dt><dd><a class="type-ref" href="b3d__Any__Data.html">Data</a> stream from which to read the data.</dd><dt>preloadSize</dt><dd>Determines the size of the chunk to preload, when we reach the end of
+buffered data. In bytes.</dd><dt>maxBufferSize</dt><dd>Maximum size of the buffer before it is cleared.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-ReadBits" class="member public method">
+	<h4 class="member-name">ReadBits</h4>
+	<div class="member-signature">uint64_t ReadBits(Bitstream::QuantType *data, uint64_t count)</div>
+	<p class="brief">Reads bits from the stream into the provided buffer from the current cursor location and advances the cursor.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outData</dt><dd>Buffer to read the data from. Must have enough capacity to store
+bits.</dd><dt>count</dt><dd>Number of bits to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bits read.</p>
+	
+</div><div id="mem-public-ReadBytes" class="member public method">
+	<h4 class="member-name">ReadBytes</h4>
+	<div class="member-signature">uint32_t ReadBytes(Bitstream::QuantType *data, uint32_t count)</div>
+	<p class="brief">Reads bytes from the stream into the provided buffer from the current cursor location and advances the cursor.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outData</dt><dd>Buffer to read the data from. Must have enough capacity to store
+bytes.</dd><dt>count</dt><dd>Number of bytes to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes read.</p>
+	
+</div><div id="mem-public-ReadVarInt" class="member public method">
+	<h4 class="member-name">ReadVarInt</h4>
+	<div class="member-signature">uint32_t ReadVarInt(uint32_t &amp;value)</div>
+	<p class="brief">Decodes a 32-bit integer value encoded as a base-128 varint from the stream.</p>
+	<div class="description"><p>Read is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Skip" class="member public method">
+	<h4 class="member-name">Skip</h4>
+	<div class="member-signature"><span class="kw">void</span> Skip(int64_t count)</div>
+	<p class="brief"><a class="type-ref" href="b3d__BufferedBitstreamReader.html#mem-public-Skip">Skip</a> a defined number of bits, moving the read/write cursor by this amount.</p>
+	<div class="description"><p>This can also be a negative value,
+in which case the file pointer rewinds a defined number of bits. Note the cursor can never skip past the
+capacity of the buffer, and will be clamped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SkipBytes" class="member public method">
+	<h4 class="member-name">SkipBytes</h4>
+	<div class="member-signature"><span class="kw">void</span> SkipBytes(int32_t count)</div>
+	<p class="brief">Same as skip() except is uses number of bytes instead of number of bits as the parameter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Seek" class="member public method">
+	<h4 class="member-name">Seek</h4>
+	<div class="member-signature"><span class="kw">void</span> Seek(uint64_t pos)</div>
+	<p class="brief">Repositions the read/write cursor to the specified bit.</p>
+	<div class="description"><p>Note the cursor can never skip past the capacity
+of the buffer, and will be clamped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Tell" class="member public method">
+	<h4 class="member-name">Tell</h4>
+	<div class="member-signature">uint64_t Tell() <span class="kw">const</span></div>
+	<p class="brief">Returns the current read/write cursor position, in bits.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Align" class="member public method">
+	<h4 class="member-name">Align</h4>
+	<div class="member-signature"><span class="kw">void</span> Align(uint32_t count = 1)</div>
+	<p class="brief">Aligns the read/write cursor to a byte boundary.
+determines the alignment in bytes.</p>
+	<div class="description"><p>Note the
+requested alignment might not be achieved if count &gt; 1 and it would move the cursor past the capacity of the
+buffer, as the cursor will be clamped to buffer end regardless of alignment.</p>
+<p>Returns number of bits skipped due to alignment.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Preload" class="member public method">
+	<h4 class="member-name">Preload</h4>
+	<div class="member-signature"><span class="kw">void</span> Preload(uint32_t count)</div>
+	<p class="brief">Preloads the specified number of bytes into the bitstream from the data stream.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClearBuffered" class="member public method">
+	<h4 class="member-name">ClearBuffered</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearBuffered(<span class="kw">bool</span> force)</div>
+	<p class="brief">Clears buffered data behind the current cursor location.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>force</dt><dd>If false the buffer will only be cleared if its current size is over the maximum
+buffer size limit. Otherwise it will always be cleared.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetDataStream" class="member public method">
+	<h4 class="member-name">GetDataStream</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; &amp;GetDataStream() <span class="kw">const</span></div>
+	<p class="brief">Returns the underlying data stream.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBitstream" class="member public method">
+	<h4 class="member-name">GetBitstream</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;GetBitstream() <span class="kw">const</span></div>
+	<p class="brief">Returns the underlying bitstream.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCursor" class="member private field">
+	<h4 class="member-name">mCursor</h4>
+	<div class="member-signature">uint64_t mCursor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBufferedRangeStart" class="member private field">
+	<h4 class="member-name">mBufferedRangeStart</h4>
+	<div class="member-signature">uint64_t mBufferedRangeStart</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBufferedRangeEnd" class="member private field">
+	<h4 class="member-name">mBufferedRangeEnd</h4>
+	<div class="member-signature">uint64_t mBufferedRangeEnd</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBitstream" class="member private field">
+	<h4 class="member-name">mBitstream</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> * mBitstream</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDataStream" class="member private field">
+	<h4 class="member-name">mDataStream</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; mDataStream</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMemBitstream" class="member private field">
+	<h4 class="member-name">mMemBitstream</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> mMemBitstream</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLength" class="member private field">
+	<h4 class="member-name">mLength</h4>
+	<div class="member-signature">uint64_t mLength</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPreloadSize" class="member private field">
+	<h4 class="member-name">mPreloadSize</h4>
+	<div class="member-signature">uint64_t mPreloadSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaxBufferSize" class="member private field">
+	<h4 class="member-name">mMaxBufferSize</h4>
+	<div class="member-signature">uint64_t mMaxBufferSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsMapped" class="member private field">
+	<h4 class="member-name">mIsMapped</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsMapped</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

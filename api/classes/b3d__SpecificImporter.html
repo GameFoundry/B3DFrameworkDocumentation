@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SpecificImporter — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SpecificImporter</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SpecificImporter">
+		<code>SpecificImporter()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SpecificImporter">
+		<code><span class="kw">virtual</span> ~SpecificImporter() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsExtensionSupported">
+		<code><span class="kw">virtual</span> IsExtensionSupported(<span class="kw">const</span> String &amp;extension) <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsMagicNumberSupported">
+		<code><span class="kw">virtual</span> IsMagicNumberSupported(<span class="kw">const</span> <span class="kw">u8</span> *magicNumber, <span class="kw">u32</span> magicNumberSize) <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAsyncMode">
+		<code><span class="kw">virtual</span> GetAsyncMode() <span class="kw">const</span> -&gt; ImporterAsyncMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Import">
+		<code><span class="kw">virtual</span> Import(<span class="kw">const</span> Path &amp;filePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions) = 0 -&gt; SPtr&lt;Resource&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ImportAll">
+		<code><span class="kw">virtual</span> ImportAll(<span class="kw">const</span> Path &amp;filePath, SPtr&lt;<span class="kw">const</span> ImportOptions&gt; importOptions) -&gt; Vector&lt;SubResourceRaw&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateImportOptions">
+		<code><span class="kw">virtual</span> CreateImportOptions() <span class="kw">const</span> -&gt; SPtr&lt;ImportOptions&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultImportOptions">
+		<code>GetDefaultImportOptions() <span class="kw">const</span> -&gt; SPtr&lt;<span class="kw">const</span> ImportOptions&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDefaultImportOptions">
+		<code>SPtr&lt;<span class="kw">const</span> ImportOptions&gt; mDefaultImportOptions</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Importer.html">Importer</a>
+				
+			
+			/ <span>SpecificImporter</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SpecificImporter</code>
+			</h1>
+			
+			
+			<div class="description"><p>Abstract class that is to be specialized for converting a certain asset type into an engine usable resource
+(for example a .png file into an engine usable texture).</p>
+<p>On initialization this class must register itself with the <a class="type-ref" href="b3d__Importer.html">Importer</a> module, which delegates asset import calls to a
+specific importer.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SpecificImporter" class="member public method">
+	<h4 class="member-name">SpecificImporter</h4>
+	<div class="member-signature">SpecificImporter()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SpecificImporter" class="member public method">
+	<h4 class="member-name">~SpecificImporter</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~SpecificImporter() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsExtensionSupported" class="member public method">
+	<h4 class="member-name">IsExtensionSupported</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsExtensionSupported(<span class="kw">const</span> String &amp;extension) <span class="kw">const</span> = 0</div>
+	<p class="brief">Check is the provided extension supported by this importer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsMagicNumberSupported" class="member public method">
+	<h4 class="member-name">IsMagicNumberSupported</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsMagicNumberSupported(<span class="kw">const</span> <span class="kw">u8</span> *magicNumber, <span class="kw">u32</span> magicNumberSize) <span class="kw">const</span> = 0</div>
+	<p class="brief">Check if the provided magic number is supported by this importer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAsyncMode" class="member public method">
+	<h4 class="member-name">GetAsyncMode</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="../enums/b3d__ImporterAsyncMode.html">ImporterAsyncMode</a> GetAsyncMode() <span class="kw">const</span></div>
+	<p class="brief">Returns the level of asynchronous import supported by this importer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Import" class="member public method">
+	<h4 class="member-name">Import</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__Resource.html">Resource</a>&gt; Import(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;filePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions) = 0</div>
+	<p class="brief">Imports the given file.</p>
+	<div class="description"><p>If file contains more than one resource only the primary resource is imported (for
+example for an FBX a mesh would be imported, but animations ignored).</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>filePath</dt><dd>Pathname of the file, with file extension.</dd><dt>importOptions</dt><dd>Options that can control how is the resource imported.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> null if it fails, otherwise the loaded object.</p>
+	
+</div><div id="mem-public-ImportAll" class="member public method">
+	<h4 class="member-name">ImportAll</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector&lt;<a class="type-ref" href="b3d__SubResourceRaw.html">SubResourceRaw</a>&gt; ImportAll(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;filePath, SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; importOptions)</div>
+	<p class="brief">Imports the given file.</p>
+	<div class="description"><p>This method returns all imported resources, which is relevant for files that can contain
+multiple resources (for example an FBX which may contain both a mesh and animations).</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>filePath</dt><dd>Pathname of the file, with file extension.</dd><dt>importOptions</dt><dd>Options that can control how are the resources imported.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Empty array if it fails, otherwise the loaded objects. First element is always the
+primary resource.</p>
+	
+</div><div id="mem-public-CreateImportOptions" class="member public method">
+	<h4 class="member-name">CreateImportOptions</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; CreateImportOptions() <span class="kw">const</span></div>
+	<p class="brief">Creates import options specific for this importer.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__SpecificImporter.html#mem-public-Import">Import</a> options are provided when calling import() in order
+to customize the import, and provide additional information.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultImportOptions" class="member public method">
+	<h4 class="member-name">GetDefaultImportOptions</h4>
+	<div class="member-signature">SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; GetDefaultImportOptions() <span class="kw">const</span></div>
+	<p class="brief">Gets the default import options.</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> The default import options.</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDefaultImportOptions" class="member private field">
+	<h4 class="member-name">mDefaultImportOptions</h4>
+	<div class="member-signature">SPtr&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ImportOptions.html">ImportOptions</a>&gt; mDefaultImportOptions</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

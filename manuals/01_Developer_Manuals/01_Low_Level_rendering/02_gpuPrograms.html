@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU programs — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="00_renderThread.html">Render Thread</a></li>
+	<li><a href="01_commandBuffers.html">Command buffers</a></li>
+	<li class="active"><a href="02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="04_renderTargets.html">Render targets</a></li>
+	<li><a href="05_geometry.html">Geometry</a></li>
+	<li><a href="06_drawing.html">Drawing</a></li>
+	<li><a href="07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="09_compute.html">Compute</a></li>
+	<li><a href="10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>GPU programs</h1>
+		<p>Now that we understand how command buffers work, let's explore what operations we can perform with them. The first step in rendering is setting up GPU programs - the programmable parts of the GPU pipeline. In other literature these are often called shaders (the framework uses the word shader for a higher level concept, so we won't call them that).</p>
+<p>There are six types of GPU programs: vertex, hull (tesselation control), domain (tesselation evaluation), geometry, fragment (pixel) and compute programs. Each is used for a different purpose but has the same interface. We assume the user is familiar with the GPU pipeline and what the different program types do.</p>
+<blockquote>
+<p>Note that if you are using Banshee Shading Language you do not need to create GPU programs manually - any shaders you import and materials created from those shaders will have GPU programs created internally, but they will be hidden from the normal user.</p>
+</blockquote>
+<h1 id="creating-gpu-programs">Creating GPU programs</h1>
+<p>To create a GPU program you need to fill out a <a href="../../../api/classes/b3d__GpuProgramCreateInformation.html" class="api-ref"><code>GpuProgramCreateInformation</code></a> structure and pass it to the GPU device. The structure needs to have the following fields populated:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__GpuProgramCreateInformation.html#mem-public-Source" class="api-ref"><code>GpuProgramCreateInformation::Source</code></a> - Source code of the GPU program. This should be in a language supported by the current render API (e.g. HLSL for DirectX, GLSL for Vulkan).</li>
+<li><a href="../../../api/classes/b3d__GpuProgramCreateInformation.html#mem-public-EntryPoint" class="api-ref"><code>GpuProgramCreateInformation::EntryPoint</code></a> - Name of the entry point into the GPU program. This is the name of the function that will be called when the program is ran. Must be &quot;main&quot; for Vulkan.</li>
+<li><a href="../../../api/classes/b3d__GpuProgramCreateInformation.html#mem-public-Language" class="api-ref"><code>GpuProgramCreateInformation::Language</code></a> - Language the source code is written in. This can be &quot;hlsl&quot; or &quot;vksl&quot;.</li>
+<li><a href="../../../api/classes/b3d__GpuProgramCreateInformation.html#mem-public-Type" class="api-ref"><code>GpuProgramCreateInformation::Type</code></a> - <a href="../../../api/enums/b3d__GpuProgramType.html" class="api-ref"><code>GpuProgramType</code></a> of the GPU program (vertex, fragment, etc.).</li>
+</ul>
+<p>GPU programs are created on the GPU device. You access the GPU device through a <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html" class="api-ref"><code>render::GpuCommandBuffer</code></a> object.</p>
+<p>For example if we wanted to create a HLSL fragment program (HLSL source not shown):</p>
+<pre class="code"><code class="language-cpp">String hlslSource = &quot;...&quot;;
+
+GpuProgramCreateInformation createInformation;
+createInformation.Type = GPT_FRAGMENT_PROGRAM;
+createInformation.Source = hlslSource;
+createInformation.EntryPoint = &quot;main&quot;;
+createInformation.Language = &quot;hlsl&quot;;
+
+// Assuming you have a command buffer
+SPtr&lt;GpuCommandBuffer&gt; commandBuffer = ...;
+SPtr&lt;GpuProgram&gt; myProgram = commandBuffer-&gt;GetGpuDevice().CreateGpuProgram(createInformation);
+</code></pre><p>Once the GPU program has been created it is not guaranteed to be usable. The compilation of the provided source code could have failed, which you can check by calling <a href="../../../api/classes/b3d__GpuProgram.html#mem-public-IsCompiled" class="api-ref"><code>GpuProgram::IsCompiled</code></a>, and retrieve the error message by calling <a href="../../../api/classes/b3d__GpuProgram.html#mem-public-GetCompileErrorMessage" class="api-ref"><code>GpuProgram::GetCompileErrorMessage</code></a>.</p>
+<pre class="code"><code class="language-cpp">if(!myProgram-&gt;IsCompiled())
+	B3D_LOG(Error, LogUncategorized, &quot;GPU program compilation failed with error: {0}&quot;, myProgram-&gt;GetCompileErrorMessage());
+</code></pre><p>Be aware that shader compilation happens on the render thread. Therefore if calling these methods on the simulation thread GPU program, you must first ensure the GPU program's render proxy is initialized by calling <a href="../../../api/classes/b3d__CoreObject.html#mem-public-BlockUntilRenderProxyInitialized" class="api-ref"><code>CoreObject::BlockUntilRenderProxyInitialized</code></a>.</p>
+<pre class="code"><code class="language-cpp">// If program is used on simulation thread
+myProgram-&gt;BlockUntilRenderProxyInitialized();
+
+if(!myProgram-&gt;IsCompiled())
+	B3D_LOG(Error, LogUncategorized, &quot;GPU program compilation failed with error: {0}&quot;, myProgram-&gt;GetCompileErrorMessage());
+</code></pre><h1 id="using-gpu-programs-for-rendering">Using GPU programs for rendering</h1>
+<p>To use a GPU program in a draw or dispatch call, you must first create a GPU pipeline object using the relevant GPU programs. There are two types of pipeline states:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__GpuGraphicsPipelineState.html" class="api-ref"><code>GpuGraphicsPipelineState</code></a> - Supports vertex, hull, domain, geometry and fragment programs. At minimum requires a vertex program, while most pipelines will use vertex &amp; fragment programs.</li>
+<li><a href="../../../api/classes/b3d__GpuComputePipelineState.html" class="api-ref"><code>GpuComputePipelineState</code></a> - Supports only the compute GPU program type.</li>
+</ul>
+<p>To create a graphics pipeline you need to fill out the <a href="../../../api/classes/b3d__GpuGraphicsPipelineStateCreateInformation.html" class="api-ref"><code>GpuGraphicsPipelineStateCreateInformation</code></a> structure with references to relevant GPU programs, followed by a call to GPU device's CreateGpuGraphicsPipelineState method.</p>
+<pre class="code"><code class="language-cpp">GpuGraphicsPipelineStateCreateInformation createInformation;
+createInformation.VertexProgram = ...;
+createInformation.FragmentProgram = myProgram; // Program we created in the example above
+createInformation.GeometryProgram = ...;
+createInformation.HullProgram = ...;
+createInformation.DomainProgram = ...;
+
+SPtr&lt;GpuCommandBuffer&gt; commandBuffer = ...;
+SPtr&lt;GpuGraphicsPipelineState&gt; graphicsPipeline = commandBuffer-&gt;GetGpuDevice().CreateGpuGraphicsPipelineState(createInformation);
+</code></pre><blockquote>
+<p>Note that graphics pipelines also support a set of fixed (non-programmable) states we'll discuss later.</p>
+</blockquote>
+<p>Compute pipeline states are simpler, accepting just a single compute GPU program as a parameter to the GPU device's CreateGpuComputePipelineState method.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;GpuProgram&gt; computeProgram = ...;
+
+GpuComputePipelineStateCreateInformation createInformation;
+createInformation.Program = computeProgram;
+
+SPtr&lt;GpuCommandBuffer&gt; commandBuffer = ...;
+SPtr&lt;GpuComputePipelineState&gt; computePipeline = commandBuffer-&gt;GetGpuDevice().CreateGpuComputePipelineState(createInformation);
+</code></pre><p>Once created pipelines can be bound for rendering through the <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html" class="api-ref"><code>render::GpuCommandBuffer</code></a> interface. The command buffer is the primary entry point in the low-level rendering API and it will be used for most low-level rendering operations, as we'll see throughout this set of manuals.</p>
+<p>Call <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html#mem-public-SetGpuGraphicsPipelineState" class="api-ref"><code>render::GpuCommandBuffer::SetGpuGraphicsPipelineState</code></a> or <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html#mem-public-SetGpuComputePipelineState" class="api-ref"><code>render::GpuCommandBuffer::SetGpuComputePipelineState</code></a> to bind a graphics or a compute pipeline state, respectively.</p>
+<pre class="code"><code class="language-cpp">// Bind pipeline for use
+SPtr&lt;GpuCommandBuffer&gt; commandBuffer = ...;
+commandBuffer-&gt;SetGpuGraphicsPipelineState(graphicsPipeline);
+// Or: commandBuffer-&gt;SetGpuComputePipelineState(computePipeline);
+</code></pre><p>Once bound any <em>draw</em> or <em>dispatch</em> calls will be executed using the bound pipeline states. Draw/dispatch calls are explained in more detail later on.</p>
+<h1 id="gpu-program-parameters">GPU program parameters</h1>
+<p>Although you can use a GPU program without any parameters, most will require some additional data in order to perform their operations. Program parameters represent data that is static throughout a single GPU program execution (a draw/dispatch call). For example, when drawing a 3D object you will usually want to provide a projection matrix that transforms the object from 3D to 2D, according to the camera the user is viewing the object through.</p>
+<p>You can access information about GPU program parameters by calling <a href="../../../api/classes/b3d__GpuProgram.html#mem-public-GetParameterDescription" class="api-ref"><code>GpuProgram::GetParameterDescription</code></a>. This will return a <a href="../../../api/classes/b3d__GpuProgramParameterDescription.html" class="api-ref"><code>GpuProgramParameterDescription</code></a> structure containing information about all GPU parameters used by that GPU program. This includes primitives (int, float, etc.), textures, samplers, buffers and uniform buffers (constant buffers in DirectX or uniform blocks in OpenGL/Vulkan).</p>
+<p>You generally don't need to use this information directly. It is instead automatically parsed when you create a GPU pipeline. Once you have a pipeline you can use it to create <a href="../../../api/classes/b3d__render__GpuParameterSet.html" class="api-ref"><code>render::GpuParameterSet</code></a> objects that allow you to assign values to parameters within a specific descriptor set of the pipeline.</p>
+<h2 id="gpupipelineparameterlayout-and-gpupipelineparametersetlayout">GpuPipelineParameterLayout and GpuPipelineParameterSetLayout</h2>
+<p>When a GPU pipeline is created, it generates a <a href="../../../api/classes/b3d__GpuPipelineParameterLayout.html" class="api-ref"><code>GpuPipelineParameterLayout</code></a> that describes all parameters used by the pipeline's GPU programs. This layout is organized into one or more <strong>descriptor sets</strong>, each represented by a <a href="../../../api/classes/b3d__GpuPipelineParameterSetLayout.html" class="api-ref"><code>GpuPipelineParameterSetLayout</code></a>.</p>
+<ul>
+<li><strong>GpuPipelineParameterLayout</strong> - Container for all parameter set layouts in a pipeline. Accessed via <a href="../../../api/classes/b3d__GpuGraphicsPipelineState.html#mem-public-GetParameterLayout" class="api-ref"><code>GpuGraphicsPipelineState::GetParameterLayout</code></a> or <a href="../../../api/classes/b3d__GpuComputePipelineState.html#mem-public-GetParameterLayout" class="api-ref"><code>GpuComputePipelineState::GetParameterLayout</code></a>.</li>
+<li><strong>GpuPipelineParameterSetLayout</strong> - Describes parameters within a single descriptor set (set 0, set 1, etc.). Accessed via <a href="../../../api/classes/b3d__GpuPipelineParameterLayout.html#mem-public-GetSet" class="api-ref"><code>GpuPipelineParameterLayout::GetSet</code></a>.</li>
+</ul>
+<p>This separation allows for efficient parameter binding - you can update only the sets that change between draw calls, rather than rebinding all parameters.</p>
+<h2 id="gpuparameterset">GpuParameterSet</h2>
+<p><strong>GpuParameterSet</strong> is a container for parameters within a single descriptor set of a GPU pipeline. Each <strong>GpuParameterSet</strong> represents one descriptor set (e.g., set 0, set 1, etc.), allowing for efficient updates when only some parameters change between draw calls. It allows you to set textures, samplers, buffers, and primitive values used by GPU programs. Parameter values are stored on the CPU side and are only submitted to the GPU when the parameters are bound to the command buffer during rendering.</p>
+<h3 id="creating-gpuparameterset">Creating GpuParameterSet</h3>
+<p>To create a <strong>GpuParameterSet</strong> object, use the GPU device's <code>GpuDevice::CreateGpuParameterSet</code> method with the set layout (obtained from the pipeline's parameter layout) and the set index as parameters.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;GpuDevice&gt; device = ...;
+SPtr&lt;GpuGraphicsPipelineState&gt; graphicsPipeline = ...;
+
+// Get the parameter layout for the pipeline
+SPtr&lt;GpuPipelineParameterLayout&gt; pipelineLayout = graphicsPipeline-&gt;GetParameterLayout();
+
+// Get the set layout for descriptor set 0
+SPtr&lt;GpuPipelineParameterSetLayout&gt; setLayout = pipelineLayout-&gt;GetSet(0);
+
+// Create a parameter set for descriptor set 0
+SPtr&lt;GpuParameterSet&gt; parameterSet = device-&gt;CreateGpuParameterSet(setLayout, 0);
+</code></pre><p>The created <strong>GpuParameterSet</strong> object will be initialized with parameter layout information for the specified descriptor set, allowing the system to validate parameter assignments and manage internal storage.</p>
+<h3 id="setting-parameters-by-name">Setting parameters by name</h3>
+<p>Once created you can assign values to parameters by calling any of the following methods (depending on parameter type):</p>
+<ul>
+<li><code>render::GpuParameterSet::SetSampledTexture</code> - Assigns a read-only (sampled) texture to a GPU program.</li>
+<li><code>render::GpuParameterSet::SetStorageTexture</code> - Assign a load-store (writable) texture to a GPU program.</li>
+<li><code>render::GpuParameterSet::SetStorageBuffer</code> - Assigns a storage buffer (either read-only or read-write) to a GPU program.</li>
+<li><code>render::GpuParameterSet::SetSamplerState</code> - Assigns a sampler state that determines how is a sampled texture read by the shader.</li>
+<li><code>render::GpuParameterSet::SetParameter</code><T> - Assigns a primitive type like <em>float</em>, <em>int</em>, <strong>Vector3</strong>, <strong>Matrix4</strong> or others.</li>
+<li><a href="../../../api/classes/b3d__render__GpuParameterSet.html#mem-public-SetUniformBuffer" class="api-ref"><code>render::GpuParameterSet::SetUniformBuffer</code></a> - Assigns a uniform buffer that contains primitive parameters (discussed in detail below).</li>
+</ul>
+<blockquote>
+<p><strong>Important:</strong> Before you can use <strong>SetParameter</strong> to set primitive values, you must first bind a uniform buffer using <strong>SetUniformBuffer</strong>. Primitive parameters are written into the bound uniform buffer, not stored directly in GpuParameterSet. Textures, storage buffers, and sampler states do not have this requirement.</p>
+</blockquote>
+<p>Supported primitive types for <strong>SetParameter</strong> include:</p>
+<ul>
+<li><em>float</em>, <em>double</em></li>
+<li><strong>Vector2</strong>, <strong>Vector3</strong>, <strong>Vector4</strong></li>
+<li><strong>Vector2D</strong>, <strong>Vector3D</strong>, <strong>Vector4D</strong> (double precision)</li>
+<li><em>i32</em>, <em>u32</em></li>
+<li><strong>Vector2I</strong>, <strong>Vector3I</strong>, <strong>Vector4I</strong></li>
+<li><strong>Vector2UI</strong>, <strong>Vector3UI</strong>, <strong>Vector4UI</strong></li>
+<li><strong>Matrix2</strong>, <strong>Matrix3</strong>, <strong>Matrix4</strong> and variants (<strong>Matrix2x3</strong>, <strong>Matrix2x4</strong>, <strong>Matrix3x2</strong>, <strong>Matrix3x4</strong>, <strong>Matrix4x2</strong>, <strong>Matrix4x3</strong>)</li>
+<li><strong>Color</strong> (maps to 4-component float in GPU program)</li>
+</ul>
+<p>Each of the methods accepts the name of the parameter (as specified in the GPU program code) and the value to assign.</p>
+<pre class="code"><code class="language-cpp">// NOTE: Before setting primitive parameters, you must bind a uniform buffer first!
+// See the &quot;Uniform buffers&quot; section below for details.
+
+// Set a primitive parameter (writes to the bound uniform buffer)
+Matrix4 viewProjectionMatrix = ...;
+parameterSet-&gt;SetParameter(&quot;viewProjMatrix&quot;, viewProjectionMatrix);
+
+// Set a sampled texture (no uniform buffer required)
+SPtr&lt;Texture&gt; diffuseTexture = ...;
+parameterSet-&gt;SetSampledTexture(&quot;mainTexture&quot;, diffuseTexture);
+
+// Set a sampler state (no uniform buffer required)
+SPtr&lt;SamplerState&gt; linearSampler = ...;
+parameterSet-&gt;SetSamplerState(&quot;mainSampler&quot;, linearSampler);
+</code></pre><p>You can also bind to specific texture surfaces (e.g. mip levels, array slices) by providing a <a href="../../../api/classes/b3d__TextureSurface.html" class="api-ref"><code>TextureSurface</code></a> parameter:</p>
+<pre class="code"><code class="language-cpp">// Bind a specific mip level of a texture
+TextureSurface surface(0, 1, 2, 1); // Mip level 2, one mip, face 0, one face
+parameterSet-&gt;SetSampledTexture(&quot;mainTexture&quot;, diffuseTexture, surface);
+</code></pre><h3 id="checking-parameter-existence">Checking parameter existence</h3>
+<p>Before setting a parameter, you can check if it exists in the parameter set using the <strong>Has</strong>* methods:</p>
+<pre class="code"><code class="language-cpp">if(parameterSet-&gt;HasParameter(&quot;viewProjMatrix&quot;))
+	parameterSet-&gt;SetParameter(&quot;viewProjMatrix&quot;, viewProjectionMatrix);
+
+if(parameterSet-&gt;HasSampledTexture(&quot;mainTexture&quot;))
+	parameterSet-&gt;SetSampledTexture(&quot;mainTexture&quot;, diffuseTexture);
+
+if(parameterSet-&gt;HasUniformBuffer(&quot;PerObjectData&quot;))
+	parameterSet-&gt;SetUniformBuffer(&quot;PerObjectData&quot;, uniformBuffer);
+</code></pre><p>Additional check methods include <code>render::GpuParameterSet::HasStorageTexture</code>, <code>render::GpuParameterSet::HasStorageBuffer</code>, and <code>render::GpuParameterSet::HasSamplerState</code>.</p>
+<h3 id="using-parameter-handles">Using parameter handles</h3>
+<p>If parameters are modified often you can use <em>parameter handles</em> for faster access. Handles avoid the name lookup that occurs when setting parameters directly:</p>
+<ul>
+<li><code>render::GpuParameterSet::GetSampledTextureParameter</code> - Outputs a handle that can be used for reading &amp; writing the parameter value.</li>
+<li><code>render::GpuParameterSet::GetStorageTextureParameter</code> - Outputs a handle that can be used for reading &amp; writing the parameter value.</li>
+<li><code>render::GpuParameterSet::GetStorageBufferParameter</code> - Outputs a handle that can be used for reading &amp; writing the parameter value.</li>
+<li><code>render::GpuParameterSet::GetSamplerStateParameter</code> - Outputs a handle that can be used for reading &amp; writing the parameter value.</li>
+<li><code>render::GpuParameterSet::GetParameter</code><T> - Outputs a handle that can be used for reading &amp; writing the parameter value.</li>
+</ul>
+<p>Each method accepts the parameter name and outputs a handle. Handles provide <strong>Set()</strong> and <strong>Get()</strong> methods for reading and writing parameter values. They can be retrieved once and reused, avoiding repeated name lookups.</p>
+<pre class="code"><code class="language-cpp">// Retrieve parameter handles
+TGpuParameterPrimitive&lt;Matrix4, false&gt; matrixParameter;
+TGpuParameterSampledTexture&lt;false&gt; textureParameter;
+
+parameterSet-&gt;GetParameter(&quot;viewProjMatrix&quot;, matrixParameter);
+parameterSet-&gt;GetSampledTextureParameter(&quot;mainTexture&quot;, textureParameter);
+
+// Later in performance-critical code, use handles to set values quickly
+Matrix4 viewProjectionMatrix = ...;
+SPtr&lt;Texture&gt; someTexture = ...;
+
+matrixParameter.Set(viewProjectionMatrix);
+textureParameter.Set(someTexture);
+</code></pre><p>For cases where a parameter may not exist, use the <strong>Try</strong>* variants which return <em>false</em> instead of logging warnings:</p>
+<pre class="code"><code class="language-cpp">TGpuParameterPrimitive&lt;Matrix4, false&gt; optionalParameter;
+if(parameterSet-&gt;TryGetParameter(&quot;optionalMatrix&quot;, optionalParameter))
+{
+	optionalParameter.Set(myMatrix);
+}
+</code></pre><p>The <strong>Try</strong>* methods are available for all parameter types: <code>render::GpuParameterSet::TryGetParameter</code>, <code>render::GpuParameterSet::TryGetSampledTextureParameter</code>, <code>render::GpuParameterSet::TryGetStorageTextureParameter</code>, <code>render::GpuParameterSet::TryGetStorageBufferParameter</code>, and <code>render::GpuParameterSet::TryGetSamplerStateParameter</code>.</p>
+<h2 id="uniform-buffers">Uniform buffers</h2>
+<p>Primitive parameters (<em>int</em>, <em>float</em>, <strong>Vector3</strong>, <strong>Matrix4</strong>, etc.) in GPU programs are grouped in uniform buffers. These are memory blocks that store multiple related parameters together, better known as <em>constant buffers</em> in DirectX or <em>uniform blocks</em> in OpenGL/Vulkan.</p>
+<h3 id="understanding-uniform-buffers-and-primitive-parameters">Understanding uniform buffers and primitive parameters</h3>
+<p>When you call <strong>SetParameter</strong> on primitive types, the framework writes those values into a uniform buffer that must be bound to the <strong>GpuParameterSet</strong> object. The relationship works as follows:</p>
+<ol>
+<li>Your GPU program declares uniform buffers (e.g., <code>cbuffer PerObjectData</code> in HLSL or <code>layout(binding=0) uniform PerObjectData</code> in GLSL)</li>
+<li>Each uniform buffer contains one or more primitive parameters</li>
+<li>You must create a <strong>GpuBuffer</strong> and bind it to <strong>GpuParameterSet</strong> using <strong>SetUniformBuffer</strong> <strong>before</strong> calling <strong>SetParameter</strong></li>
+<li>Once bound, calling <strong>SetParameter</strong> writes values into the appropriate uniform buffer</li>
+</ol>
+<blockquote>
+<p><strong>Important:</strong> Calling <strong>SetParameter</strong> without first binding a uniform buffer will result in the parameter write being ignored or causing errors. The framework needs to know which uniform buffer to write to.</p>
+</blockquote>
+<h3 id="manually-creating-and-binding-uniform-buffers">Manually creating and binding uniform buffers</h3>
+<p>You can manually create uniform buffers when you need fine control over memory layout:</p>
+<pre class="code"><code class="language-cpp">// Create a GPU buffer to use as a uniform buffer
+GpuBufferCreateInformation createInformation;
+createInformation.Type = GBT_UNIFORM;
+createInformation.Size = sizeof(MyUniformData);
+createInformation.Usage = GBU_DYNAMIC;
+
+SPtr&lt;GpuBuffer&gt; uniformBuffer = device-&gt;CreateGpuBuffer(createInformation);
+
+// Write data to the buffer directly
+MyUniformData data = ...;
+uniformBuffer-&gt;WriteData(0, sizeof(MyUniformData), &amp;data);
+
+// Bind the uniform buffer by slot (within the parameter set&#x27;s descriptor set)
+parameterSet-&gt;SetUniformBuffer(0, uniformBuffer);
+
+// Or bind by name (matches uniform block name in shader)
+parameterSet-&gt;SetUniformBuffer(&quot;PerObjectData&quot;, uniformBuffer);
+</code></pre><p>When manually creating uniform buffers, you are responsible for ensuring the buffer layout matches what the GPU program expects, including proper alignment and padding according to the render API's rules.</p>
+<p>You can also use the <strong>Get</strong>* methods to retrieve currently bound uniform buffers:</p>
+<pre class="code"><code class="language-cpp">// Get uniform buffer bound at slot 0
+SPtr&lt;GpuBuffer&gt; buffer = parameterSet-&gt;GetUniformBuffer(0);
+</code></pre><h3 id="uniform-buffer-definitions">Uniform buffer definitions</h3>
+<p>Manually creating uniform buffers and ensuring correct memory layout can be error-prone. The framework provides a set of helper macros that make it easier to define and work with uniform buffers by automatically handling layout calculations.</p>
+<p>Use <code>B3D_UNIFORM_BUFFER_BEGIN</code>, <code>B3D_UNIFORM_BUFFER_MEMBER</code> and <code>B3D_UNIFORM_BUFFER_END</code> macros to define a uniform buffer structure that corresponds to a uniform buffer in your GPU program:</p>
+<pre class="code"><code class="language-cpp">B3D_UNIFORM_BUFFER_BEGIN(MyUniformBufferDef)
+	B3D_UNIFORM_BUFFER_MEMBER(Matrix4, viewProjMatrix)
+	B3D_UNIFORM_BUFFER_MEMBER(Color, tintColor)
+	B3D_UNIFORM_BUFFER_MEMBER(Vector2, screenSize)
+B3D_UNIFORM_BUFFER_END
+
+// Declare a global instance (typically in a .cpp file)
+MyUniformBufferDef gMyUniformBufferDef;
+</code></pre><p>The macro generates a structure with methods for creating buffers and setting parameter values. Each member becomes a field that knows its offset and layout within the buffer.</p>
+<h4>Creating persistent uniform buffers</h4>
+<p>For uniform buffers that don't change every frame, you can create persistent buffers:</p>
+<pre class="code"><code class="language-cpp">// Create a persistent uniform buffer using the definition
+SPtr&lt;GpuBuffer&gt; uniformBuffer = gMyUniformBufferDef.CreateBuffer();
+
+// Bind the buffer to GpuParameterSet
+parameterSet-&gt;SetUniformBuffer(&quot;MyUniformBlock&quot;, uniformBuffer);
+
+// Set individual parameter values using the uniform buffer definition
+Matrix4 matrix = ...;
+gMyUniformBufferDef.viewProjMatrix.Set(uniformBuffer, matrix);
+gMyUniformBufferDef.tintColor.Set(uniformBuffer, Color::kWhite);
+gMyUniformBufferDef.screenSize.Set(uniformBuffer, Vector2(1920.0f, 1080.0f));
+
+// Flush cached writes to GPU (if needed before rendering)
+uniformBuffer-&gt;FlushCache();
+</code></pre><h4>Transient uniform buffers (recommended for per-frame data)</h4>
+<p>For uniform buffers that are updated every frame, the framework provides a more efficient allocation method using <strong>AllocateTransient()</strong>. This method returns a <code>render::GpuBufferSuballocation</code> from an internal pool that is automatically recycled after a few frames:</p>
+<pre class="code"><code class="language-cpp">// Allocate a transient buffer (valid for the current frame)
+GpuBufferSuballocation transient = gMyUniformBufferDef.AllocateTransient();
+
+// Set parameter values directly on the transient allocation
+gMyUniformBufferDef.viewProjMatrix.Set(transient, matrix);
+gMyUniformBufferDef.tintColor.Set(transient, Color::kWhite);
+gMyUniformBufferDef.screenSize.Set(transient, Vector2(1920.0f, 1080.0f));
+
+// Bind the transient allocation to GpuParameterSet
+parameterSet-&gt;SetUniformBuffer(&quot;MyUniformBlock&quot;, transient);
+
+// No need to flush - automatically handled
+// No need to track frame indices - automatically recycled
+</code></pre><p><strong>AllocateTransient()</strong> provides several advantages for per-frame uniform buffers:</p>
+<ul>
+<li><strong>No manual frame tracking</strong> - The pool automatically ensures allocations remain valid across frames-in-flight</li>
+<li><strong>Better performance</strong> - Avoids creating new buffers every frame</li>
+<li><strong>Automatic recycling</strong> - Allocations are reused after <code>RenderThread::kMaximumFramesInFlight</code> frames</li>
+<li><strong>Zero fragmentation</strong> - Uses a pool allocator with O(1) allocation</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> Transient allocations are valid for <code>RenderThread::kMaximumFramesInFlight</code> frames (typically 3). Don't store them beyond a single frame's rendering operations. Allocate fresh each frame.</p>
+</blockquote>
+<p>For array parameters, use <code>render::B3D_UNIFORM_BUFFER_MEMBER_ARRAY</code>:</p>
+<pre class="code"><code class="language-cpp">B3D_UNIFORM_BUFFER_BEGIN(LightingUniformBufferDef)
+	B3D_UNIFORM_BUFFER_MEMBER_ARRAY(Vector4, lightPositions, 8)
+	B3D_UNIFORM_BUFFER_MEMBER_ARRAY(Color, lightColors, 8)
+	B3D_UNIFORM_BUFFER_MEMBER(i32, lightCount)
+B3D_UNIFORM_BUFFER_END
+
+// Using with transient allocation
+GpuBufferSuballocation lightingBuffer = gLightingUniformBufferDef.AllocateTransient();
+gLightingUniformBufferDef.lightPositions.Set(lightingBuffer, lightPos0, 0);
+gLightingUniformBufferDef.lightPositions.Set(lightingBuffer, lightPos1, 1);
+gLightingUniformBufferDef.lightColors.Set(lightingBuffer, lightColor0, 0);
+</code></pre><p>The uniform buffer system automatically handles:</p>
+<ul>
+<li>Correct memory layout and alignment according to GPU backend conventions</li>
+<li>Matrix transposition when required by the rendering API</li>
+<li>Array stride calculations</li>
+<li>Buffer size calculation</li>
+<li>Frame-based memory recycling for transient allocations</li>
+</ul>
+<p>You can also create multiple instances of the same buffer layout:</p>
+<pre class="code"><code class="language-cpp">// Create persistent buffer with multiple sub-allocations (useful for instancing)
+SPtr&lt;GpuBuffer&gt; multiInstanceBuffer = gMyUniformBufferDef.CreateBuffer(100); // 100 sub-allocations
+</code></pre><h2 id="binding-gpu-parameter-sets">Binding GPU parameter sets</h2>
+<p>Once <strong>GpuParameterSet</strong> has been created and populated with necessary data, you can bind it to the GPU by calling <a href="../../../api/classes/b3d__render__GpuCommandBuffer.html#mem-public-SetGpuParameterSet" class="api-ref"><code>render::GpuCommandBuffer::SetGpuParameterSet</code></a>.</p>
+<pre class="code"><code class="language-cpp">// This should be called after the pipeline expecting these parameters is bound
+commandBuffer-&gt;SetGpuParameterSet(parameterSet);
+</code></pre><h2 id="complete-example">Complete example</h2>
+<p>Here is a complete example showing how to set up and use GPU programs with parameters:</p>
+<pre class="code"><code class="language-cpp">// 1. Create GPU programs
+String vertexShader = &quot;...&quot;; // Your vertex shader code
+String fragmentShader = &quot;...&quot;; // Your fragment shader code
+
+GpuProgramCreateInformation vertexCreateInfo;
+vertexCreateInfo.Type = GPT_VERTEX_PROGRAM;
+vertexCreateInfo.Source = vertexShader;
+vertexCreateInfo.EntryPoint = &quot;main&quot;;
+vertexCreateInfo.Language = &quot;hlsl&quot;;
+
+GpuProgramCreateInformation fragmentCreateInfo;
+fragmentCreateInfo.Type = GPT_FRAGMENT_PROGRAM;
+fragmentCreateInfo.Source = fragmentShader;
+fragmentCreateInfo.EntryPoint = &quot;main&quot;;
+fragmentCreateInfo.Language = &quot;hlsl&quot;;
+
+SPtr&lt;GpuCommandBuffer&gt; commandBuffer = ...;
+SPtr&lt;GpuDevice&gt; gpuDevice = commandBuffer-&gt;GetGpuDevice();
+
+SPtr&lt;GpuProgram&gt; vertexProgram = gpuDevice.CreateGpuProgram(vertexCreateInfo);
+SPtr&lt;GpuProgram&gt; fragmentProgram = gpuDevice.CreateGpuProgram(fragmentCreateInfo);
+
+// 2. Create pipeline state
+GpuGraphicsPipelineStateCreateInformation pipelineInfo;
+pipelineInfo.VertexProgram = vertexProgram;
+pipelineInfo.FragmentProgram = fragmentProgram;
+
+SPtr&lt;GpuGraphicsPipelineState&gt; pipeline = gpuDevice.CreateGpuGraphicsPipelineState(pipelineInfo);
+
+// 3. Create GpuParameterSet for the pipeline (set 0)
+SPtr&lt;GpuParameterSet&gt; parameterSet = gpuDevice-&gt;CreateGpuParameterSet(pipeline-&gt;GetParameterLayout()-&gt;GetSet(0), 0);
+
+// 4. Set up uniform buffer using uniform buffer definition
+B3D_UNIFORM_BUFFER_BEGIN(PerObjectParamDef)
+	B3D_UNIFORM_BUFFER_MEMBER(Matrix4, worldViewProj)
+	B3D_UNIFORM_BUFFER_MEMBER(Color, tintColor)
+B3D_UNIFORM_BUFFER_END
+
+PerObjectParamDef gPerObjectParamDef; // Declare globally
+
+SPtr&lt;GpuBuffer&gt; perObjectBuffer = gPerObjectParamDef.CreateBuffer();
+parameterSet-&gt;SetUniformBuffer(&quot;PerObjectData&quot;, perObjectBuffer);
+
+// 5. Set parameters
+gPerObjectParamDef.worldViewProj.Set(perObjectBuffer, myMatrix);
+gPerObjectParamDef.tintColor.Set(perObjectBuffer, Color::kWhite);
+
+SPtr&lt;Texture&gt; texture = ...;
+parameterSet-&gt;SetSampledTexture(&quot;mainTexture&quot;, texture);
+
+// 6. Bind pipeline and parameters, then draw
+commandBuffer-&gt;SetGpuGraphicsPipelineState(pipeline);
+commandBuffer-&gt;SetGpuParameterSet(parameterSet);
+
+// Your draw calls here...
+</code></pre><h1 id="vertex-input">Vertex input</h1>
+<p>Vertex GPU programs provide information about their inputs in the form of a <strong>VertexDescription</strong>. This is the same structure that we used for describing per-vertex components while creating a mesh. Per-vertex input declaration can be retrieved from a GPU program by calling <a href="../../../api/classes/b3d__GpuProgram.html#mem-public-GetVertexInputDescription" class="api-ref"><code>GpuProgram::GetVertexInputDescription</code></a>.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;GpuProgram&gt; vertexProgram = ...;
+SPtr&lt;VertexDescription&gt; inputs = vertexProgram-&gt;GetVertexInputDescription();
+</code></pre><p>Input declaration can be used for creating meshes or vertex buffers that provide per-vertex information that a GPU program expects.</p>
+<h1 id="glsl-specifics">GLSL specifics</h1>
+<p>When declaring vertex inputs for a GPU program written in GLSL you should use the following variable names depending on the input usage:</p>
+<ul>
+<li>bs_position - Vertex position</li>
+<li>bs_normal - Vertex normal</li>
+<li>bs_tangent - Vertex tangent</li>
+<li>bs_bitangent - Vertex bitangent</li>
+<li>bs_texcoord - Vertex UV</li>
+<li>bs_color - Vertex color</li>
+<li>bs_blendweights - Blend weights used for skinning</li>
+<li>bs_blendindices - Blend indices used for skinning</li>
+</ul>
+<p>This allows the system to map the semantics specified in <strong>VertexDescription</strong> of the bound mesh or vertex buffer to the GPU program inputs. This is not required for HLSL as HLSL has built-in support for semantics which are used instead.</p>
+<p>You can append 0-8 to the names to receive more than one element of the same name. Actual types of these elements, as well as the data stored by them doesn't need to match the names and it's up to the user to provide whatever data he needs.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TSpatialTree — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TSpatialTree</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TSpatialTree">
+		<code>TSpatialTree(<span class="kw">const</span> CenterType &amp;center, <span class="kw">float</span> extent, <span class="kw">void</span> *context = <span class="kw">nullptr</span>)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TSpatialTree">
+		<code>~TSpatialTree()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddElement">
+		<code>AddElement(<span class="kw">const</span> ElementType &amp;element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveElement">
+		<code>RemoveElement(<span class="kw">const</span> SpatialTreeElementId &amp;elementId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddElementToNode">
+		<code>AddElementToNode(<span class="kw">const</span> ElementType &amp;element, Node *node, <span class="kw">const</span> NodeBounds &amp;nodeBounds) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddElementToLeafNode">
+		<code>AddElementToLeafNode(Node *node, <span class="kw">const</span> ElementType &amp;element, <span class="kw">const</span> SIMDBoundsType &amp;elementBounds) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RemoveElementFromLeafNode">
+		<code>RemoveElementFromLeafNode(Node *node, <span class="kw">u32</span> elementIndexInNode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreeElementData">
+		<code>FreeElementData(NodeElementData &amp;elementData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreeNode">
+		<code>FreeNode(Node *node) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRoot">
+		<code>Node mRoot</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRootBounds">
+		<code>NodeBounds mRootBounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMinimumNodeExtent">
+		<code><span class="kw">float</span> mMinimumNodeExtent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mContext">
+		<code><span class="kw">void</span> * mContext</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNodeAllocator">
+		<code>PoolAlloc&lt;<span class="kw">sizeof</span>(Node)&gt; mNodeAllocator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mElementBlockAllocator">
+		<code>PoolAlloc&lt;<span class="kw">sizeof</span>(NodeElementSuballocationBlock)&gt; mElementBlockAllocator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mElementBoundsBlockAllocator">
+		<code>PoolAlloc&lt;<span class="kw">sizeof</span>(NodeElementBoundsSuballocationBlock), 512, 16&gt; mElementBoundsBlockAllocator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/DataStructures.html">Data structures</a>
+				
+			
+			/ <span>TSpatialTree</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TSpatialTree</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename ElementType, typename Options, u32 Dimension&gt;</code></div>
+			
+			
+			<div class="description"><p>Spatial partitioning tree for 1D/2D/3D space (i.e. quadtree for 2D, octree for 3D).</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>ElementType</code></th><td><p><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of elements to be stored in the tree.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>Options</code></th><td><p>Class that controls various options of the tree. It must provide the following enums:</p>
+<ul>
+<li>LoosePadding: Denominator used to determine how much padding to add to each child node.
+The extra padding percent is determined as (1.0f / LoosePadding). Larger
+padding ensures elements are less likely to get stuck on a higher node
+due to them straddling the boundary between the nodes.</li>
+<li>MinimumElementsPerNode: Determines at which point should node's children be removed and moved
+back into the parent (node is collapsed). This can occur on element
+removal, when the element count drops below the specified number.</li>
+<li>MaximumElementsPerNode: Determines at which point should a node be split into child nodes.
+If an element counter moves past this number the elements will be
+added to child nodes, if possible. If a node is already at maximum
+depth, this is ignored.</li>
+<li>MaximumDepth: Maximum depth of nodes in the tree. Nodes at this depth will not be subdivided
+even if they element counts go past MaximumElementsPerNode.</li>
+</ul>
+<p>It must also provide the following methods:</p>
+<ul>
+<li>&quot;static typename <a class="type-ref" href="b3d__TSpatialTreeTraits.html">TSpatialTreeTraits</a>&lt;Dimension&gt;::SIMDBoundsType GetBounds(const ElementType&amp;, void*)&quot;
+<ul>
+<li>Returns the bounds for the provided element</li>
+</ul>
+</li>
+<li>&quot;static void SetElementId(const TSpatialTreeElementId&amp;, void*)&quot;
+<ul>
+<li>Gets called when element's ID is first assigned or subsequently modified</li>
+</ul>
+</li>
+</ul>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-TSpatialTree" class="member public method">
+	<h4 class="member-name">TSpatialTree</h4>
+	<div class="member-signature">TSpatialTree(<span class="kw">const</span> CenterType &amp;center, <span class="kw">float</span> extent, <span class="kw">void</span> *context = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Constructs a spatial tree with the specified bounds.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>center</dt><dd>Origin of the root node.</dd><dt>extent</dt><dd>Extent (half-size) of the root node in all directions;</dd><dt>context</dt><dd>Optional user context that will be passed along to GetBounds() and SetElementId() methods on the provided Options class.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TSpatialTree" class="member public method">
+	<h4 class="member-name">~TSpatialTree</h4>
+	<div class="member-signature">~TSpatialTree()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddElement" class="member public method">
+	<h4 class="member-name">AddElement</h4>
+	<div class="member-signature"><span class="kw">void</span> AddElement(<span class="kw">const</span> ElementType &amp;element)</div>
+	<p class="brief">Adds a new element to the tree.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RemoveElement" class="member public method">
+	<h4 class="member-name">RemoveElement</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveElement(<span class="kw">const</span> <a class="type-ref" href="b3d__SpatialTreeElementId.html">SpatialTreeElementId</a> &amp;elementId)</div>
+	<p class="brief">Removes an existing element from the tree.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-AddElementToNode" class="member private method">
+	<h4 class="member-name">AddElementToNode</h4>
+	<div class="member-signature"><span class="kw">void</span> AddElementToNode(<span class="kw">const</span> ElementType &amp;element, <a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a> *node, <span class="kw">const</span> <a class="type-ref" href="b3d__TSpatialTree__NodeBounds.html">NodeBounds</a> &amp;nodeBounds)</div>
+	<p class="brief">Adds a new element to the specified node.</p>
+	<div class="description"><p>If the provided node is not a leaf node, traverses the hierarchy until it finds the correct node.
+Potentially also subdivides the leaf node if subdivision conditions have been reached.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-AddElementToLeafNode" class="member private method">
+	<h4 class="member-name">AddElementToLeafNode</h4>
+	<div class="member-signature"><span class="kw">void</span> AddElementToLeafNode(<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a> *node, <span class="kw">const</span> ElementType &amp;element, <span class="kw">const</span> SIMDBoundsType &amp;elementBounds)</div>
+	<p class="brief">Adds a new element to the node's element list.</p>
+	<div class="description"><p>This method does no additional checks so caller must ensure the node is a leaf node
+and does not need to be subdivided.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-RemoveElementFromLeafNode" class="member private method">
+	<h4 class="member-name">RemoveElementFromLeafNode</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveElementFromLeafNode(<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a> *node, <span class="kw">u32</span> elementIndexInNode)</div>
+	<p class="brief">Removes the specified element from the node's element list.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FreeElementData" class="member private method">
+	<h4 class="member-name">FreeElementData</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeElementData(<a class="type-ref" href="b3d__TSpatialTree__NodeElementData.html">NodeElementData</a> &amp;elementData)</div>
+	<p class="brief">Frees all elements from a node.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FreeNode" class="member private method">
+	<h4 class="member-name">FreeNode</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeNode(<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a> *node)</div>
+	<p class="brief">Cleans up memory used by the provided node.</p>
+	<div class="description"><p>Should be called instead of the node destructor.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mRoot" class="member private field">
+	<h4 class="member-name">mRoot</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a> mRoot</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRootBounds" class="member private field">
+	<h4 class="member-name">mRootBounds</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TSpatialTree__NodeBounds.html">NodeBounds</a> mRootBounds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMinimumNodeExtent" class="member private field">
+	<h4 class="member-name">mMinimumNodeExtent</h4>
+	<div class="member-signature"><span class="kw">float</span> mMinimumNodeExtent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mContext" class="member private field">
+	<h4 class="member-name">mContext</h4>
+	<div class="member-signature"><span class="kw">void</span> * mContext</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNodeAllocator" class="member private field">
+	<h4 class="member-name">mNodeAllocator</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PoolAlloc.html">PoolAlloc</a>&lt;<span class="kw">sizeof</span>(<a class="type-ref" href="b3d__TreeTextureAtlasLayout__Node.html">Node</a>)&gt; mNodeAllocator</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mElementBlockAllocator" class="member private field">
+	<h4 class="member-name">mElementBlockAllocator</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PoolAlloc.html">PoolAlloc</a>&lt;<span class="kw">sizeof</span>(<a class="type-ref" href="b3d__TSpatialTree__NodeElementSuballocationBlock.html">NodeElementSuballocationBlock</a>)&gt; mElementBlockAllocator</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mElementBoundsBlockAllocator" class="member private field">
+	<h4 class="member-name">mElementBoundsBlockAllocator</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PoolAlloc.html">PoolAlloc</a>&lt;<span class="kw">sizeof</span>(<a class="type-ref" href="b3d__TSpatialTree__NodeElementBoundsSuballocationBlock.html">NodeElementBoundsSuballocationBlock</a>), 512, 16&gt; mElementBoundsBlockAllocator</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

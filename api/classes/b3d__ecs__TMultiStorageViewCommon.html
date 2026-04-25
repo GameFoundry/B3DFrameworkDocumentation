@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ecs::TMultiStorageViewCommon — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TMultiStorageViewCommon</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLeadingTypeStorage">
+		<code>GetLeadingTypeStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SparseSet *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSizeEstimate">
+		<code>GetSizeEstimate() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin">
+		<code>Begin() <span class="kw">const</span> -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End">
+		<code>End() <span class="kw">const</span> -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Front">
+		<code>Front() <span class="kw">const</span> -&gt; Entity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Back">
+		<code>Back() <span class="kw">const</span> -&gt; Entity</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Find">
+		<code>Find(Entity entity) -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Contains">
+		<code>Contains(Entity entity) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsValid">
+		<code>IsValid() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin">
+		<code>begin() -&gt; iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end">
+		<code>end() -&gt; iterator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TMultiStorageViewCommon-IncludedTypeCount--ExcludedTypeCount--InPlaceDelete-">
+		<code>TMultiStorageViewCommon&lt;IncludedTypeCount, ExcludedTypeCount, InPlaceDelete&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TMultiStorageViewCommon-IncludedTypeCount--ExcludedTypeCount--InPlaceDelete--1">
+		<code>TMultiStorageViewCommon&lt;IncludedTypeCount, ExcludedTypeCount, InPlaceDelete&gt;(std::array&lt;<span class="kw">const</span> SparseSet *, IncludedTypeCount&gt; &amp;includedTypeStorage, std::array&lt;<span class="kw">const</span> SparseSet *, ExcludedTypeCount&gt; excludedTypeStorage)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RefreshLeadingTypeIndex">
+		<code>RefreshLeadingTypeIndex() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RefreshLeadingTypeIndexIfNeeded">
+		<code>RefreshLeadingTypeIndexIfNeeded() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetIncludedTypeStorage">
+		<code>GetIncludedTypeStorage(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; <span class="kw">const</span> SparseSet *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetIncludedTypeStorage">
+		<code>SetIncludedTypeStorage(<span class="kw">u32</span> index, <span class="kw">const</span> SparseSet *storage) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetExcludedTypeStorage">
+		<code>GetExcludedTypeStorage(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; <span class="kw">const</span> SparseSet *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetExcludedTypeStorage">
+		<code>SetExcludedTypeStorage(<span class="kw">u32</span> index, <span class="kw">const</span> SparseSet *storage) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetExplicitLeadingTypeIndex">
+		<code>SetExplicitLeadingTypeIndex(<span class="kw">u32</span> index) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetLeadingTypeStorageSize">
+		<code>GetLeadingTypeStorageSize() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetPlaceholderStorage">
+		<code><span class="kw">static</span> GetPlaceholderStorage() -&gt; <span class="kw">const</span> SparseSet *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIncludedTypeStorage">
+		<code>std::array&lt;<span class="kw">const</span> SparseSet *, IncludedTypeCount&gt; mIncludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mExcludedTypeStorage">
+		<code>std::array&lt;<span class="kw">const</span> SparseSet *, ExcludedTypeCount&gt; mExcludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLeadingTypeIndex">
+		<code><span class="kw">u32</span> mLeadingTypeIndex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ECS.html">ECS</a>
+				
+			
+			/ <span>TMultiStorageViewCommon</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ecs::TMultiStorageViewCommon</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;u32 IncludedTypeCount, u32 ExcludedTypeCount, bool InPlaceDelete&gt;</code></div>
+			
+			
+			<div class="description"><p>Provides helper functionality for a view containing multiple (more than one) included or excluded types.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>IncludedTypeCount</code></th><td><p>Number of types in the included type filter.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>ExcludedTypeCount</code></th><td><p>Number of types in the excluded type filter.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>InPlaceDelete</code></th><td><p>True if the storages support in-place delete policy.</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetLeadingTypeStorage" class="member public method">
+	<h4 class="member-name">GetLeadingTypeStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *GetLeadingTypeStorage() <span class="kw">const</span></div>
+	<p class="brief">Returns pointer to the storage that is considered the leading storage.</p>
+	<div class="description"><p>Leading storage is the storage that's primarily
+iterated over when looking for elements matching the view filter.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSizeEstimate" class="member public method">
+	<h4 class="member-name">GetSizeEstimate</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetSizeEstimate() <span class="kw">const</span></div>
+	<p class="brief">Returns a rough number of elements in the view, based on the number of elements in the leading storage.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Begin" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">Iterator Begin() <span class="kw">const</span></div>
+	<p class="brief">Iterator to the first entity matching the view filter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-End" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">Iterator End() <span class="kw">const</span></div>
+	<p class="brief">Iterator past the last entity matching the view filter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Front" class="member public method">
+	<h4 class="member-name">Front</h4>
+	<div class="member-signature">Entity Front() <span class="kw">const</span></div>
+	<p class="brief">Reference to the first entity matching the view filter, or null if none matches.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Back" class="member public method">
+	<h4 class="member-name">Back</h4>
+	<div class="member-signature">Entity Back() <span class="kw">const</span></div>
+	<p class="brief">Reference to the last entity matching the view filter, or null if none matches.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Find" class="member public method">
+	<h4 class="member-name">Find</h4>
+	<div class="member-signature">Iterator Find(Entity entity)</div>
+	<p class="brief">Returns an iterator to the entity in the view, or <a class="type-ref" href="b3d__ecs__TMultiStorageViewCommon.html#mem-public-End">End</a>() iterator if no entity is found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Contains" class="member public method">
+	<h4 class="member-name">Contains</h4>
+	<div class="member-signature"><span class="kw">bool</span> Contains(Entity entity)</div>
+	<p class="brief">Returns true if the provided entity matches the view filter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsValid" class="member public method">
+	<h4 class="member-name">IsValid</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsValid()</div>
+	<p class="brief">Returns true if all included and excluded storage pointer are initializes.</p>
+	<div class="description"><p>View is not usable unless this returns true.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-begin" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">iterator begin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">iterator end()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-TMultiStorageViewCommon-IncludedTypeCount--ExcludedTypeCount--InPlaceDelete-" class="member protected method">
+	<h4 class="member-name">TMultiStorageViewCommon&lt;IncludedTypeCount, ExcludedTypeCount, InPlaceDelete&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__TMultiStorageViewCommon.html">TMultiStorageViewCommon</a>&lt;IncludedTypeCount, ExcludedTypeCount, InPlaceDelete&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-TMultiStorageViewCommon-IncludedTypeCount--ExcludedTypeCount--InPlaceDelete--1" class="member protected method">
+	<h4 class="member-name">TMultiStorageViewCommon&lt;IncludedTypeCount, ExcludedTypeCount, InPlaceDelete&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__TMultiStorageViewCommon.html">TMultiStorageViewCommon</a>&lt;IncludedTypeCount, ExcludedTypeCount, InPlaceDelete&gt;(std::array&lt;<span class="kw">const</span> SparseSet *, IncludedTypeCount&gt; &amp;includedTypeStorage, std::array&lt;<span class="kw">const</span> SparseSet *, ExcludedTypeCount&gt; excludedTypeStorage)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-RefreshLeadingTypeIndex" class="member protected method">
+	<h4 class="member-name">RefreshLeadingTypeIndex</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshLeadingTypeIndex()</div>
+	<p class="brief">Scans the included type storage list for smallest storage, and marks it as the leading storage.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RefreshLeadingTypeIndexIfNeeded" class="member protected method">
+	<h4 class="member-name">RefreshLeadingTypeIndexIfNeeded</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshLeadingTypeIndexIfNeeded()</div>
+	<p class="brief">Refreshes the leading type index, but only if all included type storage pointers were assigned.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetIncludedTypeStorage" class="member protected method">
+	<h4 class="member-name">GetIncludedTypeStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *GetIncludedTypeStorage(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns the included type storage pointer at the provided index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetIncludedTypeStorage" class="member protected method">
+	<h4 class="member-name">SetIncludedTypeStorage</h4>
+	<div class="member-signature"><span class="kw">void</span> SetIncludedTypeStorage(<span class="kw">u32</span> index, <span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *storage)</div>
+	<p class="brief">Assigns the included type storage pointer at the provided index.</p>
+	<div class="description"><p>You must assign all storages before using the view.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetExcludedTypeStorage" class="member protected method">
+	<h4 class="member-name">GetExcludedTypeStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *GetExcludedTypeStorage(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns the excluded type storage pointer at the provided index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetExcludedTypeStorage" class="member protected method">
+	<h4 class="member-name">SetExcludedTypeStorage</h4>
+	<div class="member-signature"><span class="kw">void</span> SetExcludedTypeStorage(<span class="kw">u32</span> index, <span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *storage)</div>
+	<p class="brief">Assigns the excluded type storage pointer at the provided index.</p>
+	<div class="description"><p>If excluded type storage is unassigned, it will be ignored by the view filter.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-SetExplicitLeadingTypeIndex" class="member protected method">
+	<h4 class="member-name">SetExplicitLeadingTypeIndex</h4>
+	<div class="member-signature"><span class="kw">void</span> SetExplicitLeadingTypeIndex(<span class="kw">u32</span> index)</div>
+	<p class="brief">Sets leading type index explicitly to the specific included type index.</p>
+	<div class="description"><p>By default the smallest storage is used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetLeadingTypeStorageSize" class="member protected method">
+	<h4 class="member-name">GetLeadingTypeStorageSize</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetLeadingTypeStorageSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of elements in the leading storage.</p>
+	<div class="description"><p>If leading storage uses in-place deletion policy, this number will also contain invalid elements.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetPlaceholderStorage" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>GetPlaceholderStorage</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *GetPlaceholderStorage()</div>
+	<p class="brief">Returns empty storage that can be used for excluded type filter when no storage is assigned yet.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mIncludedTypeStorage" class="member protected field">
+	<h4 class="member-name">mIncludedTypeStorage</h4>
+	<div class="member-signature">std::array&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *, IncludedTypeCount&gt; mIncludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mExcludedTypeStorage" class="member protected field">
+	<h4 class="member-name">mExcludedTypeStorage</h4>
+	<div class="member-signature">std::array&lt;<span class="kw">const</span> <a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *, ExcludedTypeCount&gt; mExcludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLeadingTypeIndex" class="member protected field">
+	<h4 class="member-name">mLeadingTypeIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mLeadingTypeIndex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

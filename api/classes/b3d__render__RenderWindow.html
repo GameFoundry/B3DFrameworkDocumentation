@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RenderWindow — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RenderWindow</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderWindow">
+		<code>RenderWindow(<span class="kw">const</span> RenderWindowCreateInformation &amp;createInformation, <span class="kw">u32</span> windowId, <span class="kw">u64</span> platformWindowHandle, <span class="kw">const</span> SPtr&lt;RenderWindow&gt; &amp;parentWindow)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RenderWindow">
+		<code>~RenderWindow() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadAsync">
+		<code>ReadAsync(GpuCommandBuffer &amp;commandBuffer, <span class="kw">u32</span> colorSurfaceIndex = 0, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0) <span class="kw">override</span> -&gt; TAsyncOp&lt;SPtr&lt;PixelData&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifySwapBuffersRequested">
+		<code><span class="kw">virtual</span> NotifySwapBuffersRequested() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RebuildSwapChain">
+		<code><span class="kw">virtual</span> RebuildSwapChain() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsRedrawRequested">
+		<code>IsRedrawRequested() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRenderWindowProperties">
+		<code>GetRenderWindowProperties() <span class="kw">const</span> -&gt; <span class="kw">const</span> RenderWindowProperties &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRenderWindowSurface">
+		<code>GetRenderWindowSurface() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;IRenderWindowSurface&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DoOnSwapChainPropertiesModified">
+		<code><span class="kw">virtual</span> DoOnSwapChainPropertiesModified() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnSwapChainDidRebuild">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnSwapChainDidRebuild</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncFromCoreObject">
+		<code>SyncFromCoreObject(<span class="kw">const</span> CoreSyncData &amp;data, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCreateInformation">
+		<code>RenderWindowCreateInformation mCreateInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderWindowProperties">
+		<code>RenderWindowProperties mRenderWindowProperties</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParentWindow">
+		<code>WeakSPtr&lt;RenderWindow&gt; mParentWindow</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWindowId">
+		<code><span class="kw">u32</span> mWindowId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPlatformWindowHandle">
+		<code><span class="kw">u64</span> mPlatformWindowHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mShowOnSwap">
+		<code><span class="kw">bool</span> mShowOnSwap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsRedrawRequested">
+		<code><span class="kw">bool</span> mIsRedrawRequested</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderWindowSurface">
+		<code>SPtr&lt;IRenderWindowSurface&gt; mRenderWindowSurface</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>RenderWindow</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RenderWindow</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RenderTarget.html">RenderTarget</a>
+				
+			</div>
+			
+			<div class="description"><p>Render thread counterpart of <a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RenderWindow" class="member public method">
+	<h4 class="member-name">RenderWindow</h4>
+	<div class="member-signature">RenderWindow(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindowCreateInformation.html">RenderWindowCreateInformation</a> &amp;createInformation, <span class="kw">u32</span> windowId, <span class="kw">u64</span> platformWindowHandle, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; &amp;parentWindow)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RenderWindow" class="member public method">
+	<h4 class="member-name">~RenderWindow</h4>
+	<div class="member-signature">~RenderWindow() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Called on the render thread when the object is first created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief">Called on the render thread before the object is destroyed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReadAsync" class="member public method">
+	<h4 class="member-name">ReadAsync</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; ReadAsync(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">u32</span> colorSurfaceIndex = 0, <span class="kw">u32</span> mipLevel = 0, <span class="kw">u32</span> arrayLayer = 0) <span class="kw">override</span></div>
+	<p class="brief">Reads the contents of this render target.</p>
+	<div class="description"><p>Issues a copy command into the command buffer
+and returns an async operation that triggers when the data has been read.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to issue copy commands into.</dd><dt>colorSurfaceIndex</dt><dd>Which color surface to read (default 0).</dd><dt>mipLevel</dt><dd>Mip level to read (default 0).</dd><dt>arrayLayer</dt><dd>Array layer to read (default 0).</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Async operation that triggers when the read operation is complete. May retun null <a class="type-ref" href="b3d__PixelData.html">PixelData</a> if reading is not supported.</p>
+	
+</div><div id="mem-public-NotifySwapBuffersRequested" class="member public method">
+	<h4 class="member-name">NotifySwapBuffersRequested</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifySwapBuffersRequested()</div>
+	<p class="brief">Called by the GPU backend after it requests swap chain back buffer to be presented.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RebuildSwapChain" class="member public method">
+	<h4 class="member-name">RebuildSwapChain</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RebuildSwapChain()</div>
+	<p class="brief">Rebuilds the swap chain according to the currently set properties.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsRedrawRequested" class="member public method">
+	<h4 class="member-name">IsRedrawRequested</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsRedrawRequested() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the operating system has requested the window to be redrawn.</p>
+	<div class="description"><p>This state is cleared when <a class="type-ref" href="b3d__render__RenderWindow.html#mem-public-NotifySwapBuffersRequested">NotifySwapBuffersRequested</a>() is called.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRenderWindowProperties" class="member public method">
+	<h4 class="member-name">GetRenderWindowProperties</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindowProperties.html">RenderWindowProperties</a> &amp;GetRenderWindowProperties() <span class="kw">const</span></div>
+	<p class="brief">Returns properties that describe the render window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRenderWindowSurface" class="member public method">
+	<h4 class="member-name">GetRenderWindowSurface</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__IRenderWindowSurface.html">IRenderWindowSurface</a>&gt; &amp;GetRenderWindowSurface() <span class="kw">const</span></div>
+	<p class="brief">Returns the internal render window surface, if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DoOnSwapChainPropertiesModified" class="member public method">
+	<h4 class="member-name">DoOnSwapChainPropertiesModified</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DoOnSwapChainPropertiesModified()</div>
+	<p class="brief">Triggers whenever the window changes properties that are relevant for the swap chain.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnSwapChainDidRebuild" class="member public field">
+	<h4 class="member-name">OnSwapChainDidRebuild</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnSwapChainDidRebuild</div>
+	<p class="brief">Triggered when the window swap chain has been recreated.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-SyncFromCoreObject" class="member protected method">
+	<h4 class="member-name">SyncFromCoreObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncFromCoreObject(<span class="kw">const</span> <a class="type-ref" href="b3d__CoreSyncData.html">CoreSyncData</a> &amp;data, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Update internal data from provided memory buffer that was populated with data from the owning <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mCreateInformation" class="member protected field">
+	<h4 class="member-name">mCreateInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderWindowCreateInformation.html">RenderWindowCreateInformation</a> mCreateInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRenderWindowProperties" class="member protected field">
+	<h4 class="member-name">mRenderWindowProperties</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderWindowProperties.html">RenderWindowProperties</a> mRenderWindowProperties</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParentWindow" class="member protected field">
+	<h4 class="member-name">mParentWindow</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; mParentWindow</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mWindowId" class="member protected field">
+	<h4 class="member-name">mWindowId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mWindowId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPlatformWindowHandle" class="member protected field">
+	<h4 class="member-name">mPlatformWindowHandle</h4>
+	<div class="member-signature"><span class="kw">u64</span> mPlatformWindowHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mShowOnSwap" class="member protected field">
+	<h4 class="member-name">mShowOnSwap</h4>
+	<div class="member-signature"><span class="kw">bool</span> mShowOnSwap</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsRedrawRequested" class="member protected field">
+	<h4 class="member-name">mIsRedrawRequested</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsRedrawRequested</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRenderWindowSurface" class="member protected field">
+	<h4 class="member-name">mRenderWindowSurface</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__IRenderWindowSurface.html">IRenderWindowSurface</a>&gt; mRenderWindowSurface</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cameras — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li class="active"><a href="00_cameras.html">Cameras</a></li>
+	<li><a href="01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="02_importingMeshes.html">Meshes</a></li>
+	<li><a href="03_simpleMaterial.html">Materials</a></li>
+	<li><a href="04_importingTextures.html">Textures</a></li>
+	<li><a href="05_lights.html">Lights</a></li>
+	<li><a href="06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Cameras</h1>
+		<p>Cameras represent the user's view into the scene, and any graphical application will require at least one camera for the user to be able to see anything.</p>
+<p>They have parameters like position and orientation which define what part of the scene will the user see. Additionally, their parameters like field of view, projection mode and aspect ratio define how is the application scene transformed into the 2D output visible to the user.</p>
+<p>Finally, everything that the camera sees is output to what we call a render target. Render targets can be windows, like the one that was created when the application was started, or an off-screen surface, as we'll explain later.</p>
+<p>Cameras are represented by the <a href="../../../api/classes/b3d__Camera.html" class="api-ref"><code>Camera</code></a> component, and they can be created as any other component.</p>
+<pre class="code"><code class="language-cpp">HSceneObject cameraSceneObject = SceneObject::Create(&quot;Camera&quot;);
+HCamera camera = cameraSceneObject-&gt;AddComponent&lt;Camera&gt;();
+</code></pre><p>Before the camera can render anything, you need to assign the render target to which the camera will output its contents to. Lets create a camera that renders to the primary render window. The primary application window can be retrieved through <a href="../../../api/classes/b3d__Application.html#mem-public-GetPrimaryWindow" class="api-ref"><code>Application::GetPrimaryWindow</code></a>.</p>
+<p>To assign the window, retrieve the <a href="../../../api/classes/b3d__Viewport.html" class="api-ref"><code>Viewport</code></a> object from the camera, and set its target using the <a href="../../../api/classes/b3d__Viewport.html#mem-public-SetTarget" class="api-ref"><code>Viewport::SetTarget</code></a> method.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;RenderWindow&gt; primaryWindow = GetApplication().GetPrimaryWindow();
+camera-&gt;GetViewport()-&gt;SetTarget(primaryWindow);
+</code></pre><blockquote>
+<p><strong>Application</strong> is a singleton and its instance can be accessed through <code>Application::Instance</code>(), or the helper method <a href="../../../api/groups/Application.html#fn-GetApplication" class="api-ref"><code>GetApplication</code></a>(). All other singletons in the framework follow the same design.</p>
+</blockquote>
+<p>Or alternatively, you can just mark the camera as 'main', which will render to the default render target (in this case, the primary window).</p>
+<pre class="code"><code class="language-cpp">camera-&gt;SetMain(true);
+</code></pre><p>Once the camera has been created we can move and orient it using the <strong>SceneObject</strong> transform, as explained earlier. For example:</p>
+<pre class="code"><code class="language-cpp">// Move camera to 10 meters height, and 50 meters away from the center
+cameraSceneObject-&gt;SetPosition(Vector3(0.0f, 10.0f, 50.0f));
+
+// Orient the camera so it is looking at the center
+cameraSceneObject-&gt;LookAt(Vector3(0.0f, 0.0f, 0.0f));
+</code></pre><p>Once set up, any rendered objects in the camera's view will be displayed on the selected render target, which is in this case the primary application window.</p>
+<p>You can also customize a variety of parameters that control how will the camera render the objects.</p>
+<h1 id="projection-type">Projection type</h1>
+<p>All cameras can be in two projection modes: <em>Perspective</em> and <em>Orthographic</em>. They can be changed by calling <code>Camera::SetProjectionType</code>.</p>
+<h2 id="perspective-cameras">Perspective cameras</h2>
+<p>This mode simulates human vision, where objects farther away appear smaller. This is what you will need for most 3D applications.</p>
+<pre class="code"><code class="language-cpp">camera-&gt;SetProjectionType(PT_PERSPECTIVE);
+</code></pre><p><img src="../../Images/PerspectiveCamera.png" alt="Model drawn using the perspective camera" /></p>
+<h2 id="orthographic">Orthographic</h2>
+<p>Renders the image without perspective distortion, ensuring objects remain the same size regardless of the distance from camera, essentially &quot;flattening&quot; the image. Useful for 2D applications.</p>
+<pre class="code"><code class="language-cpp">camera-&gt;SetProjectionType(PT_ORTHOGRAPHIC);
+</code></pre><p><img src="../../Images/OrtographicCamera.png" alt="Model drawn using the orthographic camera" /></p>
+<h1 id="field-of-view">Field of view</h1>
+<p>This is a parameter only relevant for perspective cameras. It controls the horizontal angle of vision - increasing it means the camera essentially has a wider lens. Modify it by calling <code>Camera::SetHorizontalFOV</code>.</p>
+<p>Example of setting the FOV to 90 degrees:</p>
+<pre class="code"><code class="language-cpp">camera-&gt;SetHorizontalFOV(Degree(90));
+</code></pre><p>Vertical FOV is automatically determined from the aspect ratio.</p>
+<h1 id="aspect-ratio">Aspect ratio</h1>
+<p>Aspect ratio allows you to control the ratio of the camera's width and height. It can be set by calling <code>Camera::SetAspectRatio</code>.</p>
+<p>Normally you want to set it to the ratio of the render target's width and height, as shown below.</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;RenderWindow&gt; primaryWindow = GetApplication().GetPrimaryWindow();
+const auto&amp; windowProperties = primaryWindow-&gt;GetRenderWindowProperties();
+
+float aspectRatio = windowProperties.Width / (float)windowProperties.Height;
+camera-&gt;SetAspectRatio(aspectRatio);
+</code></pre><p>But you are also allowed to freely adjust it for different effects.</p>
+<h1 id="orthographic-size">Orthographic size</h1>
+<p>This parameter has a similar purpose as field of view, but is used for orthographic cameras instead. It controls the width and height (in world space) of the area covered by the camera. It is set by calling <code>Camera::SetOrthographicSize</code>.</p>
+<p>Set up orthographic view that shows 500x500 units of space, along the current orientation axis.</p>
+<pre class="code"><code class="language-cpp">camera-&gt;SetOrthographicSize(500.0f, 500.0f);
+</code></pre><p>For example, if you are making a 2D game, your world units are most likely pixels. In which case you will want to set the orthographic size to the same size as the render target size (resolution):</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;RenderWindow&gt; primaryWindow = GetApplication().GetPrimaryWindow();
+const auto&amp; windowProps = primaryWindow-&gt;GetRenderWindowProperties();
+
+camera-&gt;SetOrthographicSize((float)windowProps.Width, (float)windowProps.Height);
+</code></pre><p>Alternatively, you can set just the orthographic height or width, and the other dimension will be calculated from the aspect ratio:</p>
+<pre class="code"><code class="language-cpp">// Set height, width calculated from aspect ratio
+camera-&gt;SetOrthographicHeight(600.0f);
+
+// Set width, height calculated from aspect ratio
+camera-&gt;SetOrthographicWidth(800.0f);
+</code></pre><h1 id="clipping-planes">Clipping planes</h1>
+<p>Cameras have near and far clipping planes that determine the range of distances that will be rendered. Objects closer than the near plane or farther than the far plane will not be visible.</p>
+<pre class="code"><code class="language-cpp">// Set near clipping plane (default is 0.05)
+camera-&gt;SetNearClipDistance(0.1f);
+
+// Set far clipping plane (default is 500.0)
+camera-&gt;SetFarClipDistance(1000.0f);
+</code></pre><p><strong>Important considerations:</strong></p>
+<ul>
+<li>Smaller near clip values decrease depth precision at larger distances</li>
+<li>Larger far clip values decrease depth precision at smaller distances</li>
+<li>Keep the ratio between near and far planes as small as possible for best depth precision</li>
+</ul>
+<h1 id="multi-sample-anti-aliasing">Multi-sample anti-aliasing</h1>
+<p>To achieve higher rendering quality you may enable MSAA per camera. This will ensure that each rendered pixel receives multiple samples which are then averaged to produce the final pixel color. This process reduced aliasing on pixels that have discontinuities, like pixels that are on a boundary between two surfaces. This reduces what are often called &quot;jaggies&quot;.</p>
+<p>MSAA can be enabled by providing a values of 1, 2, 4 or 8 to <code>Camera::SetSampleCount</code>(). The value determines number of samples per pixel, where 1 means no MSAA. MSAA can be quite performance heavy, and larger MSAA values require proportionally more performance.</p>
+<pre class="code"><code class="language-cpp">// Enable 4X MSAA
+camera-&gt;SetSampleCount(4);
+</code></pre><p><img src="../../Images/MSAA.png" alt="MSAA comparison" /></p>
+<h1 id="render-priority">Render priority</h1>
+<p>When multiple cameras render to the same target, you can control the order in which they render using priority:</p>
+<pre class="code"><code class="language-cpp">// Higher priority cameras render first
+camera-&gt;SetPriority(10);
+</code></pre><h1 id="layer-masks">Layer masks</h1>
+<p>Cameras can selectively render only objects on specific layers using a layer bitfield:</p>
+<pre class="code"><code class="language-cpp">// Render only objects on layers 0, 1, and 3
+camera-&gt;SetLayers((1 &lt;&lt; 0) | (1 &lt;&lt; 1) | (1 &lt;&lt; 3));
+
+// Render all layers (default)
+camera-&gt;SetLayers(0xFFFFFFFFFFFFFFFF);
+</code></pre><h1 id="camera-flags">Camera flags</h1>
+<p>Cameras support various flags that control their behavior:</p>
+<pre class="code"><code class="language-cpp">// On-demand rendering: camera only renders when requested
+camera-&gt;SetFlags(CameraFlag::OnDemand);
+
+// Request a redraw for an on-demand camera
+camera-&gt;NotifyNeedsRedraw();
+</code></pre><p>On-demand rendering is useful for UI overlays that only update on user interaction.</p>
+<h1 id="coordinate-transformations">Coordinate transformations</h1>
+<p>Cameras provide many methods for converting between different coordinate spaces:</p>
+<pre class="code"><code class="language-cpp">// World to screen
+Vector3 worldPoint(10.0f, 5.0f, 0.0f);
+Vector2I screenPoint = camera-&gt;WorldToScreenPoint(worldPoint);
+
+// Screen to world
+Vector3 worldPoint = camera-&gt;ScreenToWorldPoint(screenPoint, 10.0f); // 10.0f is depth
+
+// Screen to ray (useful for picking)
+Ray ray = camera-&gt;ScreenPointToRay(screenPoint);
+
+// World to view space
+Vector3 viewPoint = camera-&gt;WorldToViewPoint(worldPoint);
+
+// Normalized device coordinates (NDC)
+Vector2 ndcPoint = camera-&gt;WorldToNDCPoint(worldPoint);
+Vector3 worldFromNDC = camera-&gt;NDCToWorldPoint(ndcPoint, 10.0f);
+</code></pre><h1 id="custom-projection-and-view-matrices">Custom projection and view matrices</h1>
+<p>For advanced use cases, you can provide custom projection and view matrices:</p>
+<pre class="code"><code class="language-cpp">// Custom projection matrix (e.g., for VR or oblique projections)
+Matrix4 customProj = ...; // Calculate custom projection
+camera-&gt;SetCustomProjectionMatrix(true, customProj);
+
+// Custom view matrix (e.g., for portal rendering)
+Matrix4 customView = ...; // Calculate custom view
+camera-&gt;SetCustomViewMatrix(true, customView);
+
+// Disable custom matrices to return to automatic calculation
+camera-&gt;SetCustomProjectionMatrix(false);
+camera-&gt;SetCustomViewMatrix(false);
+</code></pre><h1 id="accessing-camera-matrices">Accessing camera matrices</h1>
+<p>You can retrieve the camera's view and projection matrices for use in custom rendering:</p>
+<pre class="code"><code class="language-cpp">// Get view matrix (camera position and orientation)
+const Matrix4&amp; viewMatrix = camera-&gt;GetViewMatrix();
+
+// Get projection matrix (how 3D points project to 2D)
+const Matrix4&amp; projMatrix = camera-&gt;GetProjectionMatrix();
+
+// Get unadjusted projection (standard right-hand, depth [-1,1])
+const Matrix4&amp; standardProj = camera-&gt;GetUnadjustedProjectionMatrix();
+</code></pre><h1 id="frustum-and-culling">Frustum and culling</h1>
+<p>The camera's frustum defines the visible volume. You can access it for custom culling:</p>
+<pre class="code"><code class="language-cpp">// Get frustum in local space
+const ConvexVolume&amp; frustum = camera-&gt;GetFrustum();
+
+// Get frustum in world space
+ConvexVolume worldFrustum = camera-&gt;GetWorldFrustum();
+
+// Get bounding box of the frustum
+const AABox&amp; frustumBounds = camera-&gt;GetBoundingBox();
+</code></pre><p>You can also manually set frustum extents for asymmetric projections:</p>
+<pre class="code"><code class="language-cpp">// Set custom frustum extents (for oblique projections, off-center cameras, etc.)
+camera-&gt;SetFrustumExtents(-1.0f, 1.5f, -1.0f, 1.0f); // left, right, top, bottom
+
+// Reset to automatic calculation
+camera-&gt;ResetFrustumExtents();
+
+// Query current extents
+float left, right, top, bottom;
+camera-&gt;GetFrustumExtents(left, right, top, bottom);
+</code></pre><h1 id="render-settings">Render settings</h1>
+<p>Each camera can have custom render settings that control post-processing and visual effects:</p>
+<pre class="code"><code class="language-cpp">// Create custom render settings
+SPtr&lt;RenderSettings&gt; settings = B3DMakeShared&lt;RenderSettings&gt;();
+// ... configure settings (covered in rendering manuals)
+
+camera-&gt;SetRenderSettings(settings);
+</code></pre><p>See the <a href="../12_Advanced_Rendering/00_renderSettings.html">Render Settings</a> manual for details.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

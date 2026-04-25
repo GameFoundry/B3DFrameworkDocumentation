@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creating components — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li class="active"><a href="00_customComponents.html">Creating components</a></li>
+	<li><a href="01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Creating components</h1>
+		<p>So far we have talked about using built-in components like <a href="../../../api/classes/b3d__Camera.html" class="api-ref"><code>Camera</code></a> and <a href="../../../api/classes/b3d__ecs__Renderable.html" class="api-ref"><code>Renderable</code></a>, but another major way you'll be using components is to create your own. Components serve as the main place to put your gameplay logic in, and this is where you'll be adding a majority of your custom code when creating a game.</p>
+<h1 id="creation">Creation</h1>
+<p>To create your own component simply implement the <a href="../../../api/classes/b3d__Component.html" class="api-ref"><code>Component</code></a> interface by deriving from it. Component's constructor must always accept a handle to a <strong>SceneObject</strong>, which represents the scene object the component is part of.</p>
+<pre class="code"><code class="language-cpp">// A simple component that does nothing
+class CameraFlyer : public Component
+{
+public:
+	CameraFlyer(const HSceneObject&amp; parent)
+		: Component(parent)
+	{}
+};
+</code></pre><h1 id="run-time-type-information-rtti">Run-time type information (RTTI)</h1>
+<p>It's important your component provides some meta-data about itself. This allows features such as dynamic casting and serialization to work properly. This information is provided by the run-time type information (RTTI) system. We'll talk about run-time type information in detail in the following manual, and for now we just provide a minimal working example.</p>
+<p>RTTI requires you to create a specialization of the <a href="../../../api/classes/b3d__RTTIType.html" class="api-ref"><code>RTTIType</code></a>&lt;Type, BaseType, MyRTTIType&gt; interface, which contains information about your class, including its name, id and a helper creation method (at minimum).</p>
+<pre class="code"><code class="language-cpp">class CameraFlyerRTTI : public RTTIType&lt;CameraFlyer, Component, CameraFlyerRTTI&gt;
+{
+public:
+	const String&amp; GetRTTIName() override
+	{
+		static String name = &quot;CameraFlyer&quot;;
+		return name;
+	}
+
+	// Unique integer for the type. Use numbers higher than 200000 to avoid conflicts with built-in types
+	u32 GetRTTIId() override { return 200001; }
+
+	SPtr&lt;IReflectable&gt; NewRTTIObject() override
+	{
+		return SceneObject::CreateEmptyComponent&lt;CameraFlyer&gt;();
+	}
+};
+</code></pre><p>The component itself then needs to implement a <strong>GetRtti()</strong> and <strong>GetRttiStatic()</strong> methods which return an instance of the <strong>RTTIType</strong> class you created.</p>
+<pre class="code"><code class="language-cpp">class CameraFlyer : public Component
+{
+public:
+	CameraFlyer(const HSceneObject&amp; parent)
+		: Component(parent)
+	{}
+
+	static RTTIType* GetRttiStatic()
+	{
+		return CameraFlyerRTTI::Instance();
+	}
+
+	RTTIType* GetRtti() const override
+	{
+		return CameraFlyer::GetRttiStatic();
+	}
+};
+</code></pre><p>This is the base template you can use for all components, but in the following chapter we'll explain RTTI in more detail.</p>
+<h1 id="logic">Logic</h1>
+<p>Each component implementation can override any of the primary methods for introducing gameplay logic:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__Component.html#mem-protected-OnCreated" class="api-ref"><code>Component::OnCreated</code></a> - Called once when the component is first created, before it's initialized. Called regardless of the state the component is in.</li>
+<li><a href="../../../api/classes/b3d__Component.html#mem-protected-OnBeginPlay" class="api-ref"><code>Component::OnBeginPlay</code></a> - Called once when the component first becomes active (leaves the Stopped state). This includes component creation if the component is immediately active.</li>
+<li><a href="../../../api/classes/b3d__Component.html#mem-public-Update" class="api-ref"><code>Component::Update</code></a> - Called every frame while the component is in Running state and enabled.</li>
+<li><a href="../../../api/classes/b3d__Component.html#mem-public-FixedUpdate" class="api-ref"><code>Component::FixedUpdate</code></a> - Similar to <code>Update()</code> except it gets called at a fixed time interval (e.g. 60 times per second, instead of every frame). Use this for physics-related functionality that requires stable time increments.</li>
+<li><a href="../../../api/classes/b3d__Component.html#mem-protected-OnEnabled" class="api-ref"><code>Component::OnEnabled</code></a> - Called every time a component leaves the Stopped state and is enabled.</li>
+<li><a href="../../../api/classes/b3d__Component.html#mem-protected-OnDisabled" class="api-ref"><code>Component::OnDisabled</code></a> - Called every time a component enters the Stopped state.</li>
+<li><a href="../../../api/classes/b3d__Component.html#mem-protected-OnDestroyed" class="api-ref"><code>Component::OnDestroyed</code></a> - Called just before the component is destroyed. Use this instead of the destructor for cleanup.</li>
+</ul>
+<h2 id="component-states">Component states</h2>
+<p>Components can be in different states that control which events trigger:</p>
+<ul>
+<li><strong>Running</strong> - Scene manager is sending out all events including per-frame Update().</li>
+<li><strong>Paused</strong> - Scene manager sends all events except Update().</li>
+<li><strong>Stopped</strong> - Scene manager only sends OnCreated/OnDestroyed events.</li>
+</ul>
+<p>Here is a simple implementation of a component using a few of these methods to implement basic camera movement:</p>
+<pre class="code"><code class="language-cpp">// A simple component that moves a Camera component attached to the same SceneObject
+class CameraFlyer : public Component
+{
+public:
+	CameraFlyer(const HSceneObject&amp; parent)
+		: Component(parent)
+	{}
+
+private:
+	// Called once when component is first created
+	void OnCreated() override
+	{
+		// Find the camera component we&#x27;ll be influencing (assumed to be on the same scene object)
+		mCamera = SO()-&gt;GetComponent&lt;Camera&gt;();
+
+		// Create virtual buttons we&#x27;ll be using for movement (assuming we registered them previously)
+		mMoveForward = VirtualInput::GetOrCreateVirtualButton(&quot;Forward&quot;);
+		mMoveBack = VirtualInput::GetOrCreateVirtualButton(&quot;Back&quot;);
+		mMoveLeft = VirtualInput::GetOrCreateVirtualButton(&quot;Left&quot;);
+		mMoveRight = VirtualInput::GetOrCreateVirtualButton(&quot;Right&quot;);
+	}
+
+	// Called every frame while the component is active and in Running state
+	void Update() override
+	{
+		// Check if any movement keys are being held
+		bool goingForward = GetVirtualInput().IsButtonHeld(mMoveForward);
+		bool goingBack = GetVirtualInput().IsButtonHeld(mMoveBack);
+		bool goingLeft = GetVirtualInput().IsButtonHeld(mMoveLeft);
+		bool goingRight = GetVirtualInput().IsButtonHeld(mMoveRight);
+
+		// If the movement button is pressed, determine direction to move in
+		Vector3 direction = Vector3::kZero;
+		if (goingForward) direction += SceneObject()-&gt;GetTransform().GetForward();
+		if (goingBack) direction -= SceneObject()-&gt;GetTransform().GetForward();
+		if (goingRight) direction += SceneObject()-&gt;GetTransform().GetRight();
+		if (goingLeft) direction -= SceneObject()-&gt;GetTransform().GetRight();
+
+		// Multiply direction with speed and move in the direction
+		float frameDelta = GetTime().GetFrameDelta();
+		float speed = 10.0f;
+
+		Vector3 velocity = direction * speed;
+		SceneObject()-&gt;Move(velocity * frameDelta);
+	}
+
+	HCamera mCamera; // Camera component that is influenced by this component.
+
+	// Virtual keys we will use for movement
+	VirtualButton mMoveForward;
+	VirtualButton mMoveBack;
+	VirtualButton mMoveLeft;
+	VirtualButton mMoveRight;
+
+	// RTTI
+	static RTTIType* GetRttiStatic()
+	{
+		return CameraFlyerRTTI::Instance();
+	}
+
+	RTTIType* GetRtti() const override
+	{
+		return CameraFlyer::GetRttiStatic();
+	}
+};
+</code></pre><blockquote>
+<p>Use <a href="../../../api/classes/b3d__Component.html#mem-public-SceneObject" class="api-ref"><code>Component::SceneObject</code></a>() to access the scene object the component is attached to.</p>
+</blockquote>
+<blockquote>
+<p><strong>GetTime()</strong> method provides access to a variety of timing related functionality, and is explained later in the <a href="../15_Utilities/08_time">timing manual</a>.</p>
+</blockquote>
+<h1 id="component-handle">Component handle</h1>
+<p>You will also likely want to declare a handle you can use to easily access the component, same as <strong>HCamera</strong> or <strong>HRenderable</strong>. This is done by simply creating a <em>typedef</em> of a <a href="../../../api/classes/b3d__TGameObjectHandle.html" class="api-ref"><code>TGameObjectHandle</code></a><T>.</p>
+<pre class="code"><code class="language-cpp">typedef TGameObjectHandle&lt;CameraFlyer&gt; HCameraFlyer;
+</code></pre><h1 id="using-the-component">Using the component</h1>
+<p>We now have everything ready to use the component. You can create the component as any other by adding it to the scene object.</p>
+<pre class="code"><code class="language-cpp">// Create a scene object to add our component to
+HSceneObject cameraObject = SceneObject::Create(&quot;Camera&quot;);
+
+// We create a Camera component since our component relies on it
+HCamera camera = cameraObject-&gt;AddComponent&lt;Camera&gt;(primaryWindow);
+
+// And finally we add our component
+HCameraFlyer cameraFlyer = cameraObject-&gt;AddComponent&lt;CameraFlyer&gt;();
+</code></pre><h1 id="enablingdisabling-components">Enabling/disabling components</h1>
+<p>Any component can be temporarily disabled and re-enabled by calling <a href="../../../api/classes/b3d__Component.html#mem-public-SetEnabled" class="api-ref"><code>Component::SetEnabled</code></a>. When a component is disabled, its <strong>Component::Update()</strong> and <strong>Component::FixedUpdate()</strong> methods will not be called, and it will be in the Stopped state.</p>
+<pre class="code"><code class="language-cpp">// Disable the camera flyer
+cameraFlyer-&gt;SetEnabled(false);
+
+// Re-enable it
+cameraFlyer-&gt;SetEnabled(true);
+</code></pre><p>Your component can also be notified at the exact moment when activation/deactivation happens. Override <a href="../../../api/classes/b3d__Component.html#mem-protected-OnEnabled" class="api-ref"><code>Component::OnEnabled</code></a> and <a href="../../../api/classes/b3d__Component.html#mem-protected-OnDisabled" class="api-ref"><code>Component::OnDisabled</code></a> to get notified every time a component is enabled and disabled, respectively.</p>
+<pre class="code"><code class="language-cpp">// We&#x27;re just extending the component we defined above
+class CameraFlyer : public Component
+{
+	...
+
+	void OnDisabled() override
+	{
+		B3D_LOG(Info, LogGeneric, &quot;Component disabled.&quot;);
+	}
+
+	void OnEnabled() override
+	{
+		B3D_LOG(Info, LogGeneric, &quot;Component enabled.&quot;);
+	}
+
+	...
+};
+</code></pre><blockquote>
+<p>Note that disabling a scene object via <a href="../../../api/classes/b3d__SceneObject.html#mem-public-SetActive" class="api-ref"><code>SceneObject::SetActive</code></a> also disables all its components and will trigger the OnDisabled event.</p>
+</blockquote>
+<h1 id="getting-notified-on-scene-object-change">Getting notified on scene object change</h1>
+<p>Sometimes you want to get notified when the scene object the component is attached to moves or changes parents. You can do this by overriding the <a href="../../../api/classes/b3d__Component.html#mem-protected-OnTransformChanged" class="api-ref"><code>Component::OnTransformChanged</code></a> method.</p>
+<pre class="code"><code class="language-cpp">// We&#x27;re just extending the component we defined above
+class CameraFlyer : public Component
+{
+	...
+
+	void OnTransformChanged(TransformChangedFlags flags) override
+	{
+		if ((flags &amp; TCF_Transform) != 0)
+			B3D_LOG(Debug, LogGeneric, &quot;Parent SO moved.&quot;);
+
+		if ((flags &amp; TCF_Parent) != 0)
+			B3D_LOG(Debug, LogGeneric, &quot;Scene object parent changed.&quot;);
+	}
+
+	...
+};
+</code></pre><p><a href="../../../api/enums/b3d__TransformChangedFlags.html" class="api-ref"><code>TransformChangedFlags</code></a> parameter will notify you whether the scene object moved, has changed parents, or both.</p>
+<p>Note that <strong>Component::OnTransformChanged</strong> will never trigger by default. You must first enable it by calling <a href="../../../api/classes/b3d__Component.html#mem-internal-SetNotifyFlags" class="api-ref"><code>Component::SetNotifyFlags</code></a>. It accepts the same <strong>TransformChangedFlags</strong> parameter which tells the system in which cases should it trigger <strong>Component::OnTransformChanged</strong>.</p>
+<pre class="code"><code class="language-cpp">// We&#x27;re just extending the component we defined above
+class CameraFlyer : public Component
+{
+	...
+
+	void OnCreated() override
+	{
+		// Get notified when the scene object moves
+		SetNotifyFlags(TCF_Transform);
+	}
+
+	...
+};
+</code></pre><h1 id="component-flags">Component flags</h1>
+<p>Components can be configured with special flags that control their behavior. The most important flag is <a href="../../../api/enums/b3d__ComponentFlag.html#val-AlwaysRun" class="api-ref"><code>ComponentFlag::AlwaysRun</code></a>:</p>
+<pre class="code"><code class="language-cpp">class CameraFlyer : public Component
+{
+public:
+	CameraFlyer(const HSceneObject&amp; parent)
+		: Component(parent)
+	{
+		// This component will always run, even when the scene is paused
+		mFlags = ComponentFlag::AlwaysRun;
+	}
+
+	...
+};
+</code></pre><p>When <strong>ComponentFlag::AlwaysRun</strong> is set, the component will remain in the Running state regardless of the global scene manager state. This is useful for components that need to run even when the game is paused, like UI components or debug tools.</p>
+<blockquote>
+<p>The AlwaysRun flag must be set in the constructor and should not be changed during the component's lifetime.</p>
+</blockquote>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

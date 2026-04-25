@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuQueue — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuQueue</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuQueue">
+		<code><span class="kw">virtual</span> ~GpuQueue() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetType">
+		<code>GetType() <span class="kw">const</span> -&gt; GpuQueueType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIndex">
+		<code>GetIndex() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetId">
+		<code>GetId() <span class="kw">const</span> -&gt; GpuQueueId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SubmitCommandBuffer">
+		<code>SubmitCommandBuffer(<span class="kw">const</span> SPtr&lt;render::GpuCommandBuffer&gt; &amp;commandBuffer, GpuQueueMask syncMask = GpuQueueMask::kAll) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PresentRenderWindow">
+		<code><span class="kw">virtual</span> PresentRenderWindow(<span class="kw">const</span> SPtr&lt;render::RenderWindow&gt; &amp;renderWindow, GpuQueueMask syncMask = GpuQueueMask::kAll) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WaitUntilIdle">
+		<code><span class="kw">virtual</span> WaitUntilIdle() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GpuQueue">
+		<code>GpuQueue(GpuDevice &amp;gpuDevice, GpuQueueType type, <span class="kw">u32</span> index)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SubmitCommandBuffer-1">
+		<code><span class="kw">virtual</span> SubmitCommandBuffer(<span class="kw">const</span> SPtr&lt;render::GpuCommandBuffer&gt; &amp;commandBuffer, GpuQueueMask syncMask, <span class="kw">bool</span> flushTransferCommandBuffer) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGpuDevice">
+		<code>GpuDevice &amp; mGpuDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mType">
+		<code>GpuQueueType mType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIndex">
+		<code><span class="kw">u32</span> mIndex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuQueue</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuQueue</code>
+			</h1>
+			
+			
+			<div class="description"><p>Specifies a queue on which command buffers can be submitted on.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuQueue" class="member public method">
+	<h4 class="member-name">~GpuQueue</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuQueue() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetType" class="member public method">
+	<h4 class="member-name">GetType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GpuQueueType.html">GpuQueueType</a> GetType() <span class="kw">const</span></div>
+	<p class="brief">Determines which type of command buffer commands can be used on the command buffers submitted on the queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIndex" class="member public method">
+	<h4 class="member-name">GetIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetIndex() <span class="kw">const</span></div>
+	<p class="brief">Returns the unique index of the queue, for its type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetId" class="member public method">
+	<h4 class="member-name">GetId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuQueueId.html">GpuQueueId</a> GetId() <span class="kw">const</span></div>
+	<p class="brief">Returns a unique identifier for this queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SubmitCommandBuffer" class="member public method">
+	<h4 class="member-name">SubmitCommandBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> SubmitCommandBuffer(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a>&gt; &amp;commandBuffer, <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a> syncMask = GpuQueueMask::kAll)</div>
+	<p class="brief">Submits the command buffer for execution on the specified queue.</p>
+	<div class="description"><p>This mask is only relevant if your command buffers are executing on different
+queues, and are dependent. If they are executing on the same queue then they will
+execute sequentially in the order they are submitted. Otherwise, if there is a
+dependency you must make state it explicitly here.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to submit.</dd><dt>syncMask</dt><dd>Optional synchronization mask that determines if the submitted command buffer
+depends on any other command buffers submitted on other queues.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-PresentRenderWindow" class="member public method">
+	<h4 class="member-name">PresentRenderWindow</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> PresentRenderWindow(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__RenderWindow.html">render::RenderWindow</a>&gt; &amp;renderWindow, <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a> syncMask = GpuQueueMask::kAll) = 0</div>
+	<p class="brief">Presents the back-buffer image from the provided window onto the window, using the appropriate queue that supports present operations.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>renderWindow</dt><dd>Window whose back-buffer to present.</dd><dt>syncMask</dt><dd>Optional synchronization mask that determines if the present operation
+depends on any command buffers submitted on other queues.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-WaitUntilIdle" class="member public method">
+	<h4 class="member-name">WaitUntilIdle</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> WaitUntilIdle() = 0</div>
+	<p class="brief">Blocks the calling thread until all operations on the queue finish executing on the GPU.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GpuQueue" class="member protected method">
+	<h4 class="member-name">GpuQueue</h4>
+	<div class="member-signature">GpuQueue(<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;gpuDevice, <a class="type-ref" href="../enums/b3d__GpuQueueType.html">GpuQueueType</a> type, <span class="kw">u32</span> index)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-SubmitCommandBuffer-1" class="member protected method">
+	<h4 class="member-name">SubmitCommandBuffer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SubmitCommandBuffer(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a>&gt; &amp;commandBuffer, <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a> syncMask, <span class="kw">bool</span> flushTransferCommandBuffer) = 0</div>
+	<p class="brief">Provides the same functionality as <a class="type-ref" href="b3d__GpuQueue.html#mem-public-SubmitCommandBuffer">SubmitCommandBuffer</a>(const SPtr
+&lt;render
+::<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a>&gt;
+&amp;
+, <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a>), but makes the command buffer flush optional.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mGpuDevice" class="member protected field">
+	<h4 class="member-name">mGpuDevice</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp; mGpuDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mType" class="member protected field">
+	<h4 class="member-name">mType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GpuQueueType.html">GpuQueueType</a> mType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIndex" class="member protected field">
+	<h4 class="member-name">mIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mIndex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

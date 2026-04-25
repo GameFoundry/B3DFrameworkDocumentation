@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::DrawHelper — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">DrawHelper</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawHelper">
+		<code>DrawHelper()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColor">
+		<code>SetColor(<span class="kw">const</span> Color &amp;color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTransform">
+		<code>SetTransform(<span class="kw">const</span> Matrix4 &amp;transform) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLayer">
+		<code>SetLayer(<span class="kw">u64</span> layer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cube">
+		<code>Cube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Sphere">
+		<code>Sphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 1) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WireCube">
+		<code>WireCube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WireSphere">
+		<code>WireSphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WireHemisphere">
+		<code>WireHemisphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Line">
+		<code>Line(<span class="kw">const</span> Vector3 &amp;start, <span class="kw">const</span> Vector3 &amp;end) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LineList">
+		<code>LineList(<span class="kw">const</span> Vector&lt;Vector3&gt; &amp;lines) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Frustum">
+		<code>Frustum(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> aspect, Degree FOV, <span class="kw">float</span> near, <span class="kw">float</span> far) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cone">
+		<code>Cone(<span class="kw">const</span> Vector3 &amp;base, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WireCone">
+		<code>WireCone(<span class="kw">const</span> Vector3 &amp;base, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Disc">
+		<code>Disc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WireDisc">
+		<code>WireDisc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Arc">
+		<code>Arc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, Degree startAngle, Degree amountAngle, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WireArc">
+		<code>WireArc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, Degree startAngle, Degree amountAngle, <span class="kw">u32</span> quality = 10) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WireMesh">
+		<code>WireMesh(<span class="kw">const</span> SPtr&lt;MeshData&gt; &amp;meshData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rectangle">
+		<code>Rectangle(<span class="kw">const</span> Rect3 &amp;area) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Text">
+		<code>Text(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> String &amp;text, <span class="kw">const</span> HFont &amp;font, <span class="kw">float</span> size = 10.F) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BuildMeshes">
+		<code>BuildMeshes(SortType sorting = SortType::None, <span class="kw">const</span> Camera *camera = <span class="kw">nullptr</span>, <span class="kw">u64</span> layers = 18446744073709551615ULL) -&gt; Vector&lt;ShapeMeshData&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mColor">
+		<code>Color mColor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTransform">
+		<code>Matrix4 mTransform</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLayer">
+		<code><span class="kw">u64</span> mLayer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSolidCubeData">
+		<code>Vector&lt;CubeData&gt; mSolidCubeData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireCubeData">
+		<code>Vector&lt;CubeData&gt; mWireCubeData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSolidSphereData">
+		<code>Vector&lt;SphereData&gt; mSolidSphereData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireSphereData">
+		<code>Vector&lt;SphereData&gt; mWireSphereData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireHemisphereData">
+		<code>Vector&lt;SphereData&gt; mWireHemisphereData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLineData">
+		<code>Vector&lt;LineData&gt; mLineData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLineListData">
+		<code>Vector&lt;LineListData&gt; mLineListData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRect3Data">
+		<code>Vector&lt;Rect3Data&gt; mRect3Data</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFrustumData">
+		<code>Vector&lt;FrustumData&gt; mFrustumData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mConeData">
+		<code>Vector&lt;ConeData&gt; mConeData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireConeData">
+		<code>Vector&lt;ConeData&gt; mWireConeData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDiscData">
+		<code>Vector&lt;DiscData&gt; mDiscData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireDiscData">
+		<code>Vector&lt;DiscData&gt; mWireDiscData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mArcData">
+		<code>Vector&lt;ArcData&gt; mArcData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireArcData">
+		<code>Vector&lt;ArcData&gt; mWireArcData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mText2DData">
+		<code>Vector&lt;Text2DData&gt; mText2DData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireMeshData">
+		<code>Vector&lt;WireMeshData&gt; mWireMeshData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSolidVertexDesc">
+		<code>SPtr&lt;VertexDescription&gt; mSolidVertexDesc</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWireVertexDesc">
+		<code>SPtr&lt;VertexDescription&gt; mWireVertexDesc</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLineVertexDesc">
+		<code>SPtr&lt;VertexDescription&gt; mLineVertexDesc</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextVertexDesc">
+		<code>SPtr&lt;VertexDescription&gt; mTextVertexDesc</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Debug-Engine.html">Debug</a>
+				
+			
+			/ <span>DrawHelper</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">DrawHelper</code>
+			</h1>
+			
+			
+			<div class="description"><p>Helper class for immediate drawing of common geometric shapes.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-DrawHelper" class="member public method">
+	<h4 class="member-name">DrawHelper</h4>
+	<div class="member-signature">DrawHelper()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetColor" class="member public method">
+	<h4 class="member-name">SetColor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColor(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color)</div>
+	<p class="brief">Sets a color that will be used for any shapes recorded after this call.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTransform" class="member public method">
+	<h4 class="member-name">SetTransform</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTransform(<span class="kw">const</span> Matrix4 &amp;transform)</div>
+	<p class="brief">Sets a transform matrix that will be used for any shapes recorded after this call.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetLayer" class="member public method">
+	<h4 class="member-name">SetLayer</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLayer(<span class="kw">u64</span> layer)</div>
+	<p class="brief">Sets the layer bitfield that can be used for filtering which objects are output into the final mesh.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cube" class="member public method">
+	<h4 class="member-name">Cube</h4>
+	<div class="member-signature"><span class="kw">void</span> Cube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents)</div>
+	<p class="brief">Records a solid cuboid with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Sphere" class="member public method">
+	<h4 class="member-name">Sphere</h4>
+	<div class="member-signature"><span class="kw">void</span> Sphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 1)</div>
+	<p class="brief">Records a solid sphere with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WireCube" class="member public method">
+	<h4 class="member-name">WireCube</h4>
+	<div class="member-signature"><span class="kw">void</span> WireCube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents)</div>
+	<p class="brief">Records a wireframe cube with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WireSphere" class="member public method">
+	<h4 class="member-name">WireSphere</h4>
+	<div class="member-signature"><span class="kw">void</span> WireSphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a wireframe sphere with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WireHemisphere" class="member public method">
+	<h4 class="member-name">WireHemisphere</h4>
+	<div class="member-signature"><span class="kw">void</span> WireHemisphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a wireframe hemisphere with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Line" class="member public method">
+	<h4 class="member-name">Line</h4>
+	<div class="member-signature"><span class="kw">void</span> Line(<span class="kw">const</span> Vector3 &amp;start, <span class="kw">const</span> Vector3 &amp;end)</div>
+	<p class="brief">Records a line with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-LineList" class="member public method">
+	<h4 class="member-name">LineList</h4>
+	<div class="member-signature"><span class="kw">void</span> LineList(<span class="kw">const</span> Vector&lt;Vector3&gt; &amp;lines)</div>
+	<p class="brief">Records a list of lines in the internal draw queue.</p>
+	<div class="description"><p>The list must contain lines as pair of vertices, starting
+point followed by an end point, and so on.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Frustum" class="member public method">
+	<h4 class="member-name">Frustum</h4>
+	<div class="member-signature"><span class="kw">void</span> Frustum(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> aspect, Degree FOV, <span class="kw">float</span> near, <span class="kw">float</span> far)</div>
+	<p class="brief">Records a wireframe frustum with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cone" class="member public method">
+	<h4 class="member-name">Cone</h4>
+	<div class="member-signature"><span class="kw">void</span> Cone(<span class="kw">const</span> Vector3 &amp;base, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a solid cone with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WireCone" class="member public method">
+	<h4 class="member-name">WireCone</h4>
+	<div class="member-signature"><span class="kw">void</span> WireCone(<span class="kw">const</span> Vector3 &amp;base, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a wire cone with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Disc" class="member public method">
+	<h4 class="member-name">Disc</h4>
+	<div class="member-signature"><span class="kw">void</span> Disc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a solid disc with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WireDisc" class="member public method">
+	<h4 class="member-name">WireDisc</h4>
+	<div class="member-signature"><span class="kw">void</span> WireDisc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a wireframe disc with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Arc" class="member public method">
+	<h4 class="member-name">Arc</h4>
+	<div class="member-signature"><span class="kw">void</span> Arc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, Degree startAngle, Degree amountAngle, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a solid arc with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WireArc" class="member public method">
+	<h4 class="member-name">WireArc</h4>
+	<div class="member-signature"><span class="kw">void</span> WireArc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, Degree startAngle, Degree amountAngle, <span class="kw">u32</span> quality = 10)</div>
+	<p class="brief">Records a wireframe arc with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WireMesh" class="member public method">
+	<h4 class="member-name">WireMesh</h4>
+	<div class="member-signature"><span class="kw">void</span> WireMesh(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt; &amp;meshData)</div>
+	<p class="brief">Records a 3D mesh to be drawn as wireframe in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rectangle" class="member public method">
+	<h4 class="member-name">Rectangle</h4>
+	<div class="member-signature"><span class="kw">void</span> Rectangle(<span class="kw">const</span> <a class="type-ref" href="b3d__Rect3.html">Rect3</a> &amp;area)</div>
+	<p class="brief">Records a solid rectangle with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Text" class="member public method">
+	<h4 class="member-name">Text</h4>
+	<div class="member-signature"><span class="kw">void</span> Text(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> String &amp;text, <span class="kw">const</span> HFont &amp;font, <span class="kw">float</span> size = 10.F)</div>
+	<p class="brief">Records a mesh representing 2D text with the specified properties in the internal draw queue.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Position to render the text at. <a class="type-ref" href="b3d__DrawHelper.html#mem-public-Text">Text</a> will be centered around this point.</dd><dt>text</dt><dd><a class="type-ref" href="b3d__DrawHelper.html#mem-public-Text">Text</a> to draw.</dd><dt>font</dt><dd><a class="type-ref" href="b3d__Font.html">Font</a> to use for rendering the text's characters.</dd><dt>size</dt><dd>Size of the characters, in points.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Clears all recorded shapes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BuildMeshes" class="member public method">
+	<h4 class="member-name">BuildMeshes</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__ShapeMeshData.html">ShapeMeshData</a>&gt; BuildMeshes(<a class="type-ref" href="../enums/b3d__DrawHelper__SortType.html">SortType</a> sorting = <a class="type-ref" href="../enums/b3d__DrawHelper__SortType.html#val-None">SortType::None</a>, <span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> *camera = <span class="kw">nullptr</span>, <span class="kw">u64</span> layers = 18446744073709551615ULL)</div>
+	<p class="brief">Generates a set of meshes from all the recorded solid and wireframe shapes.</p>
+	<div class="description"><p>The meshes can be accessed via
+getMeshes() and released via clearMeshes().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sorting</dt><dd>(optional) Determines how (and if) should elements be sorted
+based on their distance from the reference point.</dd><dt>camera</dt><dd>(optional) <a class="type-ref" href="b3d__Camera.html">Camera</a> through which the meshes will be rendered.</dd><dt>layers</dt><dd>(optional) Layers bitfield that can be used for controlling which shapes will be included
+in the mesh. This bitfield will be ANDed with the layer specified when recording the shape.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Generated mesh data.</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mColor" class="member private field">
+	<h4 class="member-name">mColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> mColor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTransform" class="member private field">
+	<h4 class="member-name">mTransform</h4>
+	<div class="member-signature">Matrix4 mTransform</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLayer" class="member private field">
+	<h4 class="member-name">mLayer</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLayer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSolidCubeData" class="member private field">
+	<h4 class="member-name">mSolidCubeData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__CubeData.html">CubeData</a>&gt; mSolidCubeData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireCubeData" class="member private field">
+	<h4 class="member-name">mWireCubeData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__CubeData.html">CubeData</a>&gt; mWireCubeData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSolidSphereData" class="member private field">
+	<h4 class="member-name">mSolidSphereData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__SphereData.html">SphereData</a>&gt; mSolidSphereData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireSphereData" class="member private field">
+	<h4 class="member-name">mWireSphereData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__SphereData.html">SphereData</a>&gt; mWireSphereData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireHemisphereData" class="member private field">
+	<h4 class="member-name">mWireHemisphereData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__SphereData.html">SphereData</a>&gt; mWireHemisphereData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLineData" class="member private field">
+	<h4 class="member-name">mLineData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__LineData.html">LineData</a>&gt; mLineData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLineListData" class="member private field">
+	<h4 class="member-name">mLineListData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__LineListData.html">LineListData</a>&gt; mLineListData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRect3Data" class="member private field">
+	<h4 class="member-name">mRect3Data</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__Rect3Data.html">Rect3Data</a>&gt; mRect3Data</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFrustumData" class="member private field">
+	<h4 class="member-name">mFrustumData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__FrustumData.html">FrustumData</a>&gt; mFrustumData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mConeData" class="member private field">
+	<h4 class="member-name">mConeData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__ConeData.html">ConeData</a>&gt; mConeData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireConeData" class="member private field">
+	<h4 class="member-name">mWireConeData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__ConeData.html">ConeData</a>&gt; mWireConeData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDiscData" class="member private field">
+	<h4 class="member-name">mDiscData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__DiscData.html">DiscData</a>&gt; mDiscData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireDiscData" class="member private field">
+	<h4 class="member-name">mWireDiscData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__DiscData.html">DiscData</a>&gt; mWireDiscData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mArcData" class="member private field">
+	<h4 class="member-name">mArcData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__ArcData.html">ArcData</a>&gt; mArcData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireArcData" class="member private field">
+	<h4 class="member-name">mWireArcData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__ArcData.html">ArcData</a>&gt; mWireArcData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mText2DData" class="member private field">
+	<h4 class="member-name">mText2DData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__Text2DData.html">Text2DData</a>&gt; mText2DData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireMeshData" class="member private field">
+	<h4 class="member-name">mWireMeshData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__DrawHelper__WireMeshData.html">WireMeshData</a>&gt; mWireMeshData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSolidVertexDesc" class="member private field">
+	<h4 class="member-name">mSolidVertexDesc</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mSolidVertexDesc</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWireVertexDesc" class="member private field">
+	<h4 class="member-name">mWireVertexDesc</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mWireVertexDesc</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLineVertexDesc" class="member private field">
+	<h4 class="member-name">mLineVertexDesc</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mLineVertexDesc</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTextVertexDesc" class="member private field">
+	<h4 class="member-name">mTextVertexDesc</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__VertexDescription.html">VertexDescription</a>&gt; mTextVertexDesc</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

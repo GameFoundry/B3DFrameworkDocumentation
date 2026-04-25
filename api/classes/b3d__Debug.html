@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Debug — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Debug</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Debug">
+		<code>Debug() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Log">
+		<code>Log(<span class="kw">const</span> String &amp;message, LogVerbosity verbosity, <span class="kw">const</span> String &amp;categoryName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearLog">
+		<code>ClearLog(<span class="kw">const</span> String &amp;categoryName, LogVerbosity verbosity = LogVerbosity::Any) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLogEntries">
+		<code>GetLogEntries() -&gt; Vector&lt;LogEntry&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLog">
+		<code>GetLog() -&gt; <span class="kw">class</span> Log &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteAsBmp">
+		<code>WriteAsBmp(<span class="kw">u8</span> *rawPixels, <span class="kw">u32</span> bytesPerPixel, <span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">const</span> Path &amp;filePath, <span class="kw">bool</span> overwrite = <span class="kw">true</span>) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveLog">
+		<code>SaveLog(<span class="kw">const</span> Path &amp;path, SavedLogType type = SavedLogType::HTML) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveHtmlLog">
+		<code>SaveHtmlLog(<span class="kw">const</span> Path &amp;path) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveTextLog">
+		<code>SaveTextLog(<span class="kw">const</span> Path &amp;path) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLogCallback">
+		<code>SetLogCallback(std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;, LogVerbosity, <span class="kw">const</span> <span class="kw">char</span> *)&gt; callback) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnLogEntryAdded">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> LogEntry &amp;)&gt; OnLogEntryAdded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnLogModified">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnLogModified</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-TriggerCallbacksInternal">
+		<code>TriggerCallbacksInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLogHash">
+		<code><span class="kw">u64</span> mLogHash</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLog">
+		<code><span class="kw">class</span> Log mLog</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCustomLogCallback">
+		<code>std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;, LogVerbosity, <span class="kw">const</span> <span class="kw">char</span> *)&gt; mCustomLogCallback</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Debug.html">Debug</a>
+				
+			
+			/ <span>Debug</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Debug</code>
+			</h1>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Utility.html">Utility</a> class providing various debug functionality.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Debug" class="member public method">
+	<h4 class="member-name">Debug</h4>
+	<div class="member-signature">Debug() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Log" class="member public method">
+	<h4 class="member-name">Log</h4>
+	<div class="member-signature"><span class="kw">void</span> Log(<span class="kw">const</span> String &amp;message, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a> verbosity, <span class="kw">const</span> String &amp;categoryName)</div>
+	<p class="brief">Logs a new message.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>message</dt><dd>The message describing the log entry.</dd><dt>verbosity</dt><dd>Verbosity of the message, determining its importance.</dd><dt>categoryName</dt><dd>Category of the message, determining which system is it relevant to.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ClearLog" class="member public method">
+	<h4 class="member-name">ClearLog</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearLog(<span class="kw">const</span> String &amp;categoryName, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a> verbosity = <a class="type-ref" href="../enums/b3d__LogVerbosity.html#val-Any">LogVerbosity::Any</a>)</div>
+	<p class="brief">Removes all log entries for a specific category and/or verbosity level.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>categoryName</dt><dd>Name of the category to clear. Specify null to clear all categories.</dd><dt>verbosity</dt><dd>Verbosity level to clear.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetLogEntries" class="member public method">
+	<h4 class="member-name">GetLogEntries</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__LogEntry.html">LogEntry</a>&gt; GetLogEntries()</div>
+	<p class="brief">Returns all existing log entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLog" class="member public method">
+	<h4 class="member-name">GetLog</h4>
+	<div class="member-signature"><span class="kw">class</span> <a class="type-ref" href="b3d__Log.html">Log</a> &amp;GetLog()</div>
+	<p class="brief">Retrieves the <a class="type-ref" href="b3d__Debug.html#mem-public-Log">Log</a> used by the <a class="type-ref" href="b3d__Debug.html#mem-public-Debug">Debug</a> instance.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WriteAsBmp" class="member public method">
+	<h4 class="member-name">WriteAsBmp</h4>
+	<div class="member-signature"><span class="kw">void</span> WriteAsBmp(<span class="kw">u8</span> *rawPixels, <span class="kw">u32</span> bytesPerPixel, <span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;filePath, <span class="kw">bool</span> overwrite = <span class="kw">true</span>) <span class="kw">const</span></div>
+	<p class="brief">Converts raw pixels into a BMP image and saves it as a file</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SaveLog" class="member public method">
+	<h4 class="member-name">SaveLog</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveLog(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path, <a class="type-ref" href="../enums/b3d__SavedLogType.html">SavedLogType</a> type = <a class="type-ref" href="../enums/b3d__SavedLogType.html#val-HTML">SavedLogType::HTML</a>) <span class="kw">const</span></div>
+	<p class="brief">Saves a log about the current state of the application to the specified location.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd>Absolute path to the log filename.</dd><dt>type</dt><dd>Format of the saved log.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SaveHtmlLog" class="member public method">
+	<h4 class="member-name">SaveHtmlLog</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveHtmlLog(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path) <span class="kw">const</span></div>
+	<p class="brief">Saves a log about the current state of the application to the specified location as a HTML file.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd>Absolute path to the log filename.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SaveTextLog" class="member public method">
+	<h4 class="member-name">SaveTextLog</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveTextLog(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path) <span class="kw">const</span></div>
+	<p class="brief">Saves a log about the current state of the application to the specified location as a text file.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd>Absolute path to the log filename.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetLogCallback" class="member public method">
+	<h4 class="member-name">SetLogCallback</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLogCallback(std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a>, <span class="kw">const</span> <span class="kw">char</span> *)&gt; callback)</div>
+	<p class="brief">This allows setting a log callback that can override the default action in log</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnLogEntryAdded" class="member public field">
+	<h4 class="member-name">OnLogEntryAdded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__LogEntry.html">LogEntry</a> &amp;)&gt; OnLogEntryAdded</div>
+	<p class="brief">Triggered when a new entry in the log is added.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnLogModified" class="member public field">
+	<h4 class="member-name">OnLogModified</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnLogModified</div>
+	<p class="brief">Triggered whenever one or multiple log entries were added or removed.</p>
+	<div class="description"><p>Triggers only once per frame.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-TriggerCallbacksInternal" class="member internal method">
+	<h4 class="member-name">TriggerCallbacksInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> TriggerCallbacksInternal()</div>
+	<p class="brief">Triggers callbacks that notify external code that a log entry was added.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLogHash" class="member private field">
+	<h4 class="member-name">mLogHash</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLogHash</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLog" class="member private field">
+	<h4 class="member-name">mLog</h4>
+	<div class="member-signature"><span class="kw">class</span> <a class="type-ref" href="b3d__Log.html">Log</a> mLog</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCustomLogCallback" class="member private field">
+	<h4 class="member-name">mCustomLogCallback</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> String &amp;, <a class="type-ref" href="../enums/b3d__LogVerbosity.html">LogVerbosity</a>, <span class="kw">const</span> <span class="kw">char</span> *)&gt; mCustomLogCallback</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

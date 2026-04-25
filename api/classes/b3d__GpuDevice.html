@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuDevice — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuDevice</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuDevice">
+		<code><span class="kw">virtual</span> ~GpuDevice() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code><span class="kw">virtual</span> Initialize() = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsInitialized">
+		<code><span class="kw">virtual</span> IsInitialized() <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCapabilities">
+		<code><span class="kw">virtual</span> GetCapabilities() <span class="kw">const</span> = 0 -&gt; <span class="kw">const</span> GpuDeviceCapabilities &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetVideoModeInfo">
+		<code><span class="kw">virtual</span> GetVideoModeInfo() <span class="kw">const</span> = 0 -&gt; <span class="kw">const</span> VideoModeInfo &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsGpuProgramLanguageSupported">
+		<code><span class="kw">virtual</span> IsGpuProgramLanguageSupported(<span class="kw">const</span> StringView &amp;language) <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetQueueCount">
+		<code><span class="kw">virtual</span> GetQueueCount(GpuQueueType type) <span class="kw">const</span> = 0 -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetQueue">
+		<code><span class="kw">virtual</span> GetQueue(GpuQueueType type, <span class="kw">u32</span> index) <span class="kw">const</span> = 0 -&gt; SPtr&lt;GpuQueue&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SubmitCommandBuffer">
+		<code><span class="kw">virtual</span> SubmitCommandBuffer(<span class="kw">const</span> SPtr&lt;render::GpuCommandBuffer&gt; &amp;commandBuffer, GpuQueueMask syncMask = GpuQueueMask::kAll, <span class="kw">u32</span> queueIndex = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PresentRenderWindow">
+		<code><span class="kw">virtual</span> PresentRenderWindow(<span class="kw">const</span> SPtr&lt;render::RenderWindow&gt; &amp;renderWindow, GpuQueueMask syncMask = GpuQueueMask::kAll) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WaitUntilIdle">
+		<code><span class="kw">virtual</span> WaitUntilIdle() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginFrame">
+		<code><span class="kw">virtual</span> BeginFrame() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndFrame">
+		<code><span class="kw">virtual</span> EndFrame() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOrCreateTransferCommandBuffer">
+		<code>GetOrCreateTransferCommandBuffer() -&gt; <span class="kw">const</span> SPtr&lt;render::GpuCommandBuffer&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SubmitTransferCommandBuffers">
+		<code><span class="kw">virtual</span> SubmitTransferCommandBuffers(<span class="kw">bool</span> wait = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CompileGpuProgramBytecode">
+		<code><span class="kw">virtual</span> CompileGpuProgramBytecode(<span class="kw">const</span> GpuProgramCreateInformation &amp;createInformation) <span class="kw">const</span> = 0 -&gt; SPtr&lt;GpuProgramBytecode&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuCommandBufferPool">
+		<code><span class="kw">virtual</span> CreateGpuCommandBufferPool(<span class="kw">const</span> render::GpuCommandBufferPoolCreateInformation &amp;createInformation) = 0 -&gt; SPtr&lt;render::GpuCommandBufferPool&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateTexture">
+		<code><span class="kw">virtual</span> CreateTexture(<span class="kw">const</span> TextureCreateInformation &amp;createInformation, GpuObjectCreateFlags flags = GpuObjectCreateFlag::None) = 0 -&gt; SPtr&lt;render::Texture&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuBuffer">
+		<code><span class="kw">virtual</span> CreateGpuBuffer(<span class="kw">const</span> GpuBufferCreateInformation &amp;createInformation, GpuObjectCreateFlags flags = GpuObjectCreateFlag::None) = 0 -&gt; SPtr&lt;render::GpuBuffer&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindOrCreateSamplerState">
+		<code><span class="kw">virtual</span> FindOrCreateSamplerState(<span class="kw">const</span> SamplerStateCreateInformation &amp;createInformation) -&gt; SPtr&lt;SamplerState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateSamplerState">
+		<code><span class="kw">virtual</span> CreateSamplerState(<span class="kw">const</span> SamplerStateCreateInformation &amp;createInformation, GpuObjectCreateFlags flags = GpuObjectCreateFlag::None) = 0 -&gt; SPtr&lt;SamplerState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateQueryPool">
+		<code><span class="kw">virtual</span> CreateQueryPool(<span class="kw">const</span> render::GpuQueryPoolCreateInformation &amp;createInformation) = 0 -&gt; SPtr&lt;render::GpuQueryPool&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateEventQuery">
+		<code><span class="kw">virtual</span> CreateEventQuery() = 0 -&gt; SPtr&lt;render::EventQuery&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuProgram">
+		<code><span class="kw">virtual</span> CreateGpuProgram(<span class="kw">const</span> GpuProgramCreateInformation &amp;createInformation, GpuObjectCreateFlags flags = GpuObjectCreateFlag::None) = 0 -&gt; SPtr&lt;GpuProgram&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuGraphicsPipelineState">
+		<code><span class="kw">virtual</span> CreateGpuGraphicsPipelineState(<span class="kw">const</span> GpuGraphicsPipelineStateCreateInformation &amp;createInformation, GpuObjectCreateFlags flags = GpuObjectCreateFlag::None) = 0 -&gt; SPtr&lt;GpuGraphicsPipelineState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuComputePipelineState">
+		<code><span class="kw">virtual</span> CreateGpuComputePipelineState(<span class="kw">const</span> GpuComputePipelineStateCreateInformation &amp;createInformation, GpuObjectCreateFlags flags = GpuObjectCreateFlag::None) = 0 -&gt; SPtr&lt;GpuComputePipelineState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuPipelineParameterLayout">
+		<code><span class="kw">virtual</span> CreateGpuPipelineParameterLayout(<span class="kw">const</span> GpuPipelineParameterLayoutCreateInformation &amp;createInformation) = 0 -&gt; SPtr&lt;GpuPipelineParameterLayout&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuPipelineParameterSetLayout">
+		<code><span class="kw">virtual</span> CreateGpuPipelineParameterSetLayout(<span class="kw">const</span> GpuProgramParameterDescription &amp;parameterDescription) = 0 -&gt; SPtr&lt;GpuPipelineParameterSetLayout&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateParameterSetPool">
+		<code><span class="kw">virtual</span> CreateParameterSetPool(<span class="kw">const</span> GpuParameterSetPoolCreateInformation &amp;createInformation) = 0 -&gt; UPtr&lt;GpuParameterSetPool&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ConvertProjectionMatrix">
+		<code><span class="kw">virtual</span> ConvertProjectionMatrix(<span class="kw">const</span> Matrix4 &amp;input, Matrix4 &amp;output) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GenerateUniformBufferInformation">
+		<code><span class="kw">virtual</span> GenerateUniformBufferInformation(<span class="kw">const</span> String &amp;name, TArray&lt;GpuUniformBufferMemberInformation&gt; &amp;inOutUniforms) = 0 -&gt; GpuUniformBufferInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ConvertTimestampToMilliseconds">
+		<code><span class="kw">virtual</span> ConvertTimestampToMilliseconds(<span class="kw">u64</span> timestamp) = 0 -&gt; <span class="kw">float</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTransferBufferHelper">
+		<code>UPtr&lt;GpuTransferBufferHelper&gt; mTransferBufferHelper</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCachedSamplerStates">
+		<code>UnorderedMap&lt;SamplerStateCreateInformation, SPtr&lt;SamplerState&gt;&gt; mCachedSamplerStates</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSamplerStateMutex">
+		<code>Mutex mSamplerStateMutex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuDevice</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuDevice</code>
+			</h1>
+			
+			
+			<div class="description"><p>Provides access to a particular GPU device.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuDevice" class="member public method">
+	<h4 class="member-name">~GpuDevice</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuDevice() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> Initialize() = 0</div>
+	<p class="brief">Initializes the <a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>.</p>
+	<div class="description"><p>Should be called after construction but before any other operations.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsInitialized" class="member public method">
+	<h4 class="member-name">IsInitialized</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsInitialized() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns true if <a class="type-ref" href="b3d__GpuDevice.html#mem-public-Initialize">Initialize</a>() has been called.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCapabilities" class="member public method">
+	<h4 class="member-name">GetCapabilities</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <a class="type-ref" href="b3d__GpuDeviceCapabilities.html">GpuDeviceCapabilities</a> &amp;GetCapabilities() <span class="kw">const</span> = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetVideoModeInfo" class="member public method">
+	<h4 class="member-name">GetVideoModeInfo</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <a class="type-ref" href="b3d__VideoModeInfo.html">VideoModeInfo</a> &amp;GetVideoModeInfo() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns information about available output devices and their video modes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsGpuProgramLanguageSupported" class="member public method">
+	<h4 class="member-name">IsGpuProgramLanguageSupported</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsGpuProgramLanguageSupported(<span class="kw">const</span> StringView &amp;language) <span class="kw">const</span> = 0</div>
+	<p class="brief">Query if a GPU program language is supported (for example &quot;hlsl&quot;, &quot;glsl&quot;).</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Thread.html">Thread</a> safe.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetQueueCount" class="member public method">
+	<h4 class="member-name">GetQueueCount</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u32</span> GetQueueCount(<a class="type-ref" href="../enums/b3d__GpuQueueType.html">GpuQueueType</a> type) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the number of queues supported for the specific usage.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetQueue" class="member public method">
+	<h4 class="member-name">GetQueue</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuQueue.html">GpuQueue</a>&gt; GetQueue(<a class="type-ref" href="../enums/b3d__GpuQueueType.html">GpuQueueType</a> type, <span class="kw">u32</span> index) <span class="kw">const</span> = 0</div>
+	<p class="brief">Retrieves a queue with the specified usage and index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SubmitCommandBuffer" class="member public method">
+	<h4 class="member-name">SubmitCommandBuffer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SubmitCommandBuffer(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a>&gt; &amp;commandBuffer, <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a> syncMask = GpuQueueMask::kAll, <span class="kw">u32</span> queueIndex = 0)</div>
+	<p class="brief">Submits the command buffer for execution on an automatically retrieved queue.</p>
+	<div class="description"><p>This mask is only relevant if your command buffers are executing on different
+queues, and are dependent. If they are executing on the same queue then they will
+execute sequentially in the order they are submitted. Otherwise, if there is a
+dependency you must make state it explicitly here.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to submit. Usage of the command buffer determines the queue to execute on.</dd><dt>syncMask</dt><dd>Optional synchronization mask that determines if the submitted command buffer
+depends on any other command buffers submitted on other queues.</dd><dt>queueIndex</dt><dd>In case there are multiple queues supported with the command buffer's usage,
+this determines which one to execute on.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-PresentRenderWindow" class="member public method">
+	<h4 class="member-name">PresentRenderWindow</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> PresentRenderWindow(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__RenderWindow.html">render::RenderWindow</a>&gt; &amp;renderWindow, <a class="type-ref" href="b3d__GpuQueueMask.html">GpuQueueMask</a> syncMask = GpuQueueMask::kAll) = 0</div>
+	<p class="brief">Presents the back-buffer image from the provided window onto the window, using the appropriate queue that supports present operations.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>renderWindow</dt><dd>Window whose back-buffer to present.</dd><dt>syncMask</dt><dd>Optional synchronization mask that determines if the present operation
+depends on command buffers submitted on other queues.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-WaitUntilIdle" class="member public method">
+	<h4 class="member-name">WaitUntilIdle</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> WaitUntilIdle() = 0</div>
+	<p class="brief">Blocks the calling thread until all operations on the device finish.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BeginFrame" class="member public method">
+	<h4 class="member-name">BeginFrame</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> BeginFrame() = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-EndFrame" class="member public method">
+	<h4 class="member-name">EndFrame</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> EndFrame() = 0</div>
+	<p class="brief">Notifies the device the rendering for the current frame has ended.</p>
+	<div class="description"><p>See <a class="type-ref" href="b3d__GpuDevice.html#mem-public-BeginFrame">BeginFrame</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetOrCreateTransferCommandBuffer" class="member public method">
+	<h4 class="member-name">GetOrCreateTransferCommandBuffer</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a>&gt; &amp;GetOrCreateTransferCommandBuffer()</div>
+	<p class="brief">Retrieves or creates a transfer command buffer for the current thread.</p>
+	<div class="description"><p>The returned command buffer will be automatically submitted during <a class="type-ref" href="b3d__GpuDevice.html#mem-public-EndFrame">EndFrame</a>() or when
+SubmitTransferCommandBuffer() is called.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SubmitTransferCommandBuffers" class="member public method">
+	<h4 class="member-name">SubmitTransferCommandBuffers</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SubmitTransferCommandBuffers(<span class="kw">bool</span> wait = <span class="kw">false</span>)</div>
+	<p class="brief">Submits the transfer command buffer for the current thread.</p>
+	<div class="description"><p>Optionally waits until the GPU is done processing it.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>wait</dt><dd>If true, blocks until the GPU has finished executing the transfer command buffer.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CompileGpuProgramBytecode" class="member public method">
+	<h4 class="member-name">CompileGpuProgramBytecode</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuProgramBytecode.html">GpuProgramBytecode</a>&gt; CompileGpuProgramBytecode(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuProgramCreateInformation.html">GpuProgramCreateInformation</a> &amp;createInformation) <span class="kw">const</span> = 0</div>
+	<p class="brief">Compiles the GPU program to an intermediate bytecode format.</p>
+	<div class="description"><p>The bytecode can be cached and used for
+quicker compilation/creation of GPU programs.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CreateGpuCommandBufferPool" class="member public method">
+	<h4 class="member-name">CreateGpuCommandBufferPool</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBufferPool.html">render::GpuCommandBufferPool</a>&gt; CreateGpuCommandBufferPool(<span class="kw">const</span> <a class="type-ref" href="b3d__render__GpuCommandBufferPoolCreateInformation.html">render::GpuCommandBufferPoolCreateInformation</a> &amp;createInformation) = 0</div>
+	<p class="brief">Creates a command buffer pool that may be used for allocating command buffers.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateTexture" class="member public method">
+	<h4 class="member-name">CreateTexture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__Texture.html">render::Texture</a>&gt; CreateTexture(<span class="kw">const</span> <a class="type-ref" href="b3d__TextureCreateInformation.html">TextureCreateInformation</a> &amp;createInformation, GpuObjectCreateFlags flags = <a class="type-ref" href="../enums/b3d__GpuObjectCreateFlag.html#val-None">GpuObjectCreateFlag::None</a>) = 0</div>
+	<p class="brief">Creates a new GPU texture.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the texture to create.</dd><dt>flags</dt><dd>Creation flags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateGpuBuffer" class="member public method">
+	<h4 class="member-name">CreateGpuBuffer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuBuffer.html">render::GpuBuffer</a>&gt; CreateGpuBuffer(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuBufferCreateInformation.html">GpuBufferCreateInformation</a> &amp;createInformation, GpuObjectCreateFlags flags = <a class="type-ref" href="../enums/b3d__GpuObjectCreateFlag.html#val-None">GpuObjectCreateFlag::None</a>) = 0</div>
+	<p class="brief">Creates a new GPU buffer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the buffer to create.</dd><dt>flags</dt><dd>Creation flags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-FindOrCreateSamplerState" class="member public method">
+	<h4 class="member-name">FindOrCreateSamplerState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; FindOrCreateSamplerState(<span class="kw">const</span> <a class="type-ref" href="b3d__SamplerStateCreateInformation.html">SamplerStateCreateInformation</a> &amp;createInformation)</div>
+	<p class="brief">Creates a new sampler state, or returns an existing one if one with the same create information was already created.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the sampler state to create.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateSamplerState" class="member public method">
+	<h4 class="member-name">CreateSamplerState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; CreateSamplerState(<span class="kw">const</span> <a class="type-ref" href="b3d__SamplerStateCreateInformation.html">SamplerStateCreateInformation</a> &amp;createInformation, GpuObjectCreateFlags flags = <a class="type-ref" href="../enums/b3d__GpuObjectCreateFlag.html#val-None">GpuObjectCreateFlag::None</a>) = 0</div>
+	<p class="brief">Creates a sampler state.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the sampler state to create.</dd><dt>flags</dt><dd>Creation flags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateQueryPool" class="member public method">
+	<h4 class="member-name">CreateQueryPool</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuQueryPool.html">render::GpuQueryPool</a>&gt; CreateQueryPool(<span class="kw">const</span> <a class="type-ref" href="b3d__render__GpuQueryPoolCreateInformation.html">render::GpuQueryPoolCreateInformation</a> &amp;createInformation) = 0</div>
+	<p class="brief">Creates a new query pool.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the query pool to create.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateEventQuery" class="member public method">
+	<h4 class="member-name">CreateEventQuery</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__EventQuery.html">render::EventQuery</a>&gt; CreateEventQuery() = 0</div>
+	<p class="brief">Create a new event query.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateGpuProgram" class="member public method">
+	<h4 class="member-name">CreateGpuProgram</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuProgram.html">GpuProgram</a>&gt; CreateGpuProgram(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuProgramCreateInformation.html">GpuProgramCreateInformation</a> &amp;createInformation, GpuObjectCreateFlags flags = <a class="type-ref" href="../enums/b3d__GpuObjectCreateFlag.html#val-None">GpuObjectCreateFlag::None</a>) = 0</div>
+	<p class="brief">Creates a new GPU program using the provided source code.</p>
+	<div class="description"><p>If compilation fails or program is not supported
+<a class="type-ref" href="b3d__GpuProgram.html#mem-public-IsCompiled">GpuProgram::IsCompiled</a>() will return false, and you will be able to retrieve the error message via <a class="type-ref" href="b3d__GpuProgram.html#mem-public-GetCompileErrorMessage">GpuProgram::GetCompileErrorMessage</a>().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the program to create.</dd><dt>flags</dt><dd>Creation flags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateGpuGraphicsPipelineState" class="member public method">
+	<h4 class="member-name">CreateGpuGraphicsPipelineState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuGraphicsPipelineState.html">GpuGraphicsPipelineState</a>&gt; CreateGpuGraphicsPipelineState(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuGraphicsPipelineStateCreateInformation.html">GpuGraphicsPipelineStateCreateInformation</a> &amp;createInformation, GpuObjectCreateFlags flags = <a class="type-ref" href="../enums/b3d__GpuObjectCreateFlag.html#val-None">GpuObjectCreateFlag::None</a>) = 0</div>
+	<p class="brief">Creates a graphics pipeline.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the pipeline to create.</dd><dt>flags</dt><dd>Creation flags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateGpuComputePipelineState" class="member public method">
+	<h4 class="member-name">CreateGpuComputePipelineState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuComputePipelineState.html">GpuComputePipelineState</a>&gt; CreateGpuComputePipelineState(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuComputePipelineStateCreateInformation.html">GpuComputePipelineStateCreateInformation</a> &amp;createInformation, GpuObjectCreateFlags flags = <a class="type-ref" href="../enums/b3d__GpuObjectCreateFlag.html#val-None">GpuObjectCreateFlag::None</a>) = 0</div>
+	<p class="brief">Creates a compute pipeline.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the pipeline to create.</dd><dt>flags</dt><dd>Creation flags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateGpuPipelineParameterLayout" class="member public method">
+	<h4 class="member-name">CreateGpuPipelineParameterLayout</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuPipelineParameterLayout.html">GpuPipelineParameterLayout</a>&gt; CreateGpuPipelineParameterLayout(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuPipelineParameterLayoutCreateInformation.html">GpuPipelineParameterLayoutCreateInformation</a> &amp;createInformation) = 0</div>
+	<p class="brief">Creates a pipeline layout from a set of GPU program parameter descriptions.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Object describing the layout to create.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateGpuPipelineParameterSetLayout" class="member public method">
+	<h4 class="member-name">CreateGpuPipelineParameterSetLayout</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuPipelineParameterSetLayout.html">GpuPipelineParameterSetLayout</a>&gt; CreateGpuPipelineParameterSetLayout(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuProgramParameterDescription.html">GpuProgramParameterDescription</a> &amp;parameterDescription) = 0</div>
+	<p class="brief">Creates a single GPU pipeline parameter set layout from a parameter description.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>parameterDescription</dt><dd>Description of parameters in the set.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> The created set layout.</p>
+	
+</div><div id="mem-public-CreateParameterSetPool" class="member public method">
+	<h4 class="member-name">CreateParameterSetPool</h4>
+	<div class="member-signature"><span class="kw">virtual</span> UPtr&lt;<a class="type-ref" href="b3d__GpuParameterSetPool.html">GpuParameterSetPool</a>&gt; CreateParameterSetPool(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuParameterSetPoolCreateInformation.html">GpuParameterSetPoolCreateInformation</a> &amp;createInformation) = 0</div>
+	<p class="brief">Creates a parameter set pool for allocating GPU parameter sets.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Pool configuration including mode and capacity limits.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Created parameter set pool.</p>
+	
+</div><div id="mem-public-ConvertProjectionMatrix" class="member public method">
+	<h4 class="member-name">ConvertProjectionMatrix</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ConvertProjectionMatrix(<span class="kw">const</span> Matrix4 &amp;input, Matrix4 &amp;output) = 0</div>
+	<p class="brief">Contains a default matrix into a matrix suitable for use by this specific render system.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GenerateUniformBufferInformation" class="member public method">
+	<h4 class="member-name">GenerateUniformBufferInformation</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__GpuUniformBufferInformation.html">GpuUniformBufferInformation</a> GenerateUniformBufferInformation(<span class="kw">const</span> String &amp;name, <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__GpuUniformBufferMemberInformation.html">GpuUniformBufferMemberInformation</a>&gt; &amp;inOutUniforms) = 0</div>
+	<p class="brief">Generates a uniform buffer description and calculates per-uniform offsets for the provided buffer members.</p>
+	<div class="description"><p>The generated offsets are GPU backend specific.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name to assign the uniform block.</dd><dt>inOutUniforms</dt><dd>List of members in the uniform buffer. Only name, type and array size fields need to be
+populated, the rest will be populated when the method returns. If a parameter is a struct
+then the elementSize field needs to be populated with the size of the struct in bytes.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Descriptor for the uniform buffer holding the provided parameters as laid out by the
+active GPU backend's layout.</p>
+	
+</div><div id="mem-public-ConvertTimestampToMilliseconds" class="member public method">
+	<h4 class="member-name">ConvertTimestampToMilliseconds</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">float</span> ConvertTimestampToMilliseconds(<span class="kw">u64</span> timestamp) = 0</div>
+	<p class="brief">Converts a GPU timestamp into a time in milliseconds.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>timestamp</dt><dd>Timestamp as the one retrieved from timestamp GPU query.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Time.html">Time</a> in milliseconds.</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mTransferBufferHelper" class="member protected field">
+	<h4 class="member-name">mTransferBufferHelper</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__GpuTransferBufferHelper.html">GpuTransferBufferHelper</a>&gt; mTransferBufferHelper</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCachedSamplerStates" class="member protected field">
+	<h4 class="member-name">mCachedSamplerStates</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__SamplerStateCreateInformation.html">SamplerStateCreateInformation</a>, SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt;&gt; mCachedSamplerStates</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSamplerStateMutex" class="member protected field">
+	<h4 class="member-name">mSamplerStateMutex</h4>
+	<div class="member-signature">Mutex mSamplerStateMutex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

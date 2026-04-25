@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ResourceListenerManager — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ResourceListenerManager</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ResourceListenerManager">
+		<code>ResourceListenerManager()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--ResourceListenerManager">
+		<code>~ResourceListenerManager() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterListener">
+		<code>RegisterListener(IResourceListener *listener) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterListener">
+		<code>UnregisterListener(IResourceListener *listener) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MarkListenerDirty">
+		<code>MarkListenerDirty(IResourceListener *listener) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyListeners">
+		<code>NotifyListeners(<span class="kw">const</span> UUID &amp;resourceUUID) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateListeners">
+		<code>UpdateListeners() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnResourceLoaded">
+		<code>OnResourceLoaded(<span class="kw">const</span> HResource &amp;resource) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnResourceModified">
+		<code>OnResourceModified(<span class="kw">const</span> HResource &amp;resource) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SendResourceLoaded">
+		<code>SendResourceLoaded(<span class="kw">const</span> HResource &amp;resource) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SendResourceModified">
+		<code>SendResourceModified(<span class="kw">const</span> HResource &amp;resource) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClearDependencies">
+		<code>ClearDependencies(IResourceListener *listener) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddDependencies">
+		<code>AddDependencies(IResourceListener *listener) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResourceLoadedConn">
+		<code>HEvent mResourceLoadedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResourceModifiedConn">
+		<code>HEvent mResourceModifiedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyListeners">
+		<code>Set&lt;IResourceListener *&gt; mDirtyListeners</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mResourceToListenerMap">
+		<code>Map&lt;<span class="kw">u64</span>, Vector&lt;IResourceListener *&gt;&gt; mResourceToListenerMap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mListenerToResourceMap">
+		<code>Map&lt;IResourceListener *, Vector&lt;<span class="kw">u64</span>&gt;&gt; mListenerToResourceMap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLoadedResources">
+		<code>Map&lt;UUID, HResource&gt; mLoadedResources</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mModifiedResources">
+		<code>Map&lt;UUID, HResource&gt; mModifiedResources</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTempResourceBuffer">
+		<code>Vector&lt;HResource&gt; mTempResourceBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTempListenerBuffer">
+		<code>Vector&lt;IResourceListener *&gt; mTempListenerBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>RecursiveMutex mMutex</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Resources.html">Resources</a>
+				
+			
+			/ <span>ResourceListenerManager</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ResourceListenerManager</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;ResourceListenerManager&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles all active implementations of <a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> interface and notifies them when events they're listening
+to occur.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ResourceListenerManager" class="member public method">
+	<h4 class="member-name">ResourceListenerManager</h4>
+	<div class="member-signature">ResourceListenerManager()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--ResourceListenerManager" class="member public method">
+	<h4 class="member-name">~ResourceListenerManager</h4>
+	<div class="member-signature">~ResourceListenerManager() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterListener" class="member public method">
+	<h4 class="member-name">RegisterListener</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterListener(<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *listener)</div>
+	<p class="brief">Register a new listener to notify for events.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterListener" class="member public method">
+	<h4 class="member-name">UnregisterListener</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterListener(<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *listener)</div>
+	<p class="brief">Unregister a listener so it will no longer receive notifications.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MarkListenerDirty" class="member public method">
+	<h4 class="member-name">MarkListenerDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkListenerDirty(<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *listener)</div>
+	<p class="brief">Marks the listener as dirty which forces the manager to updates its internal list of resources for the
+listener.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Refreshes the resource maps based on dirty listeners and sends out the necessary events.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NotifyListeners" class="member public method">
+	<h4 class="member-name">NotifyListeners</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyListeners(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceUUID)</div>
+	<p class="brief">Forces the listener to send out events about the specified resource immediately, instead of waiting for the
+next <a class="type-ref" href="b3d__ResourceListenerManager.html#mem-public-Update">Update</a>() call.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-UpdateListeners" class="member private method">
+	<h4 class="member-name">UpdateListeners</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateListeners()</div>
+	<p class="brief">Refreshes the listener mapping for any listeners marked as dirty.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnResourceLoaded" class="member private method">
+	<h4 class="member-name">OnResourceLoaded</h4>
+	<div class="member-signature"><span class="kw">void</span> OnResourceLoaded(<span class="kw">const</span> HResource &amp;resource)</div>
+	<p class="brief">Triggered by the resources system when a resource has finished loading.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnResourceModified" class="member private method">
+	<h4 class="member-name">OnResourceModified</h4>
+	<div class="member-signature"><span class="kw">void</span> OnResourceModified(<span class="kw">const</span> HResource &amp;resource)</div>
+	<p class="brief">Triggered by the resources system after a resource handle is modified (points to a new resource).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SendResourceLoaded" class="member private method">
+	<h4 class="member-name">SendResourceLoaded</h4>
+	<div class="member-signature"><span class="kw">void</span> SendResourceLoaded(<span class="kw">const</span> HResource &amp;resource)</div>
+	<p class="brief">Sends resource loaded event to all listeners referencing this resource.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SendResourceModified" class="member private method">
+	<h4 class="member-name">SendResourceModified</h4>
+	<div class="member-signature"><span class="kw">void</span> SendResourceModified(<span class="kw">const</span> HResource &amp;resource)</div>
+	<p class="brief">Sends resource modified event to all listeners referencing this resource.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ClearDependencies" class="member private method">
+	<h4 class="member-name">ClearDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearDependencies(<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *listener)</div>
+	<p class="brief">Clears all the stored dependencies for the listener.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AddDependencies" class="member private method">
+	<h4 class="member-name">AddDependencies</h4>
+	<div class="member-signature"><span class="kw">void</span> AddDependencies(<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *listener)</div>
+	<p class="brief">Registers all the resource dependencies for the listener.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mResourceLoadedConn" class="member private field">
+	<h4 class="member-name">mResourceLoadedConn</h4>
+	<div class="member-signature">HEvent mResourceLoadedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mResourceModifiedConn" class="member private field">
+	<h4 class="member-name">mResourceModifiedConn</h4>
+	<div class="member-signature">HEvent mResourceModifiedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyListeners" class="member private field">
+	<h4 class="member-name">mDirtyListeners</h4>
+	<div class="member-signature">Set&lt;<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *&gt; mDirtyListeners</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mResourceToListenerMap" class="member private field">
+	<h4 class="member-name">mResourceToListenerMap</h4>
+	<div class="member-signature">Map&lt;<span class="kw">u64</span>, Vector&lt;<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *&gt;&gt; mResourceToListenerMap</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mListenerToResourceMap" class="member private field">
+	<h4 class="member-name">mListenerToResourceMap</h4>
+	<div class="member-signature">Map&lt;<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *, Vector&lt;<span class="kw">u64</span>&gt;&gt; mListenerToResourceMap</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLoadedResources" class="member private field">
+	<h4 class="member-name">mLoadedResources</h4>
+	<div class="member-signature">Map&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, HResource&gt; mLoadedResources</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mModifiedResources" class="member private field">
+	<h4 class="member-name">mModifiedResources</h4>
+	<div class="member-signature">Map&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, HResource&gt; mModifiedResources</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTempResourceBuffer" class="member private field">
+	<h4 class="member-name">mTempResourceBuffer</h4>
+	<div class="member-signature">Vector&lt;HResource&gt; mTempResourceBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTempListenerBuffer" class="member private field">
+	<h4 class="member-name">mTempListenerBuffer</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a> *&gt; mTempListenerBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">RecursiveMutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

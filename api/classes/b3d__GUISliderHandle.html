@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUISliderHandle — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUISliderHandle</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGuiTypeName">
+		<code><span class="kw">static</span> GetGuiTypeName() -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStyleSheetElement">
+		<code>GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHandlePositionInPercent">
+		<code>GetHandlePositionInPercent() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMinimumStepIncrement">
+		<code>GetMinimumStepIncrement() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHandlePositionInPixels">
+		<code>GetHandlePositionInPixels() <span class="kw">const</span> -&gt; GUIPhysicalUnit</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScrollableLength">
+		<code>GetScrollableLength() <span class="kw">const</span> -&gt; GUIPhysicalUnit</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTotalLength">
+		<code>GetTotalLength() <span class="kw">const</span> -&gt; GUIPhysicalUnit</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMinimumStepIncrement">
+		<code>SetMinimumStepIncrement(<span class="kw">float</span> step) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MoveOneStep">
+		<code>MoveOneStep(<span class="kw">bool</span> forward) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> ContentType &amp;contents, <span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> TInlineArray&lt;GUIOption, 4&gt; &amp;options) -&gt; GUIElementType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnHandleMovedOrResized">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">float</span>, <span class="kw">float</span>)&gt; OnHandleMovedOrResized</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GUISliderHandle">
+		<code>GUISliderHandle(PrivatelyConstruct, GUISliderHandleContent content, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetHandleSizeInPercent">
+		<code>GetHandleSizeInPercent() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetHandleSizeInPixels">
+		<code>GetHandleSizeInPixels() <span class="kw">const</span> -&gt; GUIPhysicalUnit</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetHandleSizeInPercent">
+		<code>SetHandleSizeInPercent(<span class="kw">float</span> percent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetHandlePositionInPercent">
+		<code>SetHandlePositionInPercent(<span class="kw">float</span> percent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetHandlePositionInPixels">
+		<code>SetHandlePositionInPixels(GUIPhysicalUnit position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateUnconstrainedOptimalSize">
+		<code>CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUILogicalSize</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateRenderElements">
+		<code>UpdateRenderElements() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnMouseEvent">
+		<code>DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;ev) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsOnHandle">
+		<code>IsOnHandle(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBackgroundSprite">
+		<code>GUIBackgroundSprite mBackgroundSprite</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFlags">
+		<code>GUISliderHandleFlags mFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHandlePositionInPercent">
+		<code><span class="kw">float</span> mHandlePositionInPercent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHandleSizeInPercent">
+		<code><span class="kw">float</span> mHandleSizeInPercent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMinimumStepIncrement">
+		<code><span class="kw">float</span> mMinimumStepIncrement</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragStartPos">
+		<code>GUIPhysicalUnit mDragStartPos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDragState">
+		<code>DragState mDragState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseOverHandle">
+		<code><span class="kw">bool</span> mMouseOverHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHandleDragged">
+		<code><span class="kw">bool</span> mHandleDragged</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mState">
+		<code>GUIElementState mState</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUISliderHandle</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUISliderHandle</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a>, 
+				
+					<a class="type-ref" href="b3d__TGUIConstructionMethods.html">TGUIConstructionMethods&lt;GUISliderHandle, GUISliderHandleContent&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>A handle that can be dragged from its predefined minimum and maximum position, either horizontally or vertically.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetGuiTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGuiTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> String &amp;GetGuiTypeName()</div>
+	<p class="brief">Returns type name of the GUI element used for finding GUI element styles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStyleSheetElement" class="member public method">
+	<h4 class="member-name">GetStyleSheetElement</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> *GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the name of the GUI element type to be used for style lookup in the style sheet.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHandlePositionInPercent" class="member public method">
+	<h4 class="member-name">GetHandlePositionInPercent</h4>
+	<div class="member-signature"><span class="kw">float</span> GetHandlePositionInPercent() <span class="kw">const</span></div>
+	<p class="brief">Gets the current position of the handle, in percent ranging [0.0f, 1.0f].</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMinimumStepIncrement" class="member public method">
+	<h4 class="member-name">GetMinimumStepIncrement</h4>
+	<div class="member-signature"><span class="kw">float</span> GetMinimumStepIncrement() <span class="kw">const</span></div>
+	<p class="brief">Gets the minimum percentual variation of the handle position</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHandlePositionInPixels" class="member public method">
+	<h4 class="member-name">GetHandlePositionInPixels</h4>
+	<div class="member-signature">GUIPhysicalUnit GetHandlePositionInPixels() <span class="kw">const</span></div>
+	<p class="brief">Returns the position of the slider handle, in pixels.</p>
+	<div class="description"><p>Relative to this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetScrollableLength" class="member public method">
+	<h4 class="member-name">GetScrollableLength</h4>
+	<div class="member-signature">GUIPhysicalUnit GetScrollableLength() <span class="kw">const</span></div>
+	<p class="brief">Returns remaining length of the scrollable area not covered by the handle, in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTotalLength" class="member public method">
+	<h4 class="member-name">GetTotalLength</h4>
+	<div class="member-signature">GUIPhysicalUnit GetTotalLength() <span class="kw">const</span></div>
+	<p class="brief">Returns the total length of the area the handle can move in, in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetMinimumStepIncrement" class="member public method">
+	<h4 class="member-name">SetMinimumStepIncrement</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMinimumStepIncrement(<span class="kw">float</span> step)</div>
+	<p class="brief">Sets a step that defines the minimal increment the value can be increased/decreased by.</p>
+	<div class="description"><p>Set to zero to have no
+step. In percent.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-MoveOneStep" class="member public method">
+	<h4 class="member-name">MoveOneStep</h4>
+	<div class="member-signature"><span class="kw">void</span> MoveOneStep(<span class="kw">bool</span> forward)</div>
+	<p class="brief">Moves the slider handle one step forwards or backwards.</p>
+	<div class="description"><p>Step size is determined by step (if set) or handle size
+otherwise. If
+is true the handle is moved one step forward, otherwise one step backward.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> GUIElementType *Create(<span class="kw">const</span> ContentType &amp;contents, <span class="kw">const</span> String &amp;styleClass, <span class="kw">const</span> TInlineArray&lt;GUIOption, 4&gt; &amp;options)</div>
+	<p class="brief">Creates a new GUI element.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>contents</dt><dd>Structure describing the contents of the GUI element to create.</dd><dt>styleClass</dt><dd>Style class that will be used for determining GUI element visuals from the current style sheet. If no class is provided, default style is determined based on GUI element type.</dd><dt>options</dt><dd>Additional options that control GUI element size and position. This will override options set in the style sheet.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnHandleMovedOrResized" class="member public field">
+	<h4 class="member-name">OnHandleMovedOrResized</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">float</span>, <span class="kw">float</span>)&gt; OnHandleMovedOrResized</div>
+	<p class="brief">Triggered when the user drags the handle.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-internal-GUISliderHandle" class="member internal method">
+	<h4 class="member-name">GUISliderHandle</h4>
+	<div class="member-signature">GUISliderHandle(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>, <a class="type-ref" href="b3d__GUISliderHandleContent.html">GUISliderHandleContent</a> content, <span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetHandleSizeInPercent" class="member internal method">
+	<h4 class="member-name">GetHandleSizeInPercent</h4>
+	<div class="member-signature"><span class="kw">float</span> GetHandleSizeInPercent() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of the slider handle, in percent of the total area.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetHandleSizeInPixels" class="member internal method">
+	<h4 class="member-name">GetHandleSizeInPixels</h4>
+	<div class="member-signature">GUIPhysicalUnit GetHandleSizeInPixels() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of the handle button, in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetHandleSizeInPercent" class="member internal method">
+	<h4 class="member-name">SetHandleSizeInPercent</h4>
+	<div class="member-signature"><span class="kw">void</span> SetHandleSizeInPercent(<span class="kw">float</span> percent)</div>
+	<p class="brief">Size of the handle in percent of the total draggable area, along the handle drag direction.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>percent</dt><dd>Size of the handle, in percent ranging [0.0f, 1.0f]</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-SetHandlePositionInPercent" class="member internal method">
+	<h4 class="member-name">SetHandlePositionInPercent</h4>
+	<div class="member-signature"><span class="kw">void</span> SetHandlePositionInPercent(<span class="kw">float</span> percent)</div>
+	<p class="brief">Moves the handle the the specified position in the handle area.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>percent</dt><dd>Position to move the handle to, in percent ranging [0.0f, 1.0f]</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-SetHandlePositionInPixels" class="member internal method">
+	<h4 class="member-name">SetHandlePositionInPixels</h4>
+	<div class="member-signature"><span class="kw">void</span> SetHandlePositionInPixels(GUIPhysicalUnit position)</div>
+	<p class="brief">Sets the position of the slider handle, in pixels.</p>
+	<div class="description"><p>Relative to this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-CalculateUnconstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-UpdateRenderElements" class="member protected method">
+	<h4 class="member-name">UpdateRenderElements</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateRenderElements() <span class="kw">override</span></div>
+	<p class="brief">Recreates the internal render elements.</p>
+	<div class="description"><p>Must be called before GetRenderElementVertexAndIndexData/FillBuffer if element is dirty.
+Marks the element as non dirty.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-DoOnMouseEvent" class="member private method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;ev) <span class="kw">override</span></div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-IsOnHandle" class="member private method">
+	<h4 class="member-name">IsOnHandle</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsOnHandle(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span></div>
+	<p class="brief">Checks are the specified over the scroll handle.</p>
+	<div class="description"><p>Coordinates are relative to the parent widget.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mBackgroundSprite" class="member private field">
+	<h4 class="member-name">mBackgroundSprite</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIBackgroundSprite.html">GUIBackgroundSprite</a> mBackgroundSprite</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFlags" class="member private field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">GUISliderHandleFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHandlePositionInPercent" class="member private field">
+	<h4 class="member-name">mHandlePositionInPercent</h4>
+	<div class="member-signature"><span class="kw">float</span> mHandlePositionInPercent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHandleSizeInPercent" class="member private field">
+	<h4 class="member-name">mHandleSizeInPercent</h4>
+	<div class="member-signature"><span class="kw">float</span> mHandleSizeInPercent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMinimumStepIncrement" class="member private field">
+	<h4 class="member-name">mMinimumStepIncrement</h4>
+	<div class="member-signature"><span class="kw">float</span> mMinimumStepIncrement</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragStartPos" class="member private field">
+	<h4 class="member-name">mDragStartPos</h4>
+	<div class="member-signature">GUIPhysicalUnit mDragStartPos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDragState" class="member private field">
+	<h4 class="member-name">mDragState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIManager__DragState.html">DragState</a> mDragState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseOverHandle" class="member private field">
+	<h4 class="member-name">mMouseOverHandle</h4>
+	<div class="member-signature"><span class="kw">bool</span> mMouseOverHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHandleDragged" class="member private field">
+	<h4 class="member-name">mHandleDragged</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHandleDragged</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mState" class="member private field">
+	<h4 class="member-name">mState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIElementState.html">GUIElementState</a> mState</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

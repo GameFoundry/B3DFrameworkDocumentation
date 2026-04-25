@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::ecs::RuntimeViewIterator — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RuntimeViewIterator</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RuntimeViewIterator">
+		<code>RuntimeViewIterator() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RuntimeViewIterator-1">
+		<code>RuntimeViewIterator(UnderlyingIterator underlyingIterator, <span class="kw">const</span> TArray&lt;SparseSet *&gt; &amp;includedTypeStorage, <span class="kw">const</span> TArray&lt;SparseSet *&gt; &amp;excludedTypeStorage)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>RuntimeViewIterator &amp;operator++()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code>RuntimeViewIterator operator++(<span class="kw">int</span>)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>RuntimeViewIterator &amp;operator--()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code>RuntimeViewIterator operator--(<span class="kw">int</span>)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>pointer operator-&gt;() <span class="kw">const</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>reference operator*() <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoesEntityMatchFilter">
+		<code>DoesEntityMatchFilter(Entity entity, <span class="kw">const</span> TArray&lt;SparseSet *&gt; &amp;includedTypeStorage, <span class="kw">const</span> TArray&lt;SparseSet *&gt; &amp;excludedTypeStorage) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SeekToNextValidEntry">
+		<code>SeekToNextValidEntry() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SeekToPreviousValidEntry">
+		<code>SeekToPreviousValidEntry() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUnderlyingIterator">
+		<code>UnderlyingIterator mUnderlyingIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIncludedTypeStorage">
+		<code><span class="kw">const</span> TArray&lt;SparseSet *&gt; * mIncludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mExcludedTypeStorage">
+		<code><span class="kw">const</span> TArray&lt;SparseSet *&gt; * mExcludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mStorageMayContainInvalidEntries">
+		<code><span class="kw">bool</span> mStorageMayContainInvalidEntries</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ECS.html">ECS</a>
+				
+			
+			/ <span>RuntimeViewIterator</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">ecs::RuntimeViewIterator</code>
+			</h1>
+			
+			
+			<div class="description"><p>Iterator that iterates over all entities that match the runtime view included</p>
+<p>&amp;
+excluded type filter.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RuntimeViewIterator" class="member public method">
+	<h4 class="member-name">RuntimeViewIterator</h4>
+	<div class="member-signature">RuntimeViewIterator() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RuntimeViewIterator-1" class="member public method">
+	<h4 class="member-name">RuntimeViewIterator</h4>
+	<div class="member-signature">RuntimeViewIterator(UnderlyingIterator underlyingIterator, <span class="kw">const</span> <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *&gt; &amp;includedTypeStorage, <span class="kw">const</span> <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *&gt; &amp;excludedTypeStorage)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator++</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__RuntimeViewIterator.html">RuntimeViewIterator</a> &amp;operator++()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator++</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__RuntimeViewIterator.html">RuntimeViewIterator</a> operator++(<span class="kw">int</span>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator--</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__RuntimeViewIterator.html">RuntimeViewIterator</a> &amp;operator--()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator--</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__RuntimeViewIterator.html">RuntimeViewIterator</a> operator--(<span class="kw">int</span>)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator-&gt;</h4>
+	<div class="member-signature">pointer operator-&gt;() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator*</h4>
+	<div class="member-signature">reference operator*() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-DoesEntityMatchFilter" class="member private method">
+	<h4 class="member-name">DoesEntityMatchFilter</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoesEntityMatchFilter(Entity entity, <span class="kw">const</span> <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *&gt; &amp;includedTypeStorage, <span class="kw">const</span> <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *&gt; &amp;excludedTypeStorage) <span class="kw">const</span></div>
+	<p class="brief">Checks if entity matches the included
+
+&amp;
+excluded type filters.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>entity</dt><dd>Entity to check.</dd><dt>includedTypeStorage</dt><dd>Storages that must contain the entity to pass the filter.</dd><dt>excludedTypeStorage</dt><dd>Storages that must not contain the entity to pass the filter.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SeekToNextValidEntry" class="member private method">
+	<h4 class="member-name">SeekToNextValidEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> SeekToNextValidEntry()</div>
+	<p class="brief">Increments the leading type storage to the next entry and checks if it matches the type filter.</p>
+	<div class="description"><p>If it doesn't match the type
+filter the next entry is searched, and so on until the first matching entry or the end of leading type storage.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SeekToPreviousValidEntry" class="member private method">
+	<h4 class="member-name">SeekToPreviousValidEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> SeekToPreviousValidEntry()</div>
+	<p class="brief">Decrements the leading type storage to the previous entry and checks if it matches the type filter.</p>
+	<div class="description"><p>If it doesn't match the type
+filter the next entry is searched, and so on until the first matching entry or the beginning of leading type storage.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mUnderlyingIterator" class="member private field">
+	<h4 class="member-name">mUnderlyingIterator</h4>
+	<div class="member-signature">UnderlyingIterator mUnderlyingIterator</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIncludedTypeStorage" class="member private field">
+	<h4 class="member-name">mIncludedTypeStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *&gt; * mIncludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mExcludedTypeStorage" class="member private field">
+	<h4 class="member-name">mExcludedTypeStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *&gt; * mExcludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mStorageMayContainInvalidEntries" class="member private field">
+	<h4 class="member-name">mStorageMayContainInvalidEntries</h4>
+	<div class="member-signature"><span class="kw">bool</span> mStorageMayContainInvalidEntries</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

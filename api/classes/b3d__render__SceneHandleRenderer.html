@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::SceneHandleRenderer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneHandleRenderer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneHandleRenderer">
+		<code>SceneHandleRenderer()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Initialize">
+		<code>Initialize(<span class="kw">const</span> Any &amp;data) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Check">
+		<code>Check(<span class="kw">const</span> Camera &amp;camera) <span class="kw">override</span> -&gt; RendererExtensionRequest</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Render">
+		<code>Render(<span class="kw">const</span> Camera &amp;camera, <span class="kw">const</span> RendererViewContext &amp;viewContext) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-QueueForDraw">
+		<code>QueueForDraw(<span class="kw">const</span> SPtr&lt;Camera&gt; &amp;camera, Vector&lt;MeshData&gt; &amp;meshes) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClearQueued">
+		<code>ClearQueued() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mQueuedData">
+		<code>Vector&lt;QueuedData&gt; mQueuedData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaterialParameterAdapters">
+		<code>Vector&lt;SPtr&lt;MaterialParameterAdapter&gt;&gt;[3] mMaterialParameterAdapters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTypeCounters">
+		<code><span class="kw">u32</span>[3] mTypeCounters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaterials">
+		<code>SPtr&lt;Material&gt;[3] mMaterials</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mClearMaterial">
+		<code>SPtr&lt;Material&gt; mClearMaterial</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Handles.html">Handles</a>
+				
+			
+			/ <span>SceneHandleRenderer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::SceneHandleRenderer</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a>
+				
+			</div>
+			
+			<div class="description"><p>Performs rendering of handles on the render thread, managed by the parent <a class="type-ref" href="b3d__SceneHandles.html">SceneHandles</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SceneHandleRenderer" class="member public method">
+	<h4 class="member-name">SceneHandleRenderer</h4>
+	<div class="member-signature">SceneHandleRenderer()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Initialize" class="member private method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;data) <span class="kw">override</span></div>
+	<p class="brief">Called when the renderer extension is first initialized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Destroy" class="member private method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief">Called just before the renderer extension is destroyed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Check" class="member private method">
+	<h4 class="member-name">Check</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RendererExtensionRequest.html">RendererExtensionRequest</a> Check(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera) <span class="kw">override</span></div>
+	<p class="brief">Returns true if the render() method should be called for the provided camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Render" class="member private method">
+	<h4 class="member-name">Render</h4>
+	<div class="member-signature"><span class="kw">void</span> Render(<span class="kw">const</span> <a class="type-ref" href="b3d__Camera.html">Camera</a> &amp;camera, <span class="kw">const</span> <a class="type-ref" href="b3d__render__RendererViewContext.html">RendererViewContext</a> &amp;viewContext) <span class="kw">override</span></div>
+	<p class="brief">Called at the point at which rendering should be performed for the provided camera.</p>
+	<div class="description"><p>Relevant render targets
+are guaranteed to be already bound to the render API, depending on the <a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>. Note that actual structure
+of the render targets depends on the active renderer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__render__Camera.html">Camera</a> through which the renderer is currently rendering.</dd><dt>viewContext</dt><dd>Additional information about the currently rendered view.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-QueueForDraw" class="member private method">
+	<h4 class="member-name">QueueForDraw</h4>
+	<div class="member-signature"><span class="kw">void</span> QueueForDraw(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Camera.html">Camera</a>&gt; &amp;camera, Vector&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt; &amp;meshes)</div>
+	<p class="brief">Queues new data for rendering.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__render__Camera.html">Camera</a> to render to.</dd><dt>meshes</dt><dd>Meshes to render.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-ClearQueued" class="member private method">
+	<h4 class="member-name">ClearQueued</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearQueued()</div>
+	<p class="brief">Deletes any meshes queued for rendering.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mQueuedData" class="member private field">
+	<h4 class="member-name">mQueuedData</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__render__SceneHandleRenderer__QueuedData.html">QueuedData</a>&gt; mQueuedData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaterialParameterAdapters" class="member private field">
+	<h4 class="member-name">mMaterialParameterAdapters</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__MaterialParameterAdapter.html">MaterialParameterAdapter</a>&gt;&gt;[3] mMaterialParameterAdapters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTypeCounters" class="member private field">
+	<h4 class="member-name">mTypeCounters</h4>
+	<div class="member-signature"><span class="kw">u32</span>[3] mTypeCounters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaterials" class="member private field">
+	<h4 class="member-name">mMaterials</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt;[3] mMaterials</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mClearMaterial" class="member private field">
+	<h4 class="member-name">mClearMaterial</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Material.html">Material</a>&gt; mClearMaterial</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PersistentCache — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PersistentCache</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-PersistentCache">
+		<code>PersistentCache(PrivatelyConstruct)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--PersistentCache">
+		<code>~PersistentCache() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize(<span class="kw">const</span> Path &amp;cacheFolder) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMaximumCacheSize">
+		<code>SetMaximumCacheSize(<span class="kw">u64</span> sizeLimitInMb = 2048) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RunEvictionIfRequired">
+		<code>RunEvictionIfRequired() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RunEviction">
+		<code>RunEviction(<span class="kw">u64</span> targetSizeInMb) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetEntry">
+		<code>SetEntry(<span class="kw">const</span> Path &amp;path, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;data, PersistentCachePriority priority = PersistentCachePriority::Normal, <span class="kw">bool</span> blocking = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetEntry">
+		<code>TryGetEntry(<span class="kw">const</span> Path &amp;path) -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create() -&gt; SPtr&lt;PersistentCache&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyOperationDidStart">
+		<code>NotifyOperationDidStart(<span class="kw">const</span> Path &amp;path, CacheOperationType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyOperationWillEnd">
+		<code>NotifyOperationWillEnd(<span class="kw">const</span> Path &amp;path, CacheOperationType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AcquireReadOperation">
+		<code>AcquireReadOperation(<span class="kw">const</span> Path &amp;path) -&gt; TOptional&lt;CacheOperation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AcquireWriteOperation">
+		<code>AcquireWriteOperation(<span class="kw">const</span> Path &amp;path, <span class="kw">bool</span> createNewIfMissing, PersistentCachePriority priority, <span class="kw">bool</span> blocking = <span class="kw">true</span>) -&gt; TOptional&lt;CacheOperation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetPackageForEntry">
+		<code>GetPackageForEntry(<span class="kw">const</span> CacheOperation &amp;operation) <span class="kw">const</span> -&gt; SPtr&lt;Package&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetPackageForEntry">
+		<code>SetPackageForEntry(<span class="kw">const</span> CacheOperation &amp;operation, <span class="kw">const</span> SPtr&lt;Package&gt; &amp;package) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetPackagePathForEntry">
+		<code>GetPackagePathForEntry(<span class="kw">const</span> Path &amp;path) <span class="kw">const</span> -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DeleteEntry">
+		<code>DeleteEntry(<span class="kw">const</span> CacheOperation &amp;operation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WaitForAllOperationsToComplete">
+		<code>WaitForAllOperationsToComplete(Lock &amp;lock) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-WriteDirtyMetaData">
+		<code>WriteDirtyMetaData() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SharedDeleter">
+		<code>SharedDeleter(PersistentCache *cache) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCacheFolder">
+		<code>Path mCacheFolder</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUsedCacheSizeInBytes">
+		<code><span class="kw">u64</span> mUsedCacheSizeInBytes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSizeLimitInBytes">
+		<code><span class="kw">u64</span> mSizeLimitInBytes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEntries">
+		<code>UnorderedMap&lt;Path, CacheEntry&gt; mEntries</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsAnyEntryMetaDataDirty">
+		<code><span class="kw">bool</span> mIsAnyEntryMetaDataDirty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalActiveReadOperationCount">
+		<code><span class="kw">u32</span> mTotalActiveReadOperationCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalActiveWriteOperationCount">
+		<code><span class="kw">u32</span> mTotalActiveWriteOperationCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOperationCompletedSignal">
+		<code>Signal mOperationCompletedSignal</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+			/ <span>PersistentCache</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PersistentCache</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					std::enable_shared_from_this&lt;PersistentCache&gt;
+				
+			</div>
+			
+			<div class="description"><p>Cache that will persist between application runs.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-PersistentCache" class="member public method">
+	<h4 class="member-name">PersistentCache</h4>
+	<div class="member-signature">PersistentCache(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--PersistentCache" class="member public method">
+	<h4 class="member-name">~PersistentCache</h4>
+	<div class="member-signature">~PersistentCache() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;cacheFolder)</div>
+	<p class="brief">Initializes the cache.</p>
+	<div class="description"><p>Must be called at least once before using the cache. Can be called multiple times in which the cache will be reinitialized
+with the provided settings.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>cacheFolder</dt><dd>Absolute path to folder in which the cache will store its contents.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetMaximumCacheSize" class="member public method">
+	<h4 class="member-name">SetMaximumCacheSize</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMaximumCacheSize(<span class="kw">u64</span> sizeLimitInMb = 2048)</div>
+	<p class="brief">Changes the maximum size of the cache.</p>
+	<div class="description"><p>May trigger eviction.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>sizeLimitInMb</dt><dd>Cache size limit in megabytes. The cache will attempt to stay below this number, but may exceed it momentarily if there are a lot of operations in progress and entries cannot be evicted in time.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">To be called every frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RunEvictionIfRequired" class="member public method">
+	<h4 class="member-name">RunEvictionIfRequired</h4>
+	<div class="member-signature"><span class="kw">void</span> RunEvictionIfRequired()</div>
+	<p class="brief">Evicts cache entries if the cache contains more data than it can hold.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RunEviction" class="member public method">
+	<h4 class="member-name">RunEviction</h4>
+	<div class="member-signature"><span class="kw">void</span> RunEviction(<span class="kw">u64</span> targetSizeInMb)</div>
+	<p class="brief">Evicts files from the cache until adequate amount of space has been acquired.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetEntry" class="member public method">
+	<h4 class="member-name">SetEntry</h4>
+	<div class="member-signature"><span class="kw">bool</span> SetEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;data, <a class="type-ref" href="../enums/b3d__PersistentCachePriority.html">PersistentCachePriority</a> priority = <a class="type-ref" href="../enums/b3d__PersistentCachePriority.html#val-Normal">PersistentCachePriority::Normal</a>, <span class="kw">bool</span> blocking = <span class="kw">true</span>)</div>
+	<p class="brief">Adds a new entry to the cache, or overrides an existing one.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> at which to store the data. Relative to the cache folder.</dd><dt>data</dt><dd><a class="type-ref" href="b3d__Any__Data.html">Data</a> to store or null to clear an existing entry.</dd><dt>priority</dt><dd>Priority that determines when is the entry evicted. Entries with lower priority will be evicted before ones with higher priority.</dd><dt>blocking</dt><dd>If false, the entry will not be cleared if there are currently any read or write locks acquired for it (i.e. it's used by another thread).
+Otherwise we will block the calling until the locks are released, and then update the entry.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the entry was added to the cache, or false if the operation failed. Failure can happen if the entry exceeds the size of the cache.</p>
+	
+</div><div id="mem-public-TryGetEntry" class="member public method">
+	<h4 class="member-name">TryGetEntry</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; TryGetEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief">Attempts to retrieve an entry at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> of the entry relative to the cache folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Any__Data.html">Data</a> at the provided path if found or null otherwise.</p>
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__PersistentCache.html">PersistentCache</a>&gt; Create()</div>
+	<p class="brief">Creates a new persistent cache object.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-NotifyOperationDidStart" class="member private method">
+	<h4 class="member-name">NotifyOperationDidStart</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyOperationDidStart(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path, <a class="type-ref" href="../enums/b3d__PersistentCache__CacheOperationType.html">CacheOperationType</a> type)</div>
+	<p class="brief">Notifies the cache that a new <a class="type-ref" href="b3d__PersistentCache__CacheOperation.html">CacheOperation</a> has started.</p>
+	<div class="description"><p>Caller must be holding the cache mutex lock during the call.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-NotifyOperationWillEnd" class="member private method">
+	<h4 class="member-name">NotifyOperationWillEnd</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyOperationWillEnd(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path, <a class="type-ref" href="../enums/b3d__PersistentCache__CacheOperationType.html">CacheOperationType</a> type)</div>
+	<p class="brief">Notifies the cache that a <a class="type-ref" href="b3d__PersistentCache__CacheOperation.html">CacheOperation</a> is about to end.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AcquireReadOperation" class="member private method">
+	<h4 class="member-name">AcquireReadOperation</h4>
+	<div class="member-signature">TOptional&lt;<a class="type-ref" href="b3d__PersistentCache__CacheOperation.html">CacheOperation</a>&gt; AcquireReadOperation(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief">Attempts to acquire a read operation on the provided cache entry.</p>
+	<div class="description"><p>You should only read from a cache entry if there is an active read operation for the entry.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry, relative to the root cache folder.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation if successful, or null otherwise.</p>
+	
+</div><div id="mem-private-AcquireWriteOperation" class="member private method">
+	<h4 class="member-name">AcquireWriteOperation</h4>
+	<div class="member-signature">TOptional&lt;<a class="type-ref" href="b3d__PersistentCache__CacheOperation.html">CacheOperation</a>&gt; AcquireWriteOperation(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path, <span class="kw">bool</span> createNewIfMissing, <a class="type-ref" href="../enums/b3d__PersistentCachePriority.html">PersistentCachePriority</a> priority, <span class="kw">bool</span> blocking = <span class="kw">true</span>)</div>
+	<p class="brief">Attempts to acquire a write operation on the provided cache entry.</p>
+	<div class="description"><p>You should only write to a cache entry if there is an active write operation for the entry.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the entry, relative to the root cache folder.</dd><dt>createNewIfMissing</dt><dd>If the entry doesn't yet exist, this will create a new entry. If not enabled a null operation will be returned for non-existing entries.</dd><dt>priority</dt><dd>If creating a new entry, priority to use when creating it.</dd><dt>blocking</dt><dd>If true, the calling thread will block until all other operations on the resource complete. If false, the method with fail to acquire an operation if there are any other operation in progress.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation if successful, or null otherwise.</p>
+	
+</div><div id="mem-private-GetPackageForEntry" class="member private method">
+	<h4 class="member-name">GetPackageForEntry</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Package.html">Package</a>&gt; GetPackageForEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__PersistentCache__CacheOperation.html">CacheOperation</a> &amp;operation) <span class="kw">const</span></div>
+	<p class="brief">Retrieves a package in which the cache entry is stored.</p>
+	<div class="description"><p>Caller must acquire a read operation for the entry beforehand.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SetPackageForEntry" class="member private method">
+	<h4 class="member-name">SetPackageForEntry</h4>
+	<div class="member-signature"><span class="kw">bool</span> SetPackageForEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__PersistentCache__CacheOperation.html">CacheOperation</a> &amp;operation, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Package.html">Package</a>&gt; &amp;package)</div>
+	<p class="brief">Adds a new package to the cache.</p>
+	<div class="description"><p>Caller must acquire a write operation for the entry beforehand. Will trigger eviction if the cache is full. Returns false if the entry doesn't fit into the cache.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetPackagePathForEntry" class="member private method">
+	<h4 class="member-name">GetPackagePathForEntry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> GetPackagePathForEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path) <span class="kw">const</span></div>
+	<p class="brief">Converts a path of a cache entry (relative to the cache) to an absolute path the package is being stored at in the file system.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DeleteEntry" class="member private method">
+	<h4 class="member-name">DeleteEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> DeleteEntry(<span class="kw">const</span> <a class="type-ref" href="b3d__PersistentCache__CacheOperation.html">CacheOperation</a> &amp;operation)</div>
+	<p class="brief">Deletes a cache entry associated with the provided operation.</p>
+	<div class="description"><p>Operation must be have a Write type.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-WaitForAllOperationsToComplete" class="member private method">
+	<h4 class="member-name">WaitForAllOperationsToComplete</h4>
+	<div class="member-signature"><span class="kw">void</span> WaitForAllOperationsToComplete(Lock &amp;lock)</div>
+	<p class="brief">Waits for both read and write operation to complete for all cache entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-WriteDirtyMetaData" class="member private method">
+	<h4 class="member-name">WriteDirtyMetaData</h4>
+	<div class="member-signature"><span class="kw">void</span> WriteDirtyMetaData()</div>
+	<p class="brief">Iterates over all entries with dirty meta-data, and writes the meta-data into their packages.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SharedDeleter" class="member private method">
+	<h4 class="member-name">SharedDeleter</h4>
+	<div class="member-signature"><span class="kw">void</span> SharedDeleter(<a class="type-ref" href="b3d__PersistentCache.html">PersistentCache</a> *cache)</div>
+	<p class="brief">Called when the shared pointer to this goes out of scope.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCacheFolder" class="member private field">
+	<h4 class="member-name">mCacheFolder</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> mCacheFolder</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUsedCacheSizeInBytes" class="member private field">
+	<h4 class="member-name">mUsedCacheSizeInBytes</h4>
+	<div class="member-signature"><span class="kw">u64</span> mUsedCacheSizeInBytes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSizeLimitInBytes" class="member private field">
+	<h4 class="member-name">mSizeLimitInBytes</h4>
+	<div class="member-signature"><span class="kw">u64</span> mSizeLimitInBytes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mEntries" class="member private field">
+	<h4 class="member-name">mEntries</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__Path.html">Path</a>, <a class="type-ref" href="b3d__PersistentCache__CacheEntry.html">CacheEntry</a>&gt; mEntries</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsAnyEntryMetaDataDirty" class="member private field">
+	<h4 class="member-name">mIsAnyEntryMetaDataDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsAnyEntryMetaDataDirty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTotalActiveReadOperationCount" class="member private field">
+	<h4 class="member-name">mTotalActiveReadOperationCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTotalActiveReadOperationCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTotalActiveWriteOperationCount" class="member private field">
+	<h4 class="member-name">mTotalActiveWriteOperationCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTotalActiveWriteOperationCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOperationCompletedSignal" class="member private field">
+	<h4 class="member-name">mOperationCompletedSignal</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Signal.html">Signal</a> mOperationCompletedSignal</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

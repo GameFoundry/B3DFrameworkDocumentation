@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TChunkedArray — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TChunkedArray</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TChunkedArray-Type--PageSize-">
+		<code>TChunkedArray&lt;Type, PageSize&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TChunkedArray-Type--PageSize--1">
+		<code>TChunkedArray&lt;Type, PageSize&gt;(<span class="kw">const</span> TChunkedArray&lt;Type, PageSize&gt; &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TChunkedArray-Type--PageSize--2">
+		<code>TChunkedArray&lt;Type, PageSize&gt;(TChunkedArray&lt;Type, PageSize&gt; &amp;&amp;other) <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TChunkedArray-Type--PageSize--3">
+		<code>TChunkedArray&lt;Type, PageSize&gt;(<span class="kw">u64</span> size, <span class="kw">const</span> Type &amp;value = Type())</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TChunkedArray-Type--PageSize--4">
+		<code>TChunkedArray&lt;Type, PageSize&gt;(std::initializer_list&lt;Type&gt; list)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TChunkedArray-Type--PageSize-">
+		<code>~TChunkedArray&lt;Type, PageSize&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin">
+		<code>Begin() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End">
+		<code>End() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin-1">
+		<code>Begin() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End-1">
+		<code>End() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RBegin">
+		<code>RBegin() -&gt; ReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-REnd">
+		<code>REnd() -&gt; ReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RBegin-1">
+		<code>RBegin() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-REnd-1">
+		<code>REnd() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add">
+		<code>Add(<span class="kw">const</span> Type &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Add-1">
+		<code>Add(Type &amp;&amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Pop">
+		<code>Pop() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Size">
+		<code>Size() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Empty">
+		<code>Empty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Capacity">
+		<code>Capacity() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Resize">
+		<code>Resize(<span class="kw">u64</span> newSize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Resize-1">
+		<code>Resize(<span class="kw">u64</span> newSize, <span class="kw">const</span> Type &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reserve">
+		<code>Reserve(<span class="kw">u64</span> capacity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Shrink">
+		<code>Shrink() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-push_back">
+		<code>push_back(<span class="kw">const</span> Type &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-push_back-1">
+		<code>push_back(Type &amp;&amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-pop_back">
+		<code>pop_back() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-size">
+		<code>size() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-empty">
+		<code>empty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-resize">
+		<code>resize(<span class="kw">u64</span> newSize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-resize-1">
+		<code>resize(<span class="kw">u64</span> newSize, <span class="kw">const</span> Type &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-reserve">
+		<code>reserve(<span class="kw">u64</span> capacity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin">
+		<code>begin() -&gt; iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end">
+		<code>end() -&gt; iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin-1">
+		<code>begin() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end-1">
+		<code>end() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rbegin">
+		<code>rbegin() -&gt; reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rend">
+		<code>rend() -&gt; reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rbegin-1">
+		<code>rbegin() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rend-1">
+		<code>rend() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>TChunkedArray&lt;Type, PageSize&gt; &amp;operator=(<span class="kw">const</span> TChunkedArray&lt;Type, PageSize&gt; &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>TChunkedArray&lt;Type, PageSize&gt; &amp;operator=(TChunkedArray&lt;Type, PageSize&gt; &amp;&amp;other) <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--">
+		<code>Type &amp;operator[](<span class="kw">u64</span> index)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator---1">
+		<code><span class="kw">const</span> Type &amp;operator[](<span class="kw">u64</span> index) <span class="kw">const</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetElement">
+		<code>GetElement(<span class="kw">u64</span> index) -&gt; Type &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetElement-1">
+		<code>GetElement(<span class="kw">u64</span> index) <span class="kw">const</span> -&gt; <span class="kw">const</span> Type &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-EnsureCapacity">
+		<code>EnsureCapacity(<span class="kw">u64</span> requiredSize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FreeAllPages">
+		<code>FreeAllPages() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DestructRange">
+		<code>DestructRange(<span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CopyConstructRange">
+		<code>CopyConstructRange(<span class="kw">const</span> TChunkedArray&lt;Type, PageSize&gt; &amp;other, <span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CopyAssignRange">
+		<code>CopyAssignRange(<span class="kw">const</span> TChunkedArray&lt;Type, PageSize&gt; &amp;other, <span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DefaultConstructRange">
+		<code>DefaultConstructRange(<span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-FillConstructRange">
+		<code>FillConstructRange(<span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex, <span class="kw">const</span> Type &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPages">
+		<code>TArray&lt;Type *&gt; mPages</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSize">
+		<code><span class="kw">u64</span> mSize</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Containers.html">Containers</a>
+				
+			
+			/ <span>TChunkedArray</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TChunkedArray</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename Type, u64 PageSize = 1024&gt;</code></div>
+			
+			
+			<div class="description"><p>A dynamically-growing array that stores elements in fixed-size pages (chunks) rather than a single contiguous
+buffer.</p>
+<p>Growth only allocates a new page — existing data is never copied or moved. This makes it ideal for
+large arrays that grow incrementally.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>Type</code></th><td><p><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> type.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>PageSize</code></th><td><p>Number of elements per page. Must be a power of two.</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-TChunkedArray-Type--PageSize-" class="member public method">
+	<h4 class="member-name">TChunkedArray&lt;Type, PageSize&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TChunkedArray-Type--PageSize--1" class="member public method">
+	<h4 class="member-name">TChunkedArray&lt;Type, PageSize&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt;(<span class="kw">const</span> <a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;Type, PageSize&gt; &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TChunkedArray-Type--PageSize--2" class="member public method">
+	<h4 class="member-name">TChunkedArray&lt;Type, PageSize&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt;(<a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;Type, PageSize&gt; &amp;&amp;other) <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TChunkedArray-Type--PageSize--3" class="member public method">
+	<h4 class="member-name">TChunkedArray&lt;Type, PageSize&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt;(<span class="kw">u64</span> size, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;value = <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>())</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TChunkedArray-Type--PageSize--4" class="member public method">
+	<h4 class="member-name">TChunkedArray&lt;Type, PageSize&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt;(std::initializer_list&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>&gt; list)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TChunkedArray-Type--PageSize-" class="member public method">
+	<h4 class="member-name">~TChunkedArray&lt;Type, PageSize&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Begin" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">Iterator Begin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-End" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">Iterator End()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Begin-1" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">ConstIterator Begin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-End-1" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">ConstIterator End() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RBegin" class="member public method">
+	<h4 class="member-name">RBegin</h4>
+	<div class="member-signature">ReverseIterator RBegin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-REnd" class="member public method">
+	<h4 class="member-name">REnd</h4>
+	<div class="member-signature">ReverseIterator REnd()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RBegin-1" class="member public method">
+	<h4 class="member-name">RBegin</h4>
+	<div class="member-signature">ConstReverseIterator RBegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-REnd-1" class="member public method">
+	<h4 class="member-name">REnd</h4>
+	<div class="member-signature">ConstReverseIterator REnd() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Add" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;value)</div>
+	<p class="brief">Appends an element by copy.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Add-1" class="member public method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;&amp;value)</div>
+	<p class="brief">Appends an element by move.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Pop" class="member public method">
+	<h4 class="member-name">Pop</h4>
+	<div class="member-signature"><span class="kw">void</span> Pop()</div>
+	<p class="brief">Removes and destructs the last element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Size" class="member public method">
+	<h4 class="member-name">Size</h4>
+	<div class="member-signature"><span class="kw">u64</span> Size() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Empty" class="member public method">
+	<h4 class="member-name">Empty</h4>
+	<div class="member-signature"><span class="kw">bool</span> Empty() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the array is empty.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Capacity" class="member public method">
+	<h4 class="member-name">Capacity</h4>
+	<div class="member-signature"><span class="kw">u64</span> Capacity() <span class="kw">const</span></div>
+	<p class="brief">Returns the current capacity (number of allocated element slots).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Resize" class="member public method">
+	<h4 class="member-name">Resize</h4>
+	<div class="member-signature"><span class="kw">void</span> Resize(<span class="kw">u64</span> newSize)</div>
+	<p class="brief">Resizes the array.</p>
+	<div class="description"><p>New elements are value-initialized. If the new size is smaller, trailing elements
+are destructed. Pages are not freed (use <a class="type-ref" href="b3d__TChunkedArray.html#mem-public-Shrink">Shrink</a>() for that).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Resize-1" class="member public method">
+	<h4 class="member-name">Resize</h4>
+	<div class="member-signature"><span class="kw">void</span> Resize(<span class="kw">u64</span> newSize, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;value)</div>
+	<p class="brief">Resizes the array, initializing new elements with .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Reserve" class="member public method">
+	<h4 class="member-name">Reserve</h4>
+	<div class="member-signature"><span class="kw">void</span> Reserve(<span class="kw">u64</span> capacity)</div>
+	<p class="brief">Pre-allocates pages to hold at least
+elements.</p>
+	<div class="description"><p>Does not change size.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Shrink" class="member public method">
+	<h4 class="member-name">Shrink</h4>
+	<div class="member-signature"><span class="kw">void</span> Shrink()</div>
+	<p class="brief">Frees any unused trailing pages beyond what is needed for the current size.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Destructs all elements and frees all pages.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-push_back" class="member public method">
+	<h4 class="member-name">push_back</h4>
+	<div class="member-signature"><span class="kw">void</span> push_back(<span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-push_back-1" class="member public method">
+	<h4 class="member-name">push_back</h4>
+	<div class="member-signature"><span class="kw">void</span> push_back(<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;&amp;value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-pop_back" class="member public method">
+	<h4 class="member-name">pop_back</h4>
+	<div class="member-signature"><span class="kw">void</span> pop_back()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-size" class="member public method">
+	<h4 class="member-name">size</h4>
+	<div class="member-signature"><span class="kw">u64</span> size() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-empty" class="member public method">
+	<h4 class="member-name">empty</h4>
+	<div class="member-signature"><span class="kw">bool</span> empty() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-resize" class="member public method">
+	<h4 class="member-name">resize</h4>
+	<div class="member-signature"><span class="kw">void</span> resize(<span class="kw">u64</span> newSize)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-resize-1" class="member public method">
+	<h4 class="member-name">resize</h4>
+	<div class="member-signature"><span class="kw">void</span> resize(<span class="kw">u64</span> newSize, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-reserve" class="member public method">
+	<h4 class="member-name">reserve</h4>
+	<div class="member-signature"><span class="kw">void</span> reserve(<span class="kw">u64</span> capacity)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">iterator begin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">iterator end()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin-1" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">const_iterator begin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end-1" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">const_iterator end() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rbegin" class="member public method">
+	<h4 class="member-name">rbegin</h4>
+	<div class="member-signature">reverse_iterator rbegin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rend" class="member public method">
+	<h4 class="member-name">rend</h4>
+	<div class="member-signature">reverse_iterator rend()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rbegin-1" class="member public method">
+	<h4 class="member-name">rbegin</h4>
+	<div class="member-signature">const_reverse_iterator rbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rend-1" class="member public method">
+	<h4 class="member-name">rend</h4>
+	<div class="member-signature">const_reverse_iterator rend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt; &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;Type, PageSize&gt; &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a>, PageSize&gt; &amp;operator=(<a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;Type, PageSize&gt; &amp;&amp;other) <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;operator[](<span class="kw">u64</span> index)</div>
+	<p class="brief">Returns a reference to the element at the given index.</p>
+	<div class="description"><p>No bounds checking.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-operator---1" class="member public method">
+	<h4 class="member-name">operator[]</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;operator[](<span class="kw">u64</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns a const reference to the element at the given index.</p>
+	<div class="description"><p>No bounds checking.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetElement" class="member private method">
+	<h4 class="member-name">GetElement</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;GetElement(<span class="kw">u64</span> index)</div>
+	<p class="brief">Returns a reference to the element at index (raw, no construction/destruction).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetElement-1" class="member private method">
+	<h4 class="member-name">GetElement</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;GetElement(<span class="kw">u64</span> index) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-EnsureCapacity" class="member private method">
+	<h4 class="member-name">EnsureCapacity</h4>
+	<div class="member-signature"><span class="kw">void</span> EnsureCapacity(<span class="kw">u64</span> requiredSize)</div>
+	<p class="brief">Ensures enough pages are allocated to hold at least
+elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FreeAllPages" class="member private method">
+	<h4 class="member-name">FreeAllPages</h4>
+	<div class="member-signature"><span class="kw">void</span> FreeAllPages()</div>
+	<p class="brief">Frees all page allocations and clears the page array.</p>
+	<div class="description"><p>Does not destruct elements.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DestructRange" class="member private method">
+	<h4 class="member-name">DestructRange</h4>
+	<div class="member-signature"><span class="kw">void</span> DestructRange(<span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex)</div>
+	<p class="brief">Destructs elements in the range [startIndex, endIndex) using per-page iteration.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CopyConstructRange" class="member private method">
+	<h4 class="member-name">CopyConstructRange</h4>
+	<div class="member-signature"><span class="kw">void</span> CopyConstructRange(<span class="kw">const</span> <a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;Type, PageSize&gt; &amp;other, <span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex)</div>
+	<p class="brief">Copy-constructs elements from
+in the range [startIndex, endIndex) into uninitialized memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CopyAssignRange" class="member private method">
+	<h4 class="member-name">CopyAssignRange</h4>
+	<div class="member-signature"><span class="kw">void</span> CopyAssignRange(<span class="kw">const</span> <a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;Type, PageSize&gt; &amp;other, <span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex)</div>
+	<p class="brief">Copy-assigns elements from
+in the range [startIndex, endIndex) over already-constructed elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DefaultConstructRange" class="member private method">
+	<h4 class="member-name">DefaultConstructRange</h4>
+	<div class="member-signature"><span class="kw">void</span> DefaultConstructRange(<span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex)</div>
+	<p class="brief">Value-initializes (default-constructs) elements in the range [startIndex, endIndex) in uninitialized memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-FillConstructRange" class="member private method">
+	<h4 class="member-name">FillConstructRange</h4>
+	<div class="member-signature"><span class="kw">void</span> FillConstructRange(<span class="kw">u64</span> startIndex, <span class="kw">u64</span> endIndex, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> &amp;value)</div>
+	<p class="brief">Copy-constructs elements in the range [startIndex, endIndex) from
+in uninitialized memory.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mPages" class="member private field">
+	<h4 class="member-name">mPages</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> *&gt; mPages</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSize" class="member private field">
+	<h4 class="member-name">mSize</h4>
+	<div class="member-signature"><span class="kw">u64</span> mSize</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

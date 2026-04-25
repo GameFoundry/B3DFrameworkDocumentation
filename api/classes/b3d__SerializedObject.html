@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::SerializedObject — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SerializedObject</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRootTypeId">
+		<code>GetRootTypeId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clone">
+		<code>Clone(<span class="kw">bool</span> cloneData = <span class="kw">true</span>) <span class="kw">override</span> -&gt; SPtr&lt;ISerialized&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateHash">
+		<code>CalculateHash() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Equals">
+		<code>Equals(<span class="kw">const</span> SPtr&lt;ISerialized&gt; &amp;other) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Decode">
+		<code>Decode(RTTIOperationContext &amp;context) <span class="kw">const</span> -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(IReflectable &amp;object, SerializedObjectEncodeFlags flags = SerializedObjectEncodeFlags()) -&gt; SPtr&lt;SerializedObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--ISerialized">
+		<code><span class="kw">virtual</span> ~ISerialized() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SubObjects">
+		<code>Vector&lt;SerializedSubObject&gt; SubObjects</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>SerializedObject</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">SerializedObject</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>
+				
+			</div>
+			
+			<div class="description"><p>Represents a serialized version of an <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object.</p>
+<p><a class="type-ref" href="b3d__Any__Data.html">Data</a> for all leaf fields will be serialized into raw
+memory but complex objects, their references and fields are available as their own serialized objects and can be
+iterated over, viewed, compared or modified. Serialized object can later be decoded back into a <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetRootTypeId" class="member public method">
+	<h4 class="member-name">GetRootTypeId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRootTypeId() <span class="kw">const</span></div>
+	<p class="brief">Returns the RTTI type ID for the most-derived class of this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clone" class="member public method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; Clone(<span class="kw">bool</span> cloneData = <span class="kw">true</span>) <span class="kw">override</span></div>
+	<p class="brief">Performs a deep clone of this object any any potential child objects.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>cloneData</dt><dd>If true the data contained by the objects will be cloned as well, instead of just
+meta-data. If false then both the original and the cloned instances will point to the
+same instances of data. The original will retain data ownership and it will go out of
+scope when the original does.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CalculateHash" class="member public method">
+	<h4 class="member-name">CalculateHash</h4>
+	<div class="member-signature"><span class="kw">u64</span> CalculateHash() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the hash value of the contained data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Equals" class="member public method">
+	<h4 class="member-name">Equals</h4>
+	<div class="member-signature"><span class="kw">bool</span> Equals(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ISerialized.html">ISerialized</a>&gt; &amp;other) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks if this value matches the other provided value.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Decode" class="member public method">
+	<h4 class="member-name">Decode</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; Decode(<a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context) <span class="kw">const</span></div>
+	<p class="brief">Decodes the serialized object back into its original <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> object form.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>context</dt><dd>Object that will be passed along to all RTTI type objects through their notify callbacks. Can be used for controlling
+serialization, maintaining state or sharing information between objects during serialization.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a>&gt; Create(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, SerializedObjectEncodeFlags flags = SerializedObjectEncodeFlags())</div>
+	<p class="brief">Serializes the provided object and returns its <a class="type-ref" href="b3d__SerializedObject.html">SerializedObject</a> representation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Object to serialize.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> used for controlling the serialization process.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Serialized version of .</p>
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public--ISerialized" class="member public method">
+	<h4 class="member-name">~ISerialized</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~ISerialized() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-SubObjects" class="member public field">
+	<h4 class="member-name">SubObjects</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__SerializedSubObject.html">SerializedSubObject</a>&gt; SubObjects</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SceneObject — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneObject</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SceneObject">
+		<code>~SceneObject() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags = 0) -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy(<span class="kw">bool</span> immediate = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHandle">
+		<code>GetHandle() <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrefabResourceId">
+		<code>GetPrefabResourceId() <span class="kw">const</span> -&gt; <span class="kw">const</span> UUID &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrefabVersion">
+		<code>GetPrefabVersion() <span class="kw">const</span> -&gt; <span class="kw">const</span> UUID &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPrefabInstanceRoot">
+		<code>IsPrefabInstanceRoot() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrefabInstanceRoot">
+		<code>GetPrefabInstanceRoot() <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BreakPrefabLink">
+		<code>BreakPrefabLink() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasFlag">
+		<code>HasFlag(SceneObjectFlag flag) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTransform">
+		<code>GetTransform() <span class="kw">const</span> -&gt; <span class="kw">const</span> Transform &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateWorldTransformIfDirty">
+		<code>UpdateWorldTransformIfDirty() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLocalTransform">
+		<code>GetLocalTransform() <span class="kw">const</span> -&gt; <span class="kw">const</span> Transform &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLocalTransform">
+		<code>SetLocalTransform(<span class="kw">const</span> Transform &amp;transform) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPosition">
+		<code>SetPosition(<span class="kw">const</span> Vector3 &amp;position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetWorldPosition">
+		<code>SetWorldPosition(<span class="kw">const</span> Vector3 &amp;position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRotation">
+		<code>SetRotation(<span class="kw">const</span> Quaternion &amp;rotation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetWorldRotation">
+		<code>SetWorldRotation(<span class="kw">const</span> Quaternion &amp;rotation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetScale">
+		<code>SetScale(<span class="kw">const</span> Vector3 &amp;scale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetWorldScale">
+		<code>SetWorldScale(<span class="kw">const</span> Vector3 &amp;scale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LookAt">
+		<code>LookAt(<span class="kw">const</span> Vector3 &amp;location, <span class="kw">const</span> Vector3 &amp;up = Vector3::kUnitY) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWorldMatrix">
+		<code>GetWorldMatrix() <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInvWorldMatrix">
+		<code>GetInvWorldMatrix() <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLocalMatrix">
+		<code>GetLocalMatrix() <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Move">
+		<code>Move(<span class="kw">const</span> Vector3 &amp;vec) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MoveRelative">
+		<code>MoveRelative(<span class="kw">const</span> Vector3 &amp;vec) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetForward">
+		<code>SetForward(<span class="kw">const</span> Vector3 &amp;forwardDir) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rotate">
+		<code>Rotate(<span class="kw">const</span> Vector3 &amp;axis, <span class="kw">const</span> Radian &amp;angle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rotate-1">
+		<code>Rotate(<span class="kw">const</span> Quaternion &amp;q) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Roll">
+		<code>Roll(<span class="kw">const</span> Radian &amp;angle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Yaw">
+		<code>Yaw(<span class="kw">const</span> Radian &amp;angle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Pitch">
+		<code>Pitch(<span class="kw">const</span> Radian &amp;angle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTransformHash">
+		<code>GetTransformHash() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateECSEntity">
+		<code>CreateECSEntity(ecs::Registry *registry) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetParent">
+		<code>SetParent(<span class="kw">const</span> HSceneObject &amp;parent, <span class="kw">bool</span> keepWorldTransform = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParent">
+		<code>GetParent() <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetChild">
+		<code>GetChild(<span class="kw">u32</span> idx) <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IndexOfChild">
+		<code>IndexOfChild(<span class="kw">const</span> HSceneObject &amp;child) <span class="kw">const</span> -&gt; <span class="kw">int</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetChildCount">
+		<code>GetChildCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IterateHierarchy">
+		<code>IterateHierarchy(<span class="kw">const</span> Function&lt;<span class="kw">bool</span> (<span class="kw">const</span> HSceneObject &amp;)&gt; &amp;onSceneObjectFound, <span class="kw">const</span> Function&lt;<span class="kw">void</span> (<span class="kw">const</span> HComponent &amp;)&gt; &amp;onComponentFound, <span class="kw">bool</span> visitSelf = <span class="kw">true</span>) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScene">
+		<code>GetScene() <span class="kw">const</span> -&gt; SPtr&lt;SceneInstance&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindPath">
+		<code>FindPath(<span class="kw">const</span> String &amp;path) <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindChild">
+		<code>FindChild(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> recursive = <span class="kw">true</span>) -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindChildren">
+		<code>FindChildren(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> recursive = <span class="kw">true</span>) -&gt; Vector&lt;HSceneObject&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetActive">
+		<code>SetActive(<span class="kw">bool</span> active) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetActive">
+		<code>GetActive(<span class="kw">bool</span> self = <span class="kw">false</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMobility">
+		<code>SetMobility(ObjectMobility mobility) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMobility">
+		<code>GetMobility() <span class="kw">const</span> -&gt; ObjectMobility</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clone">
+		<code>Clone() -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddComponent">
+		<code>AddComponent(<span class="kw">u32</span> typeId) -&gt; HComponent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetComponent">
+		<code>GetComponent(RTTIType *type) <span class="kw">const</span> -&gt; HComponent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetComponents">
+		<code>GetComponents() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;HComponent&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetOwnerCollection">
+		<code>SetOwnerCollection(<span class="kw">const</span> SPtr&lt;GameObjectCollection&gt; &amp;collection) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Initialize">
+		<code>Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetPrefabResourceId">
+		<code>SetPrefabResourceId(<span class="kw">const</span> UUID &amp;id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ClearPrefabDelta">
+		<code>ClearPrefabDelta() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetPrefabDelta">
+		<code>GetPrefabDelta() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;SceneObjectHierarchyDelta&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetPrefabDelta">
+		<code>SetPrefabDelta(<span class="kw">const</span> SPtr&lt;SceneObjectHierarchyDelta&gt; &amp;delta) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetPrefabVersion">
+		<code>SetPrefabVersion(<span class="kw">const</span> UUID &amp;version) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetFlags">
+		<code>SetFlags(SceneObjectFlags flags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UnsetFlags">
+		<code>UnsetFlags(SceneObjectFlags flags) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ClearParent">
+		<code>ClearParent() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Clone-1">
+		<code>Clone(<span class="kw">const</span> SPtr&lt;GameObjectCollection&gt; &amp;cloneOwnerCollection, <span class="kw">bool</span> preserveIds = <span class="kw">false</span>) -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Clone-2">
+		<code>Clone(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;cloneSceneInstance, <span class="kw">bool</span> initialize = <span class="kw">true</span>, <span class="kw">bool</span> preserveIds = <span class="kw">false</span>) -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetMutableComponents">
+		<code>GetMutableComponents() -&gt; Vector&lt;HComponent&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RemoveComponent">
+		<code>RemoveComponent(<span class="kw">const</span> HComponent &amp;component) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SceneObject">
+		<code>SceneObject(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateInternal">
+		<code><span class="kw">static</span> CreateInternal(<span class="kw">const</span> SPtr&lt;GameObjectCollection&gt; &amp;ownerCollection, <span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags = 0) -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateInternal-1">
+		<code><span class="kw">static</span> CreateInternal(<span class="kw">const</span> SPtr&lt;GameObjectCollection&gt; &amp;ownerCollection, <span class="kw">const</span> SPtr&lt;SceneObject&gt; &amp;sceneObject) -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DestroyImmediate">
+		<code>DestroyImmediate() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-QueueForDestroy">
+		<code>QueueForDestroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddMobilityTag">
+		<code>AddMobilityTag(ObjectMobility mobility) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsMovable">
+		<code>IsMovable() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetMutableLocalTransform">
+		<code>GetMutableLocalTransform() -&gt; Transform &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetMutableWorldTransform">
+		<code>GetMutableWorldTransform() -&gt; Transform &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateHierarchyDepthFromParent">
+		<code>UpdateHierarchyDepthFromParent() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateHierarchyDepthRecursive">
+		<code>UpdateHierarchyDepthRecursive(<span class="kw">u16</span> hierarchyDepth) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyTransformChanged">
+		<code>NotifyTransformChanged(TransformChangedFlags flags) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateWorldTransform">
+		<code>UpdateWorldTransform() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetParentInternal">
+		<code>SetParentInternal(<span class="kw">const</span> HSceneObject &amp;parent, <span class="kw">bool</span> keepWorldTransform = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetScene">
+		<code>SetScene(<span class="kw">const</span> SPtr&lt;SceneInstance&gt; &amp;scene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddChild">
+		<code>AddChild(<span class="kw">const</span> HSceneObject &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RemoveChild">
+		<code>RemoveChild(<span class="kw">const</span> HSceneObject &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetActiveHierarchy">
+		<code>SetActiveHierarchy(<span class="kw">bool</span> active, <span class="kw">bool</span> triggerEvents = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RegisterComponentWithOwnerCollection">
+		<code>RegisterComponentWithOwnerCollection(<span class="kw">const</span> SPtr&lt;Component&gt; &amp;component) -&gt; HComponent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalAddComponent">
+		<code>InternalAddComponent(<span class="kw">const</span> HComponent &amp;component, <span class="kw">bool</span> initialize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalAddComponent-1">
+		<code>InternalAddComponent(<span class="kw">const</span> SPtr&lt;Component&gt; &amp;component, <span class="kw">bool</span> initialize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabResourceId">
+		<code>UUID mPrefabResourceId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabVersion">
+		<code>UUID mPrefabVersion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabDelta">
+		<code>SPtr&lt;SceneObjectHierarchyDelta&gt; mPrefabDelta</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFlags">
+		<code>SceneObjectFlags mFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDirtyHash">
+		<code><span class="kw">u32</span> mDirtyHash</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParentScene">
+		<code>WeakSPtr&lt;SceneInstance&gt; mParentScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParent">
+		<code>HSceneObject mParent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mChildren">
+		<code>Vector&lt;HSceneObject&gt; mChildren</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mComponents">
+		<code>Vector&lt;HComponent&gt; mComponents</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>SceneObject</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SceneObject</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GameObject.html">GameObject</a>
+				
+			</div>
+			
+			<div class="description"><p>An object in the scene graph.</p>
+<p>It has a transform object that allows it to be positioned, scaled and rotated. It can
+have other scene objects as children, and will have a scene object as a parent, in which case transform changes
+to the parent are reflected to the child scene objects (children are relative to the parent).</p>
+<p>Each scene object can have one or multiple <a class="type-ref" href="b3d__Component.html">Component</a>s attached to it, where the components inherit the scene
+object's transform, and receive updates about transform and hierarchy changes.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SceneObject" class="member public method">
+	<h4 class="member-name">~SceneObject</h4>
+	<div class="member-signature">~SceneObject() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> HSceneObject Create(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags = 0)</div>
+	<p class="brief">Creates a new <a class="type-ref" href="b3d__SceneObject.html#mem-private-SceneObject">SceneObject</a> with the specified name.</p>
+	<div class="description"><p>Object will be placed in the top of the scene hierarchy.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the scene object.</dd><dt>flags</dt><dd>Optional flags that control object behavior. See SceneObjectFlags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy(<span class="kw">bool</span> immediate = <span class="kw">false</span>)</div>
+	<p class="brief">Destroys this object and any of its held components.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>immediate</dt><dd>If true, the object will be deallocated and become unusable right away. Otherwise the
+deallocation will be delayed to the end of frame (preferred method).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetHandle" class="member public method">
+	<h4 class="member-name">GetHandle</h4>
+	<div class="member-signature">HSceneObject GetHandle() <span class="kw">const</span></div>
+	<p class="brief">Returns a handle to this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPrefabResourceId" class="member public method">
+	<h4 class="member-name">GetPrefabResourceId</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;GetPrefabResourceId() <span class="kw">const</span></div>
+	<p class="brief">Identifies the prefab resource this object is linked to.</p>
+	<div class="description"><p>Will return an empty ID if the object is not linked to a prefab.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetPrefabVersion" class="member public method">
+	<h4 class="member-name">GetPrefabVersion</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;GetPrefabVersion() <span class="kw">const</span></div>
+	<p class="brief">Returns the version of the prefab the prefab instance was created from.</p>
+	<div class="description"><p>Not relevant if the object is not a prefab instance.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsPrefabInstanceRoot" class="member public method">
+	<h4 class="member-name">IsPrefabInstanceRoot</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPrefabInstanceRoot() <span class="kw">const</span></div>
+	<p class="brief">Returns true if this object is linked to a prefab (See IsPrefabInstance()), and is the root of the prefab instance hierarchy (i.e. its parent is
+either not linked to a prefab, or linked to a different prefab).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPrefabInstanceRoot" class="member public method">
+	<h4 class="member-name">GetPrefabInstanceRoot</h4>
+	<div class="member-signature">HSceneObject GetPrefabInstanceRoot() <span class="kw">const</span></div>
+	<p class="brief">Returns the root object of the prefab instance that this object belongs to, if any.</p>
+	<div class="description"><p>Returns null if the object
+is not a prefab instance.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-BreakPrefabLink" class="member public method">
+	<h4 class="member-name">BreakPrefabLink</h4>
+	<div class="member-signature"><span class="kw">void</span> BreakPrefabLink()</div>
+	<p class="brief">Breaks the link between this prefab instance and its prefab.</p>
+	<div class="description"><p>Object will retain all current values but will no
+longer be influenced by modifications to its parent prefab, nor will you be able to apply changes from this object
+to the prefab resource.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-HasFlag" class="member public method">
+	<h4 class="member-name">HasFlag</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasFlag(<a class="type-ref" href="../enums/b3d__SceneObjectFlag.html">SceneObjectFlag</a> flag) <span class="kw">const</span></div>
+	<p class="brief">Checks if the scene object has a specific bit flag set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTransform" class="member public method">
+	<h4 class="member-name">GetTransform</h4>
+	<div class="member-signature"><span class="kw">const</span> Transform &amp;GetTransform() <span class="kw">const</span></div>
+	<p class="brief">Gets the transform object representing object's position/rotation/scale in world space.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateWorldTransformIfDirty" class="member public method">
+	<h4 class="member-name">UpdateWorldTransformIfDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateWorldTransformIfDirty() <span class="kw">const</span></div>
+	<p class="brief">Updates the world transform if it is dirty.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLocalTransform" class="member public method">
+	<h4 class="member-name">GetLocalTransform</h4>
+	<div class="member-signature"><span class="kw">const</span> Transform &amp;GetLocalTransform() <span class="kw">const</span></div>
+	<p class="brief">Gets the transform object representing object's position/rotation/scale relative to its parent.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetLocalTransform" class="member public method">
+	<h4 class="member-name">SetLocalTransform</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLocalTransform(<span class="kw">const</span> Transform &amp;transform)</div>
+	<p class="brief">Sets a new transform for the object, relative to the parent.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetPosition" class="member public method">
+	<h4 class="member-name">SetPosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPosition(<span class="kw">const</span> Vector3 &amp;position)</div>
+	<p class="brief">Sets the local position of the object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetWorldPosition" class="member public method">
+	<h4 class="member-name">SetWorldPosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SetWorldPosition(<span class="kw">const</span> Vector3 &amp;position)</div>
+	<p class="brief">Sets the world position of the object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRotation" class="member public method">
+	<h4 class="member-name">SetRotation</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRotation(<span class="kw">const</span> Quaternion &amp;rotation)</div>
+	<p class="brief">Sets the local rotation of the object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetWorldRotation" class="member public method">
+	<h4 class="member-name">SetWorldRotation</h4>
+	<div class="member-signature"><span class="kw">void</span> SetWorldRotation(<span class="kw">const</span> Quaternion &amp;rotation)</div>
+	<p class="brief">Sets the world rotation of the object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetScale" class="member public method">
+	<h4 class="member-name">SetScale</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScale(<span class="kw">const</span> Vector3 &amp;scale)</div>
+	<p class="brief">Sets the local scale of the object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetWorldScale" class="member public method">
+	<h4 class="member-name">SetWorldScale</h4>
+	<div class="member-signature"><span class="kw">void</span> SetWorldScale(<span class="kw">const</span> Vector3 &amp;scale)</div>
+	<p class="brief">Sets the world scale of the object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-LookAt" class="member public method">
+	<h4 class="member-name">LookAt</h4>
+	<div class="member-signature"><span class="kw">void</span> LookAt(<span class="kw">const</span> Vector3 &amp;location, <span class="kw">const</span> Vector3 &amp;up = Vector3::kUnitY)</div>
+	<p class="brief">Orients the object so it is looking at the provided
+(world space) where
+is used for
+determining the location of the object's Y axis.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWorldMatrix" class="member public method">
+	<h4 class="member-name">GetWorldMatrix</h4>
+	<div class="member-signature">Matrix4 GetWorldMatrix() <span class="kw">const</span></div>
+	<p class="brief">Gets the objects world transform matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInvWorldMatrix" class="member public method">
+	<h4 class="member-name">GetInvWorldMatrix</h4>
+	<div class="member-signature">Matrix4 GetInvWorldMatrix() <span class="kw">const</span></div>
+	<p class="brief">Gets the objects inverse world transform matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetLocalMatrix" class="member public method">
+	<h4 class="member-name">GetLocalMatrix</h4>
+	<div class="member-signature">Matrix4 GetLocalMatrix() <span class="kw">const</span></div>
+	<p class="brief">Gets the objects local transform matrix.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Move" class="member public method">
+	<h4 class="member-name">Move</h4>
+	<div class="member-signature"><span class="kw">void</span> Move(<span class="kw">const</span> Vector3 &amp;vec)</div>
+	<p class="brief">Moves the object's position by the vector offset provided along world axes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MoveRelative" class="member public method">
+	<h4 class="member-name">MoveRelative</h4>
+	<div class="member-signature"><span class="kw">void</span> MoveRelative(<span class="kw">const</span> Vector3 &amp;vec)</div>
+	<p class="brief">Moves the object's position by the vector offset provided along it's own axes (relative to orientation).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetForward" class="member public method">
+	<h4 class="member-name">SetForward</h4>
+	<div class="member-signature"><span class="kw">void</span> SetForward(<span class="kw">const</span> Vector3 &amp;forwardDir)</div>
+	<p class="brief">Rotates the game object so it's forward axis faces the provided direction.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>forwardDir</dt><dd>The forward direction to face, in world space.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Rotate" class="member public method">
+	<h4 class="member-name">Rotate</h4>
+	<div class="member-signature"><span class="kw">void</span> Rotate(<span class="kw">const</span> Vector3 &amp;axis, <span class="kw">const</span> Radian &amp;angle)</div>
+	<p class="brief"><a class="type-ref" href="b3d__SceneObject.html#mem-public-Rotate">Rotate</a> the object around an arbitrary axis.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rotate-1" class="member public method">
+	<h4 class="member-name">Rotate</h4>
+	<div class="member-signature"><span class="kw">void</span> Rotate(<span class="kw">const</span> Quaternion &amp;q)</div>
+	<p class="brief"><a class="type-ref" href="b3d__SceneObject.html#mem-public-Rotate">Rotate</a> the object around an arbitrary axis using a Quaternion.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Roll" class="member public method">
+	<h4 class="member-name">Roll</h4>
+	<div class="member-signature"><span class="kw">void</span> Roll(<span class="kw">const</span> Radian &amp;angle)</div>
+	<p class="brief">Rotates around local Z axis.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>angle</dt><dd>Angle to rotate by.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Yaw" class="member public method">
+	<h4 class="member-name">Yaw</h4>
+	<div class="member-signature"><span class="kw">void</span> Yaw(<span class="kw">const</span> Radian &amp;angle)</div>
+	<p class="brief">Rotates around Y axis.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>angle</dt><dd>Angle to rotate by.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Pitch" class="member public method">
+	<h4 class="member-name">Pitch</h4>
+	<div class="member-signature"><span class="kw">void</span> Pitch(<span class="kw">const</span> Radian &amp;angle)</div>
+	<p class="brief">Rotates around X axis</p>
+	
+	
+	
+	<dl class="params">
+	<dt>angle</dt><dd>Angle to rotate by.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetTransformHash" class="member public method">
+	<h4 class="member-name">GetTransformHash</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTransformHash() <span class="kw">const</span></div>
+	<p class="brief">Returns a hash value that changes whenever a scene objects transform gets updated.</p>
+	<div class="description"><p>It allows you to detect
+changes with the local or world transforms without directly comparing their values with some older state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CreateECSEntity" class="member public method">
+	<h4 class="member-name">CreateECSEntity</h4>
+	<div class="member-signature"><span class="kw">void</span> CreateECSEntity(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> *registry) <span class="kw">override</span></div>
+	<p class="brief">Creates an ECS entity in the provided registry and adds default fragments.</p>
+	<div class="description"><p>Asserts if entity already exists.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetParent" class="member public method">
+	<h4 class="member-name">SetParent</h4>
+	<div class="member-signature"><span class="kw">void</span> SetParent(<span class="kw">const</span> HSceneObject &amp;parent, <span class="kw">bool</span> keepWorldTransform = <span class="kw">true</span>)</div>
+	<p class="brief">Changes the parent of this object.</p>
+	<div class="description"><p>Also removes the object from the current parent, and assigns it to the new
+parent.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>parent</dt><dd>New parent.</dd><dt>keepWorldTransform</dt><dd>Determines should the current transform be maintained even after the parent is
+changed (this means the local transform will be modified accordingly).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetParent" class="member public method">
+	<h4 class="member-name">GetParent</h4>
+	<div class="member-signature">HSceneObject GetParent() <span class="kw">const</span></div>
+	<p class="brief">Gets the parent of this object.</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__ecs__Parent.html">Parent</a> object, or nullptr if this <a class="type-ref" href="b3d__SceneObject.html#mem-private-SceneObject">SceneObject</a> is at root level.</p>
+	
+</div><div id="mem-public-GetChild" class="member public method">
+	<h4 class="member-name">GetChild</h4>
+	<div class="member-signature">HSceneObject GetChild(<span class="kw">u32</span> idx) <span class="kw">const</span></div>
+	<p class="brief">Gets a child of this item.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>idx</dt><dd>The zero based index of the child.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__SceneObject.html#mem-private-SceneObject">SceneObject</a> of the child.</p>
+	
+</div><div id="mem-public-IndexOfChild" class="member public method">
+	<h4 class="member-name">IndexOfChild</h4>
+	<div class="member-signature"><span class="kw">int</span> IndexOfChild(<span class="kw">const</span> HSceneObject &amp;child) <span class="kw">const</span></div>
+	<p class="brief">Find the index of the specified child.</p>
+	<div class="description"><p>Don't persist this value as it may change whenever you add/remove children.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>child</dt><dd>The child to look for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> The zero-based index of the found child, or -1 if no match was found.</p>
+	
+</div><div id="mem-public-GetChildCount" class="member public method">
+	<h4 class="member-name">GetChildCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetChildCount() <span class="kw">const</span></div>
+	<p class="brief">Gets the number of all child scene objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IterateHierarchy" class="member public method">
+	<h4 class="member-name">IterateHierarchy</h4>
+	<div class="member-signature"><span class="kw">void</span> IterateHierarchy(<span class="kw">const</span> Function&lt;<span class="kw">bool</span> (<span class="kw">const</span> HSceneObject &amp;)&gt; &amp;onSceneObjectFound, <span class="kw">const</span> Function&lt;<span class="kw">void</span> (<span class="kw">const</span> HComponent &amp;)&gt; &amp;onComponentFound, <span class="kw">bool</span> visitSelf = <span class="kw">true</span>) <span class="kw">const</span></div>
+	<p class="brief">Iterates over all the components on this object, and then does the same on all child scene objects recursively.</p>
+	<div class="description"><p>Calls a callback
+for each component and scene object.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>onSceneObjectFound</dt><dd>Called for every child object. If the callback returns false, iteration will stop.
+If
+
+is true, it's also called on the root object itself. May be null.</dd><dt>onComponentFound</dt><dd>Called for every component. May be null.</dd><dt>visitSelf</dt><dd>If true,
+will be called for the root object.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetScene" class="member public method">
+	<h4 class="member-name">GetScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; GetScene() <span class="kw">const</span></div>
+	<p class="brief">Returns the scene this object is part of.</p>
+	<div class="description"><p>Can be null if scene object hasn't been instantiated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FindPath" class="member public method">
+	<h4 class="member-name">FindPath</h4>
+	<div class="member-signature">HSceneObject FindPath(<span class="kw">const</span> String &amp;path) <span class="kw">const</span></div>
+	<p class="brief">Searches the scene object hierarchy to find a child scene object using the provided path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the property, where each element of the path is separated with &quot;/&quot; <a class="type-ref" href="b3d__Path.html">Path</a> elements signify
+names of child scene objects (first one relative to this object).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-FindChild" class="member public method">
+	<h4 class="member-name">FindChild</h4>
+	<div class="member-signature">HSceneObject FindChild(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> recursive = <span class="kw">true</span>)</div>
+	<p class="brief">Searches the child objects for an object matching the specified name.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the object to locate.</dd><dt>recursive</dt><dd>If true all descendants of the scene object will be searched, otherwise only immediate
+children.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> First found scene object, or empty handle if none found.</p>
+	
+</div><div id="mem-public-FindChildren" class="member public method">
+	<h4 class="member-name">FindChildren</h4>
+	<div class="member-signature">Vector&lt;HSceneObject&gt; FindChildren(<span class="kw">const</span> String &amp;name, <span class="kw">bool</span> recursive = <span class="kw">true</span>)</div>
+	<p class="brief">Searches the child objects for objects matching the specified name.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the objects to locate.</dd><dt>recursive</dt><dd>If true all descendants of the scene object will be searched, otherwise only immediate
+children.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> All scene objects matching the specified name.</p>
+	
+</div><div id="mem-public-SetActive" class="member public method">
+	<h4 class="member-name">SetActive</h4>
+	<div class="member-signature"><span class="kw">void</span> SetActive(<span class="kw">bool</span> active)</div>
+	<p class="brief">Enables or disables this object.</p>
+	<div class="description"><p>Disabled objects also implicitly disable all their child objects. No components
+on the disabled object are updated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetActive" class="member public method">
+	<h4 class="member-name">GetActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetActive(<span class="kw">bool</span> self = <span class="kw">false</span>) <span class="kw">const</span></div>
+	<p class="brief">Returns whether or not an object is active.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>self</dt><dd>If true, the method will only check if this particular object was activated or deactivated
+directly via <a class="type-ref" href="b3d__SceneObject.html#mem-public-SetActive">SetActive</a>. If false we we also check if any of the objects parents are inactive.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetMobility" class="member public method">
+	<h4 class="member-name">SetMobility</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMobility(<a class="type-ref" href="../enums/b3d__ObjectMobility.html">ObjectMobility</a> mobility)</div>
+	<p class="brief">Determines the mobility of a scene object.</p>
+	<div class="description"><p>This is used primarily as a performance hint to engine systems. Objects
+with more restricted mobility will result in higher performance. Some mobility constraints will be enforced by
+the engine itself, while for others the caller must be sure not to break the promise he made when mobility was
+set. By default scene object's mobility is unrestricted.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMobility" class="member public method">
+	<h4 class="member-name">GetMobility</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__ObjectMobility.html">ObjectMobility</a> GetMobility() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clone" class="member public method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature">HSceneObject Clone()</div>
+	<p class="brief">Makes a deep copy of this object (including all its children).</p>
+	<div class="description"><p>Cloned object will be parented to the same parent as this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddComponent" class="member public method">
+	<h4 class="member-name">AddComponent</h4>
+	<div class="member-signature">HComponent AddComponent(<span class="kw">u32</span> typeId)</div>
+	<p class="brief">Constructs a new component of the specified type id and adds it to the internal component list.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Component.html">Component</a> must
+have a parameterless constructor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetComponent" class="member public method">
+	<h4 class="member-name">GetComponent</h4>
+	<div class="member-signature">HComponent GetComponent(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *type) <span class="kw">const</span></div>
+	<p class="brief">Searches for a component with the specified type and returns the first one it finds.</p>
+	<div class="description"><p>Will also return components
+derived from the type.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd>RTTI information for the type.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Component.html">Component</a> if found, nullptr otherwise.</p>
+	
+</div><div id="mem-public-GetComponents" class="member public method">
+	<h4 class="member-name">GetComponents</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;HComponent&gt; &amp;GetComponents() <span class="kw">const</span></div>
+	<p class="brief">Returns all components on this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SetOwnerCollection" class="member internal method">
+	<h4 class="member-name">SetOwnerCollection</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOwnerCollection(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; &amp;collection) <span class="kw">override</span></div>
+	<p class="brief">Changes the collection the game object is part of.</p>
+	<div class="description"><p>Game object will be unregistered with the
+old collection (if any) and registered with the new collection.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-Initialize" class="member internal method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize()</div>
+	<p class="brief">Register the scene object and its children with the scene manager, and initialize all of their components.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetPrefabResourceId" class="member internal method">
+	<h4 class="member-name">SetPrefabResourceId</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPrefabResourceId(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;id)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ClearPrefabDelta" class="member internal method">
+	<h4 class="member-name">ClearPrefabDelta</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearPrefabDelta()</div>
+	<p class="brief">Clears the internally stored prefab delta.</p>
+	<div class="description"><p>If this object is updated from prefab its instance specific changes will be lost.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetPrefabDelta" class="member internal method">
+	<h4 class="member-name">GetPrefabDelta</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; &amp;GetPrefabDelta() <span class="kw">const</span></div>
+	<p class="brief">Returns a prefab delta object containing instance specific modifications of this object compared to its prefab reference, if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetPrefabDelta" class="member internal method">
+	<h4 class="member-name">SetPrefabDelta</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPrefabDelta(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; &amp;delta)</div>
+	<p class="brief">Assigns a new prefab delta.</p>
+	<div class="description"><p>Caller must ensure the prefab delta was generated for this object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetPrefabVersion" class="member internal method">
+	<h4 class="member-name">SetPrefabVersion</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPrefabVersion(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;version)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetFlags" class="member internal method">
+	<h4 class="member-name">SetFlags</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFlags(SceneObjectFlags flags)</div>
+	<p class="brief">Recursively enables the provided set of flags on this object and all children.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UnsetFlags" class="member internal method">
+	<h4 class="member-name">UnsetFlags</h4>
+	<div class="member-signature"><span class="kw">void</span> UnsetFlags(SceneObjectFlags flags)</div>
+	<p class="brief">Recursively disables the provided set of flags on this object and all children.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ClearParent" class="member internal method">
+	<h4 class="member-name">ClearParent</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearParent()</div>
+	<p class="brief">Sets the current scene parent to null.</p>
+	<div class="description"><p>Only useful if an object is replacing an existing scene instance root.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-Clone-1" class="member internal method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature">HSceneObject Clone(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; &amp;cloneOwnerCollection, <span class="kw">bool</span> preserveIds = <span class="kw">false</span>)</div>
+	<p class="brief">Makes a deep copy of this object (including all its children).</p>
+	<div class="description"><p>The cloned objects will not be parented to any scene object,
+not be associated with any scene instance and not initialized.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>cloneOwnerCollection</dt><dd>Collection into which to place the cloned scene objects. If
+is true
+this must be a different collection that the current scene object, otherwise IDs would
+conflict. The collection's ECS registry will be used for the cloned hierarchy's entities and components.</dd><dt>preserveIds</dt><dd>If false, each cloned game object will be assigned a brand new ID. Otherwise
+the ID of the original game objects will be preserved.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Cloned scene object hierarchy.</p>
+	
+</div><div id="mem-internal-Clone-2" class="member internal method">
+	<h4 class="member-name">Clone</h4>
+	<div class="member-signature">HSceneObject Clone(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;cloneSceneInstance, <span class="kw">bool</span> initialize = <span class="kw">true</span>, <span class="kw">bool</span> preserveIds = <span class="kw">false</span>)</div>
+	<p class="brief">Makes a deep copy of this object (including all its children).</p>
+	<div class="description"><p>Cloned object will be parented to the root of the
+provided scene instance.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>cloneSceneInstance</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> instance into which to place the cloned scene objects. If
+is true
+this must be a different scene instance that the current scene object, otherwise IDs would
+conflict.</dd><dt>initialize</dt><dd>If false, the cloned hierarchy will just be a memory copy, but will not be present
+in the scene or otherwise active until <a class="type-ref" href="b3d__SceneObject.html#mem-internal-Initialize">Initialize</a>() is called.</dd><dt>preserveIds</dt><dd>If false, each cloned game object will be assigned a brand new ID. Otherwise
+the ID of the original game objects will be preserved.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Cloned scene object hierarchy.</p>
+	
+</div><div id="mem-internal-GetMutableComponents" class="member internal method">
+	<h4 class="member-name">GetMutableComponents</h4>
+	<div class="member-signature">Vector&lt;HComponent&gt; &amp;GetMutableComponents()</div>
+	<p class="brief">Returns a modifyable list of all components on this object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RemoveComponent" class="member internal method">
+	<h4 class="member-name">RemoveComponent</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveComponent(<span class="kw">const</span> HComponent &amp;component)</div>
+	<p class="brief">Removes the component from the internal component list.</p>
+	<div class="description"><p>This shouldn't be called externally, use <a class="type-ref" href="b3d__Component.html#mem-public-Destroy">Component::Destroy</a>() instead.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-SceneObject" class="member private method">
+	<h4 class="member-name">SceneObject</h4>
+	<div class="member-signature">SceneObject(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-CreateInternal" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CreateInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> HSceneObject CreateInternal(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; &amp;ownerCollection, <span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags = 0)</div>
+	<p class="brief">Creates a new <a class="type-ref" href="b3d__SceneObject.html#mem-private-SceneObject">SceneObject</a> instance and registers it with the game object collection, and returns a handle to
+the new object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>ownerCollection</dt><dd>Collection to register the scene object with.</dd><dt>name</dt><dd>Name of the scene object.</dd><dt>flags</dt><dd>Optional flags that control scene object behaviour.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-CreateInternal-1" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CreateInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> HSceneObject CreateInternal(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; &amp;ownerCollection, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneObject.html">SceneObject</a>&gt; &amp;sceneObject)</div>
+	<p class="brief">Registers an existing <a class="type-ref" href="b3d__SceneObject.html#mem-private-SceneObject">SceneObject</a> instance with the game object collection, and returns a handle to the object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>ownerCollection</dt><dd>Collection to register the scene object with.</dd><dt>sceneObject</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> object to register.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-DestroyImmediate" class="member private method">
+	<h4 class="member-name">DestroyImmediate</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyImmediate() <span class="kw">override</span></div>
+	<p class="brief">Destroys the game object without delay.</p>
+	<div class="description"><p>Object will be removed from its game object collection, and reference to the object
+in all active handles will become null. If the object contains any child objects or components, those will be destroyed as well.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-QueueForDestroy" class="member private method">
+	<h4 class="member-name">QueueForDestroy</h4>
+	<div class="member-signature"><span class="kw">void</span> QueueForDestroy() <span class="kw">override</span></div>
+	<p class="brief">Queues the provided game object to be destroyed at the end of the frame.</p>
+	<div class="description"><p>If the object contains any child objects or components,
+those will be queued for destroy as well. Object will not be removed from any parent's child or component list.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-AddMobilityTag" class="member private method">
+	<h4 class="member-name">AddMobilityTag</h4>
+	<div class="member-signature"><span class="kw">void</span> AddMobilityTag(<a class="type-ref" href="../enums/b3d__ObjectMobility.html">ObjectMobility</a> mobility)</div>
+	<p class="brief">Adds the ECS mobility tag for the given mobility.</p>
+	<div class="description"><p>For fresh entities with no existing tags.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-IsMovable" class="member private method">
+	<h4 class="member-name">IsMovable</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsMovable() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the scene object can be moved.</p>
+	<div class="description"><p>This is true if the object has <a class="type-ref" href="../enums/b3d__ObjectMobility.html#val-Movable">ObjectMobility::Movable</a> mobility.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetMutableLocalTransform" class="member private method">
+	<h4 class="member-name">GetMutableLocalTransform</h4>
+	<div class="member-signature">Transform &amp;GetMutableLocalTransform()</div>
+	<p class="brief">Returns a mutable reference to the local transform stored in the ECS registry.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetMutableWorldTransform" class="member private method">
+	<h4 class="member-name">GetMutableWorldTransform</h4>
+	<div class="member-signature">Transform &amp;GetMutableWorldTransform()</div>
+	<p class="brief">Returns a mutable reference to the world transform stored in the ECS registry.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateHierarchyDepthFromParent" class="member private method">
+	<h4 class="member-name">UpdateHierarchyDepthFromParent</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateHierarchyDepthFromParent()</div>
+	<p class="brief">Recomputes hierarchy depth based on current parent and propagates to all descendants.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateHierarchyDepthRecursive" class="member private method">
+	<h4 class="member-name">UpdateHierarchyDepthRecursive</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateHierarchyDepthRecursive(<span class="kw">u16</span> hierarchyDepth)</div>
+	<p class="brief">Assigns hierarchy depth to this object and descendants, increasing by one per hierarchy level.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-NotifyTransformChanged" class="member private method">
+	<h4 class="member-name">NotifyTransformChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyTransformChanged(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags) <span class="kw">const</span></div>
+	<p class="brief">Notifies components and child scene object that a transform has been changed.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>flags</dt><dd>Specifies in what way was the transform changed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-UpdateWorldTransform" class="member private method">
+	<h4 class="member-name">UpdateWorldTransform</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateWorldTransform() <span class="kw">const</span></div>
+	<p class="brief">Updates the world transform.</p>
+	<div class="description"><p>Reconstructs the local transform matrix and multiplies it with any parent transforms.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SetParentInternal" class="member private method">
+	<h4 class="member-name">SetParentInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> SetParentInternal(<span class="kw">const</span> HSceneObject &amp;parent, <span class="kw">bool</span> keepWorldTransform = <span class="kw">true</span>)</div>
+	<p class="brief">Internal version of setParent() that allows you to set a null parent.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>parent</dt><dd>New parent.</dd><dt>keepWorldTransform</dt><dd>Determines should the current transform be maintained even after the parent is
+changed (this means the local transform will be modified accordingly).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SetScene" class="member private method">
+	<h4 class="member-name">SetScene</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScene(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; &amp;scene)</div>
+	<p class="brief">Changes the owning scene of the scene object and all children.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AddChild" class="member private method">
+	<h4 class="member-name">AddChild</h4>
+	<div class="member-signature"><span class="kw">void</span> AddChild(<span class="kw">const</span> HSceneObject &amp;object)</div>
+	<p class="brief">Adds a child to the child array.</p>
+	<div class="description"><p>This method doesn't check for null or duplicate values.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>New child.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-RemoveChild" class="member private method">
+	<h4 class="member-name">RemoveChild</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveChild(<span class="kw">const</span> HSceneObject &amp;object)</div>
+	<p class="brief">Removes the child from the object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Child to remove.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-SetActiveHierarchy" class="member private method">
+	<h4 class="member-name">SetActiveHierarchy</h4>
+	<div class="member-signature"><span class="kw">void</span> SetActiveHierarchy(<span class="kw">bool</span> active, <span class="kw">bool</span> triggerEvents = <span class="kw">true</span>)</div>
+	<p class="brief">Changes the object active in hierarchy state, and triggers necessary events.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RegisterComponentWithOwnerCollection" class="member private method">
+	<h4 class="member-name">RegisterComponentWithOwnerCollection</h4>
+	<div class="member-signature">HComponent RegisterComponentWithOwnerCollection(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Component.html">Component</a>&gt; &amp;component)</div>
+	<p class="brief">Registers the provided component with the owner game object collection and returns the component handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalAddComponent" class="member private method">
+	<h4 class="member-name">InternalAddComponent</h4>
+	<div class="member-signature"><span class="kw">void</span> InternalAddComponent(<span class="kw">const</span> HComponent &amp;component, <span class="kw">bool</span> initialize)</div>
+	<p class="brief">Adds the component to the internal component array, and optionally initialized it.</p>
+	<div class="description"><p>Note the component will only
+be initialized if this scene object is initialized and</p>
+<p>flag is true.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-InternalAddComponent-1" class="member private method">
+	<h4 class="member-name">InternalAddComponent</h4>
+	<div class="member-signature"><span class="kw">void</span> InternalAddComponent(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Component.html">Component</a>&gt; &amp;component, <span class="kw">bool</span> initialize)</div>
+	<p class="brief">Equivalent to <a class="type-ref" href="b3d__SceneObject.html#mem-public-AddComponent">AddComponent</a>(const HComponent
+&amp;
+, bool), but internally looks up the component handle from the game object collection.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mPrefabResourceId" class="member private field">
+	<h4 class="member-name">mPrefabResourceId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mPrefabResourceId</div>
+	<p class="brief">Identifier of the prefab resource that this object is linked to, if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrefabVersion" class="member private field">
+	<h4 class="member-name">mPrefabVersion</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mPrefabVersion</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrefabDelta" class="member private field">
+	<h4 class="member-name">mPrefabDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; mPrefabDelta</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFlags" class="member private field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">SceneObjectFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDirtyHash" class="member private field">
+	<h4 class="member-name">mDirtyHash</h4>
+	<div class="member-signature"><span class="kw">u32</span> mDirtyHash</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParentScene" class="member private field">
+	<h4 class="member-name">mParentScene</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; mParentScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParent" class="member private field">
+	<h4 class="member-name">mParent</h4>
+	<div class="member-signature">HSceneObject mParent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mChildren" class="member private field">
+	<h4 class="member-name">mChildren</h4>
+	<div class="member-signature">Vector&lt;HSceneObject&gt; mChildren</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mComponents" class="member private field">
+	<h4 class="member-name">mComponents</h4>
+	<div class="member-signature">Vector&lt;HComponent&gt; mComponents</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

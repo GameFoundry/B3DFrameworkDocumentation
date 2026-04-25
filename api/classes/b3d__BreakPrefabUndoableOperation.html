@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::BreakPrefabUndoableOperation — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">BreakPrefabUndoableOperation</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-BreakPrefabUndoableOperation">
+		<code>BreakPrefabUndoableOperation(PrivatelyConstruct, <span class="kw">const</span> String &amp;description, <span class="kw">const</span> HSceneObject &amp;sceneObject)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--BreakPrefabUndoableOperation">
+		<code>~BreakPrefabUndoableOperation() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Execute">
+		<code><span class="kw">static</span> Execute(<span class="kw">const</span> SPtr&lt;UndoRedo&gt; &amp;undoRedo, <span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">const</span> String &amp;description = StringUtility::kBlank) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Commit">
+		<code>Commit() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Revert">
+		<code>Revert() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSceneObject">
+		<code>HSceneObject mSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabRoot">
+		<code>HSceneObject mPrefabRoot</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabResourceId">
+		<code>UUID mPrefabResourceId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrefabDelta">
+		<code>SPtr&lt;SceneObjectHierarchyDelta&gt; mPrefabDelta</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGameObjectToPrefabObjectIdMap">
+		<code>UnorderedMap&lt;UUID, UUID&gt; mGameObjectToPrefabObjectIdMap</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/UndoRedo.html">UndoRedo</a>
+				
+			
+			/ <span>BreakPrefabUndoableOperation</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">BreakPrefabUndoableOperation</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__UndoableOperation.html">UndoableOperation</a>
+				
+			</div>
+			
+			<div class="description"><p>Breaks a prefab link of a scene object and allows you to undo the operation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-BreakPrefabUndoableOperation" class="member public method">
+	<h4 class="member-name">BreakPrefabUndoableOperation</h4>
+	<div class="member-signature">BreakPrefabUndoableOperation(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>, <span class="kw">const</span> String &amp;description, <span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--BreakPrefabUndoableOperation" class="member public method">
+	<h4 class="member-name">~BreakPrefabUndoableOperation</h4>
+	<div class="member-signature">~BreakPrefabUndoableOperation() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Execute" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Execute</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Execute(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__UndoRedo.html">UndoRedo</a>&gt; &amp;undoRedo, <span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">const</span> String &amp;description = StringUtility::kBlank)</div>
+	<p class="brief">Creates and executes the operation on the provided scene object.</p>
+	<div class="description"><p>Automatically registers the operation with undo/redo system.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>undoRedo</dt><dd>Undo/redo system to register the operation with.</dd><dt>sceneObject</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> object whose prefab link to break.</dd><dt>description</dt><dd>Optional description of what exactly the operation does.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Commit" class="member public method">
+	<h4 class="member-name">Commit</h4>
+	<div class="member-signature"><span class="kw">void</span> Commit() <span class="kw">override</span></div>
+	<p class="brief">Applies the command, committing the change.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Revert" class="member public method">
+	<h4 class="member-name">Revert</h4>
+	<div class="member-signature"><span class="kw">void</span> Revert() <span class="kw">override</span></div>
+	<p class="brief">Reverts the command, reverting the change previously done with commit().</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Clear" class="member private method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Clears all internal cached data.</p>
+	<div class="description"><p>Should be called whenever a change is commited.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSceneObject" class="member private field">
+	<h4 class="member-name">mSceneObject</h4>
+	<div class="member-signature">HSceneObject mSceneObject</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrefabRoot" class="member private field">
+	<h4 class="member-name">mPrefabRoot</h4>
+	<div class="member-signature">HSceneObject mPrefabRoot</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrefabResourceId" class="member private field">
+	<h4 class="member-name">mPrefabResourceId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mPrefabResourceId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrefabDelta" class="member private field">
+	<h4 class="member-name">mPrefabDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneObjectHierarchyDelta.html">SceneObjectHierarchyDelta</a>&gt; mPrefabDelta</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGameObjectToPrefabObjectIdMap" class="member private field">
+	<h4 class="member-name">mGameObjectToPrefabObjectIdMap</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; mGameObjectToPrefabObjectIdMap</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

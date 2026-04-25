@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extending the GUI system — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../index.html">Manuals</a>
+		<a href="../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li class="active"><a href="100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="101_codeStyle.html">Coding style</a></li>
+	<li><a href="102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Extending the GUI system</h1>
+		<p>Even though bsf provides fully skinnable and very customizable GUI elements, sometimes the built-in ones are just not enough if you need some very specialized functionality or look. The framework allows you to create brand new elements and fully customize the way how they are rendered and how the user interacts with such elements.</p>
+<p>You are expected to have read the user-facing GUI manuals before proceeding, and as such familiarized yourself with the basics.</p>
+<p>All GUI elements derive from the base <a href="../../api/classes/b3d__GUIElement.html" class="api-ref"><code>GUIElement</code></a> type. The elements can be categorized into two major groups:</p>
+<ul>
+<li><em>Layouts</em> - They derive from <a href="../../api/classes/b3d__GUILayout.html" class="api-ref"><code>GUILayout</code></a> and do not have any graphics, but instead they control the placement of all elements attached to them.</li>
+<li><em>Renderable</em> - They derive from <a href="../../api/classes/b3d__GUIRenderable.html" class="api-ref"><code>GUIRenderable</code></a>, and provide graphics rendering capabilities.</li>
+<li><em>Interactable</em> - They derive from <a href="../../api/classes/b3d__GUIInteractable.html" class="api-ref"><code>GUIInteractable</code></a>, and they're standard GUI elements like buttons, input boxes, sliders and such that support user interaction.</li>
+</ul>
+<p>It's unlikely you will have the need to create <strong>GUILayout</strong> types, so we will instead focus on creating custom GUI elements.</p>
+<h1 id="guielement-implementation">GUIElement implementation</h1>
+<p>When creating a custom GUI element you will need to override the <strong>GUIElement</strong> class. In this section we'll go over the <em>minimum</em> set of functionality every GUI element must implement, split into relevant sections. In later sections we'll focus on optional functionality.</p>
+<pre class="code"><code class="language-cpp">// GUI element that displays a single texture
+class GUITexture : public GUIElement
+{
+	// ... implementation
+};
+</code></pre><h2 id="construction">Construction</h2>
+<p>In its constructor <strong>GUIRenderable</strong> expects two parameters:</p>
+<ul>
+<li><code>styleClass</code> - Name of the style class to use for rendering the element. This will be looked up in the currently active style sheet and relevant style rules will be used for determining object's textures, fonts, colors, borders, margins and similar. Each GUI element type should have a unique default style class name, but you also might want to allow the user to override it if desired.</li>
+<li><code>sizeConstraints</code> - Initial set of size constraints determining GUI element's size constraints, represented by <a href="../../api/classes/b3d__GUISizeConstraints.html" class="api-ref"><code>GUISizeConstraints</code></a>. You can create empty constraints by calling <a href="../../api/classes/b3d__GUISizeConstraints.html#mem-public-Create" class="api-ref"><code>GUISizeConstraints::Create</code></a>(), in which case the system will use whichever constraints are provided by the style sheet. Another overload of <strong>GUISizeConstraints::Create()</strong> accepts a <a href="../../api/classes/b3d__GUIOptions.html" class="api-ref"><code>GUIOptions</code></a> object, in which you can specify an arbitrary sized array of various size constraint related options.</li>
+</ul>
+<p>As a rule of thumb in order to aid construction GUI elements should provide a set of static <code>create()</code> methods (but aren't required to). You usually want to provide a few overloads of <code>create()</code> that allow the user to use custom style/dimensions or stick with the default one.</p>
+<pre class="code"><code class="language-cpp">class GUITexture : public GUIRenderable
+{
+public:
+	static const String&amp; GetGuiTypeName()
+	{
+		// Returns the name of this GUI element, used for looking up the style class
+		static String name = &quot;Texture&quot;;
+		return name;
+	}
+	
+	GUITexture(PrivatelyConstruct, const String&amp; styleClass, const GUISizeConstraints&amp; sizeConstraints)
+		:GUIRenderable(styleClass, sizeConstraints)
+	{ }
+
+	// Create() overload accepting custom size constraints in the form of GUIOptions
+	static GUITexture* Create(const GUIOptions&amp; options, const String&amp; styleClass = StringUtility::kBlank)
+	{
+		// If user didn&#x27;t provide a style class, use the default
+		String finalStyleClass = GetStyleClass&lt;GUITexture&gt;(styleClass);
+
+		// Pass style class, and construct size constraints from the provided list of options
+		return B3DNew&lt;GUITexture&gt;(PrivatelyConstruct(), finalStyleClass, GUISizeConstraints::Create(options));
+	}
+	
+	// Create() overload using default size constraints
+	static GUITexture* Create(const String&amp; styleClass = StringUtility::kBlank)
+	{
+		// Same as above
+		String finalStyleClass = GetStyleClass&lt;GUITexture&gt;(styleClass);
+
+		// Pass style class, and construct default size constraints object
+		return B3DNew&lt;GUITexture&gt;(PrivatelyConstruct(), finalStyleClass, GUISizeConstraints::Create());
+	}
+
+	// ... remaining GUITexture implementation
+};
+</code></pre><h2 id="graphics">Graphics</h2>
+<p>In order for your GUI element to be visible you need to define its graphics. This involves:</p>
+<ul>
+<li>Creating a set of vertices and indices that represent your GUI element</li>
+<li>Create the material to render the GUI element with, and bind required textures and other properties to it</li>
+</ul>
+<p>This is done by implementing <a href="../../api/classes/b3d__GUIRenderable.html#mem-internal-UpdateRenderElements" class="api-ref"><code>GUIRenderable::UpdateRenderElements</code></a>() and <a href="../../api/classes/b3d__GUIRenderable.html#mem-internal-FillBuffer" class="api-ref"><code>GUIRenderable::FillBuffer</code></a>() methods.</p>
+<h3 id="guirenderableupdaterenderelements">GUIRenderable::UpdateRenderElements()</h3>
+<p>Called whenever the element's size or style changes. This is the method where you should rebuild the GUI element's mesh. Your main goal is to populate the internal render elements with information about your GUI element and its renderable elements.</p>
+<p>Your GUI element can output multiple render elements. Each element corresponds to a mesh and a material to render the mesh with. For most GUI elements there will be only one element, but you will need multiple elements in case your GUI element uses multiple textures or materials.</p>
+<p>Each render element is of <a href="../../api/classes/b3d__GUIRenderElement.html" class="api-ref"><code>GUIRenderElement</code></a> type and it contains:</p>
+<ul>
+<li>Information about the mesh. This includes number of mesh vertices and indices, as well as the mesh type (triangle or line).</li>
+<li>Material used, as well as material specific data such as texture and tint. You can grab built-in materials used by the GUI system from <a href="../../api/classes/b3d__SpriteManager.html" class="api-ref"><code>SpriteManager</code></a>. We'll talk more about materials below.</li>
+<li>Depth of the render element. You can overlay different render elements and this controls which element gets shown on top/bottom. Elements with higher depth are shown below elements with lower depth.</li>
+</ul>
+<pre class="code"><code class="language-cpp">class GUITexture : public GUIRenderable
+{
+	void UpdateRenderElements() override
+	{		
+		// Create render element helper with sprite information
+		Sprite* sprite = mSprite.GetPtr();
+		if(sprite)
+		{
+			GUIRenderElementHelper::SpriteInfo spriteInfo(sprite, 0); // depth 0
+			GUIRenderElementHelper::Populate(spriteInfo, mRenderElements);
+		}
+	}
+	
+	private:
+		SPtr&lt;Sprite&gt; mSprite;
+};
+</code></pre><h4>Materials</h4>
+<p>GUI materials are represented by the <a href="../../api/classes/b3d__SpriteMaterial.html" class="api-ref"><code>SpriteMaterial</code></a> type and you can use <a href="../../api/classes/b3d__SpriteManager.html" class="api-ref"><code>SpriteManager</code></a> to retrieve the built-in materials. You can also create your own sprite materials by implementing the <strong>SpriteMaterial</strong> class and registering them with the <strong>SpriteManager</strong> by calling <code>SpriteManager::RegisterMaterial</code>().</p>
+<p>Material parameters are represented by the <a href="../../api/classes/b3d__SpriteMaterialInfo.html" class="api-ref"><code>SpriteMaterialInfo</code></a> structure, which contains the texture and color to render the element with. It also contains a <code>groupId</code> identifier which tells the external systems with which other GUI elements is this element allowed to be grouped with. Grouped elements are rendered together (batched) for better performance, but sometimes this is not wanted. Generally you want to provide the memory address of the parent <strong>GUIWidget</strong> for the <code>groupId</code> field, and don't need to worry about it further. You can retrieve the element's <strong>GUIWidget</strong> by calling <a href="../../api/classes/b3d__GUIElement.html#mem-internal-GetParentWidget" class="api-ref"><code>GUIElement::GetParentWidget</code></a>().</p>
+<p>Textures used by the material parameter can be retrieved from the current style, or provided directly to the GUI element by user-specified means. It is preferred to use the style sheet approach as this allows the user to customize the element look through custom style sheets, or by providing a custom style class name.</p>
+<h3 id="guirenderablefillbuffer">GUIRenderable::FillBuffer()</h3>
+<p>This method allows you to provide the actual vertex and index data that will be used for rendering the GUI element. Note that number of vertices and indices provided must match the number you specified in <strong>UpdateRenderElements()</strong>. The method will be called once for each present render element, with the render element index as one of the parameters.</p>
+<p>The method receives pointers to the index and vertex memory that must be populated by the function, offsets at which memory location should the function output its data at, offset to apply to vertex positions and external buffer sizes (used for overflow checking if needed).</p>
+<p>The vertices are always in a specific format depending on <a href="../../api/enums/b3d__GUIMeshType.html" class="api-ref"><code>GUIMeshType</code></a> set on <strong>GUIRenderElement</strong>:</p>
+<p><strong>b3d::GUIMeshType::Triangle</strong></p>
+<ul>
+<li>Each vertex contains a 2D position, followed by 2D texture coordinates</li>
+<li>Vertex size is <code>sizeof(Vector2) * 2</code></li>
+</ul>
+<p><strong>b3d::GUIMeshType::Line</strong></p>
+<ul>
+<li>Each vertex contains only a 2D position</li>
+<li>Vertex size is <code>sizeof(Vector2)</code></li>
+</ul>
+<pre class="code"><code class="language-cpp">class GUITexture : public GUIRenderable
+{
+	// ... remaining GUITexture implementation
+
+	void FillBuffer(u8* vertices, u32* indices, u32 vertexOffset, u32 indexOffset,
+		const Vector2I&amp; offset, u32 maxVertexCount, u32 maxIndexCount, u32 renderElementIndex) const override
+	{
+		u32 vertexStride = sizeof(Vector2) * 2;
+		u32 indexStride = sizeof(u32);
+
+		// Get location of this element in the provided buffers
+		vertices += vertexStride * vertexOffset;
+		u8* uvs = vertices + sizeof(Vector2);
+		
+		indices += indexStride * indexOffset;
+		
+		// Populate the vertices, uv and indices buffer
+		// ... generate vertices, uvs and indices as you would for any mesh
+	}
+};
+</code></pre><p>The framework also provides a set of helper classes for generating required geometry in the form of <a href="../../api/classes/b3d__ImageSprite.html" class="api-ref"><code>ImageSprite</code></a> and <a href="../../api/classes/b3d__TextSprite.html" class="api-ref"><code>TextSprite</code></a> classes. <strong>ImageSprite</strong> can easily generate image geometry of specified size, whether a simple quad or a scale-9-grid image (scalable image with fixed borders). And <strong>TextSprite</strong> will take a text string, font and additional options as input, and output a set of quads required for text rendering. It is suggested that you use these unless you require non-quad meshes.</p>
+<p>Note that it is suggested that you generate the actual mesh geometry in <strong>UpdateRenderElements()</strong>, and then just return the generated data in <strong>FillBuffer()</strong>. This is beneficial as the geometry only needs to change when render elements are updated, and <strong>FillBuffer()</strong> will be called more often than <strong>UpdateRenderElements()</strong>.</p>
+<h2 id="layout">Layout</h2>
+<p>In order for the GUI element to work well with the automatic positioning performed by GUI layouts, you must override the <a href="../../api/classes/b3d__GUIElement.html#mem-internal-CalculateUnconstrainedOptimalSize" class="api-ref"><code>GUIElement::CalculateUnconstrainedOptimalSize</code></a> method. As the name implies the method should return the optimal size of your GUI element. For example if your element was displaying a texture 64x64 in size, then the optimal size should probably return 64x64. If your element is displaying text you can use <a href="../../api/classes/b3d__GUIUtility.html" class="api-ref"><code>GUIUtility</code></a> to help you calculate the bounds of the text. If displaying something else then it's up to you to determine what constitutes an optimal size.</p>
+<pre class="code"><code class="language-cpp">class GUITexture : public GUIRenderable
+{
+	// ... remaining GUITexture implementation
+
+	GUILogicalSize CalculateUnconstrainedOptimalSize() const override
+	{
+		GUILogicalSize optimalSize{kZeroTag};
+		
+		// Retrieve the size of the main texture, if one is provided
+		const HSpriteTexture&amp; tex = GetTextureFromStyle();
+		if(tex != nullptr)
+		{
+			// SpriteTexture has width/height accessible via its content bounds
+			optimalSize.Width = GUILogicalUnit(tex-&gt;GetWidth());
+			optimalSize.Height = GUILogicalUnit(tex-&gt;GetHeight());
+		}
+		
+		return optimalSize;
+	}
+};
+</code></pre><p>This concludes the minimal set of functionality required for implementing a <strong>GUIElement</strong>. At this point you will have a static GUI element that allows no user interaction. In next sections we expand on this by adding support for user input and dynamic graphics.</p>
+<h1 id="redrawing">Redrawing</h1>
+<p>If your element allows the user to update certain contents of it after creation (i.e. it's not static), you need to notify the GUI system so it knows when to rebuild the element. For example if your GUI element displays a text string you might provide a <code>SetText()</code> method that allows the user to change what is displayed. When text is changed the GUI system will need to update the batched GUI mesh, update the GUI element's mesh and/or update the layout position/size of the element.</p>
+<p>There are three ways to notify the GUI system the element is dirty, each more expensive in performance than the previous:</p>
+<ul>
+<li><a href="../../api/classes/b3d__GUIElement.html#mem-internal-MarkMeshAsDirty" class="api-ref"><code>GUIElement::MarkMeshAsDirty</code></a>() - Causes the batched GUI mesh to be re-assembled. Will cause a call to <strong>GUIRenderable::FillBuffer()</strong>. Call this if element's contents and size didn't change (e.g. when its position, or depth changes). Batched GUI mesh is a mesh managed by the GUI system that consists of multiple GUI elements sharing the same material properties (used to improve rendering performance).</li>
+<li><a href="../../api/classes/b3d__GUIElement.html#mem-internal-MarkContentAsDirty" class="api-ref"><code>GUIElement::MarkContentAsDirty</code></a>() - Has the same effect as <strong>GUIElement::MarkMeshAsDirty()</strong>, but will also trigger a <strong>GUIRenderable::UpdateRenderElements()</strong> call so the GUI element mesh will be fully rebuilt. Call this when contents of the GUI element change, but not its size (e.g. changing a texture but it is the same dimensions as the old one.)</li>
+<li><a href="../../api/classes/b3d__GUIElement.html#mem-internal-MarkLayoutAsDirty" class="api-ref"><code>GUIElement::MarkLayoutAsDirty</code></a>() - Has the same effect as <strong>GUIElement::MarkContentAsDirty()</strong>, but will also cause the layout system to recalculate the element's position and size. This can be expensive as this will generally trigger layout updates for all siblings and children, potentially even parent GUI elements. Call this when element changes and no other dirty calls are appropriate. Normally you have to call this whenever the element's size changes.</li>
+</ul>
+<pre class="code"><code class="language-cpp">class GUITexture : public GUIRenderable
+{
+	// ... remaining GUITexture implementation
+
+	// Changes the look of the GUI element by fading it out when enabled
+	void SetFadeOut(bool fadeOut)
+	{
+		if(fadeOut)
+			mTintColor = Color(1.0f, 1.0f, 1.0f, 0.5f);
+		else
+			mTintColor = Color::kWhite;
+		
+		// Ensure the system redraws the mesh. Since neither the size or contents changed we can call the cheapest redraw method
+		MarkMeshAsDirty();
+	}
+	
+	Color mTintColor = Color::kWhite;
+};
+</code></pre><h1 id="input">Input</h1>
+<p>In order for the GUI element to accept input from the user you can implement any or all of the following methods:</p>
+<ul>
+<li><a href="../../api/classes/b3d__GUIInteractable.html#mem-internal-DoOnMouseEvent" class="api-ref"><code>GUIInteractable::DoOnMouseEvent</code></a> - Triggered when the mouse moves and/or is clicked. See <a href="../../api/enums/b3d__GUIMouseEventType.html" class="api-ref"><code>GUIMouseEventType</code></a> for a list of events. Receives <a href="../../api/classes/b3d__GUIMouseEvent.html" class="api-ref"><code>GUIMouseEvent</code></a> structure as input.</li>
+<li><a href="../../api/classes/b3d__GUIInteractable.html#mem-internal-DoOnTextInputEvent" class="api-ref"><code>GUIInteractable::DoOnTextInputEvent</code></a> - Triggered when the user inputs some text on the keyboard, while the GUI element is in focus. Receives <a href="../../api/classes/b3d__GUITextInputEvent.html" class="api-ref"><code>GUITextInputEvent</code></a> structure as input.</li>
+<li><a href="../../api/classes/b3d__GUIInteractable.html#mem-internal-DoOnVirtualButtonEvent" class="api-ref"><code>GUIInteractable::DoOnVirtualButtonEvent</code></a> - Triggered when a certain virtual button is pressed, while the GUI element is in focus. Receives <a href="../../api/classes/b3d__GUIVirtualButtonEvent.html" class="api-ref"><code>GUIVirtualButtonEvent</code></a> structure as input.</li>
+<li><a href="../../api/classes/b3d__GUIInteractable.html#mem-internal-DoOnCommandEvent" class="api-ref"><code>GUIInteractable::DoOnCommandEvent</code></a> - Triggers when some kind of a specialized event happens, like losing/gaining focus, deleting text, selecting text, forcing redraw and similar. See <a href="../../api/enums/b3d__GUICommandEventType.html" class="api-ref"><code>GUICommandEventType</code></a> for an explanation of what each event type does. Receives <a href="../../api/classes/b3d__GUICommandEvent.html" class="api-ref"><code>GUICommandEvent</code></a> structure as input.</li>
+</ul>
+<p>Each of the methods should return false if other GUI elements are allowed to receive the same event. If true is returned the GUI element will consume the event and it won't be visible to others.</p>
+<pre class="code"><code class="language-cpp">class GUITexture : public GUIInteractable
+{
+	// ... remaining GUITexture implementation
+
+	bool DoOnMouseEvent(const GUIMouseEvent&amp; ev) override
+	{
+		// Fade out the texture when user mouses over the element
+		if(ev.GetType() == GUIMouseEventType::MouseOver)
+			SetFadeOut(true);
+		else if(ev.GetType() == GUIMouseEventType::MouseOut)
+			SetFadeOut(false);
+
+		return false;
+	}
+};
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

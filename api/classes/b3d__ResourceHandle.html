@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ResourceHandle — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ResourceHandle</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsLoaded">
+		<code>IsLoaded(<span class="kw">bool</span> checkDependencies = <span class="kw">true</span>) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsValid">
+		<code>IsValid() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BlockUntilLoaded">
+		<code>BlockUntilLoaded(<span class="kw">bool</span> waitForDependencies = <span class="kw">true</span>) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReleaseInternalReference">
+		<code>ReleaseInternalReference() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReferenceCount">
+		<code>GetReferenceCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetId">
+		<code>GetId() <span class="kw">const</span> -&gt; <span class="kw">const</span> UUID &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetHandleData">
+		<code>GetHandleData() <span class="kw">const</span> -&gt; ResourceHandleData *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AssociateResourceWithHandle">
+		<code>AssociateResourceWithHandle(<span class="kw">const</span> SPtr&lt;Resource&gt; &amp;resource, <span class="kw">const</span> UUID &amp;resourceId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IncrementStrongReferenceCount">
+		<code>IncrementStrongReferenceCount() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DecrementStrongReferenceCount">
+		<code>DecrementStrongReferenceCount() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IncrementWeakReferenceCount">
+		<code>IncrementWeakReferenceCount() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DecrementWeakReferenceCount">
+		<code>DecrementWeakReferenceCount() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyLoadComplete">
+		<code>NotifyLoadComplete() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ReportIfNotLoaded">
+		<code>ReportIfNotLoaded() <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mData">
+		<code>ResourceHandleData * mData</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Resources.html">Resources</a>
+				
+			
+			/ <span>ResourceHandle</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ResourceHandle</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>
+				
+			</div>
+			
+			<div class="description"><p>Represents a handle to a resource.</p>
+<p>Handles are similar to a smart pointers, but they have two advantages:</p>
+<ul>
+<li>When loading a resource asynchronously you can be immediately returned the handle that you may use throughout
+the engine. The handle will be made valid as soon as the resource is loaded.</li>
+<li>Handles can be serialized and deserialized, therefore saving/restoring references to their original resource.</li>
+</ul>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-IsLoaded" class="member public method">
+	<h4 class="member-name">IsLoaded</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsLoaded(<span class="kw">bool</span> checkDependencies = <span class="kw">true</span>) <span class="kw">const</span></div>
+	<p class="brief">Checks if the resource is loaded.</p>
+	<div class="description"><p>Until resource is loaded this handle is invalid and you may not get the
+internal resource from it.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>checkDependencies</dt><dd>If true, and if resource has any dependencies, this method will also check if
+they are loaded.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsValid" class="member public method">
+	<h4 class="member-name">IsValid</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsValid() <span class="kw">const</span></div>
+	<p class="brief">Checks if the resource handle is not null and resource is loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BlockUntilLoaded" class="member public method">
+	<h4 class="member-name">BlockUntilLoaded</h4>
+	<div class="member-signature"><span class="kw">void</span> BlockUntilLoaded(<span class="kw">bool</span> waitForDependencies = <span class="kw">true</span>) <span class="kw">const</span></div>
+	<p class="brief">Blocks the current thread until the resource is fully loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">const</span></div>
+	<p class="brief">Forces the resource to be unloaded and destroyed, regardless of reference count.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReleaseInternalReference" class="member public method">
+	<h4 class="member-name">ReleaseInternalReference</h4>
+	<div class="member-signature"><span class="kw">void</span> ReleaseInternalReference()</div>
+	<p class="brief">Releases an internal reference to this resource held by the resources system, if there is one.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReferenceCount" class="member public method">
+	<h4 class="member-name">GetReferenceCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetReferenceCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of strong references on the resource pointed by the handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetId" class="member public method">
+	<h4 class="member-name">GetId</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;GetId() <span class="kw">const</span></div>
+	<p class="brief">Returns the <a class="type-ref" href="b3d__UUID.html">UUID</a> of the resource the handle is referring to.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetHandleData" class="member internal method">
+	<h4 class="member-name">GetHandleData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ResourceHandleData.html">ResourceHandleData</a> *GetHandleData() <span class="kw">const</span></div>
+	<p class="brief">Gets the handle data.</p>
+	<div class="description"><p>For internal use only.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-AssociateResourceWithHandle" class="member protected method">
+	<h4 class="member-name">AssociateResourceWithHandle</h4>
+	<div class="member-signature"><span class="kw">void</span> AssociateResourceWithHandle(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Resource.html">Resource</a>&gt; &amp;resource, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;resourceId)</div>
+	<p class="brief">Sets the created flag to true and assigns the resource pointer.</p>
+	<div class="description"><p>Called by the constructors, or if you
+constructed just using a <a class="type-ref" href="b3d__UUID.html">UUID</a>, then you need to call this manually before you can access the resource from
+this handle.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-IncrementStrongReferenceCount" class="member protected method">
+	<h4 class="member-name">IncrementStrongReferenceCount</h4>
+	<div class="member-signature"><span class="kw">void</span> IncrementStrongReferenceCount() <span class="kw">const</span></div>
+	<p class="brief">Increments the strong reference count.</p>
+	<div class="description"><p>As long as strong reference count is non-zero the handle will keep the managed resource alive.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DecrementStrongReferenceCount" class="member protected method">
+	<h4 class="member-name">DecrementStrongReferenceCount</h4>
+	<div class="member-signature"><span class="kw">void</span> DecrementStrongReferenceCount() <span class="kw">const</span></div>
+	<p class="brief">Decrements the strong reference count.</p>
+	<div class="description"><p>If the strong reference count reaches zero the managed resource will be destroyed. Additionally
+if there are no weak resource handles alive either, resource handle data will also be destroyed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-IncrementWeakReferenceCount" class="member protected method">
+	<h4 class="member-name">IncrementWeakReferenceCount</h4>
+	<div class="member-signature"><span class="kw">void</span> IncrementWeakReferenceCount() <span class="kw">const</span></div>
+	<p class="brief">Increments the weak reference count.</p>
+	<div class="description"><p>This keeps the resource handle data alive, but not the managed resource itself.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DecrementWeakReferenceCount" class="member protected method">
+	<h4 class="member-name">DecrementWeakReferenceCount</h4>
+	<div class="member-signature"><span class="kw">void</span> DecrementWeakReferenceCount() <span class="kw">const</span></div>
+	<p class="brief">Decrements the weak reference count.</p>
+	<div class="description"><p>If this was the last weak reference and there are no strong references either, handle data
+will be destroyed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyLoadComplete" class="member protected method">
+	<h4 class="member-name">NotifyLoadComplete</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyLoadComplete()</div>
+	<p class="brief">Notification sent by the resource system when the resource is done with the loading process.</p>
+	<div class="description"><p>This will trigger
+even if the load fails.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-ReportIfNotLoaded" class="member protected method">
+	<h4 class="member-name">ReportIfNotLoaded</h4>
+	<div class="member-signature"><span class="kw">void</span> ReportIfNotLoaded() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mData" class="member protected field">
+	<h4 class="member-name">mData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ResourceHandleData.html">ResourceHandleData</a> * mData</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

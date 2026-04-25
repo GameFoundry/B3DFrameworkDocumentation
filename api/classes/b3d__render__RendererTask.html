@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RendererTask — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RendererTask</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RendererTask">
+		<code>RendererTask(<span class="kw">const</span> PrivatelyConstruct &amp;dummy, String name, std::function&lt;<span class="kw">bool</span> (GpuCommandBufferPool &amp;)&gt; taskWorker)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(String name, std::function&lt;<span class="kw">bool</span> (GpuCommandBufferPool &amp;)&gt; taskWorker) -&gt; SPtr&lt;RendererTask&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsComplete">
+		<code>IsComplete() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsCanceled">
+		<code>IsCanceled() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Wait">
+		<code>Wait() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cancel">
+		<code>Cancel() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnComplete">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnComplete</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTaskWorker">
+		<code>std::function&lt;<span class="kw">bool</span> (GpuCommandBufferPool &amp;)&gt; mTaskWorker</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mState">
+		<code>std::atomic&lt;<span class="kw">u32</span>&gt; mState</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RendererTask</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RendererTask</code>
+			</h1>
+			
+			
+			<div class="description"><p>Task that represents an asynchonous operation queued for execution on the render thread.</p>
+<p>All such tasks are executed
+before main rendering happens, every frame.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RendererTask" class="member public method">
+	<h4 class="member-name">RendererTask</h4>
+	<div class="member-signature">RendererTask(<span class="kw">const</span> <a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a> &amp;dummy, String name, std::function&lt;<span class="kw">bool</span> (<a class="type-ref" href="b3d__render__GpuCommandBufferPool.html">GpuCommandBufferPool</a> &amp;)&gt; taskWorker)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__render__RendererTask.html">RendererTask</a>&gt; Create(String name, std::function&lt;<span class="kw">bool</span> (<a class="type-ref" href="b3d__render__GpuCommandBufferPool.html">GpuCommandBufferPool</a> &amp;)&gt; taskWorker)</div>
+	<p class="brief">Creates a new task.</p>
+	<div class="description"><p>Task should be provided to <a class="type-ref" href="b3d__render__Renderer.html">Renderer</a> in order for it to start.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name you can use to more easily identify the task.</dd><dt>taskWorker</dt><dd>Worker method that does all of the work in the task. Tasks can run over the course of
+multiple frames, in which case this method should return false (if there's more
+work to be done), or true (if the task has completed).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsComplete" class="member public method">
+	<h4 class="member-name">IsComplete</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsComplete() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the task has completed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsCanceled" class="member public method">
+	<h4 class="member-name">IsCanceled</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCanceled() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the task has been canceled.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Wait" class="member public method">
+	<h4 class="member-name">Wait</h4>
+	<div class="member-signature"><span class="kw">void</span> Wait()</div>
+	<p class="brief">Blocks the current thread until the task has completed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cancel" class="member public method">
+	<h4 class="member-name">Cancel</h4>
+	<div class="member-signature"><span class="kw">void</span> Cancel()</div>
+	<p class="brief">Cancels the task and removes it from the <a class="type-ref" href="b3d__render__Renderer.html">Renderer</a>'s queue.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnComplete" class="member public field">
+	<h4 class="member-name">OnComplete</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnComplete</div>
+	<p class="brief">Callback triggered on the main thread, when the task completes.</p>
+	<div class="description"><p>Is not triggered if the task is cancelled.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mName" class="member private field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTaskWorker" class="member private field">
+	<h4 class="member-name">mTaskWorker</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">bool</span> (<a class="type-ref" href="b3d__render__GpuCommandBufferPool.html">GpuCommandBufferPool</a> &amp;)&gt; mTaskWorker</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mState" class="member private field">
+	<h4 class="member-name">mState</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">u32</span>&gt; mState</div>
+	<p class="brief">0 - Inactive, 1 - In progress, 2 - Completed, 3 - Canceled</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

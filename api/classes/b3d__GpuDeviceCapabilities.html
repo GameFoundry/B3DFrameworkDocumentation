@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuDeviceCapabilities — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuDeviceCapabilities</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCapability">
+		<code>SetCapability(<span class="kw">const</span> GpuCapabilityBits c) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnsetCapability">
+		<code>UnsetCapability(<span class="kw">const</span> GpuCapabilityBits c) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasCapability">
+		<code>HasCapability(<span class="kw">const</span> GpuCapabilityBits c) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddShaderProfile">
+		<code>AddShaderProfile(<span class="kw">const</span> String &amp;profile) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsShaderProfileSupported">
+		<code>IsShaderProfileSupported(<span class="kw">const</span> String &amp;profile) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSupportedShaderProfiles">
+		<code>GetSupportedShaderProfiles() <span class="kw">const</span> -&gt; <span class="kw">const</span> UnorderedSet&lt;String&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-VendorFromString">
+		<code><span class="kw">static</span> VendorFromString(<span class="kw">const</span> String &amp;vendorString) -&gt; GPUVendor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-VendorToString">
+		<code><span class="kw">static</span> VendorToString(GPUVendor vendor) -&gt; String</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-BackendName">
+		<code>StringID BackendName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DriverVersion">
+		<code>GpuDriverVersion DriverVersion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeviceName">
+		<code>String DeviceName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeviceVendor">
+		<code>GPUVendor DeviceVendor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SampledTexturesPerStage">
+		<code><span class="kw">u16</span>[6] SampledTexturesPerStage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TotalSampledTexturesCount">
+		<code><span class="kw">u16</span> TotalSampledTexturesCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UniformBufferCountPerStage">
+		<code><span class="kw">u16</span>[6] UniformBufferCountPerStage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TotalUniformBuffersCount">
+		<code><span class="kw">u16</span> TotalUniformBuffersCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StorageTexturesPerStage">
+		<code><span class="kw">u16</span>[6] StorageTexturesPerStage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TotalStorageTexturesCount">
+		<code><span class="kw">u16</span> TotalStorageTexturesCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-VertexBufferCount">
+		<code><span class="kw">u32</span> VertexBufferCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RenderTargetCount">
+		<code><span class="kw">u16</span> RenderTargetCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GeometryProgramNumOutputVertices">
+		<code><span class="kw">u32</span> GeometryProgramNumOutputVertices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MinimumUniformBufferOffsetAlignment">
+		<code><span class="kw">u32</span> MinimumUniformBufferOffsetAlignment</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OptimalBufferToBufferCopyOffsetAlignment">
+		<code><span class="kw">u32</span> OptimalBufferToBufferCopyOffsetAlignment</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OptimalBufferToImageCopyOffsetAlignment">
+		<code><span class="kw">u32</span> OptimalBufferToImageCopyOffsetAlignment</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HorizontalTexelOffset">
+		<code><span class="kw">float</span> HorizontalTexelOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-VerticalTexelOffset">
+		<code><span class="kw">float</span> VerticalTexelOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MinDepth">
+		<code><span class="kw">float</span> MinDepth</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MaxDepth">
+		<code><span class="kw">float</span> MaxDepth</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Conventions">
+		<code>GpuBackendConventions Conventions</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-VertexColorType">
+		<code>VertexElementType VertexColorType</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCapabilities">
+		<code><span class="kw">u32</span>[32] mCapabilities</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSupportedShaderProfiles">
+		<code>UnorderedSet&lt;String&gt; mSupportedShaderProfiles</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuDeviceCapabilities</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuDeviceCapabilities</code>
+			</h1>
+			
+			
+			<div class="description"><p>Information about hardware (GPU) and driver capabilities, such as supported features, limits and conventions.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetCapability" class="member public method">
+	<h4 class="member-name">SetCapability</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCapability(<span class="kw">const</span> <a class="type-ref" href="../enums/b3d__GpuCapabilityBits.html">GpuCapabilityBits</a> c)</div>
+	<p class="brief">Sets a capability flag indicating this capability is supported.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnsetCapability" class="member public method">
+	<h4 class="member-name">UnsetCapability</h4>
+	<div class="member-signature"><span class="kw">void</span> UnsetCapability(<span class="kw">const</span> <a class="type-ref" href="../enums/b3d__GpuCapabilityBits.html">GpuCapabilityBits</a> c)</div>
+	<p class="brief">Remove a capability flag indicating this capability is not supported (default).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasCapability" class="member public method">
+	<h4 class="member-name">HasCapability</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasCapability(<span class="kw">const</span> <a class="type-ref" href="../enums/b3d__GpuCapabilityBits.html">GpuCapabilityBits</a> c) <span class="kw">const</span></div>
+	<p class="brief">Checks is the specified capability supported.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddShaderProfile" class="member public method">
+	<h4 class="member-name">AddShaderProfile</h4>
+	<div class="member-signature"><span class="kw">void</span> AddShaderProfile(<span class="kw">const</span> String &amp;profile)</div>
+	<p class="brief">Adds a shader profile to the list of render-system specific supported profiles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsShaderProfileSupported" class="member public method">
+	<h4 class="member-name">IsShaderProfileSupported</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsShaderProfileSupported(<span class="kw">const</span> String &amp;profile) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the provided profile is supported.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSupportedShaderProfiles" class="member public method">
+	<h4 class="member-name">GetSupportedShaderProfiles</h4>
+	<div class="member-signature"><span class="kw">const</span> UnorderedSet&lt;String&gt; &amp;GetSupportedShaderProfiles() <span class="kw">const</span></div>
+	<p class="brief">Returns a set of all supported shader profiles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-VendorFromString" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>VendorFromString</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="../enums/b3d__GPUVendor.html">GPUVendor</a> VendorFromString(<span class="kw">const</span> String &amp;vendorString)</div>
+	<p class="brief">Parses a vendor string and returns an enum with the vendor if parsed succesfully.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-VendorToString" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>VendorToString</h4>
+	<div class="member-signature"><span class="kw">static</span> String VendorToString(<a class="type-ref" href="../enums/b3d__GPUVendor.html">GPUVendor</a> vendor)</div>
+	<p class="brief">Converts a vendor enum to a string.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-BackendName" class="member public field">
+	<h4 class="member-name">BackendName</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__StringID.html">StringID</a> BackendName</div>
+	<p class="brief">The identifier associated with the GPU backend.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DriverVersion" class="member public field">
+	<h4 class="member-name">DriverVersion</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuDriverVersion.html">GpuDriverVersion</a> DriverVersion</div>
+	<p class="brief">Current version of the GPU driver.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeviceName" class="member public field">
+	<h4 class="member-name">DeviceName</h4>
+	<div class="member-signature">String DeviceName</div>
+	<p class="brief">The name of the GPU device as reported by the GPU backend.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeviceVendor" class="member public field">
+	<h4 class="member-name">DeviceVendor</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GPUVendor.html">GPUVendor</a> DeviceVendor</div>
+	<p class="brief">Vendor of the GPU device.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SampledTexturesPerStage" class="member public field">
+	<h4 class="member-name">SampledTexturesPerStage</h4>
+	<div class="member-signature"><span class="kw">u16</span>[6] SampledTexturesPerStage</div>
+	<p class="brief">The number of sampled textures that can be bound per stage.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TotalSampledTexturesCount" class="member public field">
+	<h4 class="member-name">TotalSampledTexturesCount</h4>
+	<div class="member-signature"><span class="kw">u16</span> TotalSampledTexturesCount</div>
+	<p class="brief">Total number of sampled textures that can be bound.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UniformBufferCountPerStage" class="member public field">
+	<h4 class="member-name">UniformBufferCountPerStage</h4>
+	<div class="member-signature"><span class="kw">u16</span>[6] UniformBufferCountPerStage</div>
+	<p class="brief">The number of uniform buffers that can be bound per stage.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TotalUniformBuffersCount" class="member public field">
+	<h4 class="member-name">TotalUniformBuffersCount</h4>
+	<div class="member-signature"><span class="kw">u16</span> TotalUniformBuffersCount</div>
+	<p class="brief">Total number of uniform buffers that can be bound.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-StorageTexturesPerStage" class="member public field">
+	<h4 class="member-name">StorageTexturesPerStage</h4>
+	<div class="member-signature"><span class="kw">u16</span>[6] StorageTexturesPerStage</div>
+	<p class="brief">The number of storage (load/store, UAV) textures that can be bound.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TotalStorageTexturesCount" class="member public field">
+	<h4 class="member-name">TotalStorageTexturesCount</h4>
+	<div class="member-signature"><span class="kw">u16</span> TotalStorageTexturesCount</div>
+	<p class="brief">Total number of storage (load/store, UAV) textures that can be bound.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-VertexBufferCount" class="member public field">
+	<h4 class="member-name">VertexBufferCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> VertexBufferCount</div>
+	<p class="brief">Maximum number of vertex buffers we can bind at once.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RenderTargetCount" class="member public field">
+	<h4 class="member-name">RenderTargetCount</h4>
+	<div class="member-signature"><span class="kw">u16</span> RenderTargetCount</div>
+	<p class="brief">The number of simultaneous render targets supported.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GeometryProgramNumOutputVertices" class="member public field">
+	<h4 class="member-name">GeometryProgramNumOutputVertices</h4>
+	<div class="member-signature"><span class="kw">u32</span> GeometryProgramNumOutputVertices</div>
+	<p class="brief">The number of vertices a geometry program can emit in a single run.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MinimumUniformBufferOffsetAlignment" class="member public field">
+	<h4 class="member-name">MinimumUniformBufferOffsetAlignment</h4>
+	<div class="member-signature"><span class="kw">u32</span> MinimumUniformBufferOffsetAlignment</div>
+	<p class="brief">Minimum alignment required for uniform buffers that are sub-allocated within a larger buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OptimalBufferToBufferCopyOffsetAlignment" class="member public field">
+	<h4 class="member-name">OptimalBufferToBufferCopyOffsetAlignment</h4>
+	<div class="member-signature"><span class="kw">u32</span> OptimalBufferToBufferCopyOffsetAlignment</div>
+	<p class="brief">Optimal alignment for offsets used in buffers for copy source or destination operations, when copying from a buffer to another buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OptimalBufferToImageCopyOffsetAlignment" class="member public field">
+	<h4 class="member-name">OptimalBufferToImageCopyOffsetAlignment</h4>
+	<div class="member-signature"><span class="kw">u32</span> OptimalBufferToImageCopyOffsetAlignment</div>
+	<p class="brief">Optimal alignment for offsets used in buffers for copy source or destination operations, when copying from a buffer to an image, or vice versa.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HorizontalTexelOffset" class="member public field">
+	<h4 class="member-name">HorizontalTexelOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> HorizontalTexelOffset</div>
+	<p class="brief">Horizontal texel offset used for mapping texels to pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-VerticalTexelOffset" class="member public field">
+	<h4 class="member-name">VerticalTexelOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> VerticalTexelOffset</div>
+	<p class="brief">Vertical texel offset used for mapping texels to pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MinDepth" class="member public field">
+	<h4 class="member-name">MinDepth</h4>
+	<div class="member-signature"><span class="kw">float</span> MinDepth</div>
+	<p class="brief">Minimum (closest) depth value used by this render backend</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MaxDepth" class="member public field">
+	<h4 class="member-name">MaxDepth</h4>
+	<div class="member-signature"><span class="kw">float</span> MaxDepth</div>
+	<p class="brief">Maximum (farthest) depth value used by this render backend.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Conventions" class="member public field">
+	<h4 class="member-name">Conventions</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuBackendConventions.html">GpuBackendConventions</a> Conventions</div>
+	<p class="brief">Returns various conventions expected by the render backend.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-VertexColorType" class="member public field">
+	<h4 class="member-name">VertexColorType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__VertexElementType.html">VertexElementType</a> VertexColorType</div>
+	<p class="brief">Native type used for vertex colors.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mCapabilities" class="member private field">
+	<h4 class="member-name">mCapabilities</h4>
+	<div class="member-signature"><span class="kw">u32</span>[32] mCapabilities</div>
+	<p class="brief">Stores the capabilities flags.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSupportedShaderProfiles" class="member private field">
+	<h4 class="member-name">mSupportedShaderProfiles</h4>
+	<div class="member-signature">UnorderedSet&lt;String&gt; mSupportedShaderProfiles</div>
+	<p class="brief">The list of supported shader profiles.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

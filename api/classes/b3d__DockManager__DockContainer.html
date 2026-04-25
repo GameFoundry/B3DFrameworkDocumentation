@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::DockManager::DockContainer — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">DockContainer</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-DockContainer">
+		<code>DockContainer(DockManager *manager)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DockContainer-1">
+		<code>DockContainer(DockManager *manager, DockContainer *parent)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--DockContainer">
+		<code>~DockContainer() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetArea">
+		<code>SetArea(<span class="kw">const</span> GUIPhysicalArea &amp;area) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDPIScale">
+		<code>SetDPIScale(<span class="kw">float</span> dpiScale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeLeaf">
+		<code>MakeLeaf(EditorRenderWindow *parentWindow) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeLeaf-1">
+		<code>MakeLeaf(<span class="kw">const</span> HSceneObject &amp;guiWidgetSO, EditorWindowTabGroup *existingTabGroup) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SplitContainer">
+		<code>SplitContainer(<span class="kw">bool</span> horizontal, <span class="kw">bool</span> newChildIsFirst, <span class="kw">float</span> splitPosition = 0.5F) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MakeSplit">
+		<code>MakeSplit(DockContainer *first, DockContainer *second, <span class="kw">bool</span> horizontal, <span class="kw">float</span> splitPosition) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddLeft">
+		<code>AddLeft(DockableEditorWindow *window) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddRight">
+		<code>AddRight(DockableEditorWindow *window) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddTop">
+		<code>AddTop(DockableEditorWindow *window) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddBottom">
+		<code>AddBottom(DockableEditorWindow *window) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddWindow">
+		<code>AddWindow(DockableEditorWindow *window) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AddWindow-1">
+		<code>AddWindow(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Find">
+		<code>Find(EditorWindowTabGroup *tabGroup) -&gt; DockContainer *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindAtPosition">
+		<code>FindAtPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;position) -&gt; DockContainer *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetContentBounds">
+		<code>GetContentBounds() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsLeaf">
+		<code><span class="kw">bool</span> IsLeaf</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Children">
+		<code>DockContainer *[2] Children</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Parent">
+		<code>DockContainer * Parent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Manager">
+		<code>DockManager * Manager</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WindowTabGroup">
+		<code>EditorWindowTabGroup * WindowTabGroup</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIWidgetSceneObject">
+		<code>HSceneObject GUIWidgetSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIWidget">
+		<code>HGUIWidget GUIWidget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Slider">
+		<code>GUIDockSlider * Slider</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Area">
+		<code>GUIPhysicalArea Area</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SplitPosition">
+		<code><span class="kw">float</span> SplitPosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsHorizontal">
+		<code><span class="kw">bool</span> IsHorizontal</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateChildAreas">
+		<code>UpdateChildAreas() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnSliderDragged">
+		<code>DoOnSliderDragged(<span class="kw">const</span> GUIPhysicalPoint &amp;delta) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnWindowRemoved">
+		<code>DoOnWindowRemoved() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnMaximizeClicked">
+		<code>DoOnMaximizeClicked() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorWindow.html">EditorWindow</a>
+				
+			
+			/ <span>DockContainer</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">DockManager::DockContainer</code>
+			</h1>
+			
+			
+			<div class="description"><p>Contains information about a single dock area.</p>
+<p>Each container can be a parent to two other containers or may
+contain a tab group, which results in a container hierarchy. Two children can be split vertically or horizontally
+at an user-defined point.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-DockContainer" class="member public method">
+	<h4 class="member-name">DockContainer</h4>
+	<div class="member-signature">DockContainer(<a class="type-ref" href="b3d__DockManager.html">DockManager</a> *manager)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-DockContainer-1" class="member public method">
+	<h4 class="member-name">DockContainer</h4>
+	<div class="member-signature">DockContainer(<a class="type-ref" href="b3d__DockManager.html">DockManager</a> *manager, <a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> *parent)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--DockContainer" class="member public method">
+	<h4 class="member-name">~DockContainer</h4>
+	<div class="member-signature">~DockContainer() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetArea" class="member public method">
+	<h4 class="member-name">SetArea</h4>
+	<div class="member-signature"><span class="kw">void</span> SetArea(<span class="kw">const</span> GUIPhysicalArea &amp;area)</div>
+	<p class="brief">Determines the position and size of the container, relative to the parent dock manager.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetDPIScale" class="member public method">
+	<h4 class="member-name">SetDPIScale</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDPIScale(<span class="kw">float</span> dpiScale)</div>
+	<p class="brief">Sets the DPI scale of the underlying GUI widget, and if container is not a leaf recursively sets it on all child containers as well.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MakeLeaf" class="member public method">
+	<h4 class="member-name">MakeLeaf</h4>
+	<div class="member-signature"><span class="kw">void</span> MakeLeaf(<a class="type-ref" href="b3d__EditorRenderWindow.html">EditorRenderWindow</a> *parentWindow)</div>
+	<p class="brief">Transforms the container from non-leaf (parent to other containers) to leaf (parent to tab group).</p>
+	<div class="description"><p>This
+involves creating a tab group to which you can dock editor windows to.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>parentWindow</dt><dd>Editor window of the parent dock manager.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-MakeLeaf-1" class="member public method">
+	<h4 class="member-name">MakeLeaf</h4>
+	<div class="member-signature"><span class="kw">void</span> MakeLeaf(<span class="kw">const</span> HSceneObject &amp;guiWidgetSO, <a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> *existingTabGroup)</div>
+	<p class="brief">Transforms the container from non-leaf (parent to other containers) to leaf (parent to tab group).</p>
+	<div class="description"><p>Unlike the
+other overload this one accepts a previously created tab group.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>guiWidgetSO</dt><dd><a class="type-ref" href="b3d__DockManager__DockContainer.html#mem-public-Parent">Parent</a> <a class="type-ref" href="b3d__SceneObject.html">SceneObject</a> of the <a class="type-ref" href="b3d__DockManager__DockContainer.html#mem-public-GUIWidget">GUIWidget</a> used by the provided tab group.</dd><dt>existingTabGroup</dt><dd>An existing widget container that may be used for docking widgets.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SplitContainer" class="member public method">
+	<h4 class="member-name">SplitContainer</h4>
+	<div class="member-signature"><span class="kw">void</span> SplitContainer(<span class="kw">bool</span> horizontal, <span class="kw">bool</span> newChildIsFirst, <span class="kw">float</span> splitPosition = 0.5F)</div>
+	<p class="brief">Splits a leaf container containing a tab group (or may be empty in the case of root with no elements)
+into a container parent to two other containers.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>horizontal</dt><dd>Whether the split is horizontal (true) or vertical (false).</dd><dt>newChildIsFirst</dt><dd>Determines to which child should the tab group from this object be
+moved to. If the new child is first, then bottom or right (for horizontal
+and vertical respectively) will receive the current tab group, and
+opposite if it's not first.</dd><dt>splitPosition</dt><dd>Determines at what position(in percent) should this container be split. User
+can modify this later via a dock slider.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-MakeSplit" class="member public method">
+	<h4 class="member-name">MakeSplit</h4>
+	<div class="member-signature"><span class="kw">void</span> MakeSplit(<a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> *first, <a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> *second, <span class="kw">bool</span> horizontal, <span class="kw">float</span> splitPosition)</div>
+	<p class="brief">Splits a leaf container containing a tab group (or may be empty in the case of root with no elements)
+into a container parent to two other containers.</p>
+	<div class="description"><p>Unlike
+new containers aren't created
+automatically but you must provide existing ones. If this container is non-leaf its tab group will be
+destroyed.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>first</dt><dd>Container to insert into the first child slot (left if vertical split, top if
+horizontal split).</dd><dt>second</dt><dd>Container to insert into the second child slot (right if vertical split, bottom
+if horizontal split).</dd><dt>horizontal</dt><dd>Whether the split is horizontal (true) or vertical (false).</dd><dt>splitPosition</dt><dd>Determines at what position(in percent) should this container be split. User can
+modify this later via a dock slider.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-AddLeft" class="member public method">
+	<h4 class="member-name">AddLeft</h4>
+	<div class="member-signature"><span class="kw">void</span> AddLeft(<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *window)</div>
+	<p class="brief">Adds a new window to the left side of the container.</p>
+	<div class="description"><p>If the container is leaf it will be split into two
+containers vertically.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddRight" class="member public method">
+	<h4 class="member-name">AddRight</h4>
+	<div class="member-signature"><span class="kw">void</span> AddRight(<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *window)</div>
+	<p class="brief">Adds a new window to the right side of the container.</p>
+	<div class="description"><p>If the container is leaf it will be split into two
+containers vertically.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddTop" class="member public method">
+	<h4 class="member-name">AddTop</h4>
+	<div class="member-signature"><span class="kw">void</span> AddTop(<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *window)</div>
+	<p class="brief">Adds a new window to the top side of the container.</p>
+	<div class="description"><p>If the container is leaf it will be split into two
+containers horizontally.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddBottom" class="member public method">
+	<h4 class="member-name">AddBottom</h4>
+	<div class="member-signature"><span class="kw">void</span> AddBottom(<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *window)</div>
+	<p class="brief">Adds a new window to the bottom side of the container.</p>
+	<div class="description"><p>If the container is leaf it will be split into two
+containers horizontally.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-AddWindow" class="member public method">
+	<h4 class="member-name">AddWindow</h4>
+	<div class="member-signature"><span class="kw">void</span> AddWindow(<a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *window)</div>
+	<p class="brief">Adds an existing window to this leaf container.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-AddWindow-1" class="member public method">
+	<h4 class="member-name">AddWindow</h4>
+	<div class="member-signature"><span class="kw">void</span> AddWindow(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Attempts to find a window with the specified name, opens it and adds it to this leaf container.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief"><a class="type-ref" href="b3d__DockManager__DockContainer.html#mem-public-Update">Update</a> to be called once per frame.</p>
+	<div class="description"><p>Calls updates on all child windows.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Find" class="member public method">
+	<h4 class="member-name">Find</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> *Find(<a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> *tabGroup)</div>
+	<p class="brief">Attempts to find an existing leaf dock container with the specified tab group.</p>
+	<div class="description"><p>Returns null if one
+cannot be found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FindAtPosition" class="member public method">
+	<h4 class="member-name">FindAtPosition</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> *FindAtPosition(<span class="kw">const</span> GUIPhysicalPoint &amp;position)</div>
+	<p class="brief">Searches for a container at the specified position.</p>
+	<div class="description"><p>Call this at this top-most container in order to search
+them all.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Position is relative to the container area.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Null if it fails, else the found <a class="type-ref" href="b3d__DockManager__DockContainer.html#mem-public-DockContainer">DockContainer</a> at position.</p>
+	
+</div><div id="mem-public-GetContentBounds" class="member public method">
+	<h4 class="member-name">GetContentBounds</h4>
+	<div class="member-signature">GUIPhysicalArea GetContentBounds() <span class="kw">const</span></div>
+	<p class="brief">Returns the bounds of the container that are to be considered dockable and interactable.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-IsLeaf" class="member public field">
+	<h4 class="member-name">IsLeaf</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsLeaf</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Children" class="member public field">
+	<h4 class="member-name">Children</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> *[2] <a class="type-ref" href="b3d__ecs__Children.html">Children</a></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Parent" class="member public field">
+	<h4 class="member-name">Parent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> * <a class="type-ref" href="b3d__ecs__Parent.html">Parent</a></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Manager" class="member public field">
+	<h4 class="member-name">Manager</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager.html">DockManager</a> * Manager</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-WindowTabGroup" class="member public field">
+	<h4 class="member-name">WindowTabGroup</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> * WindowTabGroup</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GUIWidgetSceneObject" class="member public field">
+	<h4 class="member-name">GUIWidgetSceneObject</h4>
+	<div class="member-signature">HSceneObject GUIWidgetSceneObject</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GUIWidget" class="member public field">
+	<h4 class="member-name">GUIWidget</h4>
+	<div class="member-signature">HGUIWidget <a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Slider" class="member public field">
+	<h4 class="member-name">Slider</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIDockSlider.html">GUIDockSlider</a> * Slider</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Area" class="member public field">
+	<h4 class="member-name">Area</h4>
+	<div class="member-signature">GUIPhysicalArea Area</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SplitPosition" class="member public field">
+	<h4 class="member-name">SplitPosition</h4>
+	<div class="member-signature"><span class="kw">float</span> SplitPosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsHorizontal" class="member public field">
+	<h4 class="member-name">IsHorizontal</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsHorizontal</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-UpdateChildAreas" class="member private method">
+	<h4 class="member-name">UpdateChildAreas</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateChildAreas()</div>
+	<p class="brief">Updates sizes and positions of all child containers.</p>
+	<div class="description"><p>Normally called when parent area changes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DoOnSliderDragged" class="member private method">
+	<h4 class="member-name">DoOnSliderDragged</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnSliderDragged(<span class="kw">const</span> GUIPhysicalPoint &amp;delta)</div>
+	<p class="brief">Triggered whenever the user drags the GUI slider belonging to this container.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DoOnWindowRemoved" class="member private method">
+	<h4 class="member-name">DoOnWindowRemoved</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnWindowRemoved()</div>
+	<p class="brief">Triggered whenever the user closes or undocks a window belonging to this container.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DoOnMaximizeClicked" class="member private method">
+	<h4 class="member-name">DoOnMaximizeClicked</h4>
+	<div class="member-signature"><span class="kw">void</span> DoOnMaximizeClicked()</div>
+	<p class="brief">Triggered when the maximize button in the container's title bar is clicked.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

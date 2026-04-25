@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::LongOperationTracker — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">LongOperationTracker</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-LongOperationTracker">
+		<code>LongOperationTracker(String name, LongOperationFlags flags = LongOperationFlag::None, String description = StringUtility::kBlank, String category = StringUtility::kBlank)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--LongOperationTracker">
+		<code><span class="kw">virtual</span> ~LongOperationTracker() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code>GetName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDescription">
+		<code>GetDescription() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCategory">
+		<code>GetCategory() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CanBeAborted">
+		<code>CanBeAborted() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReportsProgress">
+		<code>ReportsProgress() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProgressPercent">
+		<code>GetProgressPercent() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyOperationStarted">
+		<code>NotifyOperationStarted() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyOperationFinished">
+		<code>NotifyOperationFinished() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyOperationAborted">
+		<code>NotifyOperationAborted() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyOperationFailed">
+		<code>NotifyOperationFailed(<span class="kw">const</span> String &amp;error) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyProgressChanged">
+		<code>NotifyProgressChanged(<span class="kw">float</span> progressPercent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mState">
+		<code>LongOperationState mState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mProgressPercent">
+		<code><span class="kw">float</span> mProgressPercent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mError">
+		<code>String mError</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDescription">
+		<code>String mDescription</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCategory">
+		<code>String mCategory</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFlags">
+		<code>LongOperationFlags mFlags</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Library.html">Library</a>
+				
+			
+			/ <span>LongOperationTracker</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">LongOperationTracker</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Tracks execution of a long running operation (usually asynchronous operations taking multiple seconds/minutes).</p>
+<p>Provides standardized of providing information about progress of the operation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-LongOperationTracker" class="member public method">
+	<h4 class="member-name">LongOperationTracker</h4>
+	<div class="member-signature">LongOperationTracker(String name, LongOperationFlags flags = <a class="type-ref" href="../enums/b3d__LongOperationFlag.html#val-None">LongOperationFlag::None</a>, String description = StringUtility::kBlank, String category = StringUtility::kBlank)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name that describes the operation being executed.</dd><dt>flags</dt><dd><a class="type-ref" href="b3d__Flags.html">Flags</a> that describe how the operation is being executed.</dd><dt>description</dt><dd>Additional information about the operation.</dd><dt>category</dt><dd>Category that may be used for grouping similar operations together.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--LongOperationTracker" class="member public method">
+	<h4 class="member-name">~LongOperationTracker</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~LongOperationTracker() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetName() <span class="kw">const</span></div>
+	<p class="brief">Name of the operation, to be used in UI and debugging.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDescription" class="member public method">
+	<h4 class="member-name">GetDescription</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetDescription() <span class="kw">const</span></div>
+	<p class="brief">Description of the operation, to be used in UI and debugging.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCategory" class="member public method">
+	<h4 class="member-name">GetCategory</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetCategory() <span class="kw">const</span></div>
+	<p class="brief">Category of the operation, if provided.</p>
+	<div class="description"><p>Can be used for grouping similar operations.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CanBeAborted" class="member public method">
+	<h4 class="member-name">CanBeAborted</h4>
+	<div class="member-signature"><span class="kw">bool</span> CanBeAborted() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the operation can be aborted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReportsProgress" class="member public method">
+	<h4 class="member-name">ReportsProgress</h4>
+	<div class="member-signature"><span class="kw">bool</span> ReportsProgress() <span class="kw">const</span></div>
+	<p class="brief">Returns true if progress between range [0, 1] is being reported.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetProgressPercent" class="member public method">
+	<h4 class="member-name">GetProgressPercent</h4>
+	<div class="member-signature"><span class="kw">float</span> GetProgressPercent() <span class="kw">const</span></div>
+	<p class="brief">Returns the current operation progress.</p>
+	<div class="description"><p>Values between [0, 1] are reported only if operation can report progress.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-NotifyOperationStarted" class="member internal method">
+	<h4 class="member-name">NotifyOperationStarted</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyOperationStarted()</div>
+	<p class="brief">To be called by external code when the operation starts executing.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyOperationFinished" class="member internal method">
+	<h4 class="member-name">NotifyOperationFinished</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyOperationFinished()</div>
+	<p class="brief">To be called by external code when the operation finished running and no errors were reported.</p>
+	<div class="description"><p>Does nothing if operation
+is already in one of the finished states (success, failed or error).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyOperationAborted" class="member internal method">
+	<h4 class="member-name">NotifyOperationAborted</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyOperationAborted()</div>
+	<p class="brief">To be called by external code when the operation has processed the user's abort request.</p>
+	<div class="description"><p>Does nothing if operation
+is already in one of the finished states (success, failed or error).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyOperationFailed" class="member internal method">
+	<h4 class="member-name">NotifyOperationFailed</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyOperationFailed(<span class="kw">const</span> String &amp;error)</div>
+	<p class="brief">To be called by external code when the operation has failed with some error.</p>
+	<div class="description"><p>Does nothing if operation
+is already in one of the other finished states (success or error). If operation is already in a failed state
+appends the provided error message to the existing error message.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyProgressChanged" class="member internal method">
+	<h4 class="member-name">NotifyProgressChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyProgressChanged(<span class="kw">float</span> progressPercent)</div>
+	<p class="brief">Changes the progress percent of the operation.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Thread.html">Thread</a> safe.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mMutex" class="member protected field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mState" class="member protected field">
+	<h4 class="member-name">mState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__LongOperationState.html">LongOperationState</a> mState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mProgressPercent" class="member protected field">
+	<h4 class="member-name">mProgressPercent</h4>
+	<div class="member-signature"><span class="kw">float</span> mProgressPercent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mError" class="member protected field">
+	<h4 class="member-name">mError</h4>
+	<div class="member-signature">String mError</div>
+	<p class="brief">Error reported if the operation failed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mName" class="member protected field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDescription" class="member protected field">
+	<h4 class="member-name">mDescription</h4>
+	<div class="member-signature">String mDescription</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCategory" class="member protected field">
+	<h4 class="member-name">mCategory</h4>
+	<div class="member-signature">String mCategory</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFlags" class="member protected field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">LongOperationFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

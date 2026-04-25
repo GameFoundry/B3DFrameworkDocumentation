@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class nlohmann::detail::binary_reader — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">binary_reader</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-binary_reader-BasicJsonType--SAX-">
+		<code><span class="kw">explicit</span> binary_reader&lt;BasicJsonType, SAX&gt;(input_adapter_t adapter)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-sax_parse">
+		<code>sax_parse(<span class="kw">const</span> input_format_t format, json_sax_t *sax_, <span class="kw">const</span> <span class="kw">bool</span> strict = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-little_endianess">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> little_endianess(<span class="kw">int</span> num = 1) <span class="kw">noexcept</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-parse_cbor_internal">
+		<code>parse_cbor_internal(<span class="kw">const</span> <span class="kw">bool</span> get_char = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-parse_msgpack_internal">
+		<code>parse_msgpack_internal() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-parse_ubjson_internal">
+		<code>parse_ubjson_internal(<span class="kw">const</span> <span class="kw">bool</span> get_char = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get">
+		<code>get() -&gt; <span class="kw">int</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ignore_noop">
+		<code>get_ignore_noop() -&gt; <span class="kw">int</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_cbor_string">
+		<code>get_cbor_string(string_t &amp;result) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_cbor_array">
+		<code>get_cbor_array(<span class="kw">const</span> std::size_t len) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_cbor_object">
+		<code>get_cbor_object(<span class="kw">const</span> std::size_t len) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_msgpack_string">
+		<code>get_msgpack_string(string_t &amp;result) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_msgpack_array">
+		<code>get_msgpack_array(<span class="kw">const</span> std::size_t len) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_msgpack_object">
+		<code>get_msgpack_object(<span class="kw">const</span> std::size_t len) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_string">
+		<code>get_ubjson_string(string_t &amp;result, <span class="kw">const</span> <span class="kw">bool</span> get_char = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_size_value">
+		<code>get_ubjson_size_value(std::size_t &amp;result) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_size_type">
+		<code>get_ubjson_size_type(std::pair&lt;std::size_t, <span class="kw">int</span>&gt; &amp;result) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_value">
+		<code>get_ubjson_value(<span class="kw">const</span> <span class="kw">int</span> prefix) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_array">
+		<code>get_ubjson_array() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_ubjson_object">
+		<code>get_ubjson_object() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-unexpect_eof">
+		<code>unexpect_eof() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-get_token_string">
+		<code>get_token_string() <span class="kw">const</span> -&gt; std::string</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ia">
+		<code>input_adapter_t ia</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-current">
+		<code><span class="kw">int</span> current</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-chars_read">
+		<code>std::size_t chars_read</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-is_little_endian">
+		<code><span class="kw">const</span> <span class="kw">bool</span> is_little_endian</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-sax">
+		<code>json_sax_t * sax</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+			/ <span>binary_reader</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">nlohmann::detail::binary_reader</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename BasicJsonType, typename SAX = json_sax_dom_parser&lt;BasicJsonType&gt;&gt;</code></div>
+			
+			
+			<div class="description"><p>deserialization of CBOR, MessagePack, and UBJSON values</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-binary_reader-BasicJsonType--SAX-" class="member public method">
+	<h4 class="member-name">binary_reader&lt;BasicJsonType, SAX&gt;</h4>
+	<div class="member-signature"><span class="kw">explicit</span> <a class="type-ref" href="nlohmann__detail__binary_reader.html">binary_reader</a>&lt;BasicJsonType, SAX&gt;(input_adapter_t adapter)</div>
+	<p class="brief">create a binary reader</p>
+	
+	
+	
+	<dl class="params">
+	<dt>adapter</dt><dd>input adapter to read from</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-sax_parse" class="member public method">
+	<h4 class="member-name">sax_parse</h4>
+	<div class="member-signature"><span class="kw">bool</span> sax_parse(<span class="kw">const</span> <a class="type-ref" href="../enums/nlohmann__detail__input_format_t.html">input_format_t</a> format, json_sax_t *sax_, <span class="kw">const</span> <span class="kw">bool</span> strict = <span class="kw">true</span>)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>format</dt><dd>the binary format to parse</dd><dt>sax_</dt><dd>a SAX event processor</dd><dt>strict</dt><dd>whether to expect the input to be consumed completed</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-little_endianess" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>little_endianess</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="kw">bool</span> little_endianess(<span class="kw">int</span> num = 1) <span class="kw">noexcept</span></div>
+	<p class="brief">determine system byte order</p>
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> true if and only if system's byte order is little endian</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-parse_cbor_internal" class="member private method">
+	<h4 class="member-name">parse_cbor_internal</h4>
+	<div class="member-signature"><span class="kw">bool</span> parse_cbor_internal(<span class="kw">const</span> <span class="kw">bool</span> get_char = <span class="kw">true</span>)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>get_char</dt><dd>whether a new character should be retrieved from the
+input (true, default) or whether the last read
+character should be considered instead</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether a valid CBOR value was passed to the SAX parser</p>
+	
+</div><div id="mem-private-parse_msgpack_internal" class="member private method">
+	<h4 class="member-name">parse_msgpack_internal</h4>
+	<div class="member-signature"><span class="kw">bool</span> parse_msgpack_internal()</div>
+	
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> whether a valid MessagePack value was passed to the SAX parser</p>
+	
+</div><div id="mem-private-parse_ubjson_internal" class="member private method">
+	<h4 class="member-name">parse_ubjson_internal</h4>
+	<div class="member-signature"><span class="kw">bool</span> parse_ubjson_internal(<span class="kw">const</span> <span class="kw">bool</span> get_char = <span class="kw">true</span>)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>get_char</dt><dd>whether a new character should be retrieved from the
+input (true, default) or whether the last read
+character should be considered instead</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether a valid UBJSON value was passed to the SAX parser</p>
+	
+</div><div id="mem-private-get" class="member private method">
+	<h4 class="member-name">get</h4>
+	<div class="member-signature"><span class="kw">int</span> get()</div>
+	<p class="brief">get next character from the input
+
+This function provides the interface to the used input adapter.</p>
+	<div class="description"><p>It does
+not throw in case the input reached EOF, but returns a -'ve valued
+`std::char_traits</p>
+<p>&lt;char</p>
+<blockquote>
+<p>::eof()` in that case.</p>
+</blockquote>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> character read from the input</p>
+	
+</div><div id="mem-private-get_ignore_noop" class="member private method">
+	<h4 class="member-name">get_ignore_noop</h4>
+	<div class="member-signature"><span class="kw">int</span> get_ignore_noop()</div>
+	
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> character read from the input after ignoring all 'N' entries</p>
+	
+</div><div id="mem-private-get_cbor_string" class="member private method">
+	<h4 class="member-name">get_cbor_string</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_cbor_string(string_t &amp;result)</div>
+	<p class="brief">reads a CBOR string
+
+This function first reads starting bytes to determine the expected
+string length and then copies this number of bytes into a string.</p>
+	<div class="description"><p>Additionally, CBOR's strings with indefinite lengths are supported.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>result</dt><dd>created string</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether string creation completed</p>
+	
+</div><div id="mem-private-get_cbor_array" class="member private method">
+	<h4 class="member-name">get_cbor_array</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_cbor_array(<span class="kw">const</span> std::size_t len)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>len</dt><dd>the length of the array or std::size_t(-1) for an
+array of indefinite size</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether array creation completed</p>
+	
+</div><div id="mem-private-get_cbor_object" class="member private method">
+	<h4 class="member-name">get_cbor_object</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_cbor_object(<span class="kw">const</span> std::size_t len)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>len</dt><dd>the length of the object or std::size_t(-1) for an
+object of indefinite size</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether object creation completed</p>
+	
+</div><div id="mem-private-get_msgpack_string" class="member private method">
+	<h4 class="member-name">get_msgpack_string</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_msgpack_string(string_t &amp;result)</div>
+	<p class="brief">reads a MessagePack string
+
+This function first reads starting bytes to determine the expected
+string length and then copies this number of bytes into a string.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>result</dt><dd>created string</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether string creation completed</p>
+	
+</div><div id="mem-private-get_msgpack_array" class="member private method">
+	<h4 class="member-name">get_msgpack_array</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_msgpack_array(<span class="kw">const</span> std::size_t len)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>len</dt><dd>the length of the array</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether array creation completed</p>
+	
+</div><div id="mem-private-get_msgpack_object" class="member private method">
+	<h4 class="member-name">get_msgpack_object</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_msgpack_object(<span class="kw">const</span> std::size_t len)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>len</dt><dd>the length of the object</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether object creation completed</p>
+	
+</div><div id="mem-private-get_ubjson_string" class="member private method">
+	<h4 class="member-name">get_ubjson_string</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_ubjson_string(string_t &amp;result, <span class="kw">const</span> <span class="kw">bool</span> get_char = <span class="kw">true</span>)</div>
+	<p class="brief">reads a UBJSON string
+
+This function is either called after reading the 'S' byte explicitly
+indicating a string, or in case of an object key where the 'S' byte can be
+left out.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>result</dt><dd>created string</dd><dt>get_char</dt><dd>whether a new character should be retrieved from the
+input (true, default) or whether the last read
+character should be considered instead</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether string creation completed</p>
+	
+</div><div id="mem-private-get_ubjson_size_value" class="member private method">
+	<h4 class="member-name">get_ubjson_size_value</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_ubjson_size_value(std::size_t &amp;result)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>result</dt><dd>determined size</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether size determination completed</p>
+	
+</div><div id="mem-private-get_ubjson_size_type" class="member private method">
+	<h4 class="member-name">get_ubjson_size_type</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_ubjson_size_type(std::pair&lt;std::size_t, <span class="kw">int</span>&gt; &amp;result)</div>
+	<p class="brief">determine the type and size for a container
+
+In the optimized UBJSON format, a type and a size can be provided to allow
+for a more compact representation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>result</dt><dd>pair of the size and the type</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether pair creation completed</p>
+	
+</div><div id="mem-private-get_ubjson_value" class="member private method">
+	<h4 class="member-name">get_ubjson_value</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_ubjson_value(<span class="kw">const</span> <span class="kw">int</span> prefix)</div>
+	
+	
+	
+	
+	<dl class="params">
+	<dt>prefix</dt><dd>the previously read or set type prefix</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> whether value creation completed</p>
+	
+</div><div id="mem-private-get_ubjson_array" class="member private method">
+	<h4 class="member-name">get_ubjson_array</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_ubjson_array()</div>
+	
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> whether array creation completed</p>
+	
+</div><div id="mem-private-get_ubjson_object" class="member private method">
+	<h4 class="member-name">get_ubjson_object</h4>
+	<div class="member-signature"><span class="kw">bool</span> get_ubjson_object()</div>
+	
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> whether object creation completed</p>
+	
+</div><div id="mem-private-unexpect_eof" class="member private method">
+	<h4 class="member-name">unexpect_eof</h4>
+	<div class="member-signature"><span class="kw">bool</span> unexpect_eof() <span class="kw">const</span></div>
+	
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> whether the last read character is not EOF</p>
+	
+</div><div id="mem-private-get_token_string" class="member private method">
+	<h4 class="member-name">get_token_string</h4>
+	<div class="member-signature">std::string get_token_string() <span class="kw">const</span></div>
+	
+	
+	
+	
+	<p class="returns"><strong>Returns:</strong> a string representation of the last read byte</p>
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-ia" class="member private field">
+	<h4 class="member-name">ia</h4>
+	<div class="member-signature">input_adapter_t ia</div>
+	<p class="brief">input adapter</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-current" class="member private field">
+	<h4 class="member-name">current</h4>
+	<div class="member-signature"><span class="kw">int</span> current</div>
+	<p class="brief">the current character</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-chars_read" class="member private field">
+	<h4 class="member-name">chars_read</h4>
+	<div class="member-signature">std::size_t chars_read</div>
+	<p class="brief">the number of characters read</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-is_little_endian" class="member private field">
+	<h4 class="member-name">is_little_endian</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">bool</span> is_little_endian</div>
+	<p class="brief">whether we can assume little endianess</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-sax" class="member private field">
+	<h4 class="member-name">sax</h4>
+	<div class="member-signature">json_sax_t * sax</div>
+	<p class="brief">the SAX parser</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

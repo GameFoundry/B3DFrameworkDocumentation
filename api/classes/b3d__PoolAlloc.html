@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PoolAlloc — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PoolAlloc</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-PoolAlloc-ElemSize--ElemsPerBlock--Alignment--Lock-">
+		<code>PoolAlloc&lt;ElemSize, ElemsPerBlock, Alignment, Lock&gt;()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--PoolAlloc-ElemSize--ElemsPerBlock--Alignment--Lock-">
+		<code>~PoolAlloc&lt;ElemSize, ElemsPerBlock, Alignment, Lock&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Alloc">
+		<code>Alloc() -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Free">
+		<code>Free(<span class="kw">void</span> *data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-AllocBlock">
+		<code>AllocBlock() -&gt; MemBlock *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DeallocBlock">
+		<code>DeallocBlock(MemBlock *block) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLockPolicy">
+		<code>LockingPolicy&lt;Lock&gt; mLockPolicy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeBlock">
+		<code>MemBlock * mFreeBlock</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalNumElems">
+		<code><span class="kw">u32</span> mTotalNumElems</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNumBlocks">
+		<code><span class="kw">u32</span> mNumBlocks</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Memory.html">Memory</a>
+				
+			
+			/ <span>PoolAlloc</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PoolAlloc</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;int ElemSize, int ElemsPerBlock = 512, int Alignment = 4, bool Lock = false&gt;</code></div>
+			
+			
+			<div class="description"><p>A memory allocator that allocates elements of the same size.</p>
+<p>Allows for fairly quick allocations and deallocations.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>ElemSize</code></th><td><p>Size of a single element in the pool. This will be the exact allocation size. 4 byte minimum.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>ElemsPerBlock</code></th><td><p>Determines how much space to reserve for elements. This determines the initial size of the
+pool, and the additional size the pool will be expanded by every time the number of elements
+goes over the available storage limit.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>Alignment</code></th><td><p>Memory alignment of each allocated element. Note that alignments that are larger than
+element size, or aren't a multiplier of element size will introduce additionally padding
+for each element, and therefore require more internal memory.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>Lock</code></th><td><p>If true the pool allocator will be made thread safe (at the cost of performance).</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-PoolAlloc-ElemSize--ElemsPerBlock--Alignment--Lock-" class="member public method">
+	<h4 class="member-name">PoolAlloc&lt;ElemSize, ElemsPerBlock, Alignment, Lock&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PoolAlloc.html">PoolAlloc</a>&lt;ElemSize, ElemsPerBlock, Alignment, Lock&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--PoolAlloc-ElemSize--ElemsPerBlock--Alignment--Lock-" class="member public method">
+	<h4 class="member-name">~PoolAlloc&lt;ElemSize, ElemsPerBlock, Alignment, Lock&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__PoolAlloc.html">PoolAlloc</a>&lt;ElemSize, ElemsPerBlock, Alignment, Lock&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Alloc" class="member public method">
+	<h4 class="member-name">Alloc</h4>
+	<div class="member-signature"><span class="kw">u8</span> *Alloc()</div>
+	<p class="brief">Allocates enough memory for a single element in the pool.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Free" class="member public method">
+	<h4 class="member-name">Free</h4>
+	<div class="member-signature"><span class="kw">void</span> Free(<span class="kw">void</span> *data)</div>
+	<p class="brief">Deallocates an element from the pool.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-AllocBlock" class="member private method">
+	<h4 class="member-name">AllocBlock</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MemStackInternal__MemBlock.html">MemBlock</a> *AllocBlock()</div>
+	<p class="brief">Allocates a new block of memory using a heap allocator.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-DeallocBlock" class="member private method">
+	<h4 class="member-name">DeallocBlock</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocBlock(<a class="type-ref" href="b3d__MemStackInternal__MemBlock.html">MemBlock</a> *block)</div>
+	<p class="brief">Deallocates a block of memory.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLockPolicy" class="member private field">
+	<h4 class="member-name">mLockPolicy</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__LockingPolicy.html">LockingPolicy</a>&lt;Lock&gt; mLockPolicy</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeBlock" class="member private field">
+	<h4 class="member-name">mFreeBlock</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MemStackInternal__MemBlock.html">MemBlock</a> * mFreeBlock</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTotalNumElems" class="member private field">
+	<h4 class="member-name">mTotalNumElems</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTotalNumElems</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNumBlocks" class="member private field">
+	<h4 class="member-name">mNumBlocks</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNumBlocks</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

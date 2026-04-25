@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::RendererObjectStorage — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RendererObjectStorage</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RendererObjectStorage">
+		<code><span class="kw">virtual</span> ~RendererObjectStorage() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateRendererId">
+		<code>AllocateRendererId() -&gt; RendererId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeallocateRendererId">
+		<code>DeallocateRendererId(RendererId objectId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPackedRendererId">
+		<code>GetPackedRendererId(RendererId objectId) <span class="kw">const</span> -&gt; PackedRendererId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ApplyCommands">
+		<code><span class="kw">virtual</span> ApplyCommands(<span class="kw">const</span> CommandBatch &amp;commands, FrameAllocator &amp;allocator) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-FlushCommands">
+		<code>FlushCommands(FrameAllocator &amp;allocator) -&gt; CommandBatch</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SyncRead">
+		<code><span class="kw">virtual</span> SyncRead(ecs::Registry &amp;registry, FrameAllocator &amp;allocator) = 0 -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SyncWrite">
+		<code><span class="kw">virtual</span> SyncWrite(<span class="kw">void</span> *batchData, FrameAllocator &amp;allocator) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mObjectIdAllocator">
+		<code>RendererIdAllocator mObjectIdAllocator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPendingAllocations">
+		<code>TUnorderedSet&lt;RendererId&gt; mPendingAllocations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDeallocations">
+		<code>TArray&lt;RendererId&gt; mDeallocations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPersistentToPackedId">
+		<code>TChunkedArray&lt;RendererId&gt; mPersistentToPackedId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPackedToPersistentId">
+		<code>TChunkedArray&lt;RendererId&gt; mPackedToPersistentId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RendererObjectStorage</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">RendererObjectStorage</code>
+			</h1>
+			
+			
+			<div class="description"><p>Provides common functionality for types that exist on the main thread, but also need a representation on the render thread.</p>
+<p>In particular, it is responsible for:</p>
+<ul>
+<li>Maintaining data arrays that store the render thread data. Arrays are kept packed for fast iteration on the render thread.</li>
+<li>Maintaining persistent ID -&gt; packed ID mapping so objects know at which array index to find their data.</li>
+<li>Synchronizing changes between main and render thread. Once some main thread object property changes the packed array data for that object needs to be updated.
+Synchronization is done is batches for all objects needing update within a single frame, for best performance.</li>
+</ul>
+<h1>General concepts</h1>
+<ul>
+<li>
+<p>On the main thread renderer objects allocate and store a persistent renderer ID during their lifetime.</p>
+</li>
+<li>
+<p>On the render thread the objects are stored in one or multiple packed arrays referenced by PackedRendererIds.</p>
+</li>
+<li>
+<p>Exact data stored in packed array(s) is defined by implementations of this class.</p>
+</li>
+<li>
+<p>Persistent renderer IDs are resolved on the render thread to packed PackedRendererId, which can be used for packed array access.</p>
+</li>
+</ul>
+<h1>Allocating renderer object IDs</h1>
+<p><a class="type-ref" href="b3d__render__Renderer.html">Renderer</a> object IDs are allocated / deallocated from the main thread using <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-public-AllocateRendererId">AllocateRendererId</a>() / <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-public-DeallocateRendererId">DeallocateRendererId</a>().</p>
+<p>Since RendererId values are allocated/deallocated from the main thread, the render thread needs to be informed about which IDs were allocated/deallocated</p>
+<p>every frame so it can update its packed arrays to match. This is done via <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-FlushCommands">FlushCommands</a>()/<a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-ApplyCommands">ApplyCommands</a>().</p>
+<ul>
+<li><a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-FlushCommands">FlushCommands</a>() must be called on the main thread during <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncRead">SyncRead</a>. It returns a list of all IDs that were allocated or deallocated this frame.</li>
+<li><a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-ApplyCommands">ApplyCommands</a>() must be called on the render thread during <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncWrite">SyncWrite</a>. It updates the mapping of persistent -&gt; packed object IDs, based on the IDs that
+were allocated/deallocated. It also adds/removes/swaps entries in the associated packed arrays.</li>
+</ul>
+<h1>Syncing data</h1>
+<p><a class="type-ref" href="b3d__Any__Data.html">Data</a> should be synced from the main thread to the render thread using <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncRead">SyncRead</a>() / <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncWrite">SyncWrite</a>().</p>
+<ul>
+<li><a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncRead">SyncRead</a>() is called on the main thread, and should gather dirty data from dirty main thread objects into a buffer allocated by the
+provided allocator, and return a pointer to that buffer. It must call <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-FlushCommands">FlushCommands</a>() to ensure <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncWrite">SyncWrite</a>() can replay the commands.</li>
+<li><a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncWrite">SyncWrite</a>() is called on the render thread with the buffer generated by <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncRead">SyncRead</a>(). It must call <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-ApplyCommands">ApplyCommands</a>() first to
+ensure packed arrays are up to date, then resolve RendererId values to PackedRendererId via <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-public-GetPackedRendererId">GetPackedRendererId</a>() for array access, and
+copy the data from the buffer into relevant entries in the packed arrays.</li>
+</ul>
+<h1>This versus <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>/<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a> system</h1>
+<p>Note this system serves a similar purpose as the <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>/<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a> system. The main improvements compared to that system are:</p>
+<ul>
+<li>Updates are done in batches, improving performance (i.e. all objects of the same type at once, each frame).</li>
+<li>Main thread objects can be ECS fragments or regular structs, they don't need to implement <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a> interface (they just need a persistent renderer ID).</li>
+<li>Management of packed arrays on the render thread is abstracted and generalized, reducing boilerplate.</li>
+</ul>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RendererObjectStorage" class="member public method">
+	<h4 class="member-name">~RendererObjectStorage</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RendererObjectStorage() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-AllocateRendererId" class="member public method">
+	<h4 class="member-name">AllocateRendererId</h4>
+	<div class="member-signature">RendererId AllocateRendererId()</div>
+	<p class="brief">Allocates a persistent renderer object ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DeallocateRendererId" class="member public method">
+	<h4 class="member-name">DeallocateRendererId</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocateRendererId(RendererId objectId)</div>
+	<p class="brief">Deallocates a persistent renderer object ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPackedRendererId" class="member public method">
+	<h4 class="member-name">GetPackedRendererId</h4>
+	<div class="member-signature">PackedRendererId GetPackedRendererId(RendererId objectId) <span class="kw">const</span></div>
+	<p class="brief">Resolves a RendererId to the current packed PackedRendererId on the render thread.</p>
+	<div class="description"><p>Returns kInvalidPackedRendererId if the ID is stale or out of range.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-ApplyCommands" class="member internal method">
+	<h4 class="member-name">ApplyCommands</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ApplyCommands(<span class="kw">const</span> <a class="type-ref" href="b3d__RendererObjectStorage__CommandBatch.html">CommandBatch</a> &amp;commands, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) = 0</div>
+	<p class="brief">Applies flushed renderer object commands on the render thread, updating packed arrays and freeing command buffers.</p>
+	<div class="description"><p>Subclasses must call the protected <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-ApplyCommands">ApplyCommands</a> template with their specific packed arrays.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-FlushCommands" class="member internal method">
+	<h4 class="member-name">FlushCommands</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RendererObjectStorage__CommandBatch.html">CommandBatch</a> FlushCommands(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator)</div>
+	<p class="brief">Returns all renderer IDs that were allocated and deallocated since the last call to <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-FlushCommands">FlushCommands</a>().</p>
+	<div class="description"><p>Returned command batch is only valid until and during the next <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-ApplyCommands">ApplyCommands</a>() call.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SyncRead" class="member internal method">
+	<h4 class="member-name">SyncRead</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> *SyncRead(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) = 0</div>
+	<p class="brief">Scans the provided registry for dirty objects, generates the update packets and stores them into a batch buffer allocated
+by .</p>
+	<div class="description"><p>Returns pointer to the batch buffer memory.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SyncWrite" class="member internal method">
+	<h4 class="member-name">SyncWrite</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SyncWrite(<span class="kw">void</span> *batchData, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) = 0</div>
+	<p class="brief">Applies data from a batch buffer generated by <a class="type-ref" href="b3d__RendererObjectStorage.html#mem-internal-SyncRead">SyncRead</a> to objects on the render thread,
+and frees the frame-allocated batch data via .</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mObjectIdAllocator" class="member protected field">
+	<h4 class="member-name">mObjectIdAllocator</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RendererIdAllocator.html">RendererIdAllocator</a> mObjectIdAllocator</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPendingAllocations" class="member protected field">
+	<h4 class="member-name">mPendingAllocations</h4>
+	<div class="member-signature">TUnorderedSet&lt;RendererId&gt; mPendingAllocations</div>
+	<p class="brief">Allocations this frame, not yet flushed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDeallocations" class="member protected field">
+	<h4 class="member-name">mDeallocations</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;RendererId&gt; mDeallocations</div>
+	<p class="brief">Deallocations this frame, not yet flushed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPersistentToPackedId" class="member protected field">
+	<h4 class="member-name">mPersistentToPackedId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;RendererId&gt; mPersistentToPackedId</div>
+	<p class="brief">RendererId -&gt; PackedRendererId.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPackedToPersistentId" class="member protected field">
+	<h4 class="member-name">mPackedToPersistentId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;RendererId&gt; mPackedToPersistentId</div>
+	<p class="brief">PackedRendererId -&gt; RendererId.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

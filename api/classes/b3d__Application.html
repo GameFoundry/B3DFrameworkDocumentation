@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Application — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Application</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Application">
+		<code>Application(<span class="kw">const</span> ApplicationCreateInformation &amp;createInformation)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Application-1">
+		<code>Application(VideoMode videoMode, <span class="kw">const</span> String &amp;title, <span class="kw">bool</span> fullscreen)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Application">
+		<code>~Application() <span class="kw">noexcept</span> <span class="kw">override</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RunMainLoop">
+		<code>RunMainLoop() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StopMainLoop">
+		<code>StopMainLoop() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsMainLoopRunning">
+		<code>IsMainLoopRunning() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFpsLimit">
+		<code>SetFpsLimit(<span class="kw">u32</span> limit) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyQuitRequested">
+		<code><span class="kw">virtual</span> NotifyQuitRequested() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginMainLoop">
+		<code><span class="kw">virtual</span> BeginMainLoop() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndMainLoop">
+		<code><span class="kw">virtual</span> EndMainLoop() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RunMainLoopFrame">
+		<code>RunMainLoopFrame() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WaitUntilFrameFinished">
+		<code>WaitUntilFrameFinished() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrimaryWindow">
+		<code>GetPrimaryWindow() <span class="kw">const</span> -&gt; SPtr&lt;RenderWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPrimaryGpuDevice">
+		<code>GetPrimaryGpuDevice() <span class="kw">const</span> -&gt; SPtr&lt;GpuDevice&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMainThreadId">
+		<code>GetMainThreadId() <span class="kw">const</span> -&gt; ThreadId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEditor">
+		<code><span class="kw">virtual</span> IsEditor() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetApplicationCache">
+		<code>GetApplicationCache() -&gt; PersistentCache &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTaskScheduler">
+		<code>GetTaskScheduler() <span class="kw">const</span> -&gt; Scheduler &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMainThreadScheduler">
+		<code>GetMainThreadScheduler() -&gt; Scheduler &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShowProfilerOverlay">
+		<code>ShowProfilerOverlay(ProfilerOverlayType type, <span class="kw">const</span> HCamera &amp;camera = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HideProfilerOverlay">
+		<code>HideProfilerOverlay() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LoadPlugin">
+		<code>LoadPlugin(<span class="kw">const</span> String &amp;pluginName, <span class="kw">void</span> *passThrough = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnloadPlugin">
+		<code>UnloadPlugin(<span class="kw">const</span> String &amp;pluginName) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnloadAllPlugins">
+		<code>UnloadAllPlugins() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BuildCreateInformation">
+		<code><span class="kw">static</span> BuildCreateInformation(VideoMode videoMode, <span class="kw">const</span> String &amp;title, <span class="kw">bool</span> fullscreen) -&gt; ApplicationCreateInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code>OnStartUp() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code>OnShutDown() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-PreUpdate">
+		<code><span class="kw">virtual</span> PreUpdate() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-PostUpdate">
+		<code><span class="kw">virtual</span> PostUpdate() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-StartUpRenderer">
+		<code><span class="kw">virtual</span> StartUpRenderer() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetShaderIncludeHandler">
+		<code><span class="kw">virtual</span> GetShaderIncludeHandler() <span class="kw">const</span> -&gt; SPtr&lt;IShaderIncludeHandler&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-StartUpScriptManager">
+		<code><span class="kw">virtual</span> StartUpScriptManager() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateScriptManager">
+		<code><span class="kw">virtual</span> UpdateScriptManager() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-FrameRenderingFinishedCallback">
+		<code>FrameRenderingFinishedCallback() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-BeginRenderThreadProfiling">
+		<code>BeginRenderThreadProfiling() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-EndRenderThreadProfiling">
+		<code>EndRenderThreadProfiling() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPrimaryWindow">
+		<code>SPtr&lt;RenderWindow&gt; mPrimaryWindow</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPrimaryGpu">
+		<code>SPtr&lt;GpuDevice&gt; mPrimaryGpu</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMainThreadScheduler">
+		<code>Scheduler mMainThreadScheduler</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTaskScheduler">
+		<code>SPtr&lt;Scheduler&gt; mTaskScheduler</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInformation">
+		<code>ApplicationCreateInformation mInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFrameStep">
+		<code><span class="kw">u64</span> mFrameStep</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLastFrameTime">
+		<code><span class="kw">u64</span> mLastFrameTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mExitAfterNFrames">
+		<code><span class="kw">u32</span> mExitAfterNFrames</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mApplicationCache">
+		<code>SPtr&lt;PersistentCache&gt; mApplicationCache</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mProfilerOverlay">
+		<code>SPtr&lt;ProfilerOverlay&gt; mProfilerOverlay</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLoadedPlugins">
+		<code>UnorderedMap&lt;String, LoadedPlugin&gt; mLoadedPlugins</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFrameRenderingFinishedSignal">
+		<code>SignalEvent mFrameRenderingFinishedSignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSimThreadId">
+		<code>ThreadId mSimThreadId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRunMainLoop">
+		<code><span class="kw">volatile</span> <span class="kw">bool</span> mRunMainLoop</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSnapshotTestRunner">
+		<code>UPtr&lt;SnapshotTestRunner&gt; mSnapshotTestRunner</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Application.html">Application</a>
+				
+			
+			/ <span>Application</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Application</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;Application&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Primary entry point for the framework.</p>
+<p>Handles startup and shutdown.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Application" class="member public method">
+	<h4 class="member-name">Application</h4>
+	<div class="member-signature">Application(<span class="kw">const</span> <a class="type-ref" href="b3d__ApplicationCreateInformation.html">ApplicationCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Application-1" class="member public method">
+	<h4 class="member-name">Application</h4>
+	<div class="member-signature">Application(<a class="type-ref" href="b3d__VideoMode.html">VideoMode</a> videoMode, <span class="kw">const</span> String &amp;title, <span class="kw">bool</span> fullscreen)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Application" class="member public method">
+	<h4 class="member-name">~Application</h4>
+	<div class="member-signature">~Application() <span class="kw">noexcept</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RunMainLoop" class="member public method">
+	<h4 class="member-name">RunMainLoop</h4>
+	<div class="member-signature"><span class="kw">void</span> RunMainLoop()</div>
+	<p class="brief">Executes the main loop.</p>
+	<div class="description"><p>This will update your components and modules, queue objects for rendering and run
+the simulation. Usually called immediately after startUp().</p>
+<p>This will run infinitely until stopMainLoop is called (usually from another thread or internally).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-StopMainLoop" class="member public method">
+	<h4 class="member-name">StopMainLoop</h4>
+	<div class="member-signature"><span class="kw">void</span> StopMainLoop()</div>
+	<p class="brief">Stops the (infinite) main loop from running.</p>
+	<div class="description"><p>The loop will complete its current cycle before stopping.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsMainLoopRunning" class="member public method">
+	<h4 class="member-name">IsMainLoopRunning</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsMainLoopRunning() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFpsLimit" class="member public method">
+	<h4 class="member-name">SetFpsLimit</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFpsLimit(<span class="kw">u32</span> limit)</div>
+	<p class="brief">Changes the maximum FPS the application is allowed to run in.</p>
+	<div class="description"><p>Zero means unlimited.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-NotifyQuitRequested" class="member public method">
+	<h4 class="member-name">NotifyQuitRequested</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyQuitRequested()</div>
+	<p class="brief">Issues a request for the application to close.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Application.html#mem-public-Application">Application</a> may choose to ignore the request depending on the
+circumstances and the implementation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-BeginMainLoop" class="member public method">
+	<h4 class="member-name">BeginMainLoop</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> BeginMainLoop()</div>
+	<p class="brief">Call before the first time runMainLoopFrame is called</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-EndMainLoop" class="member public method">
+	<h4 class="member-name">EndMainLoop</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> EndMainLoop()</div>
+	<p class="brief">Call after the last time runMainLoopFrame is called</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RunMainLoopFrame" class="member public method">
+	<h4 class="member-name">RunMainLoopFrame</h4>
+	<div class="member-signature"><span class="kw">void</span> RunMainLoopFrame()</div>
+	<p class="brief">Alternative to runMainLoop, processes one step at a time</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WaitUntilFrameFinished" class="member public method">
+	<h4 class="member-name">WaitUntilFrameFinished</h4>
+	<div class="member-signature"><span class="kw">void</span> WaitUntilFrameFinished()</div>
+	<p class="brief">Waits until previous frame is complete</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPrimaryWindow" class="member public method">
+	<h4 class="member-name">GetPrimaryWindow</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; GetPrimaryWindow() <span class="kw">const</span></div>
+	<p class="brief">Returns the main window that was created on application start-up.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPrimaryGpuDevice" class="member public method">
+	<h4 class="member-name">GetPrimaryGpuDevice</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>&gt; GetPrimaryGpuDevice() <span class="kw">const</span></div>
+	<p class="brief">Returns the primary GPU on which to perform rendering.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMainThreadId" class="member public method">
+	<h4 class="member-name">GetMainThreadId</h4>
+	<div class="member-signature">ThreadId GetMainThreadId() <span class="kw">const</span></div>
+	<p class="brief">Returns a unique identifier of the main thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsEditor" class="member public method">
+	<h4 class="member-name">IsEditor</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsEditor() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the application is running in an editor, false if standalone.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetApplicationCache" class="member public method">
+	<h4 class="member-name">GetApplicationCache</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PersistentCache.html">PersistentCache</a> &amp;GetApplicationCache()</div>
+	<p class="brief">Returns cache for storing application-wide data that persists application reset.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTaskScheduler" class="member public method">
+	<h4 class="member-name">GetTaskScheduler</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> &amp;GetTaskScheduler() <span class="kw">const</span></div>
+	<p class="brief">Returns the scheduler on which you can queue tasks on for execution on worker threads.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMainThreadScheduler" class="member public method">
+	<h4 class="member-name">GetMainThreadScheduler</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> &amp;GetMainThreadScheduler()</div>
+	<p class="brief">Returns the scheduler responsible for running tasks on the main thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ShowProfilerOverlay" class="member public method">
+	<h4 class="member-name">ShowProfilerOverlay</h4>
+	<div class="member-signature"><span class="kw">void</span> ShowProfilerOverlay(<a class="type-ref" href="../enums/b3d__ProfilerOverlayType.html">ProfilerOverlayType</a> type, <span class="kw">const</span> HCamera &amp;camera = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Shows the profiler overlay.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>type</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of information to display on the overlay.</dd><dt>camera</dt><dd><a class="type-ref" href="b3d__Camera.html">Camera</a> to show the overlay on. If none the overlay will be shown on the main camera.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-HideProfilerOverlay" class="member public method">
+	<h4 class="member-name">HideProfilerOverlay</h4>
+	<div class="member-signature"><span class="kw">void</span> HideProfilerOverlay()</div>
+	<p class="brief">Hides the profiler overlay.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-LoadPlugin" class="member public method">
+	<h4 class="member-name">LoadPlugin</h4>
+	<div class="member-signature"><span class="kw">void</span> *LoadPlugin(<span class="kw">const</span> String &amp;pluginName, <span class="kw">void</span> *passThrough = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Loads a plugin.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pluginName</dt><dd>Name of the plugin to load, without extension.</dd><dt>passThrough</dt><dd>Optional parameter that will be passed to the loadPlugin function.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Value returned from the plugin start-up method.</p>
+	
+</div><div id="mem-public-UnloadPlugin" class="member public method">
+	<h4 class="member-name">UnloadPlugin</h4>
+	<div class="member-signature"><span class="kw">void</span> UnloadPlugin(<span class="kw">const</span> String &amp;pluginName)</div>
+	<p class="brief">Unloads a previously loaded plugin.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnloadAllPlugins" class="member public method">
+	<h4 class="member-name">UnloadAllPlugins</h4>
+	<div class="member-signature"><span class="kw">void</span> UnloadAllPlugins()</div>
+	<p class="brief">Unloads all loaded plugins.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BuildCreateInformation" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>BuildCreateInformation</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__ApplicationCreateInformation.html">ApplicationCreateInformation</a> BuildCreateInformation(<a class="type-ref" href="b3d__VideoMode.html">VideoMode</a> videoMode, <span class="kw">const</span> String &amp;title, <span class="kw">bool</span> fullscreen)</div>
+	<p class="brief">Builds the start-up descriptor structure, filling out the provided parameters and using the default values
+for the rest.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">void</span> OnStartUp() <span class="kw">override</span></div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">void</span> OnShutDown() <span class="kw">override</span></div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-PreUpdate" class="member protected method">
+	<h4 class="member-name">PreUpdate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> PreUpdate()</div>
+	<p class="brief">Called for each iteration of the main loop.</p>
+	<div class="description"><p>Called before any game objects or plugins are updated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-PostUpdate" class="member protected method">
+	<h4 class="member-name">PostUpdate</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> PostUpdate()</div>
+	<p class="brief">Called for each iteration of the main loop.</p>
+	<div class="description"><p>Called after all game objects and plugins are updated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-StartUpRenderer" class="member protected method">
+	<h4 class="member-name">StartUpRenderer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> StartUpRenderer()</div>
+	<p class="brief">Initializes the renderer specified during construction.</p>
+	<div class="description"><p>Called during initialization.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetShaderIncludeHandler" class="member protected method">
+	<h4 class="member-name">GetShaderIncludeHandler</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__IShaderIncludeHandler.html">IShaderIncludeHandler</a>&gt; GetShaderIncludeHandler() <span class="kw">const</span></div>
+	<p class="brief">Returns a handler that is used for resolving shader include file paths.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-StartUpScriptManager" class="member protected method">
+	<h4 class="member-name">StartUpScriptManager</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> StartUpScriptManager()</div>
+	<p class="brief">Initializes the script manager.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateScriptManager" class="member protected method">
+	<h4 class="member-name">UpdateScriptManager</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateScriptManager()</div>
+	<p class="brief">Calls per-frame update on the script manager.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-FrameRenderingFinishedCallback" class="member protected method">
+	<h4 class="member-name">FrameRenderingFinishedCallback</h4>
+	<div class="member-signature"><span class="kw">void</span> FrameRenderingFinishedCallback()</div>
+	<p class="brief">Called when the frame finishes rendering.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-BeginRenderThreadProfiling" class="member protected method">
+	<h4 class="member-name">BeginRenderThreadProfiling</h4>
+	<div class="member-signature"><span class="kw">void</span> BeginRenderThreadProfiling()</div>
+	<p class="brief">Called by the render thread to begin profiling.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-EndRenderThreadProfiling" class="member protected method">
+	<h4 class="member-name">EndRenderThreadProfiling</h4>
+	<div class="member-signature"><span class="kw">void</span> EndRenderThreadProfiling()</div>
+	<p class="brief">Called by the render thread to end profiling.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mPrimaryWindow" class="member protected field">
+	<h4 class="member-name">mPrimaryWindow</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; mPrimaryWindow</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPrimaryGpu" class="member protected field">
+	<h4 class="member-name">mPrimaryGpu</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>&gt; mPrimaryGpu</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMainThreadScheduler" class="member protected field">
+	<h4 class="member-name">mMainThreadScheduler</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> mMainThreadScheduler</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTaskScheduler" class="member protected field">
+	<h4 class="member-name">mTaskScheduler</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Scheduler.html">Scheduler</a>&gt; mTaskScheduler</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInformation" class="member protected field">
+	<h4 class="member-name">mInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ApplicationCreateInformation.html">ApplicationCreateInformation</a> mInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFrameStep" class="member protected field">
+	<h4 class="member-name">mFrameStep</h4>
+	<div class="member-signature"><span class="kw">u64</span> mFrameStep</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLastFrameTime" class="member protected field">
+	<h4 class="member-name">mLastFrameTime</h4>
+	<div class="member-signature"><span class="kw">u64</span> mLastFrameTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mExitAfterNFrames" class="member protected field">
+	<h4 class="member-name">mExitAfterNFrames</h4>
+	<div class="member-signature"><span class="kw">u32</span> mExitAfterNFrames</div>
+	<p class="brief">0 = unlimited.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mApplicationCache" class="member protected field">
+	<h4 class="member-name">mApplicationCache</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__PersistentCache.html">PersistentCache</a>&gt; mApplicationCache</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mProfilerOverlay" class="member protected field">
+	<h4 class="member-name">mProfilerOverlay</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProfilerOverlay.html">ProfilerOverlay</a>&gt; mProfilerOverlay</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLoadedPlugins" class="member protected field">
+	<h4 class="member-name">mLoadedPlugins</h4>
+	<div class="member-signature">UnorderedMap&lt;String, <a class="type-ref" href="b3d__LoadedPlugin.html">LoadedPlugin</a>&gt; mLoadedPlugins</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFrameRenderingFinishedSignal" class="member protected field">
+	<h4 class="member-name">mFrameRenderingFinishedSignal</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SignalEvent.html">SignalEvent</a> mFrameRenderingFinishedSignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSimThreadId" class="member protected field">
+	<h4 class="member-name">mSimThreadId</h4>
+	<div class="member-signature">ThreadId mSimThreadId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRunMainLoop" class="member protected field">
+	<h4 class="member-name">mRunMainLoop</h4>
+	<div class="member-signature"><span class="kw">volatile</span> <span class="kw">bool</span> mRunMainLoop</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSnapshotTestRunner" class="member protected field">
+	<h4 class="member-name">mSnapshotTestRunner</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__SnapshotTestRunner.html">SnapshotTestRunner</a>&gt; mSnapshotTestRunner</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

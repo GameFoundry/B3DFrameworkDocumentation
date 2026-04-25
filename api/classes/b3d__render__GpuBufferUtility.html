@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::render::GpuBufferUtility — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuBufferUtility</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateStaging">
+		<code><span class="kw">static</span> CreateStaging(<span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;buffer, <span class="kw">bool</span> readable) -&gt; SPtr&lt;GpuBuffer&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write">
+		<code><span class="kw">static</span> Write(<span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;buffer, <span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">const</span> <span class="kw">void</span> *source, GpuBufferWriteFlags writeFlags = GpuBufferWriteFlag::Normal, SPtr&lt;GpuCommandBuffer&gt; commandBuffer = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code><span class="kw">static</span> Read(<span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;buffer, <span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">void</span> *destination, <span class="kw">const</span> SPtr&lt;GpuQueue&gt; &amp;gpuQueue = <span class="kw">nullptr</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadAsync">
+		<code><span class="kw">static</span> ReadAsync(<span class="kw">const</span> SPtr&lt;GpuBuffer&gt; &amp;buffer, <span class="kw">u32</span> offset, <span class="kw">u32</span> length, GpuCommandBuffer &amp;commandBuffer) -&gt; TAsyncOp&lt;SPtr&lt;MemoryDataStream&gt;&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuBufferUtility</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">render::GpuBufferUtility</code>
+			</h1>
+			
+			
+			<div class="description"><p>Provides various utility operations on <a class="type-ref" href="b3d__render__GpuBuffer.html">GpuBuffer</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-CreateStaging" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateStaging</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; CreateStaging(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;buffer, <span class="kw">bool</span> readable)</div>
+	<p class="brief">Creates a staging buffer that can be used for as copy source or destination for the provided buffer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>buffer</dt><dd>Buffer to create the the staging buffer for. The staging buffer will have enough size to fit the contents of this buffer.</dd><dt>readable</dt><dd>True if the buffer needs to be CPU-readable, false if the buffer needs to be CPU-writeable.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Newly created buffer.</p>
+	
+</div><div id="mem-public-Write" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Write</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Write(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;buffer, <span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">const</span> <span class="kw">void</span> *source, GpuBufferWriteFlags writeFlags = <a class="type-ref" href="../enums/b3d__render__GpuBufferWriteFlag.html#val-Normal">GpuBufferWriteFlag::Normal</a>, SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a>&gt; commandBuffer = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Writes data into a buffer while accounting for the fact that the buffer might not be directly CPU-writable.</p>
+	<div class="description"><p>Only buffers with
+StoreOnCPUWithGPUAccess flag, or staging write buffers are directly writable by the CPU. And only in the case they are not currently being
+used by the GPU.</p>
+<p>If a buffer is being used by the GPU, or is not directly CPU-writable, this method will internally create a staging buffer, write the data into it,
+and then copy the staging buffer into the destination buffer using the provided command buffer. If no command buffer is provided, it will use
+a transfer buffer which will be submitted automatically before the next regular command buffer submission.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>offset</dt><dd>Offset in bytes into the destination buffer at which to copy the data to.</dd><dt>length</dt><dd>Length of the area you want to copy, in bytes.</dd><dt>source</dt><dd>Source buffer containing the data to write. <a class="type-ref" href="b3d__Any__Data.html">Data</a> is read from the start of the buffer (
+is only applied to the destination).</dd><dt>writeFlags</dt><dd>Optional write flags that may you can use to control behavior of the write operation if the buffer is used by the GPU.</dd><dt>commandBuffer</dt><dd>Command buffer on which to encode the staging buffer copy, in case the buffer is not directly writeable. If not provided
+the operation will be queued on a transfer command buffer that will be submitted just before next regular command
+buffer submission (or at the latest, at the end of the current frame).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Read</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Read(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;buffer, <span class="kw">u32</span> offset, <span class="kw">u32</span> length, <span class="kw">void</span> *destination, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuQueue.html">GpuQueue</a>&gt; &amp;gpuQueue = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Reads data from a buffer while accounting for the fact that the buffer might not be directly CPU-readable.</p>
+	<div class="description"><p>Only buffers with
+StoreOnCPUWithGPUAccess flag, or staging read buffers are directly readable by the CPU. And only in the case they are not currently being
+used by the GPU.</p>
+<p>If a buffer is being used by the GPU, or is not directly CPU-readable, this method will internally create a staging buffer, copy the source
+buffer into the staging buffer using the provided GPU queue, and then read the data from the staging buffer. If no GPU queue is provided,
+it will use the default graphics queue.</p>
+<p>Note if the buffer is currently used on the GPU, this method will block until the GPU is done executing, stalling the pipeline.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>buffer</dt><dd>Buffer to read from.</dd><dt>offset</dt><dd>Offset in bytes from which to copy the data.</dd><dt>length</dt><dd>Length of the area you want to copy, in bytes.</dd><dt>destination</dt><dd>Destination buffer large enough to store the read data. <a class="type-ref" href="b3d__Any__Data.html">Data</a> is written from the start of the buffer (
+is only applied to the source).</dd><dt>gpuQueue</dt><dd>GPU queue on which to perform the read. If not specified the default transfer queue will be used.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ReadAsync" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ReadAsync</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__MemoryDataStream.html">MemoryDataStream</a>&gt;&gt; ReadAsync(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuBuffer.html">GpuBuffer</a>&gt; &amp;buffer, <span class="kw">u32</span> offset, <span class="kw">u32</span> length, <a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer)</div>
+	<p class="brief">Performs a non-blocking read operation.</p>
+	<div class="description"><p>The GPU will execute the read when the command buffer reaches the execution point
+and the asynchronous operation will be signaled with the return value.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to queue the operation on.</dd><dt>offset</dt><dd>Offset in bytes from which to read the data.</dd><dt>length</dt><dd>Length of the area you want to read, in bytes.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Operation that will be signaled when the data is ready to be read.</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

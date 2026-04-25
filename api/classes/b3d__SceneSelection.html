@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SceneSelection — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneSelection</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneSelection">
+		<code>SceneSelection()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SceneSelection">
+		<code>~SceneSelection() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSelectedSceneObject">
+		<code>SetSelectedSceneObject(<span class="kw">const</span> HSceneObject &amp;sceneObject) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSelectedSceneObject">
+		<code>GetSelectedSceneObject() <span class="kw">const</span> -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSelectedSceneObjects">
+		<code>SetSelectedSceneObjects(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;sceneObjects) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSelectedSceneObjects">
+		<code>GetSelectedSceneObjects() <span class="kw">const</span> -&gt; <span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearSceneSelection">
+		<code>ClearSceneSelection() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PingSceneObject">
+		<code>PingSceneObject(<span class="kw">const</span> HSceneObject &amp;sceneObject) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnSceneObjectsAdded">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;)&gt; OnSceneObjectsAdded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnSceneObjectsRemoved">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;)&gt; OnSceneObjectsRemoved</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnSelectionChanged">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;)&gt; OnSelectionChanged</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnSceneObjectPing">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> HSceneObject &amp;)&gt; OnSceneObjectPing</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SceneSelectionChanged">
+		<code>SceneSelectionChanged() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateTreeView">
+		<code>UpdateTreeView() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PruneDestroyedSceneObjects">
+		<code>PruneDestroyedSceneObjects(Vector&lt;HSceneObject&gt; &amp;sceneObjects) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSelectedSceneObjects">
+		<code>Vector&lt;HSceneObject&gt; mSelectedSceneObjects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSceneSelectionChangedConn">
+		<code>HMessage mSceneSelectionChangedConn</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTempPrune">
+		<code>Vector&lt;HSceneObject&gt; mTempPrune</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTempSceneObjects">
+		<code>Vector&lt;HSceneObject&gt; mTempSceneObjects</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene-Editor.html">Scene</a>
+				
+			
+			/ <span>SceneSelection</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SceneSelection</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles scene object selection.</p>
+<p>Triggers events when selection changes and allows the user to query current selection state.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SceneSelection" class="member public method">
+	<h4 class="member-name">SceneSelection</h4>
+	<div class="member-signature">SceneSelection()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SceneSelection" class="member public method">
+	<h4 class="member-name">~SceneSelection</h4>
+	<div class="member-signature">~SceneSelection() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSelectedSceneObject" class="member public method">
+	<h4 class="member-name">SetSelectedSceneObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSelectedSceneObject(<span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	<p class="brief">Currently selected scene object.</p>
+	<div class="description"><p>If there are multiple objects selected returns the first one.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSelectedSceneObject" class="member public method">
+	<h4 class="member-name">GetSelectedSceneObject</h4>
+	<div class="member-signature">HSceneObject GetSelectedSceneObject() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSelectedSceneObjects" class="member public method">
+	<h4 class="member-name">SetSelectedSceneObjects</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSelectedSceneObjects(<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;sceneObjects)</div>
+	<p class="brief">Currently selected set of scene objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSelectedSceneObjects" class="member public method">
+	<h4 class="member-name">GetSelectedSceneObjects</h4>
+	<div class="member-signature"><span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;GetSelectedSceneObjects() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClearSceneSelection" class="member public method">
+	<h4 class="member-name">ClearSceneSelection</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearSceneSelection()</div>
+	<p class="brief">Deselects all currently selected scene objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PingSceneObject" class="member public method">
+	<h4 class="member-name">PingSceneObject</h4>
+	<div class="member-signature"><span class="kw">void</span> PingSceneObject(<span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	<p class="brief">Pings the scene object, highlighting it in its respective editors.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnSceneObjectsAdded" class="member public field">
+	<h4 class="member-name">OnSceneObjectsAdded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;)&gt; OnSceneObjectsAdded</div>
+	<p class="brief">Triggered when one or multiple scene objects is being added to the selection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnSceneObjectsRemoved" class="member public field">
+	<h4 class="member-name">OnSceneObjectsRemoved</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;)&gt; OnSceneObjectsRemoved</div>
+	<p class="brief">Triggered when one or multiple scene objects is being removed from the selection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnSelectionChanged" class="member public field">
+	<h4 class="member-name">OnSelectionChanged</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> Vector&lt;HSceneObject&gt; &amp;)&gt; OnSelectionChanged</div>
+	<p class="brief">Triggered whenever scene object selection changes.</p>
+	<div class="description"><p>The provided parameters will contain the newly
+selected objects.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-OnSceneObjectPing" class="member public field">
+	<h4 class="member-name">OnSceneObjectPing</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> HSceneObject &amp;)&gt; OnSceneObjectPing</div>
+	<p class="brief">Triggered when a scene object ping is requested.</p>
+	<div class="description"><p>Ping usually means the object will be highlighted in its
+respective editors.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SceneSelectionChanged" class="member private method">
+	<h4 class="member-name">SceneSelectionChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> SceneSelectionChanged()</div>
+	<p class="brief">Triggered when the scene object selection in the scene tree view changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateTreeView" class="member private method">
+	<h4 class="member-name">UpdateTreeView</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateTreeView()</div>
+	<p class="brief">Updates scene tree view with new selection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-PruneDestroyedSceneObjects" class="member private method">
+	<h4 class="member-name">PruneDestroyedSceneObjects</h4>
+	<div class="member-signature"><span class="kw">void</span> PruneDestroyedSceneObjects(Vector&lt;HSceneObject&gt; &amp;sceneObjects) <span class="kw">const</span></div>
+	<p class="brief">Removes any destroyed scene objects from the provided scene object list.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSelectedSceneObjects" class="member private field">
+	<h4 class="member-name">mSelectedSceneObjects</h4>
+	<div class="member-signature">Vector&lt;HSceneObject&gt; mSelectedSceneObjects</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSceneSelectionChangedConn" class="member private field">
+	<h4 class="member-name">mSceneSelectionChangedConn</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__HMessage.html">HMessage</a> mSceneSelectionChangedConn</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTempPrune" class="member private field">
+	<h4 class="member-name">mTempPrune</h4>
+	<div class="member-signature">Vector&lt;HSceneObject&gt; mTempPrune</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTempSceneObjects" class="member private field">
+	<h4 class="member-name">mTempSceneObjects</h4>
+	<div class="member-signature">Vector&lt;HSceneObject&gt; mTempSceneObjects</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

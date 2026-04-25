@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GpuBufferPool — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuBufferPool</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GpuBufferPool">
+		<code>GpuBufferPool() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuBufferPool">
+		<code>~GpuBufferPool() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize(GpuDevice &amp;device, <span class="kw">const</span> GpuBufferCreateInformation &amp;createInfo, <span class="kw">u32</span> suballocationsPerBuffer, <span class="kw">u32</span> initialBufferCount = 1) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Allocate">
+		<code>Allocate() -&gt; GpuBufferSuballocation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateTracked">
+		<code>AllocateTracked() -&gt; UPtr&lt;TrackedGpuBufferSuballocation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Release">
+		<code>Release(<span class="kw">const</span> GpuBufferSuballocation &amp;allocation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSuballocationSize">
+		<code>GetSuballocationSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBufferCount">
+		<code>GetBufferCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTotalSuballocationCount">
+		<code>GetTotalSuballocationCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddNewBufferToPool">
+		<code>AddNewBufferToPool() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDevice">
+		<code>GpuDevice * mDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBufferCreateInformation">
+		<code>GpuBufferCreateInformation mBufferCreateInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSuballocationSize">
+		<code><span class="kw">u32</span> mSuballocationSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSuballocationsPerBuffer">
+		<code><span class="kw">u32</span> mSuballocationsPerBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSuballocations">
+		<code>TInlineArray&lt;SuballocationEntry, 64&gt; mSuballocations</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBuffers">
+		<code>TInlineArray&lt;BufferEntry, 1&gt; mBuffers</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Uncategorized.html">Uncategorized</a>
+				
+			
+			/ <span>GpuBufferPool</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GpuBufferPool</code>
+			</h1>
+			
+			
+			<div class="description"><p>GPU buffer pool with manual or automatic lifetime management.</p>
+<p>Returned allocations are sub-allocated from GpuBuffers,
+which makes them lightweight and efficient.</p>
+<p>Usage - Non-tracked (manual release required):
+GpuBufferSuballocation allocation = pool.<a class="type-ref" href="b3d__render__GpuBufferPool.html#mem-public-Allocate">Allocate</a>();
+// ... use allocation ...
+pool.<a class="type-ref" href="b3d__render__GpuBufferPool.html#mem-public-Release">Release</a>(allocation);</p>
+<p>Usage - Tracked (automatic release on destruction):
+UPtr</p>
+<p>&lt;<a class="type-ref" href="b3d__render__TrackedGpuBufferSuballocation.html">TrackedGpuBufferSuballocation</a></p>
+<p>&gt; allocation = pool.<a class="type-ref" href="b3d__render__GpuBufferPool.html#mem-public-AllocateTracked">AllocateTracked</a>();
+// ... use allocation ...
+// Automatically released when allocation goes out of scope</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GpuBufferPool" class="member public method">
+	<h4 class="member-name">GpuBufferPool</h4>
+	<div class="member-signature">GpuBufferPool() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuBufferPool" class="member public method">
+	<h4 class="member-name">~GpuBufferPool</h4>
+	<div class="member-signature">~GpuBufferPool() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize(<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;device, <span class="kw">const</span> <a class="type-ref" href="b3d__GpuBufferCreateInformation.html">GpuBufferCreateInformation</a> &amp;createInfo, <span class="kw">u32</span> suballocationsPerBuffer, <span class="kw">u32</span> initialBufferCount = 1)</div>
+	<p class="brief">Initializes the pool.</p>
+	<div class="description"><p>Must be called before use.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>device</dt><dd>GPU device for querying capabilities.</dd><dt>createInfo</dt><dd>Buffer creation info (size is per-suballocation).</dd><dt>suballocationsPerBuffer</dt><dd>Number of suballocations per <a class="type-ref" href="b3d__render__GpuBuffer.html">GpuBuffer</a>.</dd><dt>initialBufferCount</dt><dd>Initial number of buffers, each with
+suballocations.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Allocate" class="member public method">
+	<h4 class="member-name">Allocate</h4>
+	<div class="member-signature">GpuBufferSuballocation Allocate()</div>
+	<p class="brief">Allocates a suballocation (non-tracked).</p>
+	<div class="description"><p>The allocation persists until manually released via <a class="type-ref" href="b3d__render__GpuBufferPool.html#mem-public-Release">Release</a>().
+If no free suballocations are available, the pool automatically grows.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> Suballocation handle (always valid)</p>
+	
+</div><div id="mem-public-AllocateTracked" class="member public method">
+	<h4 class="member-name">AllocateTracked</h4>
+	<div class="member-signature">UPtr&lt;<a class="type-ref" href="b3d__render__TrackedGpuBufferSuballocation.html">TrackedGpuBufferSuballocation</a>&gt; AllocateTracked()</div>
+	<p class="brief">Allocates a tracked suballocation.</p>
+	<div class="description"><p>The allocation is automatically released when the returned object is destroyed.
+If no free suballocations are available, the pool automatically grows.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> Tracked suballocation handle (always valid)</p>
+	
+</div><div id="mem-public-Release" class="member public method">
+	<h4 class="member-name">Release</h4>
+	<div class="member-signature"><span class="kw">void</span> Release(<span class="kw">const</span> GpuBufferSuballocation &amp;allocation)</div>
+	<p class="brief">Manually releases a suballocation.</p>
+	<div class="description"><p>Only needed for non-tracked allocations from <a class="type-ref" href="b3d__render__GpuBufferPool.html#mem-public-Allocate">Allocate</a>().
+Do NOT call this for tracked allocations - they release automatically.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>allocation</dt><dd><a class="type-ref" href="b3d__TreeTextureAtlasLayout__Allocation.html">Allocation</a> to release (must be from this pool and currently allocated)</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetSuballocationSize" class="member public method">
+	<h4 class="member-name">GetSuballocationSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSuballocationSize() <span class="kw">const</span></div>
+	<p class="brief">Gets the size per suballocation (aligned).</p>
+	<div class="description"><p>May be larger than the requested size due to GPU alignment requirements
+(typically 256 bytes for uniform buffers).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetBufferCount" class="member public method">
+	<h4 class="member-name">GetBufferCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetBufferCount() <span class="kw">const</span></div>
+	<p class="brief">Gets the number of currently allocated buffers.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTotalSuballocationCount" class="member public method">
+	<h4 class="member-name">GetTotalSuballocationCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTotalSuballocationCount() <span class="kw">const</span></div>
+	<p class="brief">Gets the total number of suballocations (used + free).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy()</div>
+	<p class="brief">Releases all GPU resources held by this pool.</p>
+	<div class="description"><p>All allocations must be released before calling this method. Call before destroying the GPU device.
+After this call, the pool is empty and cannot be used until <a class="type-ref" href="b3d__render__GpuBufferPool.html#mem-public-Initialize">Initialize</a>() is called again.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-AddNewBufferToPool" class="member private method">
+	<h4 class="member-name">AddNewBufferToPool</h4>
+	<div class="member-signature"><span class="kw">void</span> AddNewBufferToPool()</div>
+	<p class="brief">Grows the pool by allocating a new <a class="type-ref" href="b3d__render__GpuBuffer.html">GpuBuffer</a>.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mDevice" class="member private field">
+	<h4 class="member-name">mDevice</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> * mDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBufferCreateInformation" class="member private field">
+	<h4 class="member-name">mBufferCreateInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuBufferCreateInformation.html">GpuBufferCreateInformation</a> mBufferCreateInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSuballocationSize" class="member private field">
+	<h4 class="member-name">mSuballocationSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSuballocationSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSuballocationsPerBuffer" class="member private field">
+	<h4 class="member-name">mSuballocationsPerBuffer</h4>
+	<div class="member-signature"><span class="kw">u32</span> mSuballocationsPerBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSuballocations" class="member private field">
+	<h4 class="member-name">mSuballocations</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__render__TransientGpuBufferPool__SuballocationEntry.html">SuballocationEntry</a>, 64&gt; mSuballocations</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBuffers" class="member private field">
+	<h4 class="member-name">mBuffers</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__render__GpuBufferPool__BufferEntry.html">BufferEntry</a>, 1&gt; mBuffers</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

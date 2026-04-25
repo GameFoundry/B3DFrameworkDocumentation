@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Compression — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Compression</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Compress">
+		<code><span class="kw">static</span> Compress(DataStream &amp;input, DataStream &amp;output, <span class="kw">u64</span> inputDataSize = 0, CompressionType compressionType = CompressionType::Default, std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; reportProgress = <span class="kw">nullptr</span>) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Decompress">
+		<code><span class="kw">static</span> Decompress(DataStream &amp;input, DataStream &amp;output, <span class="kw">u64</span> inputDataSize = 0, CompressionType compressionType = CompressionType::Default, std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; reportProgress = <span class="kw">nullptr</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>Compression</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Compression</code>
+			</h1>
+			
+			
+			<div class="description"><p>Performs generic compression and decompression on raw data.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Compress" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Compress</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u64</span> Compress(<a class="type-ref" href="b3d__DataStream.html">DataStream</a> &amp;input, <a class="type-ref" href="b3d__DataStream.html">DataStream</a> &amp;output, <span class="kw">u64</span> inputDataSize = 0, <a class="type-ref" href="../enums/b3d__CompressionType.html">CompressionType</a> compressionType = <a class="type-ref" href="../enums/b3d__CompressionType.html#val-Default">CompressionType::Default</a>, std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; reportProgress = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Compresses the data from the provided data stream and outputs the new stream with compressed data.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>input</dt><dd><a class="type-ref" href="b3d__Input.html">Input</a> stream from which to read the data to compress. <a class="type-ref" href="b3d__Any__Data.html">Data</a> will be read from the current cursor position of the stream. Stream cursor will be advanced as the data is read.</dd><dt>output</dt><dd>Output stream into which to write the compressed data.</dd><dt>inputDataSize</dt><dd>Size of the data to read from the input. Once this size is reached we will end the process. If 0, we will compress until the input stream end is reached.</dd><dt>compressionType</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of compression to use.</dd><dt>reportProgress</dt><dd>Optional callback to trigger reporting of the compression progress. Reported value will be in range [0, 1].</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Size of the compressed data written.</p>
+	
+</div><div id="mem-public-Decompress" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Decompress</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Decompress(<a class="type-ref" href="b3d__DataStream.html">DataStream</a> &amp;input, <a class="type-ref" href="b3d__DataStream.html">DataStream</a> &amp;output, <span class="kw">u64</span> inputDataSize = 0, <a class="type-ref" href="../enums/b3d__CompressionType.html">CompressionType</a> compressionType = <a class="type-ref" href="../enums/b3d__CompressionType.html#val-Default">CompressionType::Default</a>, std::function&lt;<span class="kw">void</span> (<span class="kw">float</span>)&gt; reportProgress = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Decompresses the data from the provided data stream and outputs the new stream with decompressed data.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>input</dt><dd><a class="type-ref" href="b3d__Input.html">Input</a> stream from which to read the data to decompress. <a class="type-ref" href="b3d__Any__Data.html">Data</a> will be read from the current cursor position of the stream. Stream cursor will be advanced as the data is read.</dd><dt>output</dt><dd>Output stream into which to write the decompressed data.</dd><dt>inputDataSize</dt><dd>Size of the data to read from the input. Once this size is reached we will end the process. If 0, we will decompress until the input stream end is reached.</dd><dt>compressionType</dt><dd><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of compression used on the compressed data.</dd><dt>reportProgress</dt><dd>Optional callback to trigger reporting of the decompression progress. Reported value will be in range [0, 1].</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if successful.</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

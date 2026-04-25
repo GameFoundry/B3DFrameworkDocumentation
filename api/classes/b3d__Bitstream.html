@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Bitstream — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Bitstream</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bitstream">
+		<code>Bitstream() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bitstream-1">
+		<code>Bitstream(uint32_t capacity)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bitstream-2">
+		<code>Bitstream(QuantType *data, uint32_t count)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bitstream-3">
+		<code>Bitstream(<span class="kw">const</span> Bitstream &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bitstream-4">
+		<code>Bitstream(Bitstream &amp;&amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Bitstream">
+		<code>~Bitstream() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteBits">
+		<code>WriteBits(<span class="kw">const</span> QuantType *data, uint64_t count) -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadBits">
+		<code>ReadBits(QuantType *outData, uint64_t count) -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write">
+		<code>Write(<span class="kw">const</span> <span class="kw">bool</span> &amp;value) -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read">
+		<code>Read(<span class="kw">bool</span> &amp;outValue) -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Write-1">
+		<code>Write(<span class="kw">const</span> String &amp;value) -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Read-1">
+		<code>Read(String &amp;outValue) -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteBytes">
+		<code>WriteBytes(<span class="kw">const</span> QuantType *data, uint32_t count) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadBytes">
+		<code>ReadBytes(QuantType *outData, uint32_t count) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteDelta">
+		<code>WriteDelta(<span class="kw">bool</span> value, <span class="kw">bool</span> lastValue) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadDelta">
+		<code>ReadDelta(<span class="kw">bool</span> &amp;outValue, <span class="kw">bool</span> lastValue) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteVarInt">
+		<code>WriteVarInt(uint32_t value) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteVarInt-1">
+		<code>WriteVarInt(int32_t value) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteVarInt-2">
+		<code>WriteVarInt(uint64_t value) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteVarInt-3">
+		<code>WriteVarInt(int64_t value) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadVarInt">
+		<code>ReadVarInt(uint32_t &amp;outValue) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadVarInt-1">
+		<code>ReadVarInt(int32_t &amp;outValue) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadVarInt-2">
+		<code>ReadVarInt(uint64_t &amp;outValue) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadVarInt-3">
+		<code>ReadVarInt(int64_t &amp;outValue) -&gt; uint32_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteNorm">
+		<code>WriteNorm(<span class="kw">float</span> value, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadNorm">
+		<code>ReadNorm(<span class="kw">float</span> &amp;outValue, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteNorm-1">
+		<code>WriteNorm(<span class="kw">const</span> Vector3 &amp;value, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadNorm-1">
+		<code>ReadNorm(Vector3 &amp;outValue, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteNorm-2">
+		<code>WriteNorm(<span class="kw">const</span> Quaternion &amp;value, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadNorm-2">
+		<code>ReadNorm(Quaternion &amp;outValue, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteRange">
+		<code>WriteRange(<span class="kw">float</span> value, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadRange">
+		<code>ReadRange(<span class="kw">float</span> &amp;outValue, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteRangeDelta">
+		<code>WriteRangeDelta(<span class="kw">float</span> value, <span class="kw">float</span> lastValue, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadRangeDelta">
+		<code>ReadRangeDelta(<span class="kw">float</span> &amp;outValue, <span class="kw">float</span> lastValue, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Skip">
+		<code>Skip(int64_t count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SkipBytes">
+		<code>SkipBytes(int32_t count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Seek">
+		<code>Seek(uint64_t pos) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Align">
+		<code>Align(uint32_t count = 1) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reserve">
+		<code>Reserve(uint32_t count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Resize">
+		<code>Resize(uint32_t count) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Tell">
+		<code>Tell() <span class="kw">const</span> -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Eof">
+		<code>Eof() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Size">
+		<code>Size() <span class="kw">const</span> -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Capacity">
+		<code>Capacity() <span class="kw">const</span> -&gt; uint64_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Data">
+		<code>Data() <span class="kw">const</span> -&gt; QuantType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cursor">
+		<code>Cursor() <span class="kw">const</span> -&gt; QuantType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>Bitstream &amp;operator=(<span class="kw">const</span> Bitstream &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>Bitstream &amp;operator=(Bitstream &amp;&amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-ReallocIfNeeded">
+		<code>ReallocIfNeeded(uint64_t numBits) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Realloc">
+		<code>Realloc(uint64_t numBits) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mData">
+		<code>QuantType * mData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaxBits">
+		<code>uint64_t mMaxBits</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNumBits">
+		<code>uint64_t mNumBits</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOwnsMemory">
+		<code><span class="kw">bool</span> mOwnsMemory</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCursor">
+		<code>uint64_t mCursor</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Serialization.html">Serialization</a>
+				
+			
+			/ <span>Bitstream</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Bitstream</code>
+			</h1>
+			
+			
+			<div class="description"><p>Allows encoding/decoding of types into a stream of bits.</p>
+<p>Supports various methods of storing data in a compact form.
+The bitstream can manage its internal memory or a user can provide an external source of data. If using internal
+memory the bitstream will automatically grow the memory storage as needed.</p>
+<p>The stream keeps an internal cursor that represents the bit at which to perform read</p>
+<p>&amp;
+write operations.
+<a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a></p>
+<p>&amp;
+write operations will operate at the current cursor location and the cursor will be advanced by the number of
+bits read or written. If writing outside of range the internal memory buffer will be automatically expanded, except
+when external memory buffer is used, in which case it is undefined behaviour. Reading outside of range is always
+undefined behaviour.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Bitstream" class="member public method">
+	<h4 class="member-name">Bitstream</h4>
+	<div class="member-signature">Bitstream() <span class="kw">noexcept</span> = default</div>
+	<p class="brief">Initializes an empty bitstream.</p>
+	<div class="description"><p>As data is written the stream will grow its internal memory storage
+automatically.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Bitstream-1" class="member public method">
+	<h4 class="member-name">Bitstream</h4>
+	<div class="member-signature">Bitstream(uint32_t capacity)</div>
+	<p class="brief">Initializes a bitstream with some initial capacity.</p>
+	<div class="description"><p>If more bytes than capacity is written, the bitstream will
+grow its internal memory storage.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>capacity</dt><dd>Number of bytes to initially allocate for the internal memory storage.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Bitstream-2" class="member public method">
+	<h4 class="member-name">Bitstream</h4>
+	<div class="member-signature">Bitstream(QuantType *data, uint32_t count)</div>
+	<p class="brief">Initializes a bitstream with external data storage.</p>
+	<div class="description"><p>The bitstream will not manage internal memory and will not
+grow memory storage if capacity is exceeded. The user is responsible for keeping track and not writing outside
+of buffer range.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Address of the external memory buffer. The user is responsible of keeping this memory alive
+for the lifetime of the bitstream, as well as releasing it. Must have enough capacity to
+store
+
+bits.</dd><dt>count</dt><dd><a class="type-ref" href="b3d__Bitstream.html#mem-public-Size">Size</a> of the provided data, in bytes.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Bitstream-3" class="member public method">
+	<h4 class="member-name">Bitstream</h4>
+	<div class="member-signature">Bitstream(<span class="kw">const</span> <a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Bitstream-4" class="member public method">
+	<h4 class="member-name">Bitstream</h4>
+	<div class="member-signature">Bitstream(<a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;&amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Bitstream" class="member public method">
+	<h4 class="member-name">~Bitstream</h4>
+	<div class="member-signature">~Bitstream() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-WriteBits" class="member public method">
+	<h4 class="member-name">WriteBits</h4>
+	<div class="member-signature">uint64_t WriteBits(<span class="kw">const</span> QuantType *data, uint64_t count)</div>
+	<p class="brief">Writes bits from the provided buffer into the stream at the current cursor location and advances the cursor.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Buffer to write the data from. Must have enough capacity to store
+bits.</dd><dt>count</dt><dd>Number of bits to write.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bits written.</p>
+	
+</div><div id="mem-public-ReadBits" class="member public method">
+	<h4 class="member-name">ReadBits</h4>
+	<div class="member-signature">uint64_t ReadBits(QuantType *outData, uint64_t count)</div>
+	<p class="brief">Reads bits from the stream into the provided buffer from the current cursor location and advances the cursor.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outData</dt><dd>Buffer to read the data from. Must have enough capacity to store
+bits.</dd><dt>count</dt><dd>Number of bits to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bits read.</p>
+	
+</div><div id="mem-public-Write" class="member public method">
+	<h4 class="member-name">Write</h4>
+	<div class="member-signature">uint64_t Write(<span class="kw">const</span> <span class="kw">bool</span> &amp;value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Read" class="member public method">
+	<h4 class="member-name">Read</h4>
+	<div class="member-signature">uint64_t Read(<span class="kw">bool</span> &amp;outValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Write-1" class="member public method">
+	<h4 class="member-name">Write</h4>
+	<div class="member-signature">uint64_t Write(<span class="kw">const</span> String &amp;value)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Read-1" class="member public method">
+	<h4 class="member-name">Read</h4>
+	<div class="member-signature">uint64_t Read(String &amp;outValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-WriteBytes" class="member public method">
+	<h4 class="member-name">WriteBytes</h4>
+	<div class="member-signature">uint32_t WriteBytes(<span class="kw">const</span> QuantType *data, uint32_t count)</div>
+	<p class="brief">Writes bytes from the provided buffer into the stream at the current cursor location and advances the cursor.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Buffer to write the data from. Must have enough capacity to store
+bytes.</dd><dt>count</dt><dd>Number of bytes to write.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes written.</p>
+	
+</div><div id="mem-public-ReadBytes" class="member public method">
+	<h4 class="member-name">ReadBytes</h4>
+	<div class="member-signature">uint32_t ReadBytes(QuantType *outData, uint32_t count)</div>
+	<p class="brief">Reads bytes from the stream into the provided buffer from the current cursor location and advances the cursor.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>outData</dt><dd>Buffer to read the data from. Must have enough capacity to store
+bytes.</dd><dt>count</dt><dd>Number of bytes to read.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of bytes read.</p>
+	
+</div><div id="mem-public-WriteDelta" class="member public method">
+	<h4 class="member-name">WriteDelta</h4>
+	<div class="member-signature">uint32_t WriteDelta(<span class="kw">bool</span> value, <span class="kw">bool</span> lastValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReadDelta" class="member public method">
+	<h4 class="member-name">ReadDelta</h4>
+	<div class="member-signature">uint32_t ReadDelta(<span class="kw">bool</span> &amp;outValue, <span class="kw">bool</span> lastValue)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-WriteVarInt" class="member public method">
+	<h4 class="member-name">WriteVarInt</h4>
+	<div class="member-signature">uint32_t WriteVarInt(uint32_t value)</div>
+	<p class="brief">Encodes a 32-bit integer value as a base-128 varint and writes it to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteVarInt-1" class="member public method">
+	<h4 class="member-name">WriteVarInt</h4>
+	<div class="member-signature">uint32_t WriteVarInt(int32_t value)</div>
+	<p class="brief">Encodes a 32-bit integer value as a base-128 varint and writes it to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteVarInt-2" class="member public method">
+	<h4 class="member-name">WriteVarInt</h4>
+	<div class="member-signature">uint32_t WriteVarInt(uint64_t value)</div>
+	<p class="brief">Encodes a 64-bit integer value as a base-128 varint and writes it to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteVarInt-3" class="member public method">
+	<h4 class="member-name">WriteVarInt</h4>
+	<div class="member-signature">uint32_t WriteVarInt(int64_t value)</div>
+	<p class="brief">Encodes a 64-bit integer value as a base-128 varint and writes it to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadVarInt" class="member public method">
+	<h4 class="member-name">ReadVarInt</h4>
+	<div class="member-signature">uint32_t ReadVarInt(uint32_t &amp;outValue)</div>
+	<p class="brief">Decodes a 32-bit integer value encoded as a base-128 varint from the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadVarInt-1" class="member public method">
+	<h4 class="member-name">ReadVarInt</h4>
+	<div class="member-signature">uint32_t ReadVarInt(int32_t &amp;outValue)</div>
+	<p class="brief">Decodes a 32-bit integer value encoded as a base-128 varint from the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadVarInt-2" class="member public method">
+	<h4 class="member-name">ReadVarInt</h4>
+	<div class="member-signature">uint32_t ReadVarInt(uint64_t &amp;outValue)</div>
+	<p class="brief">Decodes a 32-bit integer value encoded as a base-128 varint from the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadVarInt-3" class="member public method">
+	<h4 class="member-name">ReadVarInt</h4>
+	<div class="member-signature">uint32_t ReadVarInt(int64_t &amp;outValue)</div>
+	<p class="brief">Decodes a 32-bit integer value encoded as a base-128 varint from the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the
+current cursor location and advances the cursor. Varints are a method of serializing integers using one or
+more bytes, where smaller values use less bytes. Returns the number of bits written.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteNorm" class="member public method">
+	<h4 class="member-name">WriteNorm</h4>
+	<div class="member-signature"><span class="kw">void</span> WriteNorm(<span class="kw">float</span> value, uint32_t bits = 16)</div>
+	<p class="brief">Encodes a float in range [0, 1] into a fixed point representation using a specific number of bits, and writes it
+to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the current cursor location and advances the cursor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadNorm" class="member public method">
+	<h4 class="member-name">ReadNorm</h4>
+	<div class="member-signature"><span class="kw">void</span> ReadNorm(<span class="kw">float</span> &amp;outValue, uint32_t bits = 16)</div>
+	<p class="brief">Decodes a float encoded using writeNorm(float, uint32_t).</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the current cursor location and
+advances the cursor. Same number of bits need to be used as when the float was encoded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteNorm-1" class="member public method">
+	<h4 class="member-name">WriteNorm</h4>
+	<div class="member-signature"><span class="kw">void</span> WriteNorm(<span class="kw">const</span> Vector3 &amp;value, uint32_t bits = 16)</div>
+	<p class="brief">Encodes a 3D vector with individual components in range [-1, 1] into a fixed point representation where each
+component uses a specific number of bits, and writes it to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the current cursor
+location and advances the cursor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadNorm-1" class="member public method">
+	<h4 class="member-name">ReadNorm</h4>
+	<div class="member-signature"><span class="kw">void</span> ReadNorm(Vector3 &amp;outValue, uint32_t bits = 16)</div>
+	<p class="brief">Decodes a 3D vector encoded using writeNorm(Vector3, uint32_t).</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the current cursor location
+and advances the cursor. Same number of bits need to be used as when the float was encoded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteNorm-2" class="member public method">
+	<h4 class="member-name">WriteNorm</h4>
+	<div class="member-signature"><span class="kw">void</span> WriteNorm(<span class="kw">const</span> Quaternion &amp;value, uint32_t bits = 16)</div>
+	<p class="brief">Encodes a quaternion with individual components in range [-1, 1] into a fixed point representation where each
+component uses a specific number of bits, and writes it to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the current cursor
+location and advances the cursor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadNorm-2" class="member public method">
+	<h4 class="member-name">ReadNorm</h4>
+	<div class="member-signature"><span class="kw">void</span> ReadNorm(Quaternion &amp;outValue, uint32_t bits = 16)</div>
+	<p class="brief">Decodes a quaternion encoded using writeNorm(Quaternion, uint32_t).</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the current cursor
+location and advances the cursor. Same number of bits need to be used as when the float was encoded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteRange" class="member public method">
+	<h4 class="member-name">WriteRange</h4>
+	<div class="member-signature"><span class="kw">void</span> WriteRange(<span class="kw">float</span> value, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16)</div>
+	<p class="brief">Encodes a float in a specific range into a fixed point representation using a specific number of bits, and
+writes it to the stream.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Write">Write</a> is performed at the current cursor location and advances the cursor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadRange" class="member public method">
+	<h4 class="member-name">ReadRange</h4>
+	<div class="member-signature"><span class="kw">void</span> ReadRange(<span class="kw">float</span> &amp;outValue, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16)</div>
+	<p class="brief">Decodes a float encoded using writeRange(float, float, float, uint32_t).</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Read">Read</a> is performed at the current cursor
+location and advances the cursor. Same number of bits, and the same range needs to be used as when the float was
+encoded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WriteRangeDelta" class="member public method">
+	<h4 class="member-name">WriteRangeDelta</h4>
+	<div class="member-signature"><span class="kw">void</span> WriteRangeDelta(<span class="kw">float</span> value, <span class="kw">float</span> lastValue, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16)</div>
+	<p class="brief">Checks if the provided value differs from the last provided value, and if they are equivalent writes just a
+single bit signifying no change.</p>
+	<div class="description"><p>Otherwise the value is encoded as if calling
+writeRange(float, float, float, uint32_t).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ReadRangeDelta" class="member public method">
+	<h4 class="member-name">ReadRangeDelta</h4>
+	<div class="member-signature"><span class="kw">void</span> ReadRangeDelta(<span class="kw">float</span> &amp;outValue, <span class="kw">float</span> lastValue, <span class="kw">float</span> min, <span class="kw">float</span> max, uint32_t bits = 16)</div>
+	<p class="brief">Reads the data written by writeRangeDelta(float, float, float, float, uint32_t) from the current cursor
+location and advances the cursor.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Skip" class="member public method">
+	<h4 class="member-name">Skip</h4>
+	<div class="member-signature"><span class="kw">void</span> Skip(int64_t count)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Bitstream.html#mem-public-Skip">Skip</a> a defined number of bits, moving the read/write cursor by this amount.</p>
+	<div class="description"><p>This can also be a negative value,
+in which case the file pointer rewinds a defined number of bits. Note the cursor can never skip past the
+capacity of the buffer, and will be clamped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SkipBytes" class="member public method">
+	<h4 class="member-name">SkipBytes</h4>
+	<div class="member-signature"><span class="kw">void</span> SkipBytes(int32_t count)</div>
+	<p class="brief">Same as skip() except is uses number of bytes instead of number of bits as the parameter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Seek" class="member public method">
+	<h4 class="member-name">Seek</h4>
+	<div class="member-signature"><span class="kw">void</span> Seek(uint64_t pos)</div>
+	<p class="brief">Repositions the read/write cursor to the specified bit.</p>
+	<div class="description"><p>Note the cursor can never skip past the capacity
+of the buffer, and will be clamped.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Align" class="member public method">
+	<h4 class="member-name">Align</h4>
+	<div class="member-signature"><span class="kw">u64</span> Align(uint32_t count = 1)</div>
+	<p class="brief">Aligns the read/write cursor to a byte boundary.
+determines the alignment in bytes.</p>
+	<div class="description"><p>Note the
+requested alignment might not be achieved if count &gt; 1 and it would move the cursor past the capacity of the
+buffer, as the cursor will be clamped to buffer end regardless of alignment.</p>
+<p>Returns number of bits skipped due to alignment.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Reserve" class="member public method">
+	<h4 class="member-name">Reserve</h4>
+	<div class="member-signature"><span class="kw">void</span> Reserve(uint32_t count)</div>
+	<p class="brief">Expands the capacity to the specified number of bytes, unless already equal or greater.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Resize" class="member public method">
+	<h4 class="member-name">Resize</h4>
+	<div class="member-signature"><span class="kw">void</span> Resize(uint32_t count)</div>
+	<p class="brief">Expands the capacity and size to the specified number of bytes.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Bitstream.html#mem-public-Capacity">Capacity</a> will not be reduced if already
+equal or larger.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Tell" class="member public method">
+	<h4 class="member-name">Tell</h4>
+	<div class="member-signature">uint64_t Tell() <span class="kw">const</span></div>
+	<p class="brief">Returns the current read/write cursor position, in bits.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Eof" class="member public method">
+	<h4 class="member-name">Eof</h4>
+	<div class="member-signature"><span class="kw">bool</span> Eof() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the stream has reached the end.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Size" class="member public method">
+	<h4 class="member-name">Size</h4>
+	<div class="member-signature">uint64_t Size() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of bits available in the stream.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Capacity" class="member public method">
+	<h4 class="member-name">Capacity</h4>
+	<div class="member-signature">uint64_t Capacity() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of bits the stream can store without needing to allocate more memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Data" class="member public method">
+	<h4 class="member-name">Data</h4>
+	<div class="member-signature">QuantType *Data() <span class="kw">const</span></div>
+	<p class="brief">Returns the internal data buffer.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cursor" class="member public method">
+	<h4 class="member-name">Cursor</h4>
+	<div class="member-signature">QuantType *Cursor() <span class="kw">const</span></div>
+	<p class="brief">Returns the byte the read/write cursor is currently positioned on.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;operator=(<a class="type-ref" href="b3d__Bitstream.html">Bitstream</a> &amp;&amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-ReallocIfNeeded" class="member private method">
+	<h4 class="member-name">ReallocIfNeeded</h4>
+	<div class="member-signature"><span class="kw">void</span> ReallocIfNeeded(uint64_t numBits)</div>
+	<p class="brief">Checks if the internal memory buffer needs to grow in order to accomodate
+bits.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Realloc" class="member private method">
+	<h4 class="member-name">Realloc</h4>
+	<div class="member-signature"><span class="kw">void</span> Realloc(uint64_t numBits)</div>
+	<p class="brief">Reallocates the internal buffer making enough room for
+(rounded to a multiple of BYTES_PER_QUANT.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mData" class="member private field">
+	<h4 class="member-name">mData</h4>
+	<div class="member-signature">QuantType * mData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaxBits" class="member private field">
+	<h4 class="member-name">mMaxBits</h4>
+	<div class="member-signature">uint64_t mMaxBits</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNumBits" class="member private field">
+	<h4 class="member-name">mNumBits</h4>
+	<div class="member-signature">uint64_t mNumBits</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOwnsMemory" class="member private field">
+	<h4 class="member-name">mOwnsMemory</h4>
+	<div class="member-signature"><span class="kw">bool</span> mOwnsMemory</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCursor" class="member private field">
+	<h4 class="member-name">mCursor</h4>
+	<div class="member-signature">uint64_t mCursor</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

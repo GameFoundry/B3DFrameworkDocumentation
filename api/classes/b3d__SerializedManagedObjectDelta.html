@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SerializedManagedObjectDelta — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SerializedManagedObjectDelta</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SerializedManagedObjectDelta">
+		<code>SerializedManagedObjectDelta(PrivatelyConstruct, <span class="kw">const</span> SPtr&lt;IReflectable&gt; &amp;serializedDelta)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> SPtr&lt;SerializedManagedObject&gt; &amp;original, <span class="kw">const</span> SPtr&lt;SerializedManagedObject&gt; &amp;modified) -&gt; SPtr&lt;SerializedManagedObjectDelta&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ApplyDelta">
+		<code>ApplyDelta(MonoObject *scriptObject) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSerializedDelta">
+		<code>SPtr&lt;IReflectable&gt; mSerializedDelta</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorScript.html">EditorScript</a>
+				
+			
+			/ <span>SerializedManagedObjectDelta</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SerializedManagedObjectDelta</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Creates and stores differences between two SerializedManagedObjects (Original object and a modified object).</p>
+<p>Created delta can be then applied to the
+original object so it has the same values as modified version of the object. Note that only serializable fields are compared for the purposes of deltas.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SerializedManagedObjectDelta" class="member public method">
+	<h4 class="member-name">SerializedManagedObjectDelta</h4>
+	<div class="member-signature">SerializedManagedObjectDelta(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; &amp;serializedDelta)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedManagedObjectDelta.html">SerializedManagedObjectDelta</a>&gt; Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedManagedObject.html">SerializedManagedObject</a>&gt; &amp;original, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SerializedManagedObject.html">SerializedManagedObject</a>&gt; &amp;modified)</div>
+	<p class="brief">Creates a difference of fields that are different in modified object compared to the original object.</p>
+	<div class="description"><p>The difference can later be applied
+to original object to restore it to same state as the modified object. Only serializable fields are considered when comparing the objects.
+Returns null if there is no difference between the two objects, or if the delta generation failed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ApplyDelta" class="member public method">
+	<h4 class="member-name">ApplyDelta</h4>
+	<div class="member-signature"><span class="kw">void</span> ApplyDelta(MonoObject *scriptObject)</div>
+	<p class="brief">Applies delta stored in this object to the provided object.</p>
+	<div class="description"><p>The type of the object must be the same as the type of objects the delta was generated from.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSerializedDelta" class="member private field">
+	<h4 class="member-name">mSerializedDelta</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; mSerializedDelta</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

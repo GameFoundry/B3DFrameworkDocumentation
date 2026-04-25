@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Scheduler — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Scheduler</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Scheduler">
+		<code>Scheduler(<span class="kw">const</span> SchedulerCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--Scheduler">
+		<code>~Scheduler() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetInformation">
+		<code>GetInformation() <span class="kw">const</span> -&gt; <span class="kw">const</span> SchedulerInformation &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BindToCurrentThread">
+		<code>BindToCurrentThread() -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ProcessTasksOnCurrentThread">
+		<code>ProcessTasksOnCurrentThread() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnbindFromCurrentThread">
+		<code><span class="kw">static</span> UnbindFromCurrentThread() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Post">
+		<code>Post(SchedulerTask &amp;&amp;task) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get">
+		<code><span class="kw">static</span> Get() -&gt; Scheduler *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryStealWork">
+		<code>TryStealWork(SchedulerThread *thief, <span class="kw">u32</span> random, SchedulerTask &amp;outTask) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyOnBeginSpinning">
+		<code>NotifyOnBeginSpinning(<span class="kw">u32</span> workerId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSpinningWorkers">
+		<code>std::array&lt;std::atomic&lt;<span class="kw">u32</span>&gt;, 8&gt; mSpinningWorkers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextSpinningWorkerIndex">
+		<code>std::atomic&lt;<span class="kw">u32</span>&gt; mNextSpinningWorkerIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextEnqueueIndex">
+		<code>std::atomic&lt;<span class="kw">u32</span>&gt; mNextEnqueueIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWorkerThreadsMutex">
+		<code>Mutex mWorkerThreadsMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWorkerThreads">
+		<code>TArray&lt;SPtr&lt;SchedulerThread&gt;&gt; mWorkerThreads</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInternalWorkerIndices">
+		<code>TArray&lt;<span class="kw">u32</span>&gt; mInternalWorkerIndices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextExternalWorkerId">
+		<code>std::atomic&lt;<span class="kw">u32</span>&gt; mNextExternalWorkerId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mExternalThreadsUnbindSignal">
+		<code>ConditionVariable mExternalThreadsUnbindSignal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mExternalThreadCount">
+		<code><span class="kw">u32</span> mExternalThreadCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mInformation">
+		<code>SchedulerInformation mInformation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Threading.html">Threading</a>
+				
+			
+			/ <span>Scheduler</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Scheduler</code>
+			</h1>
+			
+			
+			<div class="description"><p>Allows the caller to post tasks which will then be executed on one of the threads managed by the scheduler.</p>
+<p>The scheduler can create internal worker threads to process tasks, or you can bind existing threads (created externally).</p>
+<p>External threads need to be bound/unbound to the scheduler via <a class="type-ref" href="b3d__Scheduler.html#mem-public-BindToCurrentThread">BindToCurrentThread</a>/<a class="type-ref" href="b3d__Scheduler.html#mem-public-UnbindFromCurrentThread">UnbindFromCurrentThread</a>, and you need to
+call <a class="type-ref" href="b3d__Scheduler.html#mem-public-ProcessTasksOnCurrentThread">ProcessTasksOnCurrentThread</a>() regularly for them to actually process queued tasks.</p>
+<p>All executing tasks are allowed to yield mid-execution, at which point a new task will start executing on the thread. The suspended
+task can be resumed from the point it yielded as the scheduler will preserve its context in a fiber.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Scheduler" class="member public method">
+	<h4 class="member-name">Scheduler</h4>
+	<div class="member-signature">Scheduler(<span class="kw">const</span> <a class="type-ref" href="b3d__SchedulerCreateInformation.html">SchedulerCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--Scheduler" class="member public method">
+	<h4 class="member-name">~Scheduler</h4>
+	<div class="member-signature">~Scheduler() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetInformation" class="member public method">
+	<h4 class="member-name">GetInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__SchedulerInformation.html">SchedulerInformation</a> &amp;GetInformation() <span class="kw">const</span></div>
+	<p class="brief">Returns information describing the scheduler.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BindToCurrentThread" class="member public method">
+	<h4 class="member-name">BindToCurrentThread</h4>
+	<div class="member-signature"><span class="kw">u32</span> BindToCurrentThread()</div>
+	<p class="brief">Binds the scheduler to the current thread, allowing it to process tasks.</p>
+	<div class="description"><p>The thread is managed externally - you must call <a class="type-ref" href="b3d__Scheduler.html#mem-public-UnbindFromCurrentThread">UnbindFromCurrentThread</a>() before the thread exits.
+Can be called from multiple threads to bind them all to the scheduler.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> Worker ID assigned to this thread, or ~0u if binding failed (max threads reached or already bound).</p>
+	
+</div><div id="mem-public-ProcessTasksOnCurrentThread" class="member public method">
+	<h4 class="member-name">ProcessTasksOnCurrentThread</h4>
+	<div class="member-signature"><span class="kw">void</span> ProcessTasksOnCurrentThread()</div>
+	<p class="brief">Processes all pending tasks on the current bound thread and returns.</p>
+	<div class="description"><p>Must be called from a thread that has called <a class="type-ref" href="b3d__Scheduler.html#mem-public-BindToCurrentThread">BindToCurrentThread</a>().
+Typically called in a loop from your own thread (e.g., game loop).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-UnbindFromCurrentThread" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>UnbindFromCurrentThread</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UnbindFromCurrentThread()</div>
+	<p class="brief">Unbinds the scheduler currently bound on the calling thread.</p>
+	<div class="description"><p>This will wait until all operations complete before returning.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Post" class="member public method">
+	<h4 class="member-name">Post</h4>
+	<div class="member-signature"><span class="kw">void</span> Post(<a class="type-ref" href="b3d__SchedulerTask.html">SchedulerTask</a> &amp;&amp;task)</div>
+	<p class="brief">Queues a new task for execution by the scheduler.</p>
+	<div class="description"><p>The task will be executed on one of the worker threads (either internal or external).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Get" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Get</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Scheduler.html">Scheduler</a> *Get()</div>
+	<p class="brief">Gets the scheduler bound to the current thread.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-TryStealWork" class="member private method">
+	<h4 class="member-name">TryStealWork</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryStealWork(<a class="type-ref" href="b3d__SchedulerThread.html">SchedulerThread</a> *thief, <span class="kw">u32</span> random, <a class="type-ref" href="b3d__SchedulerTask.html">SchedulerTask</a> &amp;outTask)</div>
+	<p class="brief">Attempts to steal work from another scheduler thread.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>thief</dt><dd><a class="type-ref" href="b3d__Thread.html">Thread</a> trying to steal the task.</dd><dt>random</dt><dd><a class="type-ref" href="b3d__Random.html">Random</a> value based on which to pick the worker to try to steal from.</dd><dt>outTask</dt><dd>Stolen task, if successful.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if a task was stolen, false otherwise.</p>
+	
+</div><div id="mem-private-NotifyOnBeginSpinning" class="member private method">
+	<h4 class="member-name">NotifyOnBeginSpinning</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyOnBeginSpinning(<span class="kw">u32</span> workerId)</div>
+	<p class="brief">Notifies the scheduler that a scheduler thread has begun spinning.</p>
+	<div class="description"><p>This allows the scheduler to prioritize work on this worker.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mSpinningWorkers" class="member private field">
+	<h4 class="member-name">mSpinningWorkers</h4>
+	<div class="member-signature">std::array&lt;std::atomic&lt;<span class="kw">u32</span>&gt;, 8&gt; mSpinningWorkers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextSpinningWorkerIndex" class="member private field">
+	<h4 class="member-name">mNextSpinningWorkerIndex</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">u32</span>&gt; mNextSpinningWorkerIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextEnqueueIndex" class="member private field">
+	<h4 class="member-name">mNextEnqueueIndex</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">u32</span>&gt; mNextEnqueueIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWorkerThreadsMutex" class="member private field">
+	<h4 class="member-name">mWorkerThreadsMutex</h4>
+	<div class="member-signature">Mutex mWorkerThreadsMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWorkerThreads" class="member private field">
+	<h4 class="member-name">mWorkerThreads</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__SchedulerThread.html">SchedulerThread</a>&gt;&gt; mWorkerThreads</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInternalWorkerIndices" class="member private field">
+	<h4 class="member-name">mInternalWorkerIndices</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<span class="kw">u32</span>&gt; mInternalWorkerIndices</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextExternalWorkerId" class="member private field">
+	<h4 class="member-name">mNextExternalWorkerId</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">u32</span>&gt; mNextExternalWorkerId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mExternalThreadsUnbindSignal" class="member private field">
+	<h4 class="member-name">mExternalThreadsUnbindSignal</h4>
+	<div class="member-signature">ConditionVariable mExternalThreadsUnbindSignal</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mExternalThreadCount" class="member private field">
+	<h4 class="member-name">mExternalThreadCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mExternalThreadCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mInformation" class="member private field">
+	<h4 class="member-name">mInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SchedulerInformation.html">SchedulerInformation</a> mInformation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::StringTable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">StringTable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-StringTable">
+		<code>StringTable()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Contains">
+		<code>Contains(<span class="kw">const</span> String &amp;identifier) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNumStrings">
+		<code>GetNumStrings() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetIdentifiers">
+		<code>GetIdentifiers() <span class="kw">const</span> -&gt; Vector&lt;String&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetString">
+		<code>SetString(<span class="kw">const</span> String &amp;identifier, Language language, <span class="kw">const</span> String &amp;value) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetString">
+		<code>GetString(<span class="kw">const</span> String &amp;identifier, Language language) -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RemoveString">
+		<code>RemoveString(<span class="kw">const</span> String &amp;identifier) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStringData">
+		<code>GetStringData(<span class="kw">const</span> String &amp;identifier, <span class="kw">bool</span> insertIfNonExisting = <span class="kw">true</span>) -&gt; SPtr&lt;LocalizedStringData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStringData-1">
+		<code>GetStringData(<span class="kw">const</span> String &amp;identifier, Language language, <span class="kw">bool</span> insertIfNonExisting = <span class="kw">true</span>) -&gt; SPtr&lt;LocalizedStringData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create() -&gt; HStringTable</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateShared">
+		<code><span class="kw">static</span> CreateShared() -&gt; SPtr&lt;StringTable&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetActiveLanguage">
+		<code>GetActiveLanguage() <span class="kw">const</span> -&gt; Language</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SetActiveLanguage">
+		<code>SetActiveLanguage(Language language) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveLanguage">
+		<code>Language mActiveLanguage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveLanguageData">
+		<code>LanguageData * mActiveLanguageData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDefaultLanguageData">
+		<code>LanguageData * mDefaultLanguageData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAllLanguages">
+		<code>TArray&lt;LanguageData&gt; mAllLanguages</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIdentifiers">
+		<code>UnorderedSet&lt;String&gt; mIdentifiers</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Localization.html">Localization</a>
+				
+			
+			/ <span>StringTable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">StringTable</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Resource.html">Resource</a>
+				
+			</div>
+			
+			<div class="description"><p>Used for string localization.</p>
+<p>Stores strings and their translations in various languages.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-StringTable" class="member public method">
+	<h4 class="member-name">StringTable</h4>
+	<div class="member-signature">StringTable()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Contains" class="member public method">
+	<h4 class="member-name">Contains</h4>
+	<div class="member-signature"><span class="kw">bool</span> Contains(<span class="kw">const</span> String &amp;identifier)</div>
+	<p class="brief">Checks does the string table contain the provided identifier.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>identifier</dt><dd>Identifier to look for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the identifier exists in the table, false otherwise.</p>
+	
+</div><div id="mem-public-GetNumStrings" class="member public method">
+	<h4 class="member-name">GetNumStrings</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetNumStrings() <span class="kw">const</span></div>
+	<p class="brief">Returns a total number of strings in the table.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetIdentifiers" class="member public method">
+	<h4 class="member-name">GetIdentifiers</h4>
+	<div class="member-signature">Vector&lt;String&gt; GetIdentifiers() <span class="kw">const</span></div>
+	<p class="brief">Returns all identifiers that the string table contains localized strings for.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetString" class="member public method">
+	<h4 class="member-name">SetString</h4>
+	<div class="member-signature"><span class="kw">void</span> SetString(<span class="kw">const</span> String &amp;identifier, <a class="type-ref" href="../enums/b3d__Language.html">Language</a> language, <span class="kw">const</span> String &amp;value)</div>
+	<p class="brief">Adds or modifies string translation for the specified language.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetString" class="member public method">
+	<h4 class="member-name">GetString</h4>
+	<div class="member-signature">String GetString(<span class="kw">const</span> String &amp;identifier, <a class="type-ref" href="../enums/b3d__Language.html">Language</a> language)</div>
+	<p class="brief">Returns a string translation for the specified language.</p>
+	<div class="description"><p>Returns the identifier itself if one doesn't exist.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RemoveString" class="member public method">
+	<h4 class="member-name">RemoveString</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveString(<span class="kw">const</span> String &amp;identifier)</div>
+	<p class="brief">Removes the string described by identifier, from all languages.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStringData" class="member public method">
+	<h4 class="member-name">GetStringData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__LocalizedStringData.html">LocalizedStringData</a>&gt; GetStringData(<span class="kw">const</span> String &amp;identifier, <span class="kw">bool</span> insertIfNonExisting = <span class="kw">true</span>)</div>
+	<p class="brief">Gets a string data for the specified string identifier and currently active language.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>identifier</dt><dd>Unique string identifier.</dd><dt>insertIfNonExisting</dt><dd>If true, a new string data for the specified identifier and language will be
+added to the table if data doesn't already exist. The data will use the
+identifier as the translation string.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> The string data. Don't store reference to this data as it may get deleted.</p>
+	
+</div><div id="mem-public-GetStringData-1" class="member public method">
+	<h4 class="member-name">GetStringData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__LocalizedStringData.html">LocalizedStringData</a>&gt; GetStringData(<span class="kw">const</span> String &amp;identifier, <a class="type-ref" href="../enums/b3d__Language.html">Language</a> language, <span class="kw">bool</span> insertIfNonExisting = <span class="kw">true</span>)</div>
+	<p class="brief">Gets a string data for the specified string identifier and language.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>identifier</dt><dd>Unique string identifier.</dd><dt>language</dt><dd><a class="type-ref" href="../enums/b3d__Language.html">Language</a>.</dd><dt>insertIfNonExisting</dt><dd>If true, a new string data for the specified identifier and language will be
+added to the table if data doesn't already exist. The data will use the
+identifier as the translation string.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> The string data. Don't store reference to this data as it may get deleted.</p>
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> HStringTable Create()</div>
+	<p class="brief">Creates a new empty string table resource.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-CreateShared" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateShared</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__StringTable.html">StringTable</a>&gt; CreateShared()</div>
+	<p class="brief">Creates a new empty string table resource.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-GetActiveLanguage" class="member private method">
+	<h4 class="member-name">GetActiveLanguage</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__Language.html">Language</a> GetActiveLanguage() <span class="kw">const</span></div>
+	<p class="brief">Gets the currently active language.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SetActiveLanguage" class="member private method">
+	<h4 class="member-name">SetActiveLanguage</h4>
+	<div class="member-signature"><span class="kw">void</span> SetActiveLanguage(<a class="type-ref" href="../enums/b3d__Language.html">Language</a> language)</div>
+	<p class="brief">Changes the currently active language.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> newly created strings will use this value.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mActiveLanguage" class="member private field">
+	<h4 class="member-name">mActiveLanguage</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__Language.html">Language</a> mActiveLanguage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveLanguageData" class="member private field">
+	<h4 class="member-name">mActiveLanguageData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__LanguageData.html">LanguageData</a> * mActiveLanguageData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDefaultLanguageData" class="member private field">
+	<h4 class="member-name">mDefaultLanguageData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__LanguageData.html">LanguageData</a> * mDefaultLanguageData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAllLanguages" class="member private field">
+	<h4 class="member-name">mAllLanguages</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__LanguageData.html">LanguageData</a>&gt; mAllLanguages</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIdentifiers" class="member private field">
+	<h4 class="member-name">mIdentifiers</h4>
+	<div class="member-signature">UnorderedSet&lt;String&gt; mIdentifiers</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

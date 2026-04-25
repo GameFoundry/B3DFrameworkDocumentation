@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::FileSystem — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">FileSystem</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OpenFile">
+		<code><span class="kw">static</span> OpenFile(<span class="kw">const</span> Path &amp;fullPath, <span class="kw">bool</span> readOnly = <span class="kw">true</span>) -&gt; SPtr&lt;DataStream&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateAndOpenFile">
+		<code><span class="kw">static</span> CreateAndOpenFile(<span class="kw">const</span> Path &amp;fullPath) -&gt; SPtr&lt;DataStream&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFileSize">
+		<code><span class="kw">static</span> GetFileSize(<span class="kw">const</span> Path &amp;fullPath) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Remove">
+		<code><span class="kw">static</span> Remove(<span class="kw">const</span> Path &amp;fullPath, <span class="kw">bool</span> recursively = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Move">
+		<code><span class="kw">static</span> Move(<span class="kw">const</span> Path &amp;oldPath, <span class="kw">const</span> Path &amp;newPath, <span class="kw">bool</span> overwriteExisting = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Copy">
+		<code><span class="kw">static</span> Copy(<span class="kw">const</span> Path &amp;oldPath, <span class="kw">const</span> Path &amp;newPath, <span class="kw">bool</span> overwriteExisting = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateFolder">
+		<code><span class="kw">static</span> CreateFolder(<span class="kw">const</span> Path &amp;fullPath) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Exists">
+		<code><span class="kw">static</span> Exists(<span class="kw">const</span> Path &amp;fullPath) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsFile">
+		<code><span class="kw">static</span> IsFile(<span class="kw">const</span> Path &amp;fullPath) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsFolder">
+		<code><span class="kw">static</span> IsFolder(<span class="kw">const</span> Path &amp;fullPath) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetChildren">
+		<code><span class="kw">static</span> GetChildren(<span class="kw">const</span> Path &amp;dirPath, Vector&lt;Path&gt; &amp;outFiles, Vector&lt;Path&gt; &amp;outDirectories) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Iterate">
+		<code><span class="kw">static</span> Iterate(<span class="kw">const</span> Path &amp;dirPath, std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> Path &amp;)&gt; fileCallback, std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> Path &amp;)&gt; dirCallback = <span class="kw">nullptr</span>, <span class="kw">bool</span> recursive = <span class="kw">true</span>) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLastModifiedTime">
+		<code><span class="kw">static</span> GetLastModifiedTime(<span class="kw">const</span> Path &amp;fullPath) -&gt; std::time_t</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetExecutableFolderPath">
+		<code><span class="kw">static</span> GetExecutableFolderPath() -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWorkingDirectoryPath">
+		<code><span class="kw">static</span> GetWorkingDirectoryPath() -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTemporaryFolderPath">
+		<code><span class="kw">static</span> GetTemporaryFolderPath() -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUniqueTemporaryFilePath">
+		<code><span class="kw">static</span> GetUniqueTemporaryFilePath() -&gt; Path</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetApplicationDataFolder">
+		<code><span class="kw">static</span> GetApplicationDataFolder() -&gt; Path</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-CopyFile">
+		<code><span class="kw">static</span> CopyFile(<span class="kw">const</span> Path &amp;oldPath, <span class="kw">const</span> Path &amp;newPath) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RemoveFile">
+		<code><span class="kw">static</span> RemoveFile(<span class="kw">const</span> Path &amp;path) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MoveFile">
+		<code><span class="kw">static</span> MoveFile(<span class="kw">const</span> Path &amp;oldPath, <span class="kw">const</span> Path &amp;newPath) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Filesystem.html">File system</a>
+				
+			
+			/ <span>FileSystem</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">FileSystem</code>
+			</h1>
+			
+			
+			<div class="description"><p><a class="type-ref" href="b3d__Utility.html">Utility</a> class for dealing with files.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-OpenFile" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>OpenFile</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; OpenFile(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath, <span class="kw">bool</span> readOnly = <span class="kw">true</span>)</div>
+	<p class="brief">Opens a file and returns a data stream capable of reading or writing to that file.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file.</dd><dt>readOnly</dt><dd>(optional) If true, returned stream will only be readable.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateAndOpenFile" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateAndOpenFile</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__DataStream.html">DataStream</a>&gt; CreateAndOpenFile(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath)</div>
+	<p class="brief">Opens a file and returns a data stream capable of reading and writing to that file.</p>
+	<div class="description"><p>If file doesn't exist new
+one will be created.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetFileSize" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetFileSize</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">u64</span> GetFileSize(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath)</div>
+	<p class="brief">Returns the size of a file in bytes.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Remove" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Remove</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Remove(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath, <span class="kw">bool</span> recursively = <span class="kw">true</span>)</div>
+	<p class="brief">Deletes a file or a folder at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file or a folder..</dd><dt>recursively</dt><dd>(optional) If true, folders will have their contents deleted as well. Otherwise an
+exception will be thrown for non-empty folders.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Move" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Move</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Move(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;oldPath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;newPath, <span class="kw">bool</span> overwriteExisting = <span class="kw">true</span>)</div>
+	<p class="brief">Moves a file or a folder from one to another path.</p>
+	<div class="description"><p>This can also be used as a rename operation.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>oldPath</dt><dd>Full path to the old file/folder.</dd><dt>newPath</dt><dd>Full path to the new file/folder.</dd><dt>overwriteExisting</dt><dd>(optional) If true, any existing file/folder at the new location will be
+overwritten, otherwise an exception will be thrown if a file/folder already exists.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Copy" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Copy</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Copy(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;oldPath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;newPath, <span class="kw">bool</span> overwriteExisting = <span class="kw">true</span>)</div>
+	<p class="brief">Makes a copy of a file or a folder in the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>oldPath</dt><dd>Full path to the old file/folder.</dd><dt>newPath</dt><dd>Full path to the new file/folder.</dd><dt>overwriteExisting</dt><dd>(optional) If true, any existing file/folder at the new location will be
+overwritten, otherwise an exception will be thrown if a file/folder already exists.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateFolder" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>CreateFolder</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CreateFolder(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath)</div>
+	<p class="brief">Creates a folder at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a full folder to create.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Exists" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Exists</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Exists(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath)</div>
+	<p class="brief">Returns true if a file or a folder exists at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file or folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsFile" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsFile</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsFile(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath)</div>
+	<p class="brief">Returns true if a file exists at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file or folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsFolder" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsFolder</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsFolder(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath)</div>
+	<p class="brief">Returns true if a folder exists at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file or folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetChildren" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetChildren</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> GetChildren(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;dirPath, Vector&lt;<a class="type-ref" href="b3d__Path.html">Path</a>&gt; &amp;outFiles, Vector&lt;<a class="type-ref" href="b3d__Path.html">Path</a>&gt; &amp;outDirectories)</div>
+	<p class="brief">Returns all files or folders located in the specified folder.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>dirPath</dt><dd>Full path to the folder to retrieve children files/folders from.</dd><dt>outFiles</dt><dd>Full paths to all files located directly in specified folder.</dd><dt>outDirectories</dt><dd>Full paths to all folders located directly in specified folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Iterate" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Iterate</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> Iterate(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;dirPath, std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; fileCallback, std::function&lt;<span class="kw">bool</span> (<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;)&gt; dirCallback = <span class="kw">nullptr</span>, <span class="kw">bool</span> recursive = <span class="kw">true</span>)</div>
+	<p class="brief">Iterates over all files and directories in the specified folder and calls the provided callback when a
+file/folder is iterated over.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>dirPath</dt><dd>Directory over which to iterate</dd><dt>fileCallback</dt><dd>Callback to call whenever a file is found. If callback returns false iteration stops. Can be null.</dd><dt>dirCallback</dt><dd>Callback to call whenever a directory is found. If callback returns false iteration stops. Can be null.</dd><dt>recursive</dt><dd>If false then only the direct children of the provided folder will be iterated over,
+and if true then child directories will be recursively visited as well.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if iteration finished iterating over all files/folders, or false if it was
+interrupted by a callback returning false.</p>
+	
+</div><div id="mem-public-GetLastModifiedTime" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetLastModifiedTime</h4>
+	<div class="member-signature"><span class="kw">static</span> std::time_t GetLastModifiedTime(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;fullPath)</div>
+	<p class="brief">Returns the last modified time of a file or a folder at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>fullPath</dt><dd>Full path to a file or a folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetExecutableFolderPath" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetExecutableFolderPath</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> GetExecutableFolderPath()</div>
+	<p class="brief">Returns the path to the directory containing the current executable.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetWorkingDirectoryPath" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetWorkingDirectoryPath</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> GetWorkingDirectoryPath()</div>
+	<p class="brief">Returns the path to the current working directory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTemporaryFolderPath" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetTemporaryFolderPath</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> GetTemporaryFolderPath()</div>
+	<p class="brief">Returns the path to a directory where temporary files may be stored.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUniqueTemporaryFilePath" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetUniqueTemporaryFilePath</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> GetUniqueTemporaryFilePath()</div>
+	<p class="brief">Returns a path to a file in the temporary directory.</p>
+	<div class="description"><p>The path is guaranteed not to exist currently in the directory.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetApplicationDataFolder" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetApplicationDataFolder</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__Path.html">Path</a> GetApplicationDataFolder()</div>
+	<p class="brief">Returns the application data folder for the current user.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-CopyFile" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>CopyFile</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> CopyFile(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;oldPath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;newPath)</div>
+	<p class="brief"><a class="type-ref" href="b3d__FileSystem.html#mem-public-Copy">Copy</a> a single file.</p>
+	<div class="description"><p>Internal function used by copy().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-RemoveFile" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>RemoveFile</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> RemoveFile(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief"><a class="type-ref" href="b3d__FileSystem.html#mem-public-Remove">Remove</a> a single file.</p>
+	<div class="description"><p>Internal function used by remove().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-MoveFile" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>MoveFile</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> MoveFile(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;oldPath, <span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;newPath)</div>
+	<p class="brief"><a class="type-ref" href="b3d__FileSystem.html#mem-public-Move">Move</a> a single file.</p>
+	<div class="description"><p>Internal function used by move().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

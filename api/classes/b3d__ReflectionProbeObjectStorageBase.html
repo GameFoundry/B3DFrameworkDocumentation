@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ReflectionProbeObjectStorageBase — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ReflectionProbeObjectStorageBase</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncRead">
+		<code>SyncRead(ecs::Registry &amp;registry, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SyncWrite">
+		<code>SyncWrite(<span class="kw">void</span> *batchData, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectionProbeProxy">
+		<code>GetReflectionProbeProxy(PackedRendererId slotId) -&gt; render::ReflectionProbeProxy &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectionProbeProxy-1">
+		<code>GetReflectionProbeProxy(PackedRendererId slotId) <span class="kw">const</span> -&gt; <span class="kw">const</span> render::ReflectionProbeProxy &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetReflectionProbeCount">
+		<code>GetReflectionProbeCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateFilteredTexture">
+		<code>UpdateFilteredTexture(RendererId probeId, <span class="kw">const</span> SPtr&lt;render::Texture&gt; &amp;texture) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateRenderState">
+		<code><span class="kw">virtual</span> CreateRenderState(TArrayView&lt;<span class="kw">const</span> PackedRendererId&gt; slotIds) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DestroyRenderState">
+		<code><span class="kw">virtual</span> DestroyRenderState(TArrayView&lt;<span class="kw">const</span> PackedRendererId&gt; slotIds) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdateRenderState">
+		<code><span class="kw">virtual</span> UpdateRenderState(TArrayView&lt;<span class="kw">const</span> PackedRendererId&gt; slotIds) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnFilteredTextureUpdated">
+		<code><span class="kw">virtual</span> OnFilteredTextureUpdated(PackedRendererId slotId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mReflectionProbeProxies">
+		<code>TChunkedArray&lt;render::ReflectionProbeProxy&gt; mReflectionProbeProxies</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>ReflectionProbeObjectStorageBase</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ReflectionProbeObjectStorageBase</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RendererObjectStorage.html">RendererObjectStorage</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains render thread representation of reflection probe objects, stored in packed arrays accessible by PackedRendererId.</p>
+<p>Implements main -&gt; render thread synchronization logic for reflection probe objects.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SyncRead" class="member public method">
+	<h4 class="member-name">SyncRead</h4>
+	<div class="member-signature"><span class="kw">void</span> *SyncRead(<a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;registry, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Scans the provided registry for dirty objects, generates the update packets and stores them into a batch buffer allocated
+by .</p>
+	<div class="description"><p>Returns pointer to the batch buffer memory.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SyncWrite" class="member public method">
+	<h4 class="member-name">SyncWrite</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncWrite(<span class="kw">void</span> *batchData, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Applies data from a batch buffer generated by <a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html#mem-public-SyncRead">SyncRead</a> to objects on the render thread,
+and frees the frame-allocated batch data via .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectionProbeProxy" class="member public method">
+	<h4 class="member-name">GetReflectionProbeProxy</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__render__ReflectionProbeProxy.html">render::ReflectionProbeProxy</a> &amp;GetReflectionProbeProxy(PackedRendererId slotId)</div>
+	<p class="brief">Returns the reflection probe proxy at the given slot.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectionProbeProxy-1" class="member public method">
+	<h4 class="member-name">GetReflectionProbeProxy</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__render__ReflectionProbeProxy.html">render::ReflectionProbeProxy</a> &amp;GetReflectionProbeProxy(PackedRendererId slotId) <span class="kw">const</span></div>
+	<p class="brief">Returns the reflection probe proxy at the given slot (const).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetReflectionProbeCount" class="member public method">
+	<h4 class="member-name">GetReflectionProbeCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetReflectionProbeCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of reflection probes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateFilteredTexture" class="member public method">
+	<h4 class="member-name">UpdateFilteredTexture</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateFilteredTexture(RendererId probeId, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__Texture.html">render::Texture</a>&gt; &amp;texture)</div>
+	<p class="brief">Updates the filtered texture for a reflection probe identified by persistent RendererId.</p>
+	<div class="description"><p>Resolves the ID to a packed ID (with version check for safety), updates the proxy's filtered texture,
+and calls <a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html#mem-public-OnFilteredTextureUpdated">OnFilteredTextureUpdated</a> so the renderer can mark the cubemap array slot dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CreateRenderState" class="member public method">
+	<h4 class="member-name">CreateRenderState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> CreateRenderState(<a class="type-ref" href="b3d__TArrayView.html">TArrayView</a>&lt;<span class="kw">const</span> PackedRendererId&gt; slotIds) = 0</div>
+	<p class="brief">Called once per frame for each new reflection probe being added, or a probe whose data needs to be rebuilt
+after a significant update (in which case <a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html#mem-public-DestroyRenderState">DestroyRenderState</a> will be called first).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DestroyRenderState" class="member public method">
+	<h4 class="member-name">DestroyRenderState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DestroyRenderState(<a class="type-ref" href="b3d__TArrayView.html">TArrayView</a>&lt;<span class="kw">const</span> PackedRendererId&gt; slotIds) = 0</div>
+	<p class="brief">Called once per frame for each reflection probe that is being removed, or a probe that needs to be rebuilt
+after a significant update (in which case <a class="type-ref" href="b3d__ReflectionProbeObjectStorageBase.html#mem-public-CreateRenderState">CreateRenderState</a> will be called right after).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdateRenderState" class="member public method">
+	<h4 class="member-name">UpdateRenderState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateRenderState(<a class="type-ref" href="b3d__TArrayView.html">TArrayView</a>&lt;<span class="kw">const</span> PackedRendererId&gt; slotIds) = 0</div>
+	<p class="brief">Called once per frame for each reflection probe that needs to be updated after a minor update (e.g. one that doesn't
+require a full render state rebuild, such as a transform change).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnFilteredTextureUpdated" class="member public method">
+	<h4 class="member-name">OnFilteredTextureUpdated</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnFilteredTextureUpdated(PackedRendererId slotId)</div>
+	<p class="brief">Called when a reflection probe's filtered texture has been updated.</p>
+	<div class="description"><p>Override to mark cubemap array slot dirty.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mReflectionProbeProxies" class="member protected field">
+	<h4 class="member-name">mReflectionProbeProxies</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TChunkedArray.html">TChunkedArray</a>&lt;<a class="type-ref" href="b3d__render__ReflectionProbeProxy.html">render::ReflectionProbeProxy</a>&gt; mReflectionProbeProxies</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

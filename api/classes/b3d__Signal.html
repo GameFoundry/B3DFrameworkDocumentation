@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Signal — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Signal</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Signal">
+		<code>Signal() <span class="kw">noexcept</span>(<span class="kw">false</span>) = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyOne">
+		<code><span class="kw">inline</span> NotifyOne() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyAll">
+		<code><span class="kw">inline</span> NotifyAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMutex">
+		<code>Mutex mMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWaitingFibers">
+		<code>List&lt;Fiber *&gt; mWaitingFibers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCondition">
+		<code>std::condition_variable mCondition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalWaitingCount">
+		<code>std::atomic&lt;<span class="kw">int</span>&gt; mTotalWaitingCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThreadWaitingCount">
+		<code>std::atomic&lt;<span class="kw">int</span>&gt; mThreadWaitingCount</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Threading.html">Threading</a>
+				
+			
+			/ <span>Signal</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Signal</code>
+			</h1>
+			
+			
+			<div class="description"><p>Similar to std::condition_variable, but also works with fibers in a way that allows waiting fibers to yield rather than blocking the thread.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Signal" class="member public method">
+	<h4 class="member-name">Signal</h4>
+	<div class="member-signature">Signal() <span class="kw">noexcept</span>(<span class="kw">false</span>) = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-NotifyOne" class="member public method">
+	<h4 class="member-name">NotifyOne</h4>
+	<div class="member-signature"><span class="kw">inline</span> <span class="kw">void</span> NotifyOne()</div>
+	<p class="brief">Notifies one waiting fiber or thread.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NotifyAll" class="member public method">
+	<h4 class="member-name">NotifyAll</h4>
+	<div class="member-signature"><span class="kw">inline</span> <span class="kw">void</span> NotifyAll()</div>
+	<p class="brief">Notifies all waiting fibers and threads.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mMutex" class="member private field">
+	<h4 class="member-name">mMutex</h4>
+	<div class="member-signature">Mutex mMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWaitingFibers" class="member private field">
+	<h4 class="member-name">mWaitingFibers</h4>
+	<div class="member-signature">List&lt;<a class="type-ref" href="b3d__Fiber.html">Fiber</a> *&gt; mWaitingFibers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCondition" class="member private field">
+	<h4 class="member-name">mCondition</h4>
+	<div class="member-signature">std::condition_variable mCondition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTotalWaitingCount" class="member private field">
+	<h4 class="member-name">mTotalWaitingCount</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">int</span>&gt; mTotalWaitingCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mThreadWaitingCount" class="member private field">
+	<h4 class="member-name">mThreadWaitingCount</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">int</span>&gt; mThreadWaitingCount</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

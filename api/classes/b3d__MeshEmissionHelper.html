@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::MeshEmissionHelper — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MeshEmissionHelper</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize(<span class="kw">const</span> HMesh &amp;mesh, <span class="kw">bool</span> perVertex, <span class="kw">bool</span> skinning) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSequentialVertex">
+		<code>GetSequentialVertex(Vector3 &amp;position, Vector3 &amp;normal, <span class="kw">u32</span> &amp;idx) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRandomVertex">
+		<code>GetRandomVertex(<span class="kw">const</span> Random &amp;random, Vector3 &amp;position, Vector3 &amp;normal, <span class="kw">u32</span> &amp;idx) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRandomEdge">
+		<code>GetRandomEdge(<span class="kw">const</span> Random &amp;random, std::array&lt;Vector3, 2&gt; &amp;position, std::array&lt;Vector3, 2&gt; &amp;normal, std::array&lt;u32, 2&gt; &amp;idx) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRandomTriangle">
+		<code>GetRandomTriangle(<span class="kw">const</span> Random &amp;random, std::array&lt;Vector3, 3&gt; &amp;position, std::array&lt;Vector3, 3&gt; &amp;normal, std::array&lt;u32, 3&gt; &amp;idx) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBlendMatrix">
+		<code>GetBlendMatrix(<span class="kw">const</span> Matrix4 *bones, <span class="kw">u32</span> vertexIdx) <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWeightedTriangles">
+		<code>MeshWeightedTriangles mWeightedTriangles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVertices">
+		<code><span class="kw">u8</span> * mVertices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNormals">
+		<code><span class="kw">u8</span> * mNormals</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNumVertices">
+		<code><span class="kw">u32</span> mNumVertices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mVertexStride">
+		<code><span class="kw">u32</span> mVertexStride</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-m32BitNormals">
+		<code><span class="kw">bool</span> m32BitNormals</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBoneIndices">
+		<code><span class="kw">u8</span> * mBoneIndices</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBoneWeights">
+		<code><span class="kw">u8</span> * mBoneWeights</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMeshData">
+		<code>SPtr&lt;MeshData&gt; mMeshData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextSequentialIdx">
+		<code><span class="kw">u32</span> mNextSequentialIdx</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Particles.html">Particles</a>
+				
+			
+				
+					/ <a href="../groups/Particles.html">Particles</a>
+				
+			
+			/ <span>MeshEmissionHelper</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">MeshEmissionHelper</code>
+			</h1>
+			
+			
+			<div class="description"><p>Contains common functionality for particle mesh emitters.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">bool</span> Initialize(<span class="kw">const</span> HMesh &amp;mesh, <span class="kw">bool</span> perVertex, <span class="kw">bool</span> skinning)</div>
+	<p class="brief">Initializes the emission helper if the provided mesh contains necessary data for particle emission.</p>
+	<div class="description"><p>Otherwise
+reports any issues in the log.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>mesh</dt><dd><a class="type-ref" href="b3d__Mesh.html">Mesh</a> to validate.</dd><dt>perVertex</dt><dd>Set to true if particle emission is happening on mesh vertices.</dd><dt>skinning</dt><dd>Set to true if the mesh will be animated using skinning.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if initialized, or false if issues were detected.</p>
+	
+</div><div id="mem-public-GetSequentialVertex" class="member public method">
+	<h4 class="member-name">GetSequentialVertex</h4>
+	<div class="member-signature"><span class="kw">void</span> GetSequentialVertex(Vector3 &amp;position, Vector3 &amp;normal, <span class="kw">u32</span> &amp;idx) <span class="kw">const</span></div>
+	<p class="brief">Returns the next sequential vertex on the mesh and increments the internal counter so the next vertex is
+returned on the following call.</p>
+	<div class="description"><p>Loops around if end is reached. Returns vertex position, normal and index.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRandomVertex" class="member public method">
+	<h4 class="member-name">GetRandomVertex</h4>
+	<div class="member-signature"><span class="kw">void</span> GetRandomVertex(<span class="kw">const</span> <a class="type-ref" href="b3d__Random.html">Random</a> &amp;random, Vector3 &amp;position, Vector3 &amp;normal, <span class="kw">u32</span> &amp;idx) <span class="kw">const</span></div>
+	<p class="brief">Randomly picks a vertex on the mesh and returns its position, normal and index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRandomEdge" class="member public method">
+	<h4 class="member-name">GetRandomEdge</h4>
+	<div class="member-signature"><span class="kw">void</span> GetRandomEdge(<span class="kw">const</span> <a class="type-ref" href="b3d__Random.html">Random</a> &amp;random, std::array&lt;Vector3, 2&gt; &amp;position, std::array&lt;Vector3, 2&gt; &amp;normal, std::array&lt;u32, 2&gt; &amp;idx) <span class="kw">const</span></div>
+	<p class="brief">Randomly picks an edge on the mesh and returns the position, normal and indices of its vertices.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRandomTriangle" class="member public method">
+	<h4 class="member-name">GetRandomTriangle</h4>
+	<div class="member-signature"><span class="kw">void</span> GetRandomTriangle(<span class="kw">const</span> <a class="type-ref" href="b3d__Random.html">Random</a> &amp;random, std::array&lt;Vector3, 3&gt; &amp;position, std::array&lt;Vector3, 3&gt; &amp;normal, std::array&lt;u32, 3&gt; &amp;idx) <span class="kw">const</span></div>
+	<p class="brief">Randomly picks an triangle on the mesh and returns the position, normal and indices of its vertices.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBlendMatrix" class="member public method">
+	<h4 class="member-name">GetBlendMatrix</h4>
+	<div class="member-signature">Matrix4 GetBlendMatrix(<span class="kw">const</span> Matrix4 *bones, <span class="kw">u32</span> vertexIdx) <span class="kw">const</span></div>
+	<p class="brief">Evaluates a blend matrix for a vertex at the specified index.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mWeightedTriangles" class="member private field">
+	<h4 class="member-name">mWeightedTriangles</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__MeshWeightedTriangles.html">MeshWeightedTriangles</a> mWeightedTriangles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVertices" class="member private field">
+	<h4 class="member-name">mVertices</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mVertices</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNormals" class="member private field">
+	<h4 class="member-name">mNormals</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mNormals</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNumVertices" class="member private field">
+	<h4 class="member-name">mNumVertices</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNumVertices</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mVertexStride" class="member private field">
+	<h4 class="member-name">mVertexStride</h4>
+	<div class="member-signature"><span class="kw">u32</span> mVertexStride</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-m32BitNormals" class="member private field">
+	<h4 class="member-name">m32BitNormals</h4>
+	<div class="member-signature"><span class="kw">bool</span> m32BitNormals</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBoneIndices" class="member private field">
+	<h4 class="member-name">mBoneIndices</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mBoneIndices</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBoneWeights" class="member private field">
+	<h4 class="member-name">mBoneWeights</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mBoneWeights</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMeshData" class="member private field">
+	<h4 class="member-name">mMeshData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt; mMeshData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextSequentialIdx" class="member private field">
+	<h4 class="member-name">mNextSequentialIdx</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextSequentialIdx</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

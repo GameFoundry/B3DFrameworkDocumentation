@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::RenderWindow — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RenderWindow</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RenderWindow">
+		<code><span class="kw">virtual</span> ~RenderWindow() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScreenToWindowPosition">
+		<code><span class="kw">virtual</span> ScreenToWindowPosition(<span class="kw">const</span> Vector2I &amp;screenPosition) <span class="kw">const</span> = 0 -&gt; Vector2I</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WindowToScreenPosition">
+		<code><span class="kw">virtual</span> WindowToScreenPosition(<span class="kw">const</span> Vector2I &amp;windowPosition) <span class="kw">const</span> = 0 -&gt; Vector2I</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Resize">
+		<code><span class="kw">virtual</span> Resize(<span class="kw">u32</span> width, <span class="kw">u32</span> height) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Move">
+		<code><span class="kw">virtual</span> Move(i32 left, i32 top) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Hide">
+		<code><span class="kw">virtual</span> Hide() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Show">
+		<code><span class="kw">virtual</span> Show() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Minimize">
+		<code><span class="kw">virtual</span> Minimize() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Maximize">
+		<code><span class="kw">virtual</span> Maximize() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Restore">
+		<code><span class="kw">virtual</span> Restore() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFullscreen">
+		<code><span class="kw">virtual</span> SetFullscreen(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">float</span> refreshRate = 60.F, <span class="kw">u32</span> monitorIndex = 0) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFullscreen-1">
+		<code><span class="kw">virtual</span> SetFullscreen(<span class="kw">const</span> VideoMode &amp;videoMode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetWindowed">
+		<code><span class="kw">virtual</span> SetWindowed(<span class="kw">u32</span> width, <span class="kw">u32</span> height) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetVSync">
+		<code><span class="kw">virtual</span> SetVSync(<span class="kw">bool</span> enabled, <span class="kw">u32</span> interval = 1) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPlatformWindowHandle">
+		<code><span class="kw">virtual</span> GetPlatformWindowHandle() <span class="kw">const</span> = 0 -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRenderWindowProperties">
+		<code>GetRenderWindowProperties() <span class="kw">const</span> -&gt; <span class="kw">const</span> RenderWindowProperties &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> RenderWindowCreateInformation &amp;createInformation, <span class="kw">const</span> SPtr&lt;RenderWindow&gt; &amp;parentWindow = <span class="kw">nullptr</span>) -&gt; SPtr&lt;RenderWindow&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnCloseRequested">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnCloseRequested</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyWindowEvent">
+		<code>NotifyWindowEvent(WindowEventType type) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DoOnWindowMovedOrResized">
+		<code><span class="kw">virtual</span> DoOnWindowMovedOrResized() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-DoOnDPIScaleChanged">
+		<code><span class="kw">virtual</span> DoOnDPIScaleChanged() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RenderWindow">
+		<code>RenderWindow(<span class="kw">const</span> RenderWindowCreateInformation &amp;createInformation, <span class="kw">u32</span> windowId, <span class="kw">const</span> SPtr&lt;RenderWindow&gt; &amp;parentWindow)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxySyncPacket">
+		<code>CreateRenderProxySyncPacket(FrameAllocator &amp;allocator, <span class="kw">u32</span> flags) <span class="kw">override</span> -&gt; RenderProxySyncPacket *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCreateInformation">
+		<code>RenderWindowCreateInformation mCreateInformation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRenderWindowProperties">
+		<code>RenderWindowProperties mRenderWindowProperties</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParentWindow">
+		<code>WeakSPtr&lt;RenderWindow&gt; mParentWindow</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWindowId">
+		<code><span class="kw">u32</span> mWindowId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>RenderWindow</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">RenderWindow</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__RenderTarget.html">RenderTarget</a>
+				
+			</div>
+			
+			<div class="description"><p>Operating system window with a specific position, size and style.</p>
+<p>Each window serves as a surface that can be
+rendered into by RenderAPI operations.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RenderWindow" class="member public method">
+	<h4 class="member-name">~RenderWindow</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RenderWindow() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ScreenToWindowPosition" class="member public method">
+	<h4 class="member-name">ScreenToWindowPosition</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector2I ScreenToWindowPosition(<span class="kw">const</span> Vector2I &amp;screenPosition) <span class="kw">const</span> = 0</div>
+	<p class="brief">Converts screen position into window local position.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WindowToScreenPosition" class="member public method">
+	<h4 class="member-name">WindowToScreenPosition</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector2I WindowToScreenPosition(<span class="kw">const</span> Vector2I &amp;windowPosition) <span class="kw">const</span> = 0</div>
+	<p class="brief">Converts window local position to screen position.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Resize" class="member public method">
+	<h4 class="member-name">Resize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Resize(<span class="kw">u32</span> width, <span class="kw">u32</span> height) = 0</div>
+	<p class="brief"><a class="type-ref" href="b3d__RenderWindow.html#mem-public-Resize">Resize</a> the window to specified width and height in pixels.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>width</dt><dd>Width of the window in pixels.</dd><dt>height</dt><dd>Height of the window in pixels.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Move" class="member public method">
+	<h4 class="member-name">Move</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Move(i32 left, i32 top) = 0</div>
+	<p class="brief"><a class="type-ref" href="b3d__RenderWindow.html#mem-public-Move">Move</a> the window to specified screen coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>left</dt><dd>Position of the left border of the window on the screen.</dd><dt>top</dt><dd>Position of the top border of the window on the screen.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Hide" class="member public method">
+	<h4 class="member-name">Hide</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Hide() = 0</div>
+	<p class="brief">Hides the window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Show" class="member public method">
+	<h4 class="member-name">Show</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Show() = 0</div>
+	<p class="brief">Shows a previously hidden window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Minimize" class="member public method">
+	<h4 class="member-name">Minimize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Minimize() = 0</div>
+	<p class="brief">Minimizes the window to the taskbar.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Maximize" class="member public method">
+	<h4 class="member-name">Maximize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Maximize() = 0</div>
+	<p class="brief">Maximizes the window over the entire current screen.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Restore" class="member public method">
+	<h4 class="member-name">Restore</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Restore() = 0</div>
+	<p class="brief">Restores the window to original position and size if it is minimized or maximized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFullscreen" class="member public method">
+	<h4 class="member-name">SetFullscreen</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetFullscreen(<span class="kw">u32</span> width, <span class="kw">u32</span> height, <span class="kw">float</span> refreshRate = 60.F, <span class="kw">u32</span> monitorIndex = 0) = 0</div>
+	<p class="brief">Switches the window to fullscreen mode.</p>
+	<div class="description"><p>Child windows cannot go into fullscreen mode.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>width</dt><dd>Width of the window frame buffer in pixels.</dd><dt>height</dt><dd>Height of the window frame buffer in pixels.</dd><dt>refreshRate</dt><dd>Refresh rate of the window in Hertz.</dd><dt>monitorIndex</dt><dd>Index of the monitor to go fullscreen on.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetFullscreen-1" class="member public method">
+	<h4 class="member-name">SetFullscreen</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetFullscreen(<span class="kw">const</span> <a class="type-ref" href="b3d__VideoMode.html">VideoMode</a> &amp;videoMode)</div>
+	<p class="brief">Switches the window to fullscreen mode.</p>
+	<div class="description"><p>Child windows cannot go into fullscreen mode.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>videoMode</dt><dd><a class="type-ref" href="../enums/b3d__SchedulerThread__Mode.html">Mode</a> retrieved from <a class="type-ref" href="b3d__VideoModeInfo.html">VideoModeInfo</a> in <a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetWindowed" class="member public method">
+	<h4 class="member-name">SetWindowed</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetWindowed(<span class="kw">u32</span> width, <span class="kw">u32</span> height) = 0</div>
+	<p class="brief">Switches the window to windowed mode.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>width</dt><dd>Window width in pixels.</dd><dt>height</dt><dd>Window height in pixels.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetVSync" class="member public method">
+	<h4 class="member-name">SetVSync</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetVSync(<span class="kw">bool</span> enabled, <span class="kw">u32</span> interval = 1) = 0</div>
+	<p class="brief">Enables or disables vertical synchronization.</p>
+	<div class="description"><p>When enabled the system will wait for monitor refresh before
+presenting the back buffer. This eliminates tearing but can result in increased input lag.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>enabled</dt><dd>True to enable vsync, false to disable.</dd><dt>interval</dt><dd>Interval at which to perform the sync. Value of one means the sync will be performed for
+each monitor refresh, value of two means it will be performs for every second (half the
+rate), and so on.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetPlatformWindowHandle" class="member public method">
+	<h4 class="member-name">GetPlatformWindowHandle</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u64</span> GetPlatformWindowHandle() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns a platform-specific window handle. (e.g.</p>
+	<div class="description"><p>HWND on Windows)</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRenderWindowProperties" class="member public method">
+	<h4 class="member-name">GetRenderWindowProperties</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindowProperties.html">RenderWindowProperties</a> &amp;GetRenderWindowProperties() <span class="kw">const</span></div>
+	<p class="brief">Returns properties that describe the render window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief">Closes and destroys the window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; Create(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindowCreateInformation.html">RenderWindowCreateInformation</a> &amp;createInformation, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; &amp;parentWindow = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Creates a new render window using the specified options.</p>
+	<div class="description"><p>Optionally makes the created window a child of another
+window.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnCloseRequested" class="member public field">
+	<h4 class="member-name">OnCloseRequested</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnCloseRequested</div>
+	<p class="brief">Triggers when the OS requests that the window is closed (e.g. user clicks on the X button in the title bar).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-NotifyWindowEvent" class="member internal method">
+	<h4 class="member-name">NotifyWindowEvent</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyWindowEvent(<a class="type-ref" href="../enums/b3d__WindowEventType.html">WindowEventType</a> type)</div>
+	<p class="brief">Notifies the window that a specific event occurred as reported by the OS event loop.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-DoOnWindowMovedOrResized" class="member internal method">
+	<h4 class="member-name">DoOnWindowMovedOrResized</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DoOnWindowMovedOrResized()</div>
+	<p class="brief">Method that triggers whenever the window changes size or position.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-DoOnDPIScaleChanged" class="member internal method">
+	<h4 class="member-name">DoOnDPIScaleChanged</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DoOnDPIScaleChanged()</div>
+	<p class="brief">Method that triggers whenever the DPI scale changes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-RenderWindow" class="member protected method">
+	<h4 class="member-name">RenderWindow</h4>
+	<div class="member-signature">RenderWindow(<span class="kw">const</span> <a class="type-ref" href="b3d__RenderWindowCreateInformation.html">RenderWindowCreateInformation</a> &amp;createInformation, <span class="kw">u32</span> windowId, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; &amp;parentWindow)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-CreateRenderProxySyncPacket" class="member protected method">
+	<h4 class="member-name">CreateRenderProxySyncPacket</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> *CreateRenderProxySyncPacket(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">u32</span> flags) <span class="kw">override</span></div>
+	<p class="brief">Creates a data packet that will be used for syncing the core object with it's render proxy.</p>
+	<div class="description"><p>Caller must free the retrieved packet using the provided allocator when done using it.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mCreateInformation" class="member protected field">
+	<h4 class="member-name">mCreateInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderWindowCreateInformation.html">RenderWindowCreateInformation</a> mCreateInformation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRenderWindowProperties" class="member protected field">
+	<h4 class="member-name">mRenderWindowProperties</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderWindowProperties.html">RenderWindowProperties</a> mRenderWindowProperties</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParentWindow" class="member protected field">
+	<h4 class="member-name">mParentWindow</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__RenderWindow.html">RenderWindow</a>&gt; mParentWindow</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mWindowId" class="member protected field">
+	<h4 class="member-name">mWindowId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mWindowId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

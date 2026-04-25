@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::MaterialParameterAdapter — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">MaterialParameterAdapter</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-MaterialParameterAdapter">
+		<code>MaterialParameterAdapter() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MaterialParameterAdapter-1">
+		<code>MaterialParameterAdapter(<span class="kw">const</span> SPtr&lt;Variation&gt; &amp;variation, <span class="kw">const</span> SPtr&lt;Shader&gt; &amp;shader, <span class="kw">const</span> SPtr&lt;MaterialParameters&gt; &amp;materialParameters)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUniformBuffer">
+		<code>SetUniformBuffer(<span class="kw">u32</span> index, <span class="kw">const</span> GpuBufferSuballocation &amp;bufferSuballocation, <span class="kw">bool</span> ignoreInUpdate = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUniformBuffer-1">
+		<code>SetUniformBuffer(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> GpuBufferSuballocation &amp;bufferSuballocation, <span class="kw">bool</span> ignoreInUpdate = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TMaterialParameterAdapter-IsRenderProxy-">
+		<code>~TMaterialParameterAdapter&lt;IsRenderProxy&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGpuParameterSet">
+		<code>GetGpuParameterSet(<span class="kw">u32</span> passIndex = 0, <span class="kw">u32</span> setIndex = 0) -&gt; SPtr&lt;GpuParametersType&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUniformBufferIndex">
+		<code>GetUniformBufferIndex(<span class="kw">const</span> String &amp;name) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPassCount">
+		<code>GetPassCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSetCount">
+		<code>GetSetCount(<span class="kw">u32</span> passIndex) -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update(<span class="kw">const</span> MaterialType &amp;material, <span class="kw">float</span> t = 0.F, <span class="kw">bool</span> updateAll = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGpuParametersPerPass">
+		<code>Vector&lt;TInlineArray&lt;SPtr&lt;GpuParametersType&gt;, 4&gt;&gt; mGpuParametersPerPass</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUniformBuffers">
+		<code>Vector&lt;UniformBufferInfo&gt; mUniformBuffers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDataParamInfos">
+		<code>Vector&lt;DataParamInfo&gt; mDataParamInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPassParamInfos">
+		<code>PassParamInfo * mPassParamInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParamVersion">
+		<code><span class="kw">u64</span> mParamVersion</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mData">
+		<code><span class="kw">u8</span> * mData</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>MaterialParameterAdapter</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::MaterialParameterAdapter</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__TMaterialParameterAdapter.html">TMaterialParameterAdapter&lt;true&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Render thread version of <a class="type-ref" href="b3d__MaterialParameterAdapter.html#mem-public-MaterialParameterAdapter">MaterialParameterAdapter</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-MaterialParameterAdapter" class="member public method">
+	<h4 class="member-name">MaterialParameterAdapter</h4>
+	<div class="member-signature">MaterialParameterAdapter() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-MaterialParameterAdapter-1" class="member public method">
+	<h4 class="member-name">MaterialParameterAdapter</h4>
+	<div class="member-signature">MaterialParameterAdapter(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Variation.html">Variation</a>&gt; &amp;variation, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;shader, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MaterialParameters.html">MaterialParameters</a>&gt; &amp;materialParameters)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetUniformBuffer" class="member public method">
+	<h4 class="member-name">SetUniformBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> SetUniformBuffer(<span class="kw">u32</span> index, <span class="kw">const</span> GpuBufferSuballocation &amp;bufferSuballocation, <span class="kw">bool</span> ignoreInUpdate = <span class="kw">false</span>)</div>
+	<p class="brief">Assign a uniform buffer with the specified index to all the relevant child <a class="type-ref" href="b3d__render__GpuParameterSet.html">GpuParameterSet</a> objects.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>index</dt><dd>Index of the buffer, as retrieved from GetUniformBufferIndex().</dd><dt>bufferSuballocation</dt><dd>Uniform buffer to assign.</dd><dt>ignoreInUpdate</dt><dd>If true the buffer will not be updated during the Update() call. This is useful
+if the caller wishes to manually update the buffer contents externally, to prevent
+overwriting manually written data during update.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetUniformBuffer-1" class="member public method">
+	<h4 class="member-name">SetUniformBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> SetUniformBuffer(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> GpuBufferSuballocation &amp;bufferSuballocation, <span class="kw">bool</span> ignoreInUpdate = <span class="kw">false</span>)</div>
+	<p class="brief">Assign a uniform buffer with the specified name to all the relevant child <a class="type-ref" href="b3d__render__GpuParameterSet.html">GpuParameterSet</a> objects.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the buffer to set.</dd><dt>bufferSuballocation</dt><dd>Uniform buffer to assign.</dd><dt>ignoreInUpdate</dt><dd>If true the buffer will not be updated during the Update() call. This is useful
+if the caller wishes to manually update the buffer contents externally, to prevent
+overwriting manually written data during update.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public--TMaterialParameterAdapter-IsRenderProxy-" class="member public method">
+	<h4 class="member-name">~TMaterialParameterAdapter&lt;IsRenderProxy&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__TMaterialParameterAdapter.html">TMaterialParameterAdapter</a>&lt;IsRenderProxy&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGpuParameterSet" class="member public method">
+	<h4 class="member-name">GetGpuParameterSet</h4>
+	<div class="member-signature">SPtr&lt;GpuParametersType&gt; GetGpuParameterSet(<span class="kw">u32</span> passIndex = 0, <span class="kw">u32</span> setIndex = 0)</div>
+	<p class="brief">Returns a set of GPU parameters for the specified pass and descriptor set.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>passIndex</dt><dd><a class="type-ref" href="b3d__render__Pass.html">Pass</a> in which to look the GPU program for in.</dd><dt>setIndex</dt><dd>Descriptor set index to retrieve parameters for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> GPU parameters object that can be used for setting parameters of all GPU programs
+in a pass. Returns null if pass or set doesn't exist.</p>
+	
+</div><div id="mem-public-GetUniformBufferIndex" class="member public method">
+	<h4 class="member-name">GetUniformBufferIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetUniformBufferIndex(<span class="kw">const</span> String &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Searches for a parameter uniform buffer with the specified name, and returns an index you can use for accessing it.</p>
+	<div class="description"><p>Returns ~0u if buffer was not found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetPassCount" class="member public method">
+	<h4 class="member-name">GetPassCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetPassCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of passes the set contains the parameters for.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSetCount" class="member public method">
+	<h4 class="member-name">GetSetCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSetCount(<span class="kw">u32</span> passIndex)</div>
+	<p class="brief">Returns the number of sets in the specified pass.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update(<span class="kw">const</span> MaterialType &amp;material, <span class="kw">float</span> t = 0.F, <span class="kw">bool</span> updateAll = <span class="kw">false</span>)</div>
+	<p class="brief">Updates parameter data in underlying GpuParameter objects from the provided material parameters object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>material</dt><dd><a class="type-ref" href="b3d__render__Material.html">Material</a> containing parameters to update from. This object must have been created
+from the same material (or the same shader/variation combination).</dd><dt>t</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> to evaluate animated parameters at (if any).</dd><dt>updateAll</dt><dd>Normally the system will track dirty parameters since the last call to this method,
+and only update the dirty ones. Set this to true if you want to force all parameters
+to update, regardless of their dirty state.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mGpuParametersPerPass" class="member protected field">
+	<h4 class="member-name">mGpuParametersPerPass</h4>
+	<div class="member-signature">Vector&lt;TInlineArray&lt;SPtr&lt;GpuParametersType&gt;, 4&gt;&gt; mGpuParametersPerPass</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUniformBuffers" class="member protected field">
+	<h4 class="member-name">mUniformBuffers</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__TMaterialParameterAdapter__UniformBufferInfo.html">UniformBufferInfo</a>&gt; mUniformBuffers</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDataParamInfos" class="member protected field">
+	<h4 class="member-name">mDataParamInfos</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__MaterialParametersBase__DataParamInfo.html">DataParamInfo</a>&gt; mDataParamInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPassParamInfos" class="member protected field">
+	<h4 class="member-name">mPassParamInfos</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TMaterialParameterAdapter__PassParamInfo.html">PassParamInfo</a> * mPassParamInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mParamVersion" class="member protected field">
+	<h4 class="member-name">mParamVersion</h4>
+	<div class="member-signature"><span class="kw">u64</span> mParamVersion</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mData" class="member protected field">
+	<h4 class="member-name">mData</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mData</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

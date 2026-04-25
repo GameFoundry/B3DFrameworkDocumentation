@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Render backends — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="00_renderSettings.html">Render settings</a></li>
+	<li><a href="01_skybox.html">Skybox</a></li>
+	<li><a href="02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="04_decals.html">Decals</a></li>
+	<li><a href="05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="08_windows.html">Windows</a></li>
+	<li class="active"><a href="09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Render backends</h1>
+		<p>B3D's renderer talks to the GPU through a pluggable backend. Three backends ship with the framework: <strong>Vulkan</strong> (primary desktop backend), <strong>Metal</strong> (Apple platforms), and <strong>Null</strong> (a headless stub for tests and tooling). Every backend implements the same <code>@b3d::render::GpuDevice</code> interface, so application code is identical across platforms — the choice is made once at build time.</p>
+<h1 id="selecting-a-backend">Selecting a backend</h1>
+<p>The active backend is picked at CMake configuration time through the <code>B3D_RENDER_BACKEND</code> cache variable. The default depends on the host platform.</p>
+<pre class="code"><code class="language-bash"># Explicit selection
+cmake -DB3D_RENDER_BACKEND=Vulkan ..
+cmake -DB3D_RENDER_BACKEND=Metal ..
+cmake -DB3D_RENDER_BACKEND=Null ..
+</code></pre><p><code>B3D_BUILD_ALL_PLUGINS=ON</code> builds every backend that the current platform supports, even when only one is the runtime default — useful for developers who want to A/B test against the non-primary path.</p>
+<h1 id="platform-support-matrix">Platform support matrix</h1>
+<table>
+<thead>
+<tr>
+<th>Backend</th>
+<th style="text-align:center">Windows</th>
+<th style="text-align:center">Linux</th>
+<th style="text-align:center">macOS</th>
+<th style="text-align:center">iOS</th>
+<th style="text-align:center">Default on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vulkan</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">via MoltenVK</td>
+<td style="text-align:center">via MoltenVK</td>
+<td style="text-align:center">Windows, Linux</td>
+</tr>
+<tr>
+<td>Metal</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">macOS, iOS</td>
+</tr>
+<tr>
+<td>Null</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Headless tests</td>
+</tr>
+</tbody>
+</table>
+<p>MoltenVK layers Vulkan on top of Metal; it is kept enabled on Apple platforms so the Vulkan backend remains usable for debugging against MoltenVK-specific code paths even when Metal is the default.</p>
+<h1 id="feature-parity">Feature parity</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align:center">Vulkan</th>
+<th style="text-align:center">Metal</th>
+<th style="text-align:center">Null</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute programs</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Tessellation programs</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Emulated (compute)</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Geometry programs</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Argument-buffer parameter sets</td>
+<td style="text-align:center">Descriptor sets</td>
+<td style="text-align:center">Tier-2 argument buffers</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Occlusion queries</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Timer queries</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Apple Silicon only</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Pipeline-statistics queries</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">—</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>MSAA</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Texture compression (BC)</td>
+<td style="text-align:center">Yes (discrete)</td>
+<td style="text-align:center">Discrete Mac only</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Texture compression (ETC2 / ASTC)</td>
+<td style="text-align:center">Mobile</td>
+<td style="text-align:center">Apple GPU 4+</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Ray tracing</td>
+<td style="text-align:center">Driver-dependent</td>
+<td style="text-align:center">Follow-up</td>
+<td style="text-align:center">—</td>
+</tr>
+<tr>
+<td>Debug labels (<code>BeginLabel</code> / <code>InsertLabel</code>)</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:center">No-op</td>
+</tr>
+</tbody>
+</table>
+<h1 id="metal-backend--known-limitations">Metal backend — known limitations</h1>
+<p>The Metal backend currently requires <strong>Metal Tier-2 argument buffers</strong>. That means Apple GPU family 4 or newer (iPhone 8 / A11 Bionic and later, all M-series Macs) or Mac 2 family (most discrete Mac GPUs from 2018 onwards). Older Intel integrated GPUs on Intel Macs will fail <code>@b3d::render::GpuDevice::Initialize</code> with a capability error — run Vulkan via MoltenVK instead.</p>
+<p>Other phase-2 limitations:</p>
+<ul>
+<li>Metal textures always use <code>MTLStorageModePrivate</code>. <code>@b3d::render::Texture::Map</code> returns an invalid scope; CPU traffic for texture data goes through <code>TextureUtility::Write</code> / <code>TextureUtility::Read</code>, which stage into a <code>GpuBuffer</code> and blit via <code>CopyBufferToTexture</code> / <code>CopyTextureToBuffer</code>.</li>
+<li><code>GpuBuffer</code> storage mode is <code>Shared</code> when the buffer is created with <code>GpuBufferFlag::StoreOnCPUWithGPUAccess</code> or as a <code>StagingRead</code> / <code>StagingWrite</code> type; otherwise <code>Private</code> and <code>GetMappedMemory()</code> returns null (the engine-level <code>GpuBufferUtility</code> handles staging). Managed storage for discrete Mac GPUs is a follow-up.</li>
+<li>Timer queries need <code>supportsCounterSampling:MTLCounterSamplingPointAtStageBoundary</code>, which is only advertised on Apple Silicon. Intel Macs transparently disable <code>RSC_TIMER_QUERIES</code> and <code>WriteTimestamp</code> becomes a no-op.</li>
+<li><code>MetalGpuCommandBuffer::WriteTimestamp</code> requires an active encoder (render, compute, or blit) and samples at stage boundaries. Each encoder variant additionally needs the matching <code>MTLCounterSamplingPoint</code> (<code>AtDrawBoundary</code> / <code>AtDispatchBoundary</code> / <code>AtBlitBoundary</code>) to be advertised by the device — Apple Silicon typically advertises only the stage boundary, so timestamps inside an encoder whose per-encoder sampling point is unsupported are dropped with a warn-once log. Timestamps outside of any active encoder are likewise dropped with a warn-once log.</li>
+<li>Occlusion query pools must be staged on the command buffer via <code>MetalGpuCommandBuffer::SetPendingVisibilityPool(pool)</code> before <code>BeginRenderPass</code>; Metal requires <code>visibilityResultBuffer</code> to be attached to the render-pass descriptor at encoder creation time.</li>
+</ul>
+<h2 id="clip-space-conventions">Clip-space conventions</h2>
+<p>Metal's clip space Y axis points <strong>up</strong> (positive Y = top of the viewport), matching D3D11 / D3D12 and the HLSL convention that BSL shaders author in. The Metal backend therefore reports <code>NdcYAxis = Up</code> and does <strong>not</strong> pass <code>flip_vert_y = true</code> to SPIRV-Cross — cross-compiled MSL forwards the HLSL-authored clip positions verbatim. This differs from the Vulkan backend, which uses <code>NdcYAxis = Down</code> (Vulkan's native NDC) and <code>flip_vert_y = true</code> to reconcile the same HLSL source with Vulkan's y-down clip space.</p>
+<p>Engine-side code that branches on <code>GpuBackendConventions::NdcYAxis</code> (projection matrices, screen-to-NDC helpers, <code>DrawScreenQuad</code>, shadow-map sampling, gizmos) automatically picks the correct path — see <code>RendererUtility::DrawScreenQuad</code> and <code>RendererView::GetNDCToUV</code> for the representative patterns.</p>
+<h1 id="vulkan-backend--known-limitations">Vulkan backend — known limitations</h1>
+<p>Descriptor-set update frequency is bounded by the driver's <code>maxBoundDescriptorSets</code> limit (typically 4 on desktop, 8 on mobile). The framework's parameter-set layout is designed to stay within those limits.</p>
+<h1 id="null-backend">Null backend</h1>
+<p>The Null backend accepts and drops every command. It exists so that unit tests and the asset importer can instantiate a <code>GpuDevice</code> on a headless build agent that has no GPU or display server.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

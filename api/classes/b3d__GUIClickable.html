@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIClickable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIClickable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetContent">
+		<code>SetContent(<span class="kw">const</span> GUIContent &amp;content) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnClick">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnClick</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnHover">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnHover</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnOut">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnOut</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnDoubleClick">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnDoubleClick</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetOnInternal">
+		<code>SetOnInternal(<span class="kw">bool</span> on) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsOnInternal">
+		<code>IsOnInternal() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetStateInternal">
+		<code>SetStateInternal(GUIElementState state) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateUnconstrainedOptimalSize">
+		<code>CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUILogicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetRenderElementDepthRange">
+		<code>GetRenderElementDepthRange() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetStyleSheetElement">
+		<code>GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GUIClickable">
+		<code>GUIClickable(<span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> GUIContent &amp;content, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints, GUIElementOptions options = GUIElementOption::AcceptsKeyFocus)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUIClickable">
+		<code>~GUIClickable() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateRenderElements">
+		<code>UpdateRenderElements() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnMouseEvent">
+		<code>DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;event) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DoOnCommandEvent">
+		<code>DoOnCommandEvent(<span class="kw">const</span> GUICommandEvent &amp;event) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetTooltip">
+		<code>GetTooltip() <span class="kw">const</span> <span class="kw">override</span> -&gt; String</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyStyleChanged">
+		<code>NotifyStyleChanged() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetState">
+		<code>GetState() <span class="kw">const</span> -&gt; GUIElementState</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBackgroundSprite">
+		<code>GUIBackgroundSprite mBackgroundSprite</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mContentSprites">
+		<code>GUIContentSprites mContentSprites</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mActiveState">
+		<code>GUIElementState mActiveState</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mContent">
+		<code>GUIContent mContent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mHasFocus">
+		<code><span class="kw">bool</span> mHasFocus</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIClickable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIClickable</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIInteractable.html">GUIInteractable</a>
+				
+			</div>
+			
+			<div class="description"><p>Base class for a clickable GUI button element.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetContent" class="member public method">
+	<h4 class="member-name">SetContent</h4>
+	<div class="member-signature"><span class="kw">void</span> SetContent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIContent.html">GUIContent</a> &amp;content)</div>
+	<p class="brief">Change content displayed by the button.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnClick" class="member public field">
+	<h4 class="member-name">OnClick</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnClick</div>
+	<p class="brief">Triggered when button is clicked.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnHover" class="member public field">
+	<h4 class="member-name">OnHover</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnHover</div>
+	<p class="brief">Triggered when pointer hovers over the button.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnOut" class="member public field">
+	<h4 class="member-name">OnOut</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnOut</div>
+	<p class="brief">Triggered when pointer that was previously hovering leaves the button.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OnDoubleClick" class="member public field">
+	<h4 class="member-name">OnDoubleClick</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnDoubleClick</div>
+	<p class="brief">Triggered when button is clicked twice in rapid succession.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-SetOnInternal" class="member internal method">
+	<h4 class="member-name">SetOnInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOnInternal(<span class="kw">bool</span> on)</div>
+	<p class="brief">Change the button &quot;on&quot; state.</p>
+	<div class="description"><p>This state determines whether the button uses normal or &quot;on&quot; fields specified in
+the GUI style.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-IsOnInternal" class="member internal method">
+	<h4 class="member-name">IsOnInternal</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsOnInternal() <span class="kw">const</span></div>
+	<p class="brief">Retrieves the button &quot;on&quot; state.</p>
+	<div class="description"><p>This state determines whether the button uses normal or &quot;on&quot; fields specified
+in the GUI style.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetStateInternal" class="member internal method">
+	<h4 class="member-name">SetStateInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> SetStateInternal(<a class="type-ref" href="../enums/b3d__GUIElementState.html">GUIElementState</a> state)</div>
+	<p class="brief">Change the internal button state, changing the button look depending on set style.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CalculateUnconstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetRenderElementDepthRange" class="member internal method">
+	<h4 class="member-name">GetRenderElementDepthRange</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetRenderElementDepthRange() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the range of depths that the child elements can be rendered it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetStyleSheetElement" class="member internal method">
+	<h4 class="member-name">GetStyleSheetElement</h4>
+	<div class="member-signature"><span class="kw">const</span> <span class="kw">char</span> *GetStyleSheetElement() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the name of the GUI element type to be used for style lookup in the style sheet.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GUIClickable" class="member protected method">
+	<h4 class="member-name">GUIClickable</h4>
+	<div class="member-signature">GUIClickable(<span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> <a class="type-ref" href="b3d__GUIContent.html">GUIContent</a> &amp;content, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints, GUIElementOptions options = <a class="type-ref" href="../enums/b3d__GUIElementOption.html#val-AcceptsKeyFocus">GUIElementOption::AcceptsKeyFocus</a>)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUIClickable" class="member protected method">
+	<h4 class="member-name">~GUIClickable</h4>
+	<div class="member-signature">~GUIClickable() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateRenderElements" class="member protected method">
+	<h4 class="member-name">UpdateRenderElements</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateRenderElements() <span class="kw">override</span></div>
+	<p class="brief">Recreates the internal render elements.</p>
+	<div class="description"><p>Must be called before GetRenderElementVertexAndIndexData/FillBuffer if element is dirty.
+Marks the element as non dirty.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnMouseEvent" class="member protected method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;event) <span class="kw">override</span></div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DoOnCommandEvent" class="member protected method">
+	<h4 class="member-name">DoOnCommandEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnCommandEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUICommandEvent.html">GUICommandEvent</a> &amp;event) <span class="kw">override</span></div>
+	<p class="brief">Called when a command event is triggered.</p>
+	<div class="description"><p>Return true if you have processed the event and don't want other
+elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetTooltip" class="member protected method">
+	<h4 class="member-name">GetTooltip</h4>
+	<div class="member-signature">String GetTooltip() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns text to display when hovering over the element.</p>
+	<div class="description"><p>Returns empty string if no tooltip.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyStyleChanged" class="member protected method">
+	<h4 class="member-name">NotifyStyleChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyStyleChanged() <span class="kw">override</span></div>
+	<p class="brief">Method that gets triggered whenever element style changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetState" class="member protected method">
+	<h4 class="member-name">GetState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIElementState.html">GUIElementState</a> GetState() <span class="kw">const</span></div>
+	<p class="brief">Retrieves internal button state.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mBackgroundSprite" class="member protected field">
+	<h4 class="member-name">mBackgroundSprite</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIBackgroundSprite.html">GUIBackgroundSprite</a> mBackgroundSprite</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mContentSprites" class="member protected field">
+	<h4 class="member-name">mContentSprites</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIContentSprites.html">GUIContentSprites</a> mContentSprites</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mActiveState" class="member protected field">
+	<h4 class="member-name">mActiveState</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GUIElementState.html">GUIElementState</a> mActiveState</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mContent" class="member protected field">
+	<h4 class="member-name">mContent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIContent.html">GUIContent</a> mContent</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mHasFocus" class="member protected field">
+	<h4 class="member-name">mHasFocus</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHasFocus</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

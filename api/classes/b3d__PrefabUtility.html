@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::PrefabUtility — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">PrefabUtility</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RevertToPrefab">
+		<code><span class="kw">static</span> RevertToPrefab(<span class="kw">const</span> HSceneObject &amp;sceneObject) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UpdatePrefab">
+		<code><span class="kw">static</span> UpdatePrefab(<span class="kw">const</span> HPrefab &amp;prefabToUpdate, <span class="kw">const</span> HSceneObject &amp;sceneObjectToUpdateWith) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-AssignPrefabResourceId">
+		<code><span class="kw">static</span> AssignPrefabResourceId(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">const</span> UUID &amp;newPrefabResourceId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-AssignPrefabInstanceIds">
+		<code><span class="kw">static</span> AssignPrefabInstanceIds(<span class="kw">const</span> HSceneObject &amp;instanceRoot, <span class="kw">const</span> HSceneObject &amp;prefabRoot, <span class="kw">const</span> UUID &amp;prefabResourceId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RemapPrefabInstanceIds">
+		<code><span class="kw">static</span> RemapPrefabInstanceIds(<span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> UnorderedMap&lt;UUID, UUID&gt; &amp;remappingTable, <span class="kw">const</span> UUID &amp;prefabId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RemapPrefabInstanceIds-1">
+		<code><span class="kw">static</span> RemapPrefabInstanceIds(<span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> UnorderedMap&lt;UUID, PrefabLinkInformation&gt; &amp;remappingTable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ClearPrefabIds">
+		<code><span class="kw">static</span> ClearPrefabIds(<span class="kw">const</span> HSceneObject &amp;sceneObject) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetInstanceToPrefabLinkInformationMap">
+		<code><span class="kw">static</span> GetInstanceToPrefabLinkInformationMap(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">bool</span> visitChildPrefabs) -&gt; UnorderedMap&lt;UUID, PrefabLinkInformation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetPrefabToInstanceIdMap">
+		<code><span class="kw">static</span> GetPrefabToInstanceIdMap(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">bool</span> visitChildPrefabs) -&gt; UnorderedMap&lt;UUID, UUID&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateNestedPrefabInstances">
+		<code><span class="kw">static</span> UpdateNestedPrefabInstances(<span class="kw">const</span> HSceneObject &amp;sceneObject) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateNestedPrefabInstancesRecursive">
+		<code><span class="kw">static</span> UpdateNestedPrefabInstancesRecursive(<span class="kw">const</span> HSceneObject &amp;root, PrefabCache &amp;inOutPrefabCache) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateInstanceFromPrefab">
+		<code><span class="kw">static</span> UpdateInstanceFromPrefab(<span class="kw">const</span> HSceneObject &amp;instance, <span class="kw">const</span> Prefab &amp;prefab) -&gt; HSceneObject</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>PrefabUtility</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">PrefabUtility</code>
+			</h1>
+			
+			
+			<div class="description"><p>Performs various prefab specific operations.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-RevertToPrefab" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>RevertToPrefab</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RevertToPrefab(<span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	<p class="brief">Remove any instance specific changes to the object or its hierarchy from the provided prefab instance and
+restore it to the exact copy of the linked prefab.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UpdatePrefab" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>UpdatePrefab</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> UpdatePrefab(<span class="kw">const</span> HPrefab &amp;prefabToUpdate, <span class="kw">const</span> HSceneObject &amp;sceneObjectToUpdateWith)</div>
+	<p class="brief">Updates the provided prefab resource so it stores a copy of the provided scene hierarchy.</p>
+	<div class="description"><p>Provided
+scene hierarchy is made to be an instance of the prefab, if not already an instance of the provided
+prefab, or any other prefab. All other currently loaded instances of
+will be updated to
+match the updated hierarchy.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-AssignPrefabResourceId" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>AssignPrefabResourceId</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> AssignPrefabResourceId(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;newPrefabResourceId)</div>
+	<p class="brief">Assigns the provided prefab resource ID to the provided scene object hierarchy recursively.</p>
+	<div class="description"><p>If a scene object
+that is part of another prefab is reached, iteration stops. <a class="type-ref" href="b3d__Prefab.html">Prefab</a> instance IDs are assigned to their corresponding
+game object IDs (i.e. objects reference themselves).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-AssignPrefabInstanceIds" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>AssignPrefabInstanceIds</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> AssignPrefabInstanceIds(<span class="kw">const</span> HSceneObject &amp;instanceRoot, <span class="kw">const</span> HSceneObject &amp;prefabRoot, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;prefabResourceId)</div>
+	<p class="brief">Assigns prefab object and resource IDs to the provided scene object hierarchy.</p>
+	<div class="description"><p>The object IDs are retrieved from the provided</p>
+<p>hierarchy, which must exactly match
+hierarchy (i.e.
+should be a clone of .
+All objects will be assigned
+as the prefab resource ID.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-RemapPrefabInstanceIds" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>RemapPrefabInstanceIds</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RemapPrefabInstanceIds(<span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> UnorderedMap&lt;UUID, <a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; &amp;remappingTable, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;prefabId)</div>
+	<p class="brief">Iterates the hierarchy in ,
+and if a scene object or component is found in ,
+assigns it the prefab object ID
+from the remapping table, and provided
+as the prefab resource ID.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RemapPrefabInstanceIds-1" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>RemapPrefabInstanceIds</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> RemapPrefabInstanceIds(<span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> UnorderedMap&lt;UUID, <a class="type-ref" href="b3d__PrefabLinkInformation.html">PrefabLinkInformation</a>&gt; &amp;remappingTable)</div>
+	<p class="brief">Iterates the hierarchy in ,
+and if a scene object or component is found in ,
+assigns it the prefab object ID
+and prefab resource ID from the remapping table.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ClearPrefabIds" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>ClearPrefabIds</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ClearPrefabIds(<span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	<p class="brief">Clears all prefab IDs in the provided object and its children (includes both the prefab object and prefab resource IDs).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetInstanceToPrefabLinkInformationMap" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>GetInstanceToPrefabLinkInformationMap</h4>
+	<div class="member-signature"><span class="kw">static</span> UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__PrefabLinkInformation.html">PrefabLinkInformation</a>&gt; GetInstanceToPrefabLinkInformationMap(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">bool</span> visitChildPrefabs)</div>
+	<p class="brief">Iterates over the provided scene object hierarchy and records a map of game object id -&gt; { prefab object id, prefab resource id } for each
+scene object and component in the hierarchy.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>sceneObject</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> object at which to start iterating</dd><dt>visitChildPrefabs</dt><dd>If false, iteration into child scene objects will stop if they belong to another prefab. Otherwise
+we iterate until leaf of the hierarchy is reached.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Generated game object id -&gt; { prefab object id, prefab resource id } map.</p>
+	
+</div><div id="mem-internal-GetPrefabToInstanceIdMap" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>GetPrefabToInstanceIdMap</h4>
+	<div class="member-signature"><span class="kw">static</span> UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; GetPrefabToInstanceIdMap(<span class="kw">const</span> HSceneObject &amp;sceneObject, <span class="kw">bool</span> visitChildPrefabs)</div>
+	<p class="brief">Iterates over the provided scene object hierarchy and records a map of prefab object id -&gt; game object id for each scene object and
+component in the hierarchy.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>sceneObject</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> object at which to start iterating</dd><dt>visitChildPrefabs</dt><dd>If false, iteration into child scene objects will stop if they belong to another prefab. Otherwise
+we iterate until leaf of the hierarchy is reached.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Generated prefab object id -&gt; game object id map.</p>
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-UpdateNestedPrefabInstances" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>UpdateNestedPrefabInstances</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> UpdateNestedPrefabInstances(<span class="kw">const</span> HSceneObject &amp;sceneObject)</div>
+	<p class="brief">Scans the provided hierarchy for any prefab instances, loads their prefab resources and checks if prefab resources
+have any new changes since the instance was created.</p>
+	<div class="description"><p>If they do, the instance is updated with latest information
+from the prefab resource.</p>
+<p>Returns true if any changes were made.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-UpdateNestedPrefabInstancesRecursive" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>UpdateNestedPrefabInstancesRecursive</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> UpdateNestedPrefabInstancesRecursive(<span class="kw">const</span> HSceneObject &amp;root, <a class="type-ref" href="b3d__PrefabCache.html">PrefabCache</a> &amp;inOutPrefabCache)</div>
+	<p class="brief">Scans the provided hierarchy for any prefab instances, and updates them to the latest prefab data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateInstanceFromPrefab" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>UpdateInstanceFromPrefab</h4>
+	<div class="member-signature"><span class="kw">static</span> HSceneObject UpdateInstanceFromPrefab(<span class="kw">const</span> HSceneObject &amp;instance, <span class="kw">const</span> <a class="type-ref" href="b3d__Prefab.html">Prefab</a> &amp;prefab)</div>
+	<p class="brief">Updates the provided scene object hierarchy with latest data from the provided prefab.</p>
+	<div class="description"><p>Provided scene object
+hierarchy must be a root object of an instance of the provided prefab. Returns null if nothing was updated.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

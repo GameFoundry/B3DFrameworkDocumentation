@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Animation — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Animation</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Animation">
+		<code>Animation(<span class="kw">const</span> HSceneObject &amp;parent)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDefaultClip">
+		<code>SetDefaultClip(<span class="kw">const</span> HAnimationClip &amp;clip) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultClip">
+		<code>GetDefaultClip() <span class="kw">const</span> -&gt; HAnimationClip</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetWrapMode">
+		<code>SetWrapMode(AnimationWrapMode wrapMode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWrapMode">
+		<code>GetWrapMode() <span class="kw">const</span> -&gt; AnimationWrapMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSpeed">
+		<code>SetSpeed(<span class="kw">float</span> speed) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSpeed">
+		<code>GetSpeed() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Play">
+		<code>Play(<span class="kw">const</span> HAnimationClip &amp;clip) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BlendAdditive">
+		<code>BlendAdditive(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">float</span> weight, <span class="kw">float</span> fadeLength = 0.F, <span class="kw">u32</span> layer = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Blend1D">
+		<code>Blend1D(<span class="kw">const</span> Blend1DInfo &amp;info, <span class="kw">float</span> alpha) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Blend2D">
+		<code>Blend2D(<span class="kw">const</span> Blend2DInfo &amp;info, <span class="kw">const</span> Vector2 &amp;alpha) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CrossFade">
+		<code>CrossFade(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">float</span> fadeLength) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Sample">
+		<code>Sample(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">float</span> time) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Stop">
+		<code>Stop(<span class="kw">u32</span> layer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StopAll">
+		<code>StopAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPlaying">
+		<code>IsPlaying() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetState">
+		<code>GetState(<span class="kw">const</span> HAnimationClip &amp;clip, AnimationClipState &amp;outState) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetState">
+		<code>SetState(<span class="kw">const</span> HAnimationClip &amp;clip, AnimationClipState state) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMorphChannelWeight">
+		<code>SetMorphChannelWeight(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> weight) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetCustomBounds">
+		<code>SetCustomBounds(<span class="kw">const</span> AABox &amp;bounds) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCustomBounds">
+		<code>GetCustomBounds() <span class="kw">const</span> -&gt; <span class="kw">const</span> AABox &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUseCustomBounds">
+		<code>SetUseCustomBounds(<span class="kw">bool</span> enable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUseCustomBounds">
+		<code>GetUseCustomBounds() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetEnableCull">
+		<code>SetEnableCull(<span class="kw">bool</span> enable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEnableCull">
+		<code>GetEnableCull() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClipCount">
+		<code>GetClipCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetClip">
+		<code>GetClip(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; HAnimationClip</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnEventTriggered">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> HAnimationClip &amp;, <span class="kw">const</span> String &amp;)&gt; OnEventTriggered</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetAnimationId">
+		<code>GetAnimationId() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetSkeleton">
+		<code>SetSkeleton(<span class="kw">const</span> SPtr&lt;Skeleton&gt; &amp;skeleton) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetMorphShapes">
+		<code>SetMorphShapes(<span class="kw">const</span> SPtr&lt;MorphShapes&gt; &amp;morphShapes) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetMask">
+		<code>SetMask(<span class="kw">const</span> SkeletonMask &amp;mask) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-AddBone">
+		<code>AddBone(<span class="kw">const</span> HBone &amp;bone) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RemoveBone">
+		<code>RemoveBone(<span class="kw">const</span> HBone &amp;bone) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyBoneNameChanged">
+		<code>NotifyBoneNameChanged(<span class="kw">const</span> HBone &amp;bone) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetAnimatesRoot">
+		<code>GetAnimatesRoot() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterRenderable">
+		<code>RegisterRenderable(<span class="kw">const</span> HRenderable &amp;renderable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UnregisterRenderable">
+		<code>UnregisterRenderable() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateBounds">
+		<code>UpdateBounds(<span class="kw">bool</span> updateRenderable = <span class="kw">true</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetCullingBounds">
+		<code>GetCullingBounds() <span class="kw">const</span> -&gt; AABox</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RefreshClipMappingsInternal">
+		<code>RefreshClipMappingsInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetGenericCurveValueInternal">
+		<code>GetGenericCurveValueInternal(<span class="kw">u32</span> curveIndex, <span class="kw">float</span> &amp;outValue) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-TogglePreviewModeInternal">
+		<code>TogglePreviewModeInternal(<span class="kw">bool</span> enabled) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ScriptRebuildFloatPropertiesInternal">
+		<code>std::function&lt;<span class="kw">void</span> (<span class="kw">const</span> HAnimationClip &amp;)&gt; ScriptRebuildFloatPropertiesInternal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ScriptUpdateFloatPropertiesInternal">
+		<code>std::function&lt;<span class="kw">void</span> ()&gt; ScriptUpdateFloatPropertiesInternal</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ScriptOnEventTriggeredInternal">
+		<code>std::function&lt;<span class="kw">void</span> (<span class="kw">const</span> HAnimationClip &amp;, <span class="kw">const</span> String &amp;)&gt; ScriptOnEventTriggeredInternal</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Animation-1">
+		<code>Animation()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDestroyed">
+		<code>OnDestroyed() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Update">
+		<code>Update() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnDisabled">
+		<code>OnDisabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnEnabled">
+		<code>OnEnabled() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnTransformChanged">
+		<code>OnTransformChanged(TransformChangedFlags flags) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateAnimationProxy">
+		<code>CreateAnimationProxy(<span class="kw">bool</span> previewMode) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DestroyAnimationProxy">
+		<code>DestroyAnimationProxy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsAnimationProxyValid">
+		<code>IsAnimationProxyValid() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyAnimationEventTriggered">
+		<code>NotifyAnimationEventTriggered(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RebuildBoneMappings">
+		<code>RebuildBoneMappings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RebuildGenericMappings">
+		<code>RebuildGenericMappings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-FindChildBones">
+		<code>FindChildBones() -&gt; Vector&lt;HBone&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-TriggerEvents">
+		<code>TriggerEvents(<span class="kw">float</span> timeDelta) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateAnimationProxy">
+		<code>UpdateAnimationProxy(<span class="kw">float</span> timeDelta) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateFromProxy">
+		<code>UpdateFromProxy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetOrCreateClipInfo">
+		<code>GetOrCreateClipInfo(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">u32</span> layer, <span class="kw">bool</span> stopExisting = <span class="kw">true</span>) -&gt; AnimationClipInfo *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetListenerResources">
+		<code>GetListenerResources(Vector&lt;HResource&gt; &amp;resources) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyResourceLoaded">
+		<code>NotifyResourceLoaded(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyResourceChanged">
+		<code>NotifyResourceChanged(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAnimationId">
+		<code><span class="kw">u64</span> mAnimationId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDirty">
+		<code>AnimDirtyState mDirty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAnimatedRenderable">
+		<code>HRenderable mAnimatedRenderable</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDefaultClip">
+		<code>HAnimationClip mDefaultClip</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPrimaryPlayingClip">
+		<code>HAnimationClip mPrimaryPlayingClip</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mWrapMode">
+		<code>AnimationWrapMode mWrapMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSpeed">
+		<code><span class="kw">float</span> mSpeed</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mEnableCull">
+		<code><span class="kw">bool</span> mEnableCull</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUseCustomBounds">
+		<code><span class="kw">bool</span> mUseCustomBounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPreviewMode">
+		<code><span class="kw">bool</span> mPreviewMode</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCustomBounds">
+		<code>AABox mCustomBounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCullingBounds">
+		<code>AABox mCullingBounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSkeleton">
+		<code>SPtr&lt;Skeleton&gt; mSkeleton</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSkeletonMask">
+		<code>SkeletonMask mSkeletonMask</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMorphShapes">
+		<code>SPtr&lt;MorphShapes&gt; mMorphShapes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMorphChannelWeights">
+		<code>Vector&lt;<span class="kw">float</span>&gt; mMorphChannelWeights</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mClipInfos">
+		<code>Vector&lt;AnimationClipInfo&gt; mClipInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMappedSceneObjectInfos">
+		<code>Vector&lt;SceneObjectMappingInfo&gt; mMappedSceneObjectInfos</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMappedSceneObjectsById">
+		<code>UnorderedMap&lt;UUID, SceneObjectMappingCurveInfo&gt; mMappedSceneObjectsById</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGenericCurveOutputs">
+		<code>Vector&lt;<span class="kw">float</span>&gt; mGenericCurveOutputs</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGenericCurveValuesValid">
+		<code><span class="kw">bool</span> mGenericCurveValuesValid</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSampleStep">
+		<code>AnimationSampleStep mSampleStep</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAnimationProxy">
+		<code>SPtr&lt;AnimationProxy&gt; mAnimationProxy</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Animation.html">Animation</a>
+				
+			
+			/ <span>Animation</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Animation</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Component.html">Component</a>, 
+				
+					<a class="type-ref" href="b3d__IResourceListener.html">IResourceListener</a>
+				
+			</div>
+			
+			<div class="description"><p>Handles animation playback.</p>
+<p>Takes one or multiple animation clips as input and evaluates them every animation update
+tick depending on set properties. The evaluated data is used by the render thread for skeletal animation, by the main
+thread for updating attached scene objects and bones (if skeleton is attached), or the data is made available for
+manual queries in the case of generic animation.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Animation" class="member public method">
+	<h4 class="member-name">Animation</h4>
+	<div class="member-signature">Animation(<span class="kw">const</span> HSceneObject &amp;parent)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-SetDefaultClip" class="member public method">
+	<h4 class="member-name">SetDefaultClip</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDefaultClip(<span class="kw">const</span> HAnimationClip &amp;clip)</div>
+	<p class="brief">Determines the default clip to play as soon as the component is enabled.</p>
+	<div class="description"><p>If more control over playing clips is needed
+use the <a class="type-ref" href="b3d__Animation.html#mem-public-Play">Play</a>(), Blend*(), <a class="type-ref" href="b3d__Animation.html#mem-public-CrossFade">CrossFade</a>() methods to queue clips for playback manually, and <a class="type-ref" href="b3d__Animation.html#mem-public-SetState">SetState</a>() method to
+modify their states individually.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultClip" class="member public method">
+	<h4 class="member-name">GetDefaultClip</h4>
+	<div class="member-signature">HAnimationClip GetDefaultClip() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetWrapMode" class="member public method">
+	<h4 class="member-name">SetWrapMode</h4>
+	<div class="member-signature"><span class="kw">void</span> SetWrapMode(<a class="type-ref" href="../enums/b3d__AnimationWrapMode.html">AnimationWrapMode</a> wrapMode)</div>
+	<p class="brief">Determines the wrap mode for all active animations.</p>
+	<div class="description"><p>Wrap mode determines what happens when animation reaches the
+first or last frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetWrapMode" class="member public method">
+	<h4 class="member-name">GetWrapMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__AnimationWrapMode.html">AnimationWrapMode</a> GetWrapMode() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSpeed" class="member public method">
+	<h4 class="member-name">SetSpeed</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSpeed(<span class="kw">float</span> speed)</div>
+	<p class="brief">Determines the speed for all animations.</p>
+	<div class="description"><p>The default value is 1.0f. Use negative values to play-back in reverse.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSpeed" class="member public method">
+	<h4 class="member-name">GetSpeed</h4>
+	<div class="member-signature"><span class="kw">float</span> GetSpeed() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Play" class="member public method">
+	<h4 class="member-name">Play</h4>
+	<div class="member-signature"><span class="kw">void</span> Play(<span class="kw">const</span> HAnimationClip &amp;clip)</div>
+	<p class="brief">Plays the specified animation clip.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BlendAdditive" class="member public method">
+	<h4 class="member-name">BlendAdditive</h4>
+	<div class="member-signature"><span class="kw">void</span> BlendAdditive(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">float</span> weight, <span class="kw">float</span> fadeLength = 0.F, <span class="kw">u32</span> layer = 0)</div>
+	<p class="brief">Plays the specified animation clip on top of the animation currently playing in the main layer.</p>
+	<div class="description"><p>Multiple
+such clips can be playing at once, as long as you ensure each is given its own layer. Each animation can
+also have a weight that determines how much it influences the main animation.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>clip</dt><dd>Clip to additively blend. Must contain additive animation curves.</dd><dt>weight</dt><dd>Determines how much of an effect will the blended animation have on the final output. In range [0, 1].</dd><dt>fadeLength</dt><dd>Applies the blend over a specified time period, increasing the weight as the time
+passes. Set to zero to blend immediately. In seconds.</dd><dt>layer</dt><dd>Layer to play the clip in. Multiple additive clips can be playing at once in separate
+layers and each layer has its own weight.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Blend1D" class="member public method">
+	<h4 class="member-name">Blend1D</h4>
+	<div class="member-signature"><span class="kw">void</span> Blend1D(<span class="kw">const</span> <a class="type-ref" href="b3d__Blend1DInfo.html">Blend1DInfo</a> &amp;info, <span class="kw">float</span> alpha)</div>
+	<p class="brief">Blend multiple animation clips between each other using linear interpolation.</p>
+	<div class="description"><p>Unlike normal animations these
+animations are not advanced with the progress of time, and is instead expected the user manually changes the</p>
+<p>parameter.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>info</dt><dd>Information about the clips to blend. Clip positions must be sorted from lowest to highest.</dd><dt>alpha</dt><dd>Parameter that controls the blending. <a class="type-ref" href="b3d__simd__Range.html">Range</a> depends on the positions of the provided
+animation clips.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Blend2D" class="member public method">
+	<h4 class="member-name">Blend2D</h4>
+	<div class="member-signature"><span class="kw">void</span> Blend2D(<span class="kw">const</span> <a class="type-ref" href="b3d__Blend2DInfo.html">Blend2DInfo</a> &amp;info, <span class="kw">const</span> Vector2 &amp;alpha)</div>
+	<p class="brief">Blend four animation clips between each other using bilinear interpolation.</p>
+	<div class="description"><p>Unlike normal animations these
+animations are not advanced with the progress of time, and is instead expected the user manually changes the</p>
+<p>parameter.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>info</dt><dd>Information about the clips to blend.</dd><dt>alpha</dt><dd>Parameter that controls the blending, in range [(0, 0), (1, 1)]. alpha = (0, 0) means top left
+animation has full influence, alpha = (1, 0) means top right animation has full influence,
+alpha = (0, 1) means bottom left animation has full influence, alpha = (1, 1) means bottom right
+animation has full influence.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CrossFade" class="member public method">
+	<h4 class="member-name">CrossFade</h4>
+	<div class="member-signature"><span class="kw">void</span> CrossFade(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">float</span> fadeLength)</div>
+	<p class="brief">Fades the specified animation clip in, while fading other playing animation out, over the specified time period.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>clip</dt><dd>Clip to fade in.</dd><dt>fadeLength</dt><dd>Determines the time period over which the fade occurs. In seconds.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Sample" class="member public method">
+	<h4 class="member-name">Sample</h4>
+	<div class="member-signature"><span class="kw">void</span> Sample(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">float</span> time)</div>
+	<p class="brief">Samples an animation clip at the specified time, displaying only that particular frame without further playback.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>clip</dt><dd><a class="type-ref" href="b3d__Animation.html#mem-public-Animation">Animation</a> clip to sample.</dd><dt>time</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> to sample the clip at.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Stop" class="member public method">
+	<h4 class="member-name">Stop</h4>
+	<div class="member-signature"><span class="kw">void</span> Stop(<span class="kw">u32</span> layer)</div>
+	<p class="brief">Stops playing all animations on the provided layer.</p>
+	<div class="description"><p>Specify ~0u to stop animation on the main layer
+(non-additive animations).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-StopAll" class="member public method">
+	<h4 class="member-name">StopAll</h4>
+	<div class="member-signature"><span class="kw">void</span> StopAll()</div>
+	<p class="brief">Stops playing all animations.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsPlaying" class="member public method">
+	<h4 class="member-name">IsPlaying</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPlaying() <span class="kw">const</span></div>
+	<p class="brief">Checks if any animation clips are currently playing.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetState" class="member public method">
+	<h4 class="member-name">GetState</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetState(<span class="kw">const</span> HAnimationClip &amp;clip, <a class="type-ref" href="b3d__AnimationClipState.html">AnimationClipState</a> &amp;outState)</div>
+	<p class="brief">Retrieves detailed information about a currently playing animation clip.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>clip</dt><dd>Clip to retrieve the information for.</dd><dt>outState</dt><dd><a class="type-ref" href="b3d__Animation.html#mem-public-Animation">Animation</a> clip state containing the requested information. Only valid if the method returns true.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the state was found (animation clip is playing), false otherwise.</p>
+	
+</div><div id="mem-public-SetState" class="member public method">
+	<h4 class="member-name">SetState</h4>
+	<div class="member-signature"><span class="kw">void</span> SetState(<span class="kw">const</span> HAnimationClip &amp;clip, <a class="type-ref" href="b3d__AnimationClipState.html">AnimationClipState</a> state)</div>
+	<p class="brief">Changes the state of a playing animation clip.</p>
+	<div class="description"><p>If animation clip is not currently playing the playback is started
+for the clip.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>clip</dt><dd>Clip to change the state for.</dd><dt>state</dt><dd>New state of the animation (e.g. changing the time for seeking).</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetMorphChannelWeight" class="member public method">
+	<h4 class="member-name">SetMorphChannelWeight</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMorphChannelWeight(<span class="kw">const</span> String &amp;name, <span class="kw">float</span> weight)</div>
+	<p class="brief">Changes a weight of a single morph channel, determining how much of it to apply on top of the base mesh.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the morph channel to modify. This depends on the mesh the animation is currently
+animating.</dd><dt>weight</dt><dd>Weight that determines how much of the channel to apply to the mesh, in range [0, 1].</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetCustomBounds" class="member public method">
+	<h4 class="member-name">SetCustomBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCustomBounds(<span class="kw">const</span> <a class="type-ref" href="b3d__simd__AABox.html">AABox</a> &amp;bounds)</div>
+	<p class="brief">Determines bounds that will be used for animation and mesh culling.</p>
+	<div class="description"><p>Only relevant if <a class="type-ref" href="b3d__Animation.html#mem-public-SetUseCustomBounds">SetUseCustomBounds</a>() is set to true.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetCustomBounds" class="member public method">
+	<h4 class="member-name">GetCustomBounds</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__simd__AABox.html">AABox</a> &amp;GetCustomBounds() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetUseCustomBounds" class="member public method">
+	<h4 class="member-name">SetUseCustomBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> SetUseCustomBounds(<span class="kw">bool</span> enable)</div>
+	<p class="brief">Determines should animation bounds be used for visibility determination (culling).</p>
+	<div class="description"><p>If false the bounds of the
+mesh attached to the relevant <a class="type-ref" href="b3d__Renderable.html">Renderable</a> component will be used instead.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetUseCustomBounds" class="member public method">
+	<h4 class="member-name">GetUseCustomBounds</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetUseCustomBounds() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetEnableCull" class="member public method">
+	<h4 class="member-name">SetEnableCull</h4>
+	<div class="member-signature"><span class="kw">void</span> SetEnableCull(<span class="kw">bool</span> enable)</div>
+	<p class="brief">Enables or disables culling of the animation when out of view.</p>
+	<div class="description"><p>Culled animation will not be evaluated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetEnableCull" class="member public method">
+	<h4 class="member-name">GetEnableCull</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetEnableCull() <span class="kw">const</span></div>
+	<p class="brief">Checks whether the animation will be evaluated when it is out of view.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClipCount" class="member public method">
+	<h4 class="member-name">GetClipCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetClipCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of animation clips influencing this animation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetClip" class="member public method">
+	<h4 class="member-name">GetClip</h4>
+	<div class="member-signature">HAnimationClip GetClip(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Returns one of the animation clips influencing this animation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>index</dt><dd>Sequential index of the animation clip to retrieve.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Animation.html#mem-public-Animation">Animation</a> clip at the specified index, or null if the index is out of range.</p>
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnEventTriggered" class="member public field">
+	<h4 class="member-name">OnEventTriggered</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> HAnimationClip &amp;, <span class="kw">const</span> String &amp;)&gt; OnEventTriggered</div>
+	<p class="brief">Triggered whenever an animation event is reached.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetAnimationId" class="member internal method">
+	<h4 class="member-name">GetAnimationId</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetAnimationId() <span class="kw">const</span></div>
+	<p class="brief">Returns the unique ID for this animation object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetSkeleton" class="member internal method">
+	<h4 class="member-name">SetSkeleton</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSkeleton(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__Skeleton.html">Skeleton</a>&gt; &amp;skeleton)</div>
+	<p class="brief">Changes the skeleton which will the translation/rotation/scale animation values manipulate.</p>
+	<div class="description"><p>If no skeleton is set
+the animation will only evaluate the generic curves, and the root translation/rotation/scale curves.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetMorphShapes" class="member internal method">
+	<h4 class="member-name">SetMorphShapes</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMorphShapes(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MorphShapes.html">MorphShapes</a>&gt; &amp;morphShapes)</div>
+	<p class="brief">Sets morph shapes that can be used for per-vertex blending animation.</p>
+	<div class="description"><p>After they're set call
+setMorphShapeWeight() to apply morph shapes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetMask" class="member internal method">
+	<h4 class="member-name">SetMask</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMask(<span class="kw">const</span> <a class="type-ref" href="b3d__SkeletonMask.html">SkeletonMask</a> &amp;mask)</div>
+	<p class="brief">Sets a mask that allows certain bones from the skeleton to be disabled.</p>
+	<div class="description"><p>Caller must ensure that the mask matches
+the skeleton assigned to the animation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-AddBone" class="member internal method">
+	<h4 class="member-name">AddBone</h4>
+	<div class="member-signature"><span class="kw">void</span> AddBone(<span class="kw">const</span> HBone &amp;bone)</div>
+	<p class="brief">Registers a new bone component, creating a new transform mapping from the bone name to the scene object the
+component is attached to.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RemoveBone" class="member internal method">
+	<h4 class="member-name">RemoveBone</h4>
+	<div class="member-signature"><span class="kw">void</span> RemoveBone(<span class="kw">const</span> HBone &amp;bone)</div>
+	<p class="brief">Unregisters a bone component, removing the bone -&gt; scene object mapping.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyBoneNameChanged" class="member internal method">
+	<h4 class="member-name">NotifyBoneNameChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyBoneNameChanged(<span class="kw">const</span> HBone &amp;bone)</div>
+	<p class="brief">Called whenever the bone name the <a class="type-ref" href="b3d__Bone.html">Bone</a> component points to changes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetAnimatesRoot" class="member internal method">
+	<h4 class="member-name">GetAnimatesRoot</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetAnimatesRoot() <span class="kw">const</span></div>
+	<p class="brief">Checks if any currently set animation clips perform animation of the root bone.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RegisterRenderable" class="member internal method">
+	<h4 class="member-name">RegisterRenderable</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterRenderable(<span class="kw">const</span> HRenderable &amp;renderable)</div>
+	<p class="brief">Registers a <a class="type-ref" href="b3d__Renderable.html">Renderable</a> component with the animation, should be called whenever a <a class="type-ref" href="b3d__Renderable.html">Renderable</a> component is added
+to the same scene object as this component.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UnregisterRenderable" class="member internal method">
+	<h4 class="member-name">UnregisterRenderable</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterRenderable()</div>
+	<p class="brief">Removes renderable from the animation component.</p>
+	<div class="description"><p>Should be called when a <a class="type-ref" href="b3d__Renderable.html">Renderable</a> component is removed from
+this scene object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateBounds" class="member internal method">
+	<h4 class="member-name">UpdateBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateBounds(<span class="kw">bool</span> updateRenderable = <span class="kw">true</span>)</div>
+	<p class="brief">Re-applies the bounds to the internal animation object, and the relevant renderable object if one exists.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetCullingBounds" class="member internal method">
+	<h4 class="member-name">GetCullingBounds</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__simd__AABox.html">AABox</a> GetCullingBounds() <span class="kw">const</span></div>
+	<p class="brief">Returns bounds used for culling the animation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-RefreshClipMappingsInternal" class="member internal method">
+	<h4 class="member-name">RefreshClipMappingsInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshClipMappingsInternal()</div>
+	<p class="brief">Rebuilds internal curve -&gt; property mapping about the currently playing animation clip.</p>
+	<div class="description"><p>This mapping allows the
+animation component to know which property to assign which values from an animation curve. This should be called
+whenever playback for a new clip starts, or when clip curves change.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetGenericCurveValueInternal" class="member internal method">
+	<h4 class="member-name">GetGenericCurveValueInternal</h4>
+	<div class="member-signature"><span class="kw">bool</span> GetGenericCurveValueInternal(<span class="kw">u32</span> curveIndex, <span class="kw">float</span> &amp;outValue)</div>
+	<p class="brief">Retrieves an evaluated value for a generic curve with the specified index.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>curveIndex</dt><dd>The curve index referencing a set of curves from the first playing animation clip.
+Generic curves from all other clips are ignored.</dd><dt>outValue</dt><dd>Value of the generic curve. Only valid if the method return true.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the value was retrieved successfully. The method might fail if animation update
+didn't yet have a chance to execute and values are not yet available, or if the
+animation clip changed since the last frame (the last problem can be avoided by ensuring
+to read the curve values before changing the clip).</p>
+	
+</div><div id="mem-internal-TogglePreviewModeInternal" class="member internal method">
+	<h4 class="member-name">TogglePreviewModeInternal</h4>
+	<div class="member-signature"><span class="kw">bool</span> TogglePreviewModeInternal(<span class="kw">bool</span> enabled)</div>
+	<p class="brief">Preview mode allows certain operations on the component to be allowed (like basic animation playback),
+even when the component is not actively running.</p>
+	<div class="description"><p>This is intended for use primarily by the animation editor.
+Preview mode ends automatically when the component is enabled (i.e. starts running normally), or when
+explicitly disabled. Returns true if the preview mode was enabled (which could fail if the component is
+currently running). When previewing, you can only run the animation using <a class="type-ref" href="b3d__Animation.html#mem-public-Sample">Sample</a>() or directly by setting
+state, all other playback commands will be ignored.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-internal-ScriptRebuildFloatPropertiesInternal" class="member internal field">
+	<h4 class="member-name">ScriptRebuildFloatPropertiesInternal</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">void</span> (<span class="kw">const</span> HAnimationClip &amp;)&gt; ScriptRebuildFloatPropertiesInternal</div>
+	<p class="brief">Triggered when the list of properties animated via generic animation curves needs to be recreated (script only).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ScriptUpdateFloatPropertiesInternal" class="member internal field">
+	<h4 class="member-name">ScriptUpdateFloatPropertiesInternal</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">void</span> ()&gt; ScriptUpdateFloatPropertiesInternal</div>
+	<p class="brief">Triggered when generic animation curves values need be applied to the properties they effect (script only).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ScriptOnEventTriggeredInternal" class="member internal field">
+	<h4 class="member-name">ScriptOnEventTriggeredInternal</h4>
+	<div class="member-signature">std::function&lt;<span class="kw">void</span> (<span class="kw">const</span> HAnimationClip &amp;, <span class="kw">const</span> String &amp;)&gt; ScriptOnEventTriggeredInternal</div>
+	<p class="brief">Triggers a callback in script code when animation event is triggered (script only).</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-Animation-1" class="member protected method">
+	<h4 class="member-name">Animation</h4>
+	<div class="member-signature">Animation()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-OnDestroyed" class="member protected method">
+	<h4 class="member-name">OnDestroyed</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDestroyed() <span class="kw">override</span></div>
+	<p class="brief">Called once just before the component is destroyed.</p>
+	<div class="description"><p>Called regardless of the state the component is in.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-Update" class="member protected method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update() <span class="kw">override</span></div>
+	<p class="brief">Called once per frame.</p>
+	<div class="description"><p>Only called if the component is in Running state.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnDisabled" class="member protected method">
+	<h4 class="member-name">OnDisabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnDisabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component is placed into the Stopped state.</p>
+	<div class="description"><p>This includes component destruction if component
+wasn't already in Stopped state during destruction. When called during destruction it is called before
+<a class="type-ref" href="b3d__Animation.html#mem-protected-OnDestroyed">OnDestroyed</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnEnabled" class="member protected method">
+	<h4 class="member-name">OnEnabled</h4>
+	<div class="member-signature"><span class="kw">void</span> OnEnabled() <span class="kw">override</span></div>
+	<p class="brief">Called every time a component leaves the Stopped state, if the component is enabled.</p>
+	<div class="description"><p>This includes component creation
+if requirements for leaving the Stopped state are met. When called during creation it is called after OnBeginPlay.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-OnTransformChanged" class="member protected method">
+	<h4 class="member-name">OnTransformChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> OnTransformChanged(<a class="type-ref" href="../enums/b3d__TransformChangedFlags.html">TransformChangedFlags</a> flags) <span class="kw">override</span></div>
+	<p class="brief">Called when the component's parent scene object has changed.</p>
+	<div class="description"><p>Not called if the component is in Stopped state.
+Also only called if necessary notify flags are set via SetNotifyFlagsInternal().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CreateAnimationProxy" class="member protected method">
+	<h4 class="member-name">CreateAnimationProxy</h4>
+	<div class="member-signature"><span class="kw">void</span> CreateAnimationProxy(<span class="kw">bool</span> previewMode)</div>
+	<p class="brief">Creates the internal animation proxy and registers it with the animation scene.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Animation.html#mem-public-Animation">Animation</a> without a proxy cannot be played.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DestroyAnimationProxy" class="member protected method">
+	<h4 class="member-name">DestroyAnimationProxy</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyAnimationProxy()</div>
+	<p class="brief">Destroys the internal animation proxy.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Animation.html#mem-public-Animation">Animation</a> without a proxy cannot be played.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-IsAnimationProxyValid" class="member protected method">
+	<h4 class="member-name">IsAnimationProxyValid</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAnimationProxyValid() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the animation proxy is created and registered with the animation scene.</p>
+	<div class="description"><p>If false, animation cannot play.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyAnimationEventTriggered" class="member protected method">
+	<h4 class="member-name">NotifyAnimationEventTriggered</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyAnimationEventTriggered(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Callback triggered whenever an animation event is triggered.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RebuildBoneMappings" class="member protected method">
+	<h4 class="member-name">RebuildBoneMappings</h4>
+	<div class="member-signature"><span class="kw">void</span> RebuildBoneMappings()</div>
+	<p class="brief">Finds any scene objects that are mapped to bone transforms.</p>
+	<div class="description"><p>Such object's transforms will be affected by
+skeleton bone animation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-RebuildGenericMappings" class="member protected method">
+	<h4 class="member-name">RebuildGenericMappings</h4>
+	<div class="member-signature"><span class="kw">void</span> RebuildGenericMappings()</div>
+	<p class="brief">Finds any curves that affect a transform of a specific scene object, and ensures that animation properly updates
+those transforms.</p>
+	<div class="description"><p>This does not include curves referencing bones.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-FindChildBones" class="member protected method">
+	<h4 class="member-name">FindChildBones</h4>
+	<div class="member-signature">Vector&lt;HBone&gt; FindChildBones()</div>
+	<p class="brief">Searches child scene objects for <a class="type-ref" href="b3d__Bone.html">Bone</a> components and returns any found ones.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-TriggerEvents" class="member protected method">
+	<h4 class="member-name">TriggerEvents</h4>
+	<div class="member-signature"><span class="kw">void</span> TriggerEvents(<span class="kw">float</span> timeDelta)</div>
+	<p class="brief">Triggers any events between the last frame and current one.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>timeDelta</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> elapsed since the last call to this method.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-UpdateAnimationProxy" class="member protected method">
+	<h4 class="member-name">UpdateAnimationProxy</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateAnimationProxy(<span class="kw">float</span> timeDelta)</div>
+	<p class="brief">Updates the animation proxy object based on the currently set skeleton, playing clips and dirty flags.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>timeDelta</dt><dd>Seconds passed since the last call to this method.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-protected-UpdateFromProxy" class="member protected method">
+	<h4 class="member-name">UpdateFromProxy</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateFromProxy()</div>
+	<p class="brief">Applies any outputs stored in the animation proxy (as written by the animation thread), and uses them to update
+the animation state on the main thread.</p>
+	<div class="description"><p>Caller must ensure that the animation thread has finished
+with the animation proxy.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetOrCreateClipInfo" class="member protected method">
+	<h4 class="member-name">GetOrCreateClipInfo</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__AnimationClipInfo.html">AnimationClipInfo</a> *GetOrCreateClipInfo(<span class="kw">const</span> HAnimationClip &amp;clip, <span class="kw">u32</span> layer, <span class="kw">bool</span> stopExisting = <span class="kw">true</span>)</div>
+	<p class="brief">Registers a new animation in the specified layer, or returns an existing animation clip info if the animation is
+already registered.</p>
+	<div class="description"><p>If
+is true any existing animations in the layer will be stopped. Layout
+will be marked as dirty if any changes were made.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-GetListenerResources" class="member protected method">
+	<h4 class="member-name">GetListenerResources</h4>
+	<div class="member-signature"><span class="kw">void</span> GetListenerResources(Vector&lt;HResource&gt; &amp;resources) <span class="kw">override</span></div>
+	<p class="brief">Retrieves all the resources that the class depends on.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyResourceLoaded" class="member protected method">
+	<h4 class="member-name">NotifyResourceLoaded</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyResourceLoaded(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span></div>
+	<p class="brief">Called when a resource has been fully loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyResourceChanged" class="member protected method">
+	<h4 class="member-name">NotifyResourceChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyResourceChanged(<span class="kw">const</span> HResource &amp;resource) <span class="kw">override</span></div>
+	<p class="brief">Called when the internal resource the resource handle is pointing to changes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mAnimationId" class="member protected field">
+	<h4 class="member-name">mAnimationId</h4>
+	<div class="member-signature"><span class="kw">u64</span> mAnimationId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDirty" class="member protected field">
+	<h4 class="member-name">mDirty</h4>
+	<div class="member-signature">AnimDirtyState mDirty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAnimatedRenderable" class="member protected field">
+	<h4 class="member-name">mAnimatedRenderable</h4>
+	<div class="member-signature">HRenderable mAnimatedRenderable</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDefaultClip" class="member protected field">
+	<h4 class="member-name">mDefaultClip</h4>
+	<div class="member-signature">HAnimationClip mDefaultClip</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPrimaryPlayingClip" class="member protected field">
+	<h4 class="member-name">mPrimaryPlayingClip</h4>
+	<div class="member-signature">HAnimationClip mPrimaryPlayingClip</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mWrapMode" class="member protected field">
+	<h4 class="member-name">mWrapMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__AnimationWrapMode.html">AnimationWrapMode</a> mWrapMode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSpeed" class="member protected field">
+	<h4 class="member-name">mSpeed</h4>
+	<div class="member-signature"><span class="kw">float</span> mSpeed</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mEnableCull" class="member protected field">
+	<h4 class="member-name">mEnableCull</h4>
+	<div class="member-signature"><span class="kw">bool</span> mEnableCull</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUseCustomBounds" class="member protected field">
+	<h4 class="member-name">mUseCustomBounds</h4>
+	<div class="member-signature"><span class="kw">bool</span> mUseCustomBounds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPreviewMode" class="member protected field">
+	<h4 class="member-name">mPreviewMode</h4>
+	<div class="member-signature"><span class="kw">bool</span> mPreviewMode</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCustomBounds" class="member protected field">
+	<h4 class="member-name">mCustomBounds</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__simd__AABox.html">AABox</a> mCustomBounds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mCullingBounds" class="member protected field">
+	<h4 class="member-name">mCullingBounds</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__simd__AABox.html">AABox</a> mCullingBounds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSkeleton" class="member protected field">
+	<h4 class="member-name">mSkeleton</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Skeleton.html">Skeleton</a>&gt; mSkeleton</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSkeletonMask" class="member protected field">
+	<h4 class="member-name">mSkeletonMask</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SkeletonMask.html">SkeletonMask</a> mSkeletonMask</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMorphShapes" class="member protected field">
+	<h4 class="member-name">mMorphShapes</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__MorphShapes.html">MorphShapes</a>&gt; mMorphShapes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMorphChannelWeights" class="member protected field">
+	<h4 class="member-name">mMorphChannelWeights</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">float</span>&gt; mMorphChannelWeights</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mClipInfos" class="member protected field">
+	<h4 class="member-name">mClipInfos</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__AnimationClipInfo.html">AnimationClipInfo</a>&gt; mClipInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMappedSceneObjectInfos" class="member protected field">
+	<h4 class="member-name">mMappedSceneObjectInfos</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__Animation__SceneObjectMappingInfo.html">SceneObjectMappingInfo</a>&gt; mMappedSceneObjectInfos</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMappedSceneObjectsById" class="member protected field">
+	<h4 class="member-name">mMappedSceneObjectsById</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__SceneObjectMappingCurveInfo.html">SceneObjectMappingCurveInfo</a>&gt; mMappedSceneObjectsById</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mGenericCurveOutputs" class="member protected field">
+	<h4 class="member-name">mGenericCurveOutputs</h4>
+	<div class="member-signature">Vector&lt;<span class="kw">float</span>&gt; mGenericCurveOutputs</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mGenericCurveValuesValid" class="member protected field">
+	<h4 class="member-name">mGenericCurveValuesValid</h4>
+	<div class="member-signature"><span class="kw">bool</span> mGenericCurveValuesValid</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSampleStep" class="member protected field">
+	<h4 class="member-name">mSampleStep</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__AnimationSampleStep.html">AnimationSampleStep</a> mSampleStep</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAnimationProxy" class="member protected field">
+	<h4 class="member-name">mAnimationProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__AnimationProxy.html">AnimationProxy</a>&gt; mAnimationProxy</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

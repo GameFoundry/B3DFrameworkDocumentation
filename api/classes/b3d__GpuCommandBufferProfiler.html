@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuCommandBufferProfiler — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuCommandBufferProfiler</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GpuCommandBufferProfiler">
+		<code>GpuCommandBufferProfiler(render::GpuCommandBuffer &amp;commandBuffer)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuCommandBufferProfiler">
+		<code>~GpuCommandBufferProfiler()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginSample">
+		<code>BeginSample(render::GpuCommandBuffer &amp;commandBuffer, ProfilerString name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndSample">
+		<code>EndSample(render::GpuCommandBuffer &amp;commandBuffer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEmpty">
+		<code>IsEmpty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Reset">
+		<code>Reset(render::GpuCommandBuffer &amp;commandBuffer) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ConvertToResultSample">
+		<code>ConvertToResultSample(<span class="kw">const</span> Sample &amp;sample, GpuProfilerSample &amp;reportSample) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetResults">
+		<code>GetResults() -&gt; GpuProfilerResults</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTimestampQueryPool">
+		<code>SPtr&lt;render::GpuQueryPool&gt; mTimestampQueryPool</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRootSamples">
+		<code>TArray&lt;Sample *&gt; mRootSamples</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mActiveSampleChain">
+		<code>TArray&lt;Sample *&gt; mActiveSampleChain</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSamplePool">
+		<code>PoolAlloc&lt;<span class="kw">sizeof</span>(Sample), 256&gt; mSamplePool</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCommandBufferId">
+		<code><span class="kw">u64</span> mCommandBufferId</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Profiling.html">Profiling</a>
+				
+			
+			/ <span>GpuCommandBufferProfiler</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuCommandBufferProfiler</code>
+			</h1>
+			
+			
+			<div class="description"><p>Allows you to record timing and statistics for GPU command execution on a GPU command buffer.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GpuCommandBufferProfiler" class="member public method">
+	<h4 class="member-name">GpuCommandBufferProfiler</h4>
+	<div class="member-signature">GpuCommandBufferProfiler(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a> &amp;commandBuffer)</div>
+	<p class="brief">Constructs a new command buffer profiler and allocates query pool.</p>
+	<div class="description"><p>Query pool reset is issued on the provided command buffer. Command buffer must not
+be in a render pass.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuCommandBufferProfiler" class="member public method">
+	<h4 class="member-name">~GpuCommandBufferProfiler</h4>
+	<div class="member-signature">~GpuCommandBufferProfiler()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-BeginSample" class="member public method">
+	<h4 class="member-name">BeginSample</h4>
+	<div class="member-signature"><span class="kw">void</span> BeginSample(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a> &amp;commandBuffer, ProfilerString name)</div>
+	<p class="brief">Begins sample measurement.</p>
+	<div class="description"><p>Must be followed by <a class="type-ref" href="b3d__GpuCommandBufferProfiler.html#mem-public-EndSample">EndSample</a>(). If command buffer is currently within a render pass, <a class="type-ref" href="b3d__GpuCommandBufferProfiler.html#mem-public-EndSample">EndSample</a>()
+must also be issued within a render pass. If command buffer is currently outside of a render pass, <a class="type-ref" href="b3d__GpuCommandBufferProfiler.html#mem-public-EndSample">EndSample</a>() must be issued
+outside of a render pass.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to record the sample on, must be the same as the profiler was created for.</dd><dt>name</dt><dd>Unique name for the sample you can later use to find the sampling data.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-EndSample" class="member public method">
+	<h4 class="member-name">EndSample</h4>
+	<div class="member-signature"><span class="kw">void</span> EndSample(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a> &amp;commandBuffer)</div>
+	<p class="brief">Ends sample measurement that started in <a class="type-ref" href="b3d__GpuCommandBufferProfiler.html#mem-public-BeginSample">BeginSample</a>().</p>
+	
+	
+	
+	<dl class="params">
+	<dt>commandBuffer</dt><dd>Command buffer to record the sample on, must be the same as the profiler was created for.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsEmpty" class="member public method">
+	<h4 class="member-name">IsEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEmpty() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the profiler doesn't have any samples.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Clear" class="member private method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Clears all the internal data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-Reset" class="member private method">
+	<h4 class="member-name">Reset</h4>
+	<div class="member-signature"><span class="kw">void</span> Reset(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a> &amp;commandBuffer)</div>
+	<p class="brief">Resets the object so it may be re-used.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ConvertToResultSample" class="member private method">
+	<h4 class="member-name">ConvertToResultSample</h4>
+	<div class="member-signature"><span class="kw">void</span> ConvertToResultSample(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuCommandBufferProfiler__Sample.html">Sample</a> &amp;sample, <a class="type-ref" href="b3d__GpuProfilerSample.html">GpuProfilerSample</a> &amp;reportSample)</div>
+	<p class="brief">Converts a command buffer profiler sample and converts it to a result sample.</p>
+	<div class="description"><p>Caller must ensure that query pool has resolved the queries before calling.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetResults" class="member private method">
+	<h4 class="member-name">GetResults</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuProfilerResults.html">GpuProfilerResults</a> GetResults()</div>
+	<p class="brief">Converts all command buffer profiler samples into report samples.</p>
+	<div class="description"><p>Caller must ensure that query pool has resolved the queries before calling.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mTimestampQueryPool" class="member private field">
+	<h4 class="member-name">mTimestampQueryPool</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__GpuQueryPool.html">render::GpuQueryPool</a>&gt; mTimestampQueryPool</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRootSamples" class="member private field">
+	<h4 class="member-name">mRootSamples</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__GpuCommandBufferProfiler__Sample.html">Sample</a> *&gt; mRootSamples</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mActiveSampleChain" class="member private field">
+	<h4 class="member-name">mActiveSampleChain</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TArray.html">TArray</a>&lt;<a class="type-ref" href="b3d__GpuCommandBufferProfiler__Sample.html">Sample</a> *&gt; mActiveSampleChain</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSamplePool" class="member private field">
+	<h4 class="member-name">mSamplePool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__PoolAlloc.html">PoolAlloc</a>&lt;<span class="kw">sizeof</span>(<a class="type-ref" href="b3d__GpuCommandBufferProfiler__Sample.html">Sample</a>), 256&gt; mSamplePool</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCommandBufferId" class="member private field">
+	<h4 class="member-name">mCommandBufferId</h4>
+	<div class="member-signature"><span class="kw">u64</span> mCommandBufferId</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

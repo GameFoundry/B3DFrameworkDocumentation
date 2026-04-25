@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::UndoRedo — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">UndoRedo</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-UndoRedo">
+		<code>UndoRedo()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--UndoRedo">
+		<code>~UndoRedo() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Undo">
+		<code>Undo() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Redo">
+		<code>Redo() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PushGroup">
+		<code>PushGroup(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PopGroup">
+		<code>PopGroup(<span class="kw">const</span> String &amp;name) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterOperation">
+		<code>RegisterOperation(<span class="kw">const</span> SPtr&lt;UndoableOperation&gt; &amp;command) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTopCommandId">
+		<code>GetTopCommandId() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-PopCommand">
+		<code>PopCommand(<span class="kw">u32</span> id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-RemoveLastFromUndoStack">
+		<code>RemoveLastFromUndoStack() -&gt; SPtr&lt;UndoableOperation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddToUndoStack">
+		<code>AddToUndoStack(<span class="kw">const</span> SPtr&lt;UndoableOperation&gt; &amp;command) -&gt; SPtr&lt;UndoableOperation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClearUndoStack">
+		<code>ClearUndoStack() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ClearRedoStack">
+		<code>ClearRedoStack() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUndoStack">
+		<code>SPtr&lt;UndoableOperation&gt; * mUndoStack</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRedoStack">
+		<code>SPtr&lt;UndoableOperation&gt; * mRedoStack</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUndoStackPtr">
+		<code><span class="kw">u32</span> mUndoStackPtr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUndoNumElements">
+		<code><span class="kw">u32</span> mUndoNumElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRedoStackPtr">
+		<code><span class="kw">u32</span> mRedoStackPtr</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRedoNumElements">
+		<code><span class="kw">u32</span> mRedoNumElements</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextCommandId">
+		<code><span class="kw">u32</span> mNextCommandId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGroups">
+		<code>Vector&lt;GroupData&gt; mGroups</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/UndoRedo.html">UndoRedo</a>
+				
+			
+			/ <span>UndoRedo</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">UndoRedo</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Provides functionality to undo or redo recently performed operations in the editor.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-UndoRedo" class="member public method">
+	<h4 class="member-name">UndoRedo</h4>
+	<div class="member-signature">UndoRedo()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--UndoRedo" class="member public method">
+	<h4 class="member-name">~UndoRedo</h4>
+	<div class="member-signature">~UndoRedo() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Undo" class="member public method">
+	<h4 class="member-name">Undo</h4>
+	<div class="member-signature"><span class="kw">void</span> Undo()</div>
+	<p class="brief">Executes the last command on the undo stack, undoing its operations.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Redo" class="member public method">
+	<h4 class="member-name">Redo</h4>
+	<div class="member-signature"><span class="kw">void</span> Redo()</div>
+	<p class="brief">Executes the last command on the redo stack (last command we called undo on), re-applying its operation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PushGroup" class="member public method">
+	<h4 class="member-name">PushGroup</h4>
+	<div class="member-signature"><span class="kw">void</span> PushGroup(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Creates a new undo/redo group.</p>
+	<div class="description"><p>All new commands will be registered to this group. You may remove the group and
+all of its commands by calling popGroup().</p>
+<p>For example you might require global editor-wide undo/redo operations, and also more specific ones like input in
+an input box. When the user is done with the input box you no longer require its undo operations and you may use
+groups to easily remove them.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name for the group.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-PopGroup" class="member public method">
+	<h4 class="member-name">PopGroup</h4>
+	<div class="member-signature"><span class="kw">void</span> PopGroup(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Removes all the command registered to the current undo/redo group.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Unique name for the group.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-RegisterOperation" class="member public method">
+	<h4 class="member-name">RegisterOperation</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterOperation(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__UndoableOperation.html">UndoableOperation</a>&gt; &amp;command)</div>
+	<p class="brief">Registers a new undo command.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTopCommandId" class="member public method">
+	<h4 class="member-name">GetTopCommandId</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetTopCommandId() <span class="kw">const</span></div>
+	<p class="brief">Returns the unique identifier for the command on top of the undo stack.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-PopCommand" class="member public method">
+	<h4 class="member-name">PopCommand</h4>
+	<div class="member-signature"><span class="kw">void</span> PopCommand(<span class="kw">u32</span> id)</div>
+	<p class="brief">Removes a command from the undo/redo list, without executing it.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>id</dt><dd>Identifier of the command returned by getTopCommandIdx().</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Resets the undo/redo stacks.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-RemoveLastFromUndoStack" class="member private method">
+	<h4 class="member-name">RemoveLastFromUndoStack</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoableOperation.html">UndoableOperation</a>&gt; RemoveLastFromUndoStack()</div>
+	<p class="brief">Removes the last undo command from the undo stack, and returns it.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AddToUndoStack" class="member private method">
+	<h4 class="member-name">AddToUndoStack</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoableOperation.html">UndoableOperation</a>&gt; AddToUndoStack(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__UndoableOperation.html">UndoableOperation</a>&gt; &amp;command)</div>
+	<p class="brief">Adds a new command to the undo stack.</p>
+	<div class="description"><p>Returns the command that was replaced.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-ClearUndoStack" class="member private method">
+	<h4 class="member-name">ClearUndoStack</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearUndoStack()</div>
+	<p class="brief">Removes all entries from the undo stack.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ClearRedoStack" class="member private method">
+	<h4 class="member-name">ClearRedoStack</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearRedoStack()</div>
+	<p class="brief">Removes all entries from the redo stack.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mUndoStack" class="member private field">
+	<h4 class="member-name">mUndoStack</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoableOperation.html">UndoableOperation</a>&gt; * mUndoStack</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRedoStack" class="member private field">
+	<h4 class="member-name">mRedoStack</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoableOperation.html">UndoableOperation</a>&gt; * mRedoStack</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUndoStackPtr" class="member private field">
+	<h4 class="member-name">mUndoStackPtr</h4>
+	<div class="member-signature"><span class="kw">u32</span> mUndoStackPtr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUndoNumElements" class="member private field">
+	<h4 class="member-name">mUndoNumElements</h4>
+	<div class="member-signature"><span class="kw">u32</span> mUndoNumElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRedoStackPtr" class="member private field">
+	<h4 class="member-name">mRedoStackPtr</h4>
+	<div class="member-signature"><span class="kw">u32</span> mRedoStackPtr</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRedoNumElements" class="member private field">
+	<h4 class="member-name">mRedoNumElements</h4>
+	<div class="member-signature"><span class="kw">u32</span> mRedoNumElements</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextCommandId" class="member private field">
+	<h4 class="member-name">mNextCommandId</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextCommandId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGroups" class="member private field">
+	<h4 class="member-name">mGroups</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__UndoRedo__GroupData.html">GroupData</a>&gt; mGroups</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

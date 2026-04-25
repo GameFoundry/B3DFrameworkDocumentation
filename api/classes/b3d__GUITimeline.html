@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUITimeline — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUITimeline</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGuiTypeName">
+		<code><span class="kw">static</span> GetGuiTypeName() -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetRange">
+		<code>SetRange(<span class="kw">float</span> range) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRange">
+		<code>GetRange() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetOffset">
+		<code>SetOffset(<span class="kw">float</span> offset) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOffset">
+		<code>GetOffset() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFps">
+		<code>SetFps(<span class="kw">u32</span> FPS) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFps">
+		<code>GetFps() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMarkedFrame">
+		<code>SetMarkedFrame(<span class="kw">u32</span> index) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMarkedFrame-1">
+		<code>SetMarkedFrame() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFrame">
+		<code>GetFrame(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTime">
+		<code>GetTime(GUILogicalUnit pixel) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOffset-1">
+		<code>GetOffset(<span class="kw">float</span> time) <span class="kw">const</span> -&gt; GUILogicalUnit</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTimeForFrame">
+		<code>GetTimeForFrame(i32 index) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPadding">
+		<code>SetPadding(GUILogicalUnit padding) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPadding2">
+		<code>GetPadding2() <span class="kw">const</span> -&gt; GUILogicalUnit</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateUnconstrainedOptimalSize">
+		<code>CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span> -&gt; GUILogicalSize</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GUITimeline">
+		<code>GUITimeline(<span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> GUISizeConstraints &amp;dimensions)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--GUITimeline">
+		<code>~GUITimeline() <span class="kw">noexcept</span> <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetDrawableWidth">
+		<code>GetDrawableWidth() <span class="kw">const</span> -&gt; GUILogicalUnit</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetRangeWithPadding">
+		<code>GetRangeWithPadding() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawFrameMarker">
+		<code>DrawFrameMarker(<span class="kw">float</span> t) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DrawFrameMarker-1">
+		<code>DrawFrameMarker() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateLayoutForChildren">
+		<code>UpdateLayoutForChildren() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-NotifyStyleChanged">
+		<code>NotifyStyleChanged() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCanvas">
+		<code>GUICanvas * mCanvas</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBackground">
+		<code>GUITexture * mBackground</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mRange">
+		<code><span class="kw">float</span> mRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mOffset">
+		<code><span class="kw">float</span> mOffset</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFPS">
+		<code><span class="kw">u32</span> mFPS</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mMarkedFrame">
+		<code><span class="kw">u32</span> mMarkedFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPadding">
+		<code>GUILogicalUnit mPadding</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI-Editor.html">GUI</a>
+				
+			
+			/ <span>GUITimeline</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUITimeline</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIElementContainer.html">GUIElementContainer</a>
+				
+			</div>
+			
+			<div class="description"><p>Base class that can be implemented by GUI elements needing to elements along draw a horizontal timeline.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetGuiTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetGuiTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> String &amp;GetGuiTypeName()</div>
+	<p class="brief">Returns type name of the GUI element used for finding GUI element styles.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetRange" class="member public method">
+	<h4 class="member-name">SetRange</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRange(<span class="kw">float</span> range)</div>
+	<p class="brief">Determines the range of values to display on the timeline, in seconds.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRange" class="member public method">
+	<h4 class="member-name">GetRange</h4>
+	<div class="member-signature"><span class="kw">float</span> GetRange() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetOffset" class="member public method">
+	<h4 class="member-name">SetOffset</h4>
+	<div class="member-signature"><span class="kw">void</span> SetOffset(<span class="kw">float</span> offset)</div>
+	<p class="brief">Determines the offset at which the displayed timeline values start at, in seconds.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetOffset" class="member public method">
+	<h4 class="member-name">GetOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> GetOffset() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetFps" class="member public method">
+	<h4 class="member-name">SetFps</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFps(<span class="kw">u32</span> FPS)</div>
+	<p class="brief">Number of frames per second, used for frame selection and marking.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFps" class="member public method">
+	<h4 class="member-name">GetFps</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetFps() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetMarkedFrame" class="member public method">
+	<h4 class="member-name">SetMarkedFrame</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMarkedFrame(<span class="kw">u32</span> index)</div>
+	<p class="brief">Frame to display the frame marker on.</p>
+	<div class="description"><p>Set to -1 to clear the frame marker.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetMarkedFrame-1" class="member public method">
+	<h4 class="member-name">SetMarkedFrame</h4>
+	<div class="member-signature"><span class="kw">u32</span> SetMarkedFrame() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetFrame" class="member public method">
+	<h4 class="member-name">GetFrame</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetFrame(<span class="kw">const</span> GUILogicalPoint &amp;pixelCoords) <span class="kw">const</span></div>
+	<p class="brief">Uses the assigned FPS, range and physical size to calculate the frame that is under the provided coordinates.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pixelCoords</dt><dd>Coordinates relative to this GUI element.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Frame that was clicked on, or -1 if the coordinates are outside of valid bounds.</p>
+	
+</div><div id="mem-public-GetTime" class="member public method">
+	<h4 class="member-name">GetTime</h4>
+	<div class="member-signature"><span class="kw">float</span> GetTime(GUILogicalUnit pixel) <span class="kw">const</span></div>
+	<p class="brief">Returns the time at the specified pixel value along the timeline.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>pixel</dt><dd>X coordinate to sample at, relative to this GUI element in pixels.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Time.html">Time</a> along the curve at the specified coordinate.</p>
+	
+</div><div id="mem-public-GetOffset-1" class="member public method">
+	<h4 class="member-name">GetOffset</h4>
+	<div class="member-signature">GUILogicalUnit GetOffset(<span class="kw">float</span> time) <span class="kw">const</span></div>
+	<p class="brief">Finds the pixel offset relative to the GUI element's origin for the specified time.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>time</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> value to return the offset for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Offset in pixels relative to GUI element's origin</p>
+	
+</div><div id="mem-public-GetTimeForFrame" class="member public method">
+	<h4 class="member-name">GetTimeForFrame</h4>
+	<div class="member-signature"><span class="kw">float</span> GetTimeForFrame(i32 index) <span class="kw">const</span></div>
+	<p class="brief">Returns time for a frame with the specified index.</p>
+	<div class="description"><p>Depends on set range and FPS.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>index</dt><dd>Index of the frame (not a key-frame) to get the time for.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__Time.html">Time</a> of the frame with the provided index.</p>
+	
+</div><div id="mem-public-SetPadding" class="member public method">
+	<h4 class="member-name">SetPadding</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPadding(GUILogicalUnit padding)</div>
+	<p class="brief">Sets the size of padding to apply to the left and right sides of the curve drawing, in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetPadding2" class="member public method">
+	<h4 class="member-name">GetPadding2</h4>
+	<div class="member-signature">GUILogicalUnit GetPadding2() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-CalculateUnconstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GUITimeline" class="member protected method">
+	<h4 class="member-name">GUITimeline</h4>
+	<div class="member-signature">GUITimeline(<span class="kw">const</span> String &amp;styleName, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;dimensions)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--GUITimeline" class="member protected method">
+	<h4 class="member-name">~GUITimeline</h4>
+	<div class="member-signature">~GUITimeline() <span class="kw">noexcept</span> <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetDrawableWidth" class="member protected method">
+	<h4 class="member-name">GetDrawableWidth</h4>
+	<div class="member-signature">GUILogicalUnit GetDrawableWidth() <span class="kw">const</span></div>
+	<p class="brief">Returns the width of the GUI element that can be drawn to (width minus padding).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-GetRangeWithPadding" class="member protected method">
+	<h4 class="member-name">GetRangeWithPadding</h4>
+	<div class="member-signature"><span class="kw">float</span> GetRangeWithPadding() <span class="kw">const</span></div>
+	<p class="brief">Similar to getRange() but expands the range so it's expanded to encompas the right-most padding area.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DrawFrameMarker" class="member protected method">
+	<h4 class="member-name">DrawFrameMarker</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawFrameMarker(<span class="kw">float</span> t)</div>
+	<p class="brief">Draws a vertical frame marker at the specified time.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-DrawFrameMarker-1" class="member protected method">
+	<h4 class="member-name">DrawFrameMarker</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawFrameMarker()</div>
+	<p class="brief">Draws a frame marker at the currently selected frame.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateLayoutForChildren" class="member protected method">
+	<h4 class="member-name">UpdateLayoutForChildren</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateLayoutForChildren() <span class="kw">override</span></div>
+	<p class="brief">Calculates sizes and relative positions for all child elements.</p>
+	<div class="description"><p>Should be preceded with a call to UpdateOptimalLayoutSizes().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-NotifyStyleChanged" class="member protected method">
+	<h4 class="member-name">NotifyStyleChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyStyleChanged() <span class="kw">override</span></div>
+	<p class="brief">Method that gets triggered whenever element style changes.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mCanvas" class="member protected field">
+	<h4 class="member-name">mCanvas</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUICanvas.html">GUICanvas</a> * mCanvas</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mBackground" class="member protected field">
+	<h4 class="member-name">mBackground</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUITexture.html">GUITexture</a> * mBackground</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mRange" class="member protected field">
+	<h4 class="member-name">mRange</h4>
+	<div class="member-signature"><span class="kw">float</span> mRange</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mOffset" class="member protected field">
+	<h4 class="member-name">mOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> mOffset</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFPS" class="member protected field">
+	<h4 class="member-name">mFPS</h4>
+	<div class="member-signature"><span class="kw">u32</span> mFPS</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mMarkedFrame" class="member protected field">
+	<h4 class="member-name">mMarkedFrame</h4>
+	<div class="member-signature"><span class="kw">u32</span> mMarkedFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPadding" class="member protected field">
+	<h4 class="member-name">mPadding</h4>
+	<div class="member-signature">GUILogicalUnit mPadding</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::IScriptExportable — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">IScriptExportable</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-IScriptExportable">
+		<code>IScriptExportable() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IScriptExportable-1">
+		<code>IScriptExportable(<span class="kw">const</span> IScriptExportable &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IScriptExportable-2">
+		<code>IScriptExportable(IScriptExportable &amp;&amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--IScriptExportable">
+		<code><span class="kw">virtual</span> ~IScriptExportable() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetScriptObjectWrapper">
+		<code>GetScriptObjectWrapper() <span class="kw">const</span> -&gt; IScriptObjectWrapper *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShouldPersistScriptReload">
+		<code><span class="kw">virtual</span> ShouldPersistScriptReload() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyScriptWillReload">
+		<code><span class="kw">virtual</span> NotifyScriptWillReload() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BackupDataBeforeScriptReload">
+		<code><span class="kw">virtual</span> BackupDataBeforeScriptReload() -&gt; TOptional&lt;ScriptObjectReloadPersistentData&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RecreateScriptObjectAfterScriptReload">
+		<code><span class="kw">virtual</span> RecreateScriptObjectAfterScriptReload() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RestoreDataAfterScriptReload">
+		<code><span class="kw">virtual</span> RestoreDataAfterScriptReload(<span class="kw">const</span> ScriptObjectReloadPersistentData &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyScriptReloadFinished">
+		<code><span class="kw">virtual</span> NotifyScriptReloadFinished() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>IScriptExportable &amp;operator=(<span class="kw">const</span> IScriptExportable &amp;other)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator--1">
+		<code>IScriptExportable &amp;operator=(IScriptExportable &amp;&amp;other)</code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ClearAssociatedScriptObjectWrapper">
+		<code>ClearAssociatedScriptObjectWrapper() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-AssociateWithScriptObjectWrapper">
+		<code>AssociateWithScriptObjectWrapper(IScriptObjectWrapper *wrapper) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mScriptObjectWrapper">
+		<code>IScriptObjectWrapper * mScriptObjectWrapper</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ScriptExport.html">Script</a>
+				
+			
+			/ <span>IScriptExportable</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">IScriptExportable</code>
+			</h1>
+			
+			
+			<div class="description"><p>Interface to be implemented by types that are exported to scripting.</p>
+<p>Such types should also be decorated with B3D_SCRIPT_EXPORT() macro, along
+with any fields or methods that should be exported.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-IScriptExportable" class="member public method">
+	<h4 class="member-name">IScriptExportable</h4>
+	<div class="member-signature">IScriptExportable() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IScriptExportable-1" class="member public method">
+	<h4 class="member-name">IScriptExportable</h4>
+	<div class="member-signature">IScriptExportable(<span class="kw">const</span> <a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IScriptExportable-2" class="member public method">
+	<h4 class="member-name">IScriptExportable</h4>
+	<div class="member-signature">IScriptExportable(<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> &amp;&amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--IScriptExportable" class="member public method">
+	<h4 class="member-name">~IScriptExportable</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~IScriptExportable() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetScriptObjectWrapper" class="member public method">
+	<h4 class="member-name">GetScriptObjectWrapper</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__IScriptObjectWrapper.html">IScriptObjectWrapper</a> *GetScriptObjectWrapper() <span class="kw">const</span></div>
+	<p class="brief">Returns the script object wrapper associated with this object.</p>
+	<div class="description"><p>This will be null if the object was never passed to script world, or if was passed
+but has gone out of scope.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShouldPersistScriptReload" class="member public method">
+	<h4 class="member-name">ShouldPersistScriptReload</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> ShouldPersistScriptReload() <span class="kw">const</span></div>
+	<p class="brief">If true, the object will be given an opportunity to back up its data before a script reload operation, and its script object will be automatically
+recreated once script reload ends, and given an opportunity to restore the backed up data.</p>
+	<div class="description"><p>If false, the script object and its wrapper will
+be destroyed on script reload.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-NotifyScriptWillReload" class="member public method">
+	<h4 class="member-name">NotifyScriptWillReload</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyScriptWillReload()</div>
+	<p class="brief">Called on all script objects before script object reload happens.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BackupDataBeforeScriptReload" class="member public method">
+	<h4 class="member-name">BackupDataBeforeScriptReload</h4>
+	<div class="member-signature"><span class="kw">virtual</span> TOptional&lt;<a class="type-ref" href="b3d__ScriptObjectReloadPersistentData.html">ScriptObjectReloadPersistentData</a>&gt; BackupDataBeforeScriptReload()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-RecreateScriptObjectAfterScriptReload" class="member public method">
+	<h4 class="member-name">RecreateScriptObjectAfterScriptReload</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> RecreateScriptObjectAfterScriptReload()</div>
+	<p class="brief">Called on all script objects after script assemblies have been reloaded.</p>
+	<div class="description"><p>This needs to recreate the internal script object using the new assemblies,
+as the old one will have been destroyed during the reload. Only relevant for script objects that persist script reload (i.e. <a class="type-ref" href="b3d__IScriptExportable.html#mem-public-ShouldPersistScriptReload">ShouldPersistScriptReload</a>() returns true).
+Returns true if the script object was created, otherwise the responsibility will fall to the script object wrapper.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RestoreDataAfterScriptReload" class="member public method">
+	<h4 class="member-name">RestoreDataAfterScriptReload</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RestoreDataAfterScriptReload(<span class="kw">const</span> <a class="type-ref" href="b3d__ScriptObjectReloadPersistentData.html">ScriptObjectReloadPersistentData</a> &amp;data)</div>
+	<p class="brief">Called on all script objects after script objects have been created in <a class="type-ref" href="b3d__IScriptExportable.html#mem-public-RecreateScriptObjectAfterScriptReload">RecreateScriptObjectAfterScriptReload</a>().</p>
+	<div class="description"><p>Allows you to restore data backed up
+in <a class="type-ref" href="b3d__IScriptExportable.html#mem-public-BackupDataBeforeScriptReload">BackupDataBeforeScriptReload</a>() call to the newly created script object. Only relevant for script objects that persist script reload (i.e. <a class="type-ref" href="b3d__IScriptExportable.html#mem-public-ShouldPersistScriptReload">ShouldPersistScriptReload</a>() returns true).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-NotifyScriptReloadFinished" class="member public method">
+	<h4 class="member-name">NotifyScriptReloadFinished</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyScriptReloadFinished()</div>
+	<p class="brief">Called on all script object wrappers as the final step in script reload, after <a class="type-ref" href="b3d__IScriptExportable.html#mem-public-RestoreDataAfterScriptReload">RestoreDataAfterScriptReload</a>().</p>
+	<div class="description"><p>Allows you to perform actions that require
+the entire scripting world to be fully recreated.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> &amp;operator=(<span class="kw">const</span> <a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> &amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-operator--1" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> &amp;operator=(<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a> &amp;&amp;other)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-ClearAssociatedScriptObjectWrapper" class="member internal method">
+	<h4 class="member-name">ClearAssociatedScriptObjectWrapper</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearAssociatedScriptObjectWrapper()</div>
+	<p class="brief">Clears the currently associated script object wrapper.</p>
+	<div class="description"><p>Generally called before the script object is destroyed.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-AssociateWithScriptObjectWrapper" class="member private method">
+	<h4 class="member-name">AssociateWithScriptObjectWrapper</h4>
+	<div class="member-signature"><span class="kw">void</span> AssociateWithScriptObjectWrapper(<a class="type-ref" href="b3d__IScriptObjectWrapper.html">IScriptObjectWrapper</a> *wrapper)</div>
+	<p class="brief">Notifies the object that a script object wrapper has been created for it, allowing a script object to access the native object through it.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mScriptObjectWrapper" class="member private field">
+	<h4 class="member-name">mScriptObjectWrapper</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__IScriptObjectWrapper.html">IScriptObjectWrapper</a> * mScriptObjectWrapper</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

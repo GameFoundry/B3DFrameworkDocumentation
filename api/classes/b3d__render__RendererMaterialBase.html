@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::RendererMaterialBase — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RendererMaterialBase</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RendererMaterialBase">
+		<code><span class="kw">virtual</span> ~RendererMaterialBase() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code><span class="kw">virtual</span> Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetShader">
+		<code>GetShader() <span class="kw">const</span> -&gt; SPtr&lt;Shader&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGpuParameterSet">
+		<code>GetGpuParameterSet() <span class="kw">const</span> -&gt; SPtr&lt;GpuParameterSet&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateGpuParameterSet">
+		<code><span class="kw">virtual</span> CreateGpuParameterSet(<span class="kw">u32</span> set = 0) <span class="kw">const</span> = 0 -&gt; SPtr&lt;GpuParameterSet&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGraphicsPipeline">
+		<code>GetGraphicsPipeline() <span class="kw">const</span> -&gt; SPtr&lt;GpuGraphicsPipelineState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetComputePipeline">
+		<code>GetComputePipeline() <span class="kw">const</span> -&gt; SPtr&lt;GpuComputePipelineState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Bind">
+		<code>Bind(GpuCommandBuffer &amp;commandBuffer, <span class="kw">bool</span> bindParameters = <span class="kw">true</span>) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BindParameters">
+		<code>BindParameters(GpuCommandBuffer &amp;commandBuffer) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGpuParameterSet">
+		<code>SPtr&lt;GpuParameterSet&gt; mGpuParameterSet</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGraphicsPipeline">
+		<code>SPtr&lt;GpuGraphicsPipelineState&gt; mGraphicsPipeline</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mComputePipeline">
+		<code>SPtr&lt;GpuComputePipelineState&gt; mComputePipeline</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStencilReferenceValue">
+		<code><span class="kw">u32</span> mStencilReferenceValue</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mVariationParameters">
+		<code>ShaderVariationParameters mVariationParameters</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mShader">
+		<code>SPtr&lt;Shader&gt; mShader</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGpuDevice">
+		<code>SPtr&lt;GpuDevice&gt; mGpuDevice</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RendererMaterialBase</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::RendererMaterialBase</code>
+			</h1>
+			
+			
+			<div class="description"><p>Base class for all <a class="type-ref" href="b3d__render__RendererMaterial.html">RendererMaterial</a> instances, containing common data and methods.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RendererMaterialBase" class="member public method">
+	<h4 class="member-name">~RendererMaterialBase</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RendererMaterialBase() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Initialize()</div>
+	<p class="brief">Initializes the material.</p>
+	<div class="description"><p>Use this instead of the constructor to perform any one-time setup before using the material.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetShader" class="member public method">
+	<h4 class="member-name">GetShader</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; GetShader() <span class="kw">const</span></div>
+	<p class="brief">Returns the shader used by the material.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGpuParameterSet" class="member public method">
+	<h4 class="member-name">GetGpuParameterSet</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>&gt; GetGpuParameterSet() <span class="kw">const</span></div>
+	<p class="brief">Returns the internal parameter set containing GPU bindable parameters.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CreateGpuParameterSet" class="member public method">
+	<h4 class="member-name">CreateGpuParameterSet</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>&gt; CreateGpuParameterSet(<span class="kw">u32</span> set = 0) <span class="kw">const</span> = 0</div>
+	<p class="brief">Creates a new instance of GPU parameters for this material.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGraphicsPipeline" class="member public method">
+	<h4 class="member-name">GetGraphicsPipeline</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuGraphicsPipelineState.html">GpuGraphicsPipelineState</a>&gt; GetGraphicsPipeline() <span class="kw">const</span></div>
+	<p class="brief">Returns the material's graphics pipeline state.</p>
+	<div class="description"><p>This will be null if the material is a compute material.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetComputePipeline" class="member public method">
+	<h4 class="member-name">GetComputePipeline</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuComputePipelineState.html">GpuComputePipelineState</a>&gt; GetComputePipeline() <span class="kw">const</span></div>
+	<p class="brief">Returns the material's compute pipeline state.</p>
+	<div class="description"><p>This will be null if the material is a graphics material.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Bind" class="member public method">
+	<h4 class="member-name">Bind</h4>
+	<div class="member-signature"><span class="kw">void</span> Bind(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer, <span class="kw">bool</span> bindParameters = <span class="kw">true</span>) <span class="kw">const</span></div>
+	<p class="brief">Binds the materials and its parameters to the pipeline.</p>
+	<div class="description"><p>This material will be used for rendering any subsequent
+draw calls, or executing dispatch calls. If
+is false you need to call <a class="type-ref" href="b3d__render__RendererMaterialBase.html#mem-public-BindParameters">BindParameters</a>() separately
+to bind material parameters (if any).</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-BindParameters" class="member public method">
+	<h4 class="member-name">BindParameters</h4>
+	<div class="member-signature"><span class="kw">void</span> BindParameters(<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">GpuCommandBuffer</a> &amp;commandBuffer) <span class="kw">const</span></div>
+	<p class="brief">Binds the material parameters to the pipeline.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mGpuParameterSet" class="member protected field">
+	<h4 class="member-name">mGpuParameterSet</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>&gt; mGpuParameterSet</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mGraphicsPipeline" class="member protected field">
+	<h4 class="member-name">mGraphicsPipeline</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuGraphicsPipelineState.html">GpuGraphicsPipelineState</a>&gt; mGraphicsPipeline</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mComputePipeline" class="member protected field">
+	<h4 class="member-name">mComputePipeline</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuComputePipelineState.html">GpuComputePipelineState</a>&gt; mComputePipeline</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStencilReferenceValue" class="member protected field">
+	<h4 class="member-name">mStencilReferenceValue</h4>
+	<div class="member-signature"><span class="kw">u32</span> mStencilReferenceValue</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mVariationParameters" class="member protected field">
+	<h4 class="member-name">mVariationParameters</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> mVariationParameters</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mShader" class="member protected field">
+	<h4 class="member-name">mShader</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; mShader</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mGpuDevice" class="member protected field">
+	<h4 class="member-name">mGpuDevice</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a>&gt; mGpuDevice</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

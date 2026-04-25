@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Particle evolvers — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="01_particleEmitters.html">Emitter shapes</a></li>
+	<li class="active"><a href="02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Particle evolvers</h1>
+		<p>Many of the particle properties can be controlled directly from the <strong>ParticleEmitter</strong>, such as particle color, size and velocity, but those properties will only affect the initial state of the particle. If you need to modify the particle state during its lifetime you must use evolvers.</p>
+<p>Evolvers can provide various functionality such as:</p>
+<ul>
+<li>Changing the particle color, size, rotation, velocity over the lifetime</li>
+<li>Applying gravity or arbitrary forces</li>
+<li>Colliding particles with the world</li>
+<li>Animating particle textures</li>
+</ul>
+<p>All evolvers derive from <a href="../../../api/classes/b3d__ParticleEvolver.html" class="api-ref"><code>ParticleEvolver</code></a>. They are created and registered with the particle system similarly to emitters. Use <a href="../../../api/classes/b3d__ParticleSystem.html#mem-public-SetEvolvers" class="api-ref"><code>ParticleSystem::SetEvolvers</code></a>() to set a list of evolvers to use for a particular particle system. All evolver types have a <strong>Create()</strong> method and accept a settings structure that allows you to customize their properties.</p>
+<pre class="code"><code class="language-cpp">// An example creating and registering an evolver that modifies particle size over lifetime
+ParticleSizeSettings settings;
+settings.Size = TAnimationCurve&lt;float&gt;(
+{
+	TKeyframe&lt;float&gt;{1.0f, 0.0f, 1.0f, 0.0f},
+	TKeyframe&lt;float&gt;{4.0f, 1.0f, 0.0f, 1.0f},
+});
+
+SPtr&lt;ParticleEvolver&gt; evolver = ParticleSize::Create(settings);
+particleSystem-&gt;SetEvolvers({evolver});
+</code></pre><p>Query the current evolvers:</p>
+<pre class="code"><code class="language-cpp">Vector&lt;SPtr&lt;ParticleEvolver&gt;&gt; evolvers = particleSystem-&gt;GetEvolvers();
+</code></pre><p>Lets go over all the available evolver types.</p>
+<h1 id="size-over-lifetime">Size over lifetime</h1>
+<p>Modifies the particle size over the particle lifetime.</p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleSize.html" class="api-ref"><code>ParticleSize</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleSizeSettings.html" class="api-ref"><code>ParticleSizeSettings</code></a>.</p>
+<p>Uniform size is provided through <a href="../../../api/classes/b3d__ParticleSizeSettings.html#mem-public-Size" class="api-ref"><code>ParticleSizeSettings::Size</code></a> in the form of a <strong>FloatDistribution</strong>. If <a href="../../../api/classes/b3d__ParticleSizeSettings.html#mem-public-Use3DSize" class="api-ref"><code>ParticleSizeSettings::Use3DSize</code></a> is enabled you may instead provide a separate size value for all three axes in the <a href="../../../api/classes/b3d__ParticleSizeSettings.html#mem-public-Size3D" class="api-ref"><code>ParticleSizeSettings::Size3D</code></a> field.</p>
+<p>Note that all evolver distributions containing curves will be evaluated in range [0, 1], 0 representing the beginning of the particle lifetime and 1 representing the end.</p>
+<pre class="code"><code class="language-cpp">// Scales the particle by 4 over the entirety of the particle&#x27;s lifetime
+ParticleSizeSettings settings;
+settings.Size = TAnimationCurve&lt;float&gt;(
+{
+    TKeyframe&lt;float&gt;{1.0f, 0.0f, 1.0f, 0.0f},
+    TKeyframe&lt;float&gt;{4.0f, 1.0f, 0.0f, 1.0f},
+});
+
+SPtr&lt;ParticleSize&gt; evolver = ParticleSize::Create(settings);
+</code></pre><h1 id="color-over-lifetime">Color over lifetime</h1>
+<p>Modifies the particle color over the particle lifetime.</p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleColor.html" class="api-ref"><code>ParticleColor</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleColorSettings.html" class="api-ref"><code>ParticleColorSettings</code></a>.</p>
+<p>Color is provided through <a href="../../../api/classes/b3d__ParticleColorSettings.html#mem-public-Color" class="api-ref"><code>ParticleColorSettings::Color</code></a> in the form of a <strong>ColorDistribution</strong>, and is the only available property for this evolver.</p>
+<pre class="code"><code class="language-cpp">// Fades from white to black over the particle&#x27;s lifetime
+ParticleColorSettings settings;
+settings.Color = ColorGradient(
+{
+    ColorGradientKey(Color::kWhite, 0.0f),
+    ColorGradientKey(Color::kBlack, 1.0f)
+});
+
+SPtr&lt;ParticleColor&gt; evolver = ParticleColor::Create(settings);
+</code></pre><h1 id="rotation-over-lifetime">Rotation over lifetime</h1>
+<p>Rotates the particle over the particle lifetime.</p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleRotation.html" class="api-ref"><code>ParticleRotation</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleRotationSettings.html" class="api-ref"><code>ParticleRotationSettings</code></a>.</p>
+<p>Rotation around Z axis is provided through <a href="../../../api/classes/b3d__ParticleRotationSettings.html#mem-public-Rotation" class="api-ref"><code>ParticleRotationSettings::Rotation</code></a> in the form of a <strong>FloatDistribution</strong>, containing angle in degrees. If <a href="../../../api/classes/b3d__ParticleRotationSettings.html#mem-public-Use3DRotation" class="api-ref"><code>ParticleRotationSettings::Use3DRotation</code></a> is enabled you may instead provide a separate rotation value for each of the three axes in the <a href="../../../api/classes/b3d__ParticleRotationSettings.html#mem-public-Rotation3D" class="api-ref"><code>ParticleRotationSettings::Rotation3D</code></a> field.</p>
+<pre class="code"><code class="language-cpp">// Rotates the particle by 180 degrees over its lifetime
+ParticleRotationSettings settings;
+settings.Rotation = TAnimationCurve&lt;float&gt;(
+{
+     TKeyframe&lt;float&gt;{0.0f, 0.0f, 1.0f, 0.0f},
+     TKeyframe&lt;float&gt;{180.0f, 1.0f, 0.0f, 1.0f},
+});
+
+SPtr&lt;ParticleRotation&gt; evolver = ParticleRotation::Create(settings);
+</code></pre><h1 id="gravity">Gravity</h1>
+<p>Applies the force of gravity to particles.</p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleGravity.html" class="api-ref"><code>ParticleGravity</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleGravitySettings.html" class="api-ref"><code>ParticleGravitySettings</code></a>.</p>
+<p>The gravity force is inherited from the physics system, but can be scaled for the purposes of this evolver by setting <a href="../../../api/classes/b3d__ParticleGravitySettings.html#mem-public-Scale" class="api-ref"><code>ParticleGravitySettings::Scale</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Applies the default gravity
+ParticleGravitySettings settings;
+settings.Scale = 1.0f;
+
+SPtr&lt;ParticleGravity&gt; evolver = ParticleGravity::Create(settings);
+</code></pre><h1 id="force">Force</h1>
+<p>Applies an arbitrary force to particles.</p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleForce.html" class="api-ref"><code>ParticleForce</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleForceSettings.html" class="api-ref"><code>ParticleForceSettings</code></a>.</p>
+<p>Use <a href="../../../api/classes/b3d__ParticleForceSettings.html#mem-public-Force" class="api-ref"><code>ParticleForceSettings::Force</code></a> to specify the force direction and intensity. If <a href="../../../api/classes/b3d__ParticleForceSettings.html#mem-public-WorldSpace" class="api-ref"><code>ParticleForceSettings::WorldSpace</code></a> is true the force direction is assumed to be provided in world space, otherwise it is assumed to be relative to the transform of the parent particle system.</p>
+<pre class="code"><code class="language-cpp">// Applies a force to particles, pushing them towards the positive X axis
+ParticleForceSettings settings;
+settings.Force = TAnimationCurve&lt;Vector3&gt;(
+{
+    TKeyframe&lt;Vector3&gt;{Vector3::kZero, Vector3::kZero, Vector3::kOne, 0.0f},
+    TKeyframe&lt;Vector3&gt;{Vector3(100.0f, 0.0f, 0.0f), -Vector3::kOne, Vector3::kZero, 0.5f},
+});
+settings.WorldSpace = true;
+
+SPtr&lt;ParticleForce&gt; evolver = ParticleForce::Create(settings);
+</code></pre><h1 id="velocity">Velocity</h1>
+<p>Sets the velocity of particles over their lifetime.</p>
+<p><img src="../../Images/velocityEvolver.gif" alt="Velocity evolver" /></p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleVelocity.html" class="api-ref"><code>ParticleVelocity</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleVelocitySettings.html" class="api-ref"><code>ParticleVelocitySettings</code></a>.</p>
+<p>Use <a href="../../../api/classes/b3d__ParticleVelocitySettings.html#mem-public-Velocity" class="api-ref"><code>ParticleVelocitySettings::Velocity</code></a> to specify the velocity direction and intensity. If <a href="../../../api/classes/b3d__ParticleVelocitySettings.html#mem-public-WorldSpace" class="api-ref"><code>ParticleVelocitySettings::WorldSpace</code></a> is true the velocity direction is assumed to be provided in world space, otherwise it is assumed to be relative to the transform of the parent particle system.</p>
+<pre class="code"><code class="language-cpp">// Moves the particles upwards
+ParticleVelocitySettings settings;
+settings.Velocity = Vector3(0.0f, 0.2f, 0.0f);
+
+SPtr&lt;ParticleVelocity&gt; evolver = ParticleVelocity::Create(settings);
+</code></pre><h1 id="orbit">Orbit</h1>
+<p>Sets angular velocity of particles as if they were orbiting a point in space.</p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleOrbit.html" class="api-ref"><code>ParticleOrbit</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleOrbitSettings.html" class="api-ref"><code>ParticleOrbitSettings</code></a>.</p>
+<p>Use <a href="../../../api/classes/b3d__ParticleOrbitSettings.html#mem-public-Center" class="api-ref"><code>ParticleOrbitSettings::Center</code></a> to specify a point to orbit around. If <a href="../../../api/classes/b3d__ParticleOrbitSettings.html#mem-public-WorldSpace" class="api-ref"><code>ParticleOrbitSettings::WorldSpace</code></a> is true the point is assumed to be provided in world space, otherwise it is assumed to be relative to the transform of the parent particle system.</p>
+<p>Specify the speed of rotation by setting <a href="../../../api/classes/b3d__ParticleOrbitSettings.html#mem-public-Velocity" class="api-ref"><code>ParticleOrbitSettings::Velocity</code></a> which allows you to set the speed of rotation for each axis separately, in rotations per second. Evaluated in local or world space according to <strong>ParticleOrbitSettings::WorldSpace</strong>.</p>
+<p>By default the particles will orbit at a fixed distance from the point, but you can also make them move away or be drawn to the point by setting the <a href="../../../api/classes/b3d__ParticleOrbitSettings.html#mem-public-Radial" class="api-ref"><code>ParticleOrbitSettings::Radial</code></a> field to a positive (move away) or negative (move closer) value.</p>
+<pre class="code"><code class="language-cpp">// Rotates the particles over the local Y axis and slowly moves them away from the center
+ParticleOrbitSettings settings;
+settings.Center = Vector3(0.0f, 0.0f, 0.0f);
+settings.Velocity = Vector3(0.0f, 1.2f, 0.0f); // In rotations/second
+settings.Radial = 0.4f;
+
+SPtr&lt;ParticleOrbit&gt; evolver = ParticleOrbit::Create(settings);
+</code></pre><h1 id="collision">Collision</h1>
+<p>Makes the particles collide with the world or a user-provided set of planes.</p>
+<p><img src="../../Images/particleCollision.gif" alt="Particle collisions" /></p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleCollisions.html" class="api-ref"><code>ParticleCollisions</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleCollisionSettings.html" class="api-ref"><code>ParticleCollisionSettings</code></a>.</p>
+<p>This evolver comes with two modes, settable through <a href="../../../api/classes/b3d__ParticleCollisionSettings.html#mem-public-Mode" class="api-ref"><code>ParticleCollisionSettings::Mode</code></a>:</p>
+<ul>
+<li><a href="../../../api/enums/b3d__ParticleCollisionMode.html#val-World" class="api-ref"><code>ParticleCollisionMode::World</code></a> - Particles will collide with all world geometry as defined by the physics components placed in the world. Optionally use bitmask <a href="../../../api/classes/b3d__ParticleCollisionSettings.html#mem-public-Layer" class="api-ref"><code>ParticleCollisionSettings::Layer</code></a> to collide only with physics objects with a matching layer.</li>
+<li><a href="../../../api/enums/b3d__ParticleCollisionMode.html#val-Plane" class="api-ref"><code>ParticleCollisionMode::Plane</code></a> - This is a secondary collision mode that makes the particles collide only with a user-defined set of planes. This mode is cheaper performance-wise than world collisions. Use <a href="../../../api/classes/b3d__ParticleCollisions.html#mem-public-SetPlanes" class="api-ref"><code>ParticleCollisions::SetPlanes</code></a> to provide an array of planes to collide with.</li>
+</ul>
+<p>Additionally, the following properties are used in either collision mode. <a href="../../../api/classes/b3d__ParticleCollisionSettings.html#mem-public-Radius" class="api-ref"><code>ParticleCollisionSettings::Radius</code></a> specifies the size of individual particle (defined as a sphere). <a href="../../../api/classes/b3d__ParticleCollisionSettings.html#mem-public-Restitution" class="api-ref"><code>ParticleCollisionSettings::Restitution</code></a> determines how much will particles bounce after a collision, and <a href="../../../api/classes/b3d__ParticleCollisionSettings.html#mem-public-Dampening" class="api-ref"><code>ParticleCollisionSettings::Dampening</code></a> determines how much energy will particles lose after a collision.</p>
+<p>Sometimes it is useful to reduce particle lifetime after a collision, or kill them entirely. Use <a href="../../../api/classes/b3d__ParticleCollisionSettings.html#mem-public-LifetimeLoss" class="api-ref"><code>ParticleCollisionSettings::LifetimeLoss</code></a> to specify how much lifetime is lost (in range [0, 1]) after a collision. Lifetime loss of 1 will destroy the particle upon collision.</p>
+<pre class="code"><code class="language-cpp">// Create a plane collider
+ParticleCollisionSettings settings;
+settings.Mode = ParticleCollisionMode::Plane;
+settings.Radius = 0.2f;
+
+SPtr&lt;ParticleCollisions&gt; evolver = ParticleCollisions::Create(settings);
+
+// Add a single plane to collide with
+evolver-&gt;SetPlanes({Plane(Vector3::kUnitY, 0.0f)});
+</code></pre><pre class="code"><code class="language-cpp">// Create a world collider
+ParticleCollisionSettings settings;
+settings.Mode = ParticleCollisionMode::World;
+settings.Radius = 0.2f;
+
+SPtr&lt;ParticleCollisions&gt; evolver = ParticleCollisions::Create(settings);
+</code></pre><h1 id="texture-animation">Texture animation</h1>
+<p>Texture animation evolver allows you to animate the texture applied to the particle.</p>
+<p>Represented with the <a href="../../../api/classes/b3d__ParticleTextureAnimation.html" class="api-ref"><code>ParticleTextureAnimation</code></a> and initialization options provided through <a href="../../../api/classes/b3d__ParticleTextureAnimationSettings.html" class="api-ref"><code>ParticleTextureAnimationSettings</code></a>.</p>
+<p>Texture animation evolver only works if you have provided a <strong>SpriteTexture</strong> with animation to the <strong>Material</strong> the particle is rendered with. You can find more about sprite texture animation in <a href="../Rendering/simpleMaterial">material</a> manual.</p>
+<p>Use <a href="../../../api/classes/b3d__ParticleTextureAnimationSettings.html#mem-public-CycleCount" class="api-ref"><code>ParticleTextureAnimationSettings::CycleCount</code></a> to specify how many times should the animation loop during particle's lifetime. Enable <a href="../../../api/classes/b3d__ParticleTextureAnimationSettings.html#mem-public-RandomizeRow" class="api-ref"><code>ParticleTextureAnimationSettings::RandomizeRow</code></a> if you want every particle to pick a random row from the relevant sprite texture. This allows you to provide different textures and animations to different particles.</p>
+<pre class="code"><code class="language-cpp">HTexture texture = ...; // Import a texture (or create one)
+
+// Create a sprite texture with animation
+HSpriteTexture spriteTexture = SpriteTexture::Create(texture);
+spriteTexture-&gt;SetTexture(texture);
+
+// 4x4 grid with a total of 16 frames, running at 16 frames per second
+SpriteSheetGridAnimation gridAnimation(4, 4, 16, 16);
+spriteTexture-&gt;SetAnimation(gridAnimation);
+spriteTexture-&gt;SetAnimationPlayback(SpriteAnimationPlayback::Normal);
+
+// Assign the sprite texture to the particle material
+HShader shader = GetBuiltinResources().GetBuiltinShader(BuiltinShader::ParticlesUnlit);
+HMaterial material = Material::Create(shader);
+material-&gt;SetSpriteTexture(&quot;gTexture&quot;, spriteTexture);
+
+// Set the material to be used by the particle system
+ParticleSystemSettings particleSystemSettings;
+particleSystemSettings.Material = material;
+
+particleSystem-&gt;SetSettings(particleSystemSettings);
+
+// Create and add a texture animation evolver
+ParticleTextureAnimationSettings settings;
+settings.CycleCount = 5;
+
+SPtr&lt;ParticleTextureAnimation&gt; evolver = ParticleTextureAnimation::Create(settings);
+particleSystem-&gt;SetEvolvers({evolver});
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

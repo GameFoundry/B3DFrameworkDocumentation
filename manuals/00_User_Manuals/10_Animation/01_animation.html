@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playing animation — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="00_animationClip.html">Loading animation clips</a></li>
+	<li class="active"><a href="01_animation.html">Playing animation</a></li>
+	<li><a href="02_bones.html">Bones</a></li>
+	<li><a href="03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Playing animation</h1>
+		<p>Animation playback is handled through the <a href="../../../api/classes/b3d__Animation.html" class="api-ref"><code>Animation</code></a> component. This component must be attached to the same <strong>SceneObject</strong> as the <strong>Renderable</strong> of the object we wish to animate.</p>
+<pre class="code"><code class="language-cpp">HSceneObject animatedRenderableSceneObject = SceneObject::Create(&quot;Animated 3D object&quot;);
+animatedRenderableSceneObject-&gt;AddComponent&lt;Renderable&gt;();
+// ...set up renderable mesh and material...
+
+HAnimation animation = animatedRenderableSceneObject-&gt;AddComponent&lt;Animation&gt;();
+</code></pre><h1 id="playback">Playback</h1>
+<p>To start animation playback simply call <a href="../../../api/classes/b3d__Animation.html#mem-public-Play" class="api-ref"><code>Animation::Play</code></a>, with the <strong>AnimationClip</strong> you wish to play as the parameter.</p>
+<pre class="code"><code class="language-cpp">animation-&gt;Play(animationClip);
+</code></pre><p>To stop playback call <a href="../../../api/classes/b3d__Animation.html#mem-public-StopAll" class="api-ref"><code>Animation::StopAll</code></a>.</p>
+<pre class="code"><code class="language-cpp">animation-&gt;StopAll();
+</code></pre><p>To check if animation is currently playing call <a href="../../../api/classes/b3d__Animation.html#mem-public-IsPlaying" class="api-ref"><code>Animation::IsPlaying</code></a>.</p>
+<pre class="code"><code class="language-cpp">bool isPlaying = animation-&gt;IsPlaying();
+B3D_LOG(Info, LogGeneric, &quot;Animation is playing: {0}&quot;, isPlaying);
+</code></pre><blockquote>
+<p>While animation is playing the <strong>SceneObject</strong> will be updated with transform from the animation root bone. This means any transform values you have set manually will get overriden. If you require custom transform on the animated <strong>SceneObject</strong> you should instead create a parent <strong>SceneObject</strong> that you can apply your custom transform to.</p>
+</blockquote>
+<p>You can control the speed of the playback through <a href="../../../api/classes/b3d__Animation.html#mem-public-SetSpeed" class="api-ref"><code>Animation::SetSpeed</code></a>. The default value is 1, which represents normal speed, while lower values slow down playback accordingly (e.g. 0.5 is half speed) and higher values speed it up (2 is double speed). Use negative values to play animation in reverse. You can change animation speed during or before you start playing a clip.</p>
+<pre class="code"><code class="language-cpp">animation-&gt;SetSpeed(2.0f);
+
+float currentSpeed = animation-&gt;GetSpeed();
+B3D_LOG(Info, LogGeneric, &quot;Animation speed: {0}&quot;, currentSpeed);
+</code></pre><p>Finally, you can decide what happens when the animation clip reaches the end. By calling <a href="../../../api/classes/b3d__Animation.html#mem-public-SetWrapMode" class="api-ref"><code>Animation::SetWrapMode</code></a> with the parameter of type <a href="../../../api/enums/b3d__AnimationWrapMode.html" class="api-ref"><code>AnimationWrapMode</code></a> you can choose:</p>
+<ul>
+<li><a href="../../../api/enums/b3d__AnimationWrapMode.html#val-Clamp" class="api-ref"><code>AnimationWrapMode::Clamp</code></a> - Once the end is reached the animation will stop.</li>
+<li><a href="../../../api/enums/b3d__AnimationWrapMode.html#val-Loop" class="api-ref"><code>AnimationWrapMode::Loop</code></a> - Once the end is reached the animation will loop back to the beginning, and continue to do so indefinitely, until manually stopped.</li>
+</ul>
+<pre class="code"><code class="language-cpp">animation-&gt;SetWrapMode(AnimationWrapMode::Loop);
+
+AnimationWrapMode currentWrapMode = animation-&gt;GetWrapMode();
+B3D_LOG(Info, LogGeneric, &quot;Wrap mode: {0}&quot;, (int)currentWrapMode);
+</code></pre><h2 id="play-on-wake">Play on wake</h2>
+<p>Aside from starting playback manually, you can also tell the animation component to start playing animation as soon as its component is instantiated. This can be useful for animations permanently part of the game level, so they can start playback as soon as the level is loaded.</p>
+<p>To do this call <a href="../../../api/classes/b3d__Animation.html#mem-public-SetDefaultClip" class="api-ref"><code>Animation::SetDefaultClip</code></a>. The system will then keep a permanent reference to the animation clip, and automatically play it whenever the component is instantiated.</p>
+<pre class="code"><code class="language-cpp">animation-&gt;SetDefaultClip(animationClip);
+
+HAnimationClip defaultClip = animation-&gt;GetDefaultClip();
+B3D_LOG(Info, LogGeneric, &quot;Default clip set: {0}&quot;, defaultClip != nullptr);
+</code></pre><h1 id="morph-shapes">Morph shapes</h1>
+<p>Both skeletal and morph shape animation playback is handled as we described above. However with morph shapes there is an additional option to consider, concering morph channels. Morph shape animation consists out of one or multiple <em>morph channels</em>, each channel can have one or multiple <em>morph shapes</em>. A single shape is simply a mesh in a certain pose (i.e. shape).</p>
+<p>For example, a morph animation of a raindrop splashing on the ground would have a single channel, and multiple shapes, each shape representing one shape of the raindrop as it splashes. For such animations no additional tweaking is necessary, as the interpolation between the different shapes is done by the animation clip.</p>
+<p>But when a morph animation has multiple channels, you must manually control which channels are visible by calling <a href="../../../api/classes/b3d__Animation.html#mem-public-SetMorphChannelWeight" class="api-ref"><code>Animation::SetMorphChannelWeight</code></a>. The weight should be in [0, 1] range, where channels with 0 weight with not be visible at all, and ones with weight 1 will be fully visible. Multiple channels with non-zero weights will be added together to form the final animation.</p>
+<pre class="code"><code class="language-cpp">// Disable channel 0 and 2, fully enable channel 1
+animation-&gt;SetMorphChannelWeight(&quot;Channel0&quot;, 0.0f);
+animation-&gt;SetMorphChannelWeight(&quot;Channel1&quot;, 1.0f);
+animation-&gt;SetMorphChannelWeight(&quot;Channel2&quot;, 0.0f);
+</code></pre><p>Multiple channels are particularily useful for things like facial animation. In such cases you would have one channel for each facial expression, and then modify their weights depending on what is the character feeling or saying. Such channels would also most likely only have a single shape per channel (but don't have to).</p>
+<p>You can find out how many channels a morph shape animation has by retrieving a <a href="../../../api/classes/b3d__MorphShapes.html" class="api-ref"><code>MorphShapes</code></a> object from <strong>Mesh</strong> by calling <a href="../../../api/classes/b3d__Mesh.html#mem-public-GetMorphShapes" class="api-ref"><code>Mesh::GetMorphShapes</code></a>. Use <a href="../../../api/classes/b3d__MorphShapes.html#mem-public-GetChannelCount" class="api-ref"><code>MorphShapes::GetChannelCount</code></a> to get the channel count, and <a href="../../../api/classes/b3d__MorphShapes.html#mem-public-GetChannel" class="api-ref"><code>MorphShapes::GetChannel</code></a> to retrieve information about a channel in the form of <a href="../../../api/classes/b3d__MorphChannel.html" class="api-ref"><code>MorphChannel</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Assuming we have a mesh imported with morph shapes
+SPtr&lt;MorphShapes&gt; morphShapes = mesh-&gt;GetMorphShapes();
+
+u32 channelCount = morphShapes-&gt;GetChannelCount();
+B3D_LOG(Info, LogGeneric, &quot;Number of morph channels: {0}&quot;, channelCount);
+
+for(u32 i = 0; i &lt; channelCount; i++)
+{
+	SPtr&lt;MorphChannel&gt; channel = morphShapes-&gt;GetChannel(i);
+	B3D_LOG(Info, LogGeneric, &quot;Found morph channel: {0}&quot;, channel-&gt;GetName());
+}
+</code></pre><h1 id="mesh-culling">Mesh culling</h1>
+<p>Normally, when objects are about to be rendered, the system tries to detect if an object is in view of the camera or not. This ensures that the GPU doesn't waste time on objects that are certain not to be visible. For the purposes of culling the system uses an approximation of the mesh to be rendered, in the form of its bounding box. This is efficient because that bounding box can be pre-calculated, stored and then easily checked for visibility.</p>
+<p>But with animation the object is constantly transforming, and it is not efficient to re-calculate the bounding box with each new frame of the animation. The system then instead uses the same bounding box it would have used if the object is static. This means that if the animated object's mesh ever leaves the bounds of that box, the system could decide to cull the object, even though some part of it is still visible. This can result in noticeable graphical artifacts, but framework provides a way to fix the issue by providing your own bounds.</p>
+<p>By providing your own bounding box, you can ensure the box is large enough to cover the entire range of motion of the animation, so that mesh at no point can leave it. This ensures no incorrect culling will happen. To do this you must first enable custom bounds by calling <a href="../../../api/classes/b3d__Animation.html#mem-public-SetUseCustomBounds" class="api-ref"><code>Animation::SetUseCustomBounds</code></a>, followed by setting the actual bounds though <a href="../../../api/classes/b3d__Animation.html#mem-public-SetCustomBounds" class="api-ref"><code>Animation::SetCustomBounds</code></a>.</p>
+<pre class="code"><code class="language-cpp">animation-&gt;SetUseCustomBounds(true);
+
+AABox customBounds(Vector3(-1, -1, -1), Vector3(1, 1, 1));
+animation-&gt;SetCustomBounds(customBounds);
+
+AABox currentBounds = animation-&gt;GetCustomBounds();
+B3D_LOG(Info, LogGeneric, &quot;Custom bounds min: ({0}, {1}, {2})&quot;, currentBounds.GetMin().x, currentBounds.GetMin().y, currentBounds.GetMin().z);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

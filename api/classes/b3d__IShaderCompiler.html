@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::IShaderCompiler — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">IShaderCompiler</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--IShaderCompiler">
+		<code><span class="kw">virtual</span> ~IShaderCompiler() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Compile">
+		<code><span class="kw">virtual</span> Compile(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;source, <span class="kw">const</span> UnorderedMap&lt;String, String&gt; &amp;defines, ShadingLanguageFlags languages, <span class="kw">bool</span> compileVariations, SPtr&lt;Shader&gt; &amp;outShader) = 0 -&gt; ShaderCompilerResult</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Compile-1">
+		<code><span class="kw">virtual</span> Compile(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;source, <span class="kw">const</span> UnorderedMap&lt;String, String&gt; &amp;defines, ShadingLanguageFlags languages, <span class="kw">bool</span> compileVariations, SPtr&lt;render::Shader&gt; &amp;outShader) = 0 -&gt; ShaderCompilerResult</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CompileVariation">
+		<code><span class="kw">virtual</span> CompileVariation(<span class="kw">const</span> Shader &amp;shader, <span class="kw">const</span> ShaderVariationParameters &amp;variationParameters, ShadingLanguageFlag language, Variation &amp;inOutVariation) = 0 -&gt; ShaderCompilerResult</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CompileVariation-1">
+		<code><span class="kw">virtual</span> CompileVariation(<span class="kw">const</span> render::Shader &amp;shader, <span class="kw">const</span> ShaderVariationParameters &amp;variationParameters, ShadingLanguageFlag language, render::Variation &amp;inOutVariation) = 0 -&gt; ShaderCompilerResult</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Material.html">Material</a>
+				
+			
+			/ <span>IShaderCompiler</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">IShaderCompiler</code>
+			</h1>
+			
+			
+			<div class="description"><p>Interface used for compilers that transform a source file written in a higher level shading language into a <a class="type-ref" href="b3d__Shader.html">Shader</a> and shader variations usable by the engine.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--IShaderCompiler" class="member public method">
+	<h4 class="member-name">~IShaderCompiler</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~IShaderCompiler() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Compile" class="member public method">
+	<h4 class="member-name">Compile</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__ShaderCompilerResult.html">ShaderCompilerResult</a> Compile(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;source, <span class="kw">const</span> UnorderedMap&lt;String, String&gt; &amp;defines, ShadingLanguageFlags languages, <span class="kw">bool</span> compileVariations, SPtr&lt;<a class="type-ref" href="b3d__Shader.html">Shader</a>&gt; &amp;outShader) = 0</div>
+	<p class="brief">Compiles the shader from BSL and outputs a <a class="type-ref" href="b3d__Shader.html">Shader</a> object.</p>
+	<div class="description"><p>Depending on the
+parameter the shader variations will be compiled as well, or the shader will be empty and requires
+variations to be compiled on demand.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name used to identify the shader.</dd><dt>source</dt><dd>BSL source to compile.</dd><dt>defines</dt><dd>An optional set of defines to set during compilation.</dd><dt>languages</dt><dd>Low-level languages to compile individual variations for. Each language will result in another set of variations.</dd><dt>compileVariations</dt><dd>If true all shader variations will be compiled. If false, you must compile the variations on demand before use.</dd><dt>outShader</dt><dd><a class="type-ref" href="b3d__Shader.html">Shader</a> if the compilation is successful, null otherwise.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A result object containing an error message if not successful.</p>
+	
+</div><div id="mem-public-Compile-1" class="member public method">
+	<h4 class="member-name">Compile</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__ShaderCompilerResult.html">ShaderCompilerResult</a> Compile(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> String &amp;source, <span class="kw">const</span> UnorderedMap&lt;String, String&gt; &amp;defines, ShadingLanguageFlags languages, <span class="kw">bool</span> compileVariations, SPtr&lt;<a class="type-ref" href="b3d__render__Shader.html">render::Shader</a>&gt; &amp;outShader) = 0</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-CompileVariation" class="member public method">
+	<h4 class="member-name">CompileVariation</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__ShaderCompilerResult.html">ShaderCompilerResult</a> CompileVariation(<span class="kw">const</span> <a class="type-ref" href="b3d__Shader.html">Shader</a> &amp;shader, <span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variationParameters, <a class="type-ref" href="../enums/b3d__ShadingLanguageFlag.html">ShadingLanguageFlag</a> language, <a class="type-ref" href="b3d__Variation.html">Variation</a> &amp;inOutVariation) = 0</div>
+	<p class="brief">Compiles a particular shader variation.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>shader</dt><dd><a class="type-ref" href="b3d__Shader.html">Shader</a> for which to compile the variation.</dd><dt>variationParameters</dt><dd>Specific variation to compile.</dd><dt>language</dt><dd><a class="type-ref" href="../enums/b3d__Language.html">Language</a> to compile the variation for. Must be a single language, rather than a mask of multiple languages.</dd><dt>inOutVariation</dt><dd><a class="type-ref" href="b3d__Variation.html">Variation</a> on which to set the compiled data if successful.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> A result object containing an error message if not successful.</p>
+	
+</div><div id="mem-public-CompileVariation-1" class="member public method">
+	<h4 class="member-name">CompileVariation</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__ShaderCompilerResult.html">ShaderCompilerResult</a> CompileVariation(<span class="kw">const</span> <a class="type-ref" href="b3d__render__Shader.html">render::Shader</a> &amp;shader, <span class="kw">const</span> <a class="type-ref" href="b3d__ShaderVariationParameters.html">ShaderVariationParameters</a> &amp;variationParameters, <a class="type-ref" href="../enums/b3d__ShadingLanguageFlag.html">ShadingLanguageFlag</a> language, <a class="type-ref" href="b3d__render__Variation.html">render::Variation</a> &amp;inOutVariation) = 0</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

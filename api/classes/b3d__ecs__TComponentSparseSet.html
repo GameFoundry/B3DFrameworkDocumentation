@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ecs::TComponentSparseSet — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TComponentSparseSet</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-TComponentSparseSet-ComponentType--InPlaceDelete--PackedPageSize-">
+		<code>TComponentSparseSet&lt;ComponentType, InPlaceDelete, PackedPageSize&gt;()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TComponentSparseSet-ComponentType--InPlaceDelete--PackedPageSize-">
+		<code>~TComponentSparseSet&lt;ComponentType, InPlaceDelete, PackedPageSize&gt;() <span class="kw">override</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get">
+		<code>Get(Entity entity) -&gt; ComponentType &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Get-1">
+		<code>Get(Entity entity) <span class="kw">const</span> -&gt; <span class="kw">const</span> ComponentType &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ClearInvalid">
+		<code>ClearInvalid() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Swap">
+		<code>Swap(Entity lhs, Entity rhs) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reserve">
+		<code>Reserve(<span class="kw">u64</span> capacity) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Capacity">
+		<code>Capacity() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Shrink">
+		<code>Shrink() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Each">
+		<code>Each() -&gt; IteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Each-1">
+		<code>Each() <span class="kw">const</span> -&gt; ConstIteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReverseEach">
+		<code>ReverseEach() -&gt; ReverseIteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReverseEach-1">
+		<code>ReverseEach() <span class="kw">const</span> -&gt; ConstReverseIteratorRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cbegin">
+		<code>Cbegin() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin">
+		<code>Begin() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Begin-1">
+		<code>Begin() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Cend">
+		<code>Cend() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End">
+		<code>End() <span class="kw">const</span> -&gt; ConstIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-End-1">
+		<code>End() -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Crbegin">
+		<code>Crbegin() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rbegin">
+		<code>Rbegin() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rbegin-1">
+		<code>Rbegin() -&gt; ReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Crend">
+		<code>Crend() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rend">
+		<code>Rend() <span class="kw">const</span> -&gt; ConstReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Rend-1">
+		<code>Rend() -&gt; ReverseIterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-cbegin">
+		<code>cbegin() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin">
+		<code>begin() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-begin-1">
+		<code>begin() -&gt; iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-cend">
+		<code>cend() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end">
+		<code>end() <span class="kw">const</span> -&gt; const_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-end-1">
+		<code>end() -&gt; iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-crbegin">
+		<code>crbegin() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rbegin">
+		<code>rbegin() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rbegin-1">
+		<code>rbegin() -&gt; reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-crend">
+		<code>crend() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rend">
+		<code>rend() <span class="kw">const</span> -&gt; const_reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-rend-1">
+		<code>rend() -&gt; reverse_iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TSparseSet-DeletePolicy-">
+		<code>~TSparseSet&lt;DeletePolicy&gt;() <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDeletePolicy">
+		<code>GetDeletePolicy() <span class="kw">const</span> <span class="kw">override</span> -&gt; SparseSetDeletePolicy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFirstFreeElementPackedIndex">
+		<code>GetFirstFreeElementPackedIndex() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AddInternal">
+		<code>AddInternal(Entity entity, <span class="kw">bool</span> forceAddAtEnd) <span class="kw">override</span> -&gt; Iterator</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-ClearInternal">
+		<code>ClearInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-EraseInternal">
+		<code>EraseInternal(Entity entity) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-MoveOrSwapPayload">
+		<code>MoveOrSwapPayload(<span class="kw">u64</span> fromPackedIndex, <span class="kw">u64</span> toPackedIndex) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ShrinkComponentArray">
+		<code>ShrinkComponentArray(<span class="kw">u64</span> newComponentCount) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetOrCreateComponentPageFor">
+		<code>GetOrCreateComponentPageFor(<span class="kw">u64</span> packedComponentIndex) -&gt; ComponentType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetOrCreateComponentPointer">
+		<code>GetOrCreateComponentPointer(<span class="kw">u64</span> packedComponentIndex) -&gt; ComponentType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetComponentReference">
+		<code>GetComponentReference(<span class="kw">u64</span> packedComponentIndex) -&gt; ComponentType &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetComponentReference-1">
+		<code>GetComponentReference(<span class="kw">u64</span> packedComponentIndex) <span class="kw">const</span> -&gt; <span class="kw">const</span> ComponentType &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetComponentIndexWithinPage">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> GetComponentIndexWithinPage(<span class="kw">u64</span> packedComponentIndex) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetComponentPage">
+		<code><span class="kw">static</span> <span class="kw">constexpr</span> GetComponentPage(<span class="kw">u64</span> packedComponentIndex) -&gt; <span class="kw">u64</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mComponents">
+		<code>ComponentContainerType mComponents</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ECS.html">ECS</a>
+				
+			
+			/ <span>TComponentSparseSet</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ecs::TComponentSparseSet</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;typename ComponentType, bool InPlaceDelete = false, u64 PackedPageSize = 1024&gt;</code></div>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__ecs__TSparseSet.html">TSparseSet&lt;InPlaceDelete ? SparseSetDeletePolicy::InPlace : SparseSetDeletePolicy::SwapAndErase&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Storage used for storing components associated with entities.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>ComponentType</code></th><td><p><a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> of the component to store. <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> must not be empty.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>InPlaceDelete</code></th><td><p>If true, deletion of entities will not erase the entity, but rather just mark it as invalid. Space of invalid entities
+can be re-used, but iterating such storages is slower. Additionally sorting operations are limited when invalid
+entities are present in the storage.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>PackedPageSize</code></th><td><p>Size of a single payload page. In order to reduce the impact of array resize, payload array is split into pages of this size.</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-TComponentSparseSet-ComponentType--InPlaceDelete--PackedPageSize-" class="member public method">
+	<h4 class="member-name">TComponentSparseSet&lt;ComponentType, InPlaceDelete, PackedPageSize&gt;</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__TComponentSparseSet.html">TComponentSparseSet</a>&lt;ComponentType, InPlaceDelete, PackedPageSize&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TComponentSparseSet-ComponentType--InPlaceDelete--PackedPageSize-" class="member public method">
+	<h4 class="member-name">~TComponentSparseSet&lt;ComponentType, InPlaceDelete, PackedPageSize&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__ecs__TComponentSparseSet.html">TComponentSparseSet</a>&lt;ComponentType, InPlaceDelete, PackedPageSize&gt;() <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Get" class="member public method">
+	<h4 class="member-name">Get</h4>
+	<div class="member-signature">ComponentType &amp;Get(Entity entity)</div>
+	<p class="brief">Returns the component value for the specified entity.</p>
+	<div class="description"><p>Caller must ensure storage contains the entity.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Get-1" class="member public method">
+	<h4 class="member-name">Get</h4>
+	<div class="member-signature"><span class="kw">const</span> ComponentType &amp;Get(Entity entity) <span class="kw">const</span></div>
+	<p class="brief">Returns the component value for the specified entity.</p>
+	<div class="description"><p>Caller must ensure storage contains the entity.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear() <span class="kw">override</span></div>
+	<p class="brief">Removes everything from the set and clears the internal arrays.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ClearInvalid" class="member public method">
+	<h4 class="member-name">ClearInvalid</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearInvalid() <span class="kw">override</span></div>
+	<p class="brief">Removes all invalid entities from the set.</p>
+	<div class="description"><p>Only relevant for sets using in-place deletion policy.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Swap" class="member public method">
+	<h4 class="member-name">Swap</h4>
+	<div class="member-signature"><span class="kw">void</span> Swap(Entity lhs, Entity rhs) <span class="kw">override</span></div>
+	<p class="brief">Swaps the location of the provided entities in the packed array, as well as the relevant payload (data associated with the entities), if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Reserve" class="member public method">
+	<h4 class="member-name">Reserve</h4>
+	<div class="member-signature"><span class="kw">void</span> Reserve(<span class="kw">u64</span> capacity) <span class="kw">override</span></div>
+	<p class="brief">Reserves internal memory in order to fit
+entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Capacity" class="member public method">
+	<h4 class="member-name">Capacity</h4>
+	<div class="member-signature"><span class="kw">u64</span> Capacity() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns how many entries can fit into the internal memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Shrink" class="member public method">
+	<h4 class="member-name">Shrink</h4>
+	<div class="member-signature"><span class="kw">void</span> Shrink() <span class="kw">override</span></div>
+	<p class="brief">Shrinks the memory use of the set to accomodate the currently assigned entries, without any reserve for new entries.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Each" class="member public method">
+	<h4 class="member-name">Each</h4>
+	<div class="member-signature">IteratorRange Each()</div>
+	<p class="brief">Allows easy iteration over all components using a range for loop.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Each-1" class="member public method">
+	<h4 class="member-name">Each</h4>
+	<div class="member-signature">ConstIteratorRange Each() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReverseEach" class="member public method">
+	<h4 class="member-name">ReverseEach</h4>
+	<div class="member-signature">ReverseIteratorRange ReverseEach()</div>
+	<p class="brief">Allows easy iteration over all components using a range for loop, in reverse order.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReverseEach-1" class="member public method">
+	<h4 class="member-name">ReverseEach</h4>
+	<div class="member-signature">ConstReverseIteratorRange ReverseEach() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cbegin" class="member public method">
+	<h4 class="member-name">Cbegin</h4>
+	<div class="member-signature">ConstIterator Cbegin() <span class="kw">const</span></div>
+	<p class="brief">Iterator to the first component in the storage.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Begin" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">ConstIterator Begin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Begin-1" class="member public method">
+	<h4 class="member-name">Begin</h4>
+	<div class="member-signature">Iterator Begin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Cend" class="member public method">
+	<h4 class="member-name">Cend</h4>
+	<div class="member-signature">ConstIterator Cend() <span class="kw">const</span></div>
+	<p class="brief">Iterator past the last component in the storage.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-End" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">ConstIterator End() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-End-1" class="member public method">
+	<h4 class="member-name">End</h4>
+	<div class="member-signature">Iterator End()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Crbegin" class="member public method">
+	<h4 class="member-name">Crbegin</h4>
+	<div class="member-signature">ConstReverseIterator Crbegin() <span class="kw">const</span></div>
+	<p class="brief">Iterator to the last component in the storage, for reverse iteration.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rbegin" class="member public method">
+	<h4 class="member-name">Rbegin</h4>
+	<div class="member-signature">ConstReverseIterator Rbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rbegin-1" class="member public method">
+	<h4 class="member-name">Rbegin</h4>
+	<div class="member-signature">ReverseIterator Rbegin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Crend" class="member public method">
+	<h4 class="member-name">Crend</h4>
+	<div class="member-signature">ConstReverseIterator Crend() <span class="kw">const</span></div>
+	<p class="brief">Iterator to before the first component in the storage, for reverse iteration.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rend" class="member public method">
+	<h4 class="member-name">Rend</h4>
+	<div class="member-signature">ConstReverseIterator Rend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Rend-1" class="member public method">
+	<h4 class="member-name">Rend</h4>
+	<div class="member-signature">ReverseIterator Rend()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-cbegin" class="member public method">
+	<h4 class="member-name">cbegin</h4>
+	<div class="member-signature">const_iterator cbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">const_iterator begin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-begin-1" class="member public method">
+	<h4 class="member-name">begin</h4>
+	<div class="member-signature">iterator begin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-cend" class="member public method">
+	<h4 class="member-name">cend</h4>
+	<div class="member-signature">const_iterator cend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">const_iterator end() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-end-1" class="member public method">
+	<h4 class="member-name">end</h4>
+	<div class="member-signature">iterator end()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-crbegin" class="member public method">
+	<h4 class="member-name">crbegin</h4>
+	<div class="member-signature">const_reverse_iterator crbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rbegin" class="member public method">
+	<h4 class="member-name">rbegin</h4>
+	<div class="member-signature">const_reverse_iterator rbegin() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rbegin-1" class="member public method">
+	<h4 class="member-name">rbegin</h4>
+	<div class="member-signature">reverse_iterator rbegin()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-crend" class="member public method">
+	<h4 class="member-name">crend</h4>
+	<div class="member-signature">const_reverse_iterator crend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rend" class="member public method">
+	<h4 class="member-name">rend</h4>
+	<div class="member-signature">const_reverse_iterator rend() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-rend-1" class="member public method">
+	<h4 class="member-name">rend</h4>
+	<div class="member-signature">reverse_iterator rend()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public--TSparseSet-DeletePolicy-" class="member public method">
+	<h4 class="member-name">~TSparseSet&lt;DeletePolicy&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__ecs__TSparseSet.html">TSparseSet</a>&lt;DeletePolicy&gt;() <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDeletePolicy" class="member public method">
+	<h4 class="member-name">GetDeletePolicy</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html">SparseSetDeletePolicy</a> GetDeletePolicy() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns the current delete policy.</p>
+	<div class="description"><p>See <a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html">SparseSetDeletePolicy</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFirstFreeElementPackedIndex" class="member public method">
+	<h4 class="member-name">GetFirstFreeElementPackedIndex</h4>
+	<div class="member-signature"><span class="kw">u64</span> GetFirstFreeElementPackedIndex() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">When using in-place deletion policy returns the packed index to the first invalid element.</p>
+	<div class="description"><p>When using swap-only deletion policy returns the number of valid entities in the set.
+Not relevant if using swap-and-erase deletion policy.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-AddInternal" class="member protected method">
+	<h4 class="member-name">AddInternal</h4>
+	<div class="member-signature">Iterator AddInternal(Entity entity, <span class="kw">bool</span> forceAddAtEnd) <span class="kw">override</span></div>
+	<p class="brief">Adds a new entity to the set.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>entity</dt><dd>Entity to add.</dd><dt>forceAddAtEnd</dt><dd>Only relevant when using in-place deletion policy. When true it will add an entity at the end of the packaged data array,
+rather than re-using the first available invalid entity entry.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Iterator to the added entity.</p>
+	
+</div><div id="mem-protected-ClearInternal" class="member protected method">
+	<h4 class="member-name">ClearInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> ClearInternal()</div>
+	<p class="brief">Same as <a class="type-ref" href="b3d__ecs__SparseSet.html#mem-protected-ClearInternal">SparseSet::ClearInternal</a> but also resets the free list head.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-EraseInternal" class="member private method">
+	<h4 class="member-name">EraseInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> EraseInternal(Entity entity) <span class="kw">override</span></div>
+	<p class="brief">Removed an entity from the sparse set.</p>
+	<div class="description"><p>Entity must be a part of the sparse set.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-MoveOrSwapPayload" class="member private method">
+	<h4 class="member-name">MoveOrSwapPayload</h4>
+	<div class="member-signature"><span class="kw">void</span> MoveOrSwapPayload(<span class="kw">u64</span> fromPackedIndex, <span class="kw">u64</span> toPackedIndex)</div>
+	<p class="brief">Moves the component from
+to .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-ShrinkComponentArray" class="member private method">
+	<h4 class="member-name">ShrinkComponentArray</h4>
+	<div class="member-signature"><span class="kw">void</span> ShrinkComponentArray(<span class="kw">u64</span> newComponentCount)</div>
+	<p class="brief">Destroys any excess pages, as long as the internal contain can fit .</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetOrCreateComponentPageFor" class="member private method">
+	<h4 class="member-name">GetOrCreateComponentPageFor</h4>
+	<div class="member-signature">ComponentType *GetOrCreateComponentPageFor(<span class="kw">u64</span> packedComponentIndex)</div>
+	<p class="brief">Returns a page in which to store the component with the specified index at.</p>
+	<div class="description"><p>Internally allocates a page for
+the provided index if one doesn't exist.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetOrCreateComponentPointer" class="member private method">
+	<h4 class="member-name">GetOrCreateComponentPointer</h4>
+	<div class="member-signature">ComponentType *GetOrCreateComponentPointer(<span class="kw">u64</span> packedComponentIndex)</div>
+	<p class="brief">Returns a pointer to store the component with the specified index at.</p>
+	<div class="description"><p>Internally allocates a page for
+the provided index if one doesn't exist.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetComponentReference" class="member private method">
+	<h4 class="member-name">GetComponentReference</h4>
+	<div class="member-signature">ComponentType &amp;GetComponentReference(<span class="kw">u64</span> packedComponentIndex)</div>
+	<p class="brief">Returns a reference to store the component with the specified index at.</p>
+	<div class="description"><p>Internally allocates a page for
+the provided index if one doesn't exist.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetComponentReference-1" class="member private method">
+	<h4 class="member-name">GetComponentReference</h4>
+	<div class="member-signature"><span class="kw">const</span> ComponentType &amp;GetComponentReference(<span class="kw">u64</span> packedComponentIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns a reference to store the component with the specified index at.</p>
+	<div class="description"><p>Internally allocates a page for
+the provided index if one doesn't exist.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetComponentIndexWithinPage" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GetComponentIndexWithinPage</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="kw">u64</span> GetComponentIndexWithinPage(<span class="kw">u64</span> packedComponentIndex)</div>
+	<p class="brief">Converts a global packed component index, into an index that's local to the page.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetComponentPage" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>GetComponentPage</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">constexpr</span> <span class="kw">u64</span> GetComponentPage(<span class="kw">u64</span> packedComponentIndex)</div>
+	<p class="brief">Converts a global packed component index, into a page index.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mComponents" class="member private field">
+	<h4 class="member-name">mComponents</h4>
+	<div class="member-signature">ComponentContainerType mComponents</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

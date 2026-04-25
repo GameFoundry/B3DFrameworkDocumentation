@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::Texture — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Texture</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Texture-2">
+		<code>Texture() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-WriteData">
+		<code>WriteData(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;data, <span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0, <span class="kw">bool</span> discardEntireBuffer = <span class="kw">false</span>) -&gt; TAsyncOp&lt;<span class="kw">void</span>&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadData">
+		<code>ReadData(<span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;data, <span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0) -&gt; TAsyncOp&lt;<span class="kw">void</span>&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadData-1">
+		<code>ReadData(<span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0) -&gt; TAsyncOp&lt;SPtr&lt;PixelData&gt;&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReadCachedData">
+		<code>ReadCachedData(PixelData &amp;data, <span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProperties">
+		<code>GetProperties() <span class="kw">const</span> -&gt; <span class="kw">const</span> TextureProperties &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> TextureCreateInformation &amp;createInformation) -&gt; HTexture</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateShared">
+		<code><span class="kw">static</span> CreateShared(<span class="kw">const</span> TextureCreateInformation &amp;createInformation) -&gt; SPtr&lt;Texture&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CreateEmpty">
+		<code><span class="kw">static</span> CreateEmpty() -&gt; SPtr&lt;Texture&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Texture">
+		<code>Texture(<span class="kw">const</span> TextureCreateInformation &amp;createInformation, <span class="kw">const</span> SPtr&lt;PixelData&gt; &amp;pixelData)</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Texture-1">
+		<code>Texture(<span class="kw">const</span> TextureCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxy">
+		<code>CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;render::RenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CalculateSize">
+		<code>CalculateSize() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateCpuBuffers">
+		<code>CreateCpuBuffers() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateCpuBuffers">
+		<code>UpdateCpuBuffers(<span class="kw">u32</span> subresourceIdx, <span class="kw">const</span> PixelData &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mCPUSubresourceData">
+		<code>Vector&lt;SPtr&lt;PixelData&gt;&gt; mCPUSubresourceData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mProperties">
+		<code>TextureProperties mProperties</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInitData">
+		<code>SPtr&lt;PixelData&gt; mInitData</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Image.html">Image</a>
+				
+			
+			/ <span>Texture</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">Texture</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Resource.html">Resource</a>
+				
+			</div>
+			
+			<div class="description"><p>Abstract class representing a texture.</p>
+<p>Specific render systems have their own <a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> implementations. Internally
+represented as one or more surfaces with pixels in a certain number of dimensions, backed by a hardware buffer.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-Texture-2" class="member public method">
+	<h4 class="member-name">Texture</h4>
+	<div class="member-signature">Texture() = default</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-WriteData" class="member public method">
+	<h4 class="member-name">WriteData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;<span class="kw">void</span>&gt; WriteData(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;data, <span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0, <span class="kw">bool</span> discardEntireBuffer = <span class="kw">false</span>)</div>
+	<p class="brief">Updates the texture with new data.</p>
+	<div class="description"><p>Provided data buffer will be locked until the operation completes.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Pixel data to write. User must ensure it is in format and size compatible with
+the texture.</dd><dt>face</dt><dd><a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> face to write to.</dd><dt>mipLevel</dt><dd>Mipmap level to write to.</dd><dt>discardEntireBuffer</dt><dd>When true the existing contents of the resource you are updating will be
+discarded. This can make the operation faster. <a class="type-ref" href="b3d__Resources.html">Resources</a> with certain buffer
+types might require this flag to be in a specific state otherwise the operation
+will fail.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Async operation object you can use to track operation completion.</p>
+	
+</div><div id="mem-public-ReadData" class="member public method">
+	<h4 class="member-name">ReadData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;<span class="kw">void</span>&gt; ReadData(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;data, <span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0)</div>
+	<p class="brief">Reads internal texture data to the provided previously allocated buffer.</p>
+	<div class="description"><p>Provided data buffer will be locked
+until the operation completes.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Pre-allocated buffer of proper size and format where data will be read to. You can use
+TextureProperties::allocBuffer() to allocate a buffer of a correct format and size.</dd><dt>face</dt><dd><a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> face to read from.</dd><dt>mipLevel</dt><dd>Mipmap level to read from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Async operation object you can use to track operation completion.</p>
+	
+</div><div id="mem-public-ReadData-1" class="member public method">
+	<h4 class="member-name">ReadData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TAsyncOp.html">TAsyncOp</a>&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; ReadData(<span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0)</div>
+	<p class="brief">Reads internal texture data into a newly allocated buffer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>face</dt><dd><a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> face to read from.</dd><dt>mipLevel</dt><dd>Mipmap level to read from.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Async operation object that will contain the buffer with the data once the operation
+completes.</p>
+	
+</div><div id="mem-public-ReadCachedData" class="member public method">
+	<h4 class="member-name">ReadCachedData</h4>
+	<div class="member-signature"><span class="kw">void</span> ReadCachedData(<a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;data, <span class="kw">u32</span> face = 0, <span class="kw">u32</span> mipLevel = 0)</div>
+	<p class="brief">Reads data from the cached system memory texture buffer into the provided buffer.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>data</dt><dd>Pre-allocated buffer of proper size and format where data will be read to. You can use
+TextureProperties::allocBuffer() to allocate a buffer of a correct format and size.</dd><dt>face</dt><dd><a class="type-ref" href="b3d__Texture.html#mem-protected-Texture">Texture</a> face to read from.</dd><dt>mipLevel</dt><dd>Mipmap level to read from.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetProperties" class="member public method">
+	<h4 class="member-name">GetProperties</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TextureProperties.html">TextureProperties</a> &amp;GetProperties() <span class="kw">const</span></div>
+	<p class="brief">Returns properties that contain information about the texture.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> HTexture Create(<span class="kw">const</span> <a class="type-ref" href="b3d__TextureCreateInformation.html">TextureCreateInformation</a> &amp;createInformation)</div>
+	<p class="brief">Creates a new texture.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>createInformation</dt><dd>Description of the texture to create.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-CreateShared" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateShared</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; CreateShared(<span class="kw">const</span> <a class="type-ref" href="b3d__TextureCreateInformation.html">TextureCreateInformation</a> &amp;createInformation)</div>
+	<p class="brief">Same as <a class="type-ref" href="b3d__Texture.html#mem-public-Create">Create</a>() excepts it creates a pointer to the texture instead of a texture handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CreateEmpty" class="member internal method">
+	<h4 class="member-name"><span class="tag">static</span>CreateEmpty</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__Texture.html">Texture</a>&gt; CreateEmpty()</div>
+	<p class="brief">Creates an empty texture with default parameters.</p>
+	<div class="description"><p>Requires an explicit call to <a class="type-ref" href="b3d__Texture.html#mem-protected-Initialize">Initialize</a>() before use. Primarily intended for deserialization.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-Texture" class="member protected method">
+	<h4 class="member-name">Texture</h4>
+	<div class="member-signature">Texture(<span class="kw">const</span> <a class="type-ref" href="b3d__TextureCreateInformation.html">TextureCreateInformation</a> &amp;createInformation, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; &amp;pixelData)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-Texture-1" class="member protected method">
+	<h4 class="member-name">Texture</h4>
+	<div class="member-signature">Texture(<span class="kw">const</span> <a class="type-ref" href="b3d__TextureCreateInformation.html">TextureCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Initialize" class="member protected method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderProxy" class="member protected method">
+	<h4 class="member-name">CreateRenderProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates an object that contains render thread specific data and methods for this object.</p>
+	<div class="description"><p>Can be null if such
+object is not required.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CalculateSize" class="member protected method">
+	<h4 class="member-name">CalculateSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> CalculateSize() <span class="kw">const</span></div>
+	<p class="brief">Calculates the size of the texture, in bytes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-CreateCpuBuffers" class="member protected method">
+	<h4 class="member-name">CreateCpuBuffers</h4>
+	<div class="member-signature"><span class="kw">void</span> CreateCpuBuffers()</div>
+	<p class="brief">Creates buffers used for caching of CPU texture data.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-UpdateCpuBuffers" class="member protected method">
+	<h4 class="member-name">UpdateCpuBuffers</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateCpuBuffers(<span class="kw">u32</span> subresourceIdx, <span class="kw">const</span> <a class="type-ref" href="b3d__PixelData.html">PixelData</a> &amp;data)</div>
+	<p class="brief">Updates the cached CPU buffers with new data.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mCPUSubresourceData" class="member protected field">
+	<h4 class="member-name">mCPUSubresourceData</h4>
+	<div class="member-signature">Vector&lt;SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt;&gt; mCPUSubresourceData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mProperties" class="member protected field">
+	<h4 class="member-name">mProperties</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TextureProperties.html">TextureProperties</a> mProperties</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mInitData" class="member protected field">
+	<h4 class="member-name">mInitData</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__PixelData.html">PixelData</a>&gt; mInitData</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playing audio — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="00_importingAudio.html">Importing audio</a></li>
+	<li class="active"><a href="01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Playing audio</h1>
+		<p>To play an audio clip create an <a href="../../../api/classes/b3d__AudioSource.html" class="api-ref"><code>AudioSource</code></a> component.</p>
+<pre class="code"><code class="language-cpp">HSceneObject audioSourceSceneObject = SceneObject::Create(&quot;Audio source&quot;);
+HAudioSource audioSource = audioSourceSceneObject-&gt;AddComponent&lt;AudioSource&gt;();
+</code></pre><p>Each audio source can have a single <strong>AudioClip</strong> associated with it. Attach the clip to the source by calling <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetClip" class="api-ref"><code>AudioSource::SetClip</code></a>.</p>
+<pre class="code"><code class="language-cpp">HAudioClip audioClip = GetImporter().Import&lt;AudioClip&gt;(&quot;myAudioClip.ogg&quot;);
+
+audioSource-&gt;SetClip(audioClip);
+</code></pre><p>Once the clip has been assigned, you can control playback through these methods:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__AudioSource.html#mem-public-Play" class="api-ref"><code>AudioSource::Play</code></a> - Starts playing the assigned audio clip. If playback is currently stopped, it starts playback from the clip beginning. If paused, playback is resumed from the point it was paused.</li>
+<li><a href="../../../api/classes/b3d__AudioSource.html#mem-public-Stop" class="api-ref"><code>AudioSource::Stop</code></a> - Stops playing the assigned audio clip.</li>
+<li><a href="../../../api/classes/b3d__AudioSource.html#mem-public-Pause" class="api-ref"><code>AudioSource::Pause</code></a> - Pauses playing the assigned audio clip, allowing you to later resume it with a call to <strong>AudioSource::Play()</strong>.</li>
+</ul>
+<pre class="code"><code class="language-cpp">audioSource-&gt;Play();
+</code></pre><p>You can also control playback by enabling or disabling the scene object the component is attached to. Disabling the scene object will stop any playback.</p>
+<pre class="code"><code class="language-cpp">// Stops playback on any audio source components attached to the scene object
+audioSourceSceneObject-&gt;SetActive(false);
+</code></pre><p>When enabling a scene object, you can tell the audio source component to automatically start playback of its assigned clip by enabling the option through <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetPlayOnStart" class="api-ref"><code>AudioSource::SetPlayOnStart</code></a>.</p>
+<pre class="code"><code class="language-cpp">// When the scene object this component is attached to is enabled, playback will start automatically
+// Otherwise you must call Play() manually
+audioSource-&gt;SetPlayOnStart(true);
+
+// Starts playback
+audioSourceSceneObject-&gt;SetActive(true);
+</code></pre><p>Query current playback state with <a href="../../../api/classes/b3d__AudioSource.html#mem-public-GetState" class="api-ref"><code>AudioSource::GetState</code></a>:</p>
+<pre class="code"><code class="language-cpp">AudioSourceState state = audioSource-&gt;GetState();
+
+if (state == AudioSourceState::Playing)
+	B3D_LOG(Info, LogAudio, &quot;Audio is playing&quot;);
+else if (state == AudioSourceState::Paused)
+	B3D_LOG(Info, LogAudio, &quot;Audio is paused&quot;);
+else if (state == AudioSourceState::Stopped)
+	B3D_LOG(Info, LogAudio, &quot;Audio is stopped&quot;);
+</code></pre><p>This is all you need to play basic audio clips. But let's investigate a few more options that let you control the audio in more detail.</p>
+<h1 id="volume">Volume</h1>
+<p>Control the volume of the audio source through <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetVolume" class="api-ref"><code>AudioSource::SetVolume</code></a>. The provided value ranges from 0 to 1.</p>
+<pre class="code"><code class="language-cpp">// Set at half volume
+audioSource-&gt;SetVolume(0.5f);
+</code></pre><p>Query current volume:</p>
+<pre class="code"><code class="language-cpp">float currentVolume = audioSource-&gt;GetVolume();
+</code></pre><h1 id="pitch">Pitch</h1>
+<p>Control pitch through <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetPitch" class="api-ref"><code>AudioSource::SetPitch</code></a> by providing a pitch multiplier. Values larger than 1 yield a higher pitch, while values smaller than 1 yield a lower pitch.</p>
+<pre class="code"><code class="language-cpp">// Increase pitch 100%
+audioSource-&gt;SetPitch(2.0f);
+
+// Decrease pitch by 50% (from default)
+audioSource-&gt;SetPitch(0.5f);
+</code></pre><p>Query current pitch:</p>
+<pre class="code"><code class="language-cpp">float currentPitch = audioSource-&gt;GetPitch();
+</code></pre><h1 id="seeking">Seeking</h1>
+<p>Seek to a specific position within the currently assigned audio clip by calling <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetTime" class="api-ref"><code>AudioSource::SetTime</code></a>. It accepts a time in seconds. If the clip is currently playing, playback will skip to the provided time. If the clip is currently paused, it will resume from the provided time the next time <strong>AudioSource::Play()</strong> is called.</p>
+<pre class="code"><code class="language-cpp">// Seek to 30 seconds
+audioSource-&gt;SetTime(30.0f);
+</code></pre><p>Query current playback time:</p>
+<pre class="code"><code class="language-cpp">float currentTime = audioSource-&gt;GetTime();
+</code></pre><h1 id="loop">Loop</h1>
+<p>By default, when playback reaches the end of the current audio clip, playback will end. You can ensure playback loops instead by calling <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetIsLooping" class="api-ref"><code>AudioSource::SetIsLooping</code></a>.</p>
+<pre class="code"><code class="language-cpp">// When playback reaches the end, loop back to start
+audioSource-&gt;SetIsLooping(true);
+</code></pre><p>Check if looping is enabled:</p>
+<pre class="code"><code class="language-cpp">bool isLooping = audioSource-&gt;GetIsLooping();
+</code></pre><h1 id="priority">Priority</h1>
+<p>When more audio sources are playing than supported by the hardware, some might be disabled. By setting a higher priority, the audio source is guaranteed to be disabled after sources with lower priority.</p>
+<pre class="code"><code class="language-cpp">// Set high priority
+audioSource-&gt;SetPriority(100);
+
+// Query current priority
+u32 priority = audioSource-&gt;GetPriority();
+</code></pre><h1 id="3d-sounds">3D sounds</h1>
+<p>If an <strong>AudioClip</strong> has been marked as 3D sound (as described in the previous chapter), sound playback will be influenced by the position and velocity of the scene object the <strong>AudioSource</strong> component is attached to. Such sounds will sound differently depending on their distance from the listener (among other properties). This ensures sounds feel realistic as the player walks around the level (sounding quieter when far away, or using surround to project the sound behind the player).</p>
+<p>3D sounds only work if there is a listener defined in the scene.</p>
+<h2 id="listener">Listener</h2>
+<p>Listener provides a reference point used for 3D sound effects. It is represented with an <a href="../../../api/classes/b3d__AudioListener.html" class="api-ref"><code>AudioListener</code></a> component. It requires no additional properties aside from being present in the scene.</p>
+<pre class="code"><code class="language-cpp">HSceneObject audioListenerSceneObject = SceneObject::Create(&quot;Audio listener&quot;);
+audioListenerSceneObject-&gt;AddComponent&lt;AudioListener&gt;();
+</code></pre><p>Normally you want to attach this component to a scene object representing your player or the player's camera. The listener's position and orientation are automatically updated based on its scene object's transform.</p>
+<h2 id="attenuation">Attenuation</h2>
+<p>Attenuation determines how quickly audio volume drops off as the listener moves further from the audio source. Change it through <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetAttenuation" class="api-ref"><code>AudioSource::SetAttenuation</code></a>. Higher values mean the sound attenuates more quickly with distance.</p>
+<p>You can further control attenuation by setting <a href="../../../api/classes/b3d__AudioSource.html#mem-public-SetMinDistance" class="api-ref"><code>AudioSource::SetMinDistance</code></a>. If the listener is closer to the source than the minimum distance, the audio will play at full volume. This ensures the effect of attenuation can be avoided when the listener is close to the source.</p>
+<pre class="code"><code class="language-cpp">// Normal attenuation
+audioSource-&gt;SetAttenuation(1.0f);
+
+// Attenuation starts at distance of 2 units
+audioSource-&gt;SetMinDistance(2.0f);
+</code></pre><p>Query attenuation settings:</p>
+<pre class="code"><code class="language-cpp">float attenuation = audioSource-&gt;GetAttenuation();
+float minDistance = audioSource-&gt;GetMinDistance();
+</code></pre><h1 id="global-controls">Global controls</h1>
+<p>Audio options can also be controlled globally through the <a href="../../../api/classes/b3d__Audio.html" class="api-ref"><code>Audio</code></a> system, accessible through <a href="../../../api/groups/Audio.html#fn-GetAudio" class="api-ref"><code>GetAudio</code></a>.</p>
+<p>Change audio volume globally by calling <a href="../../../api/classes/b3d__Audio.html#mem-public-SetVolume" class="api-ref"><code>Audio::SetVolume</code></a>:</p>
+<pre class="code"><code class="language-cpp">// Mute all sounds
+GetAudio().SetVolume(0.0f);
+
+// Restore volume
+GetAudio().SetVolume(1.0f);
+
+// Query current global volume
+float globalVolume = GetAudio().GetVolume();
+</code></pre><p>Pause or unpause all sounds globally by calling <a href="../../../api/classes/b3d__Audio.html#mem-public-SetPaused" class="api-ref"><code>Audio::SetPaused</code></a>:</p>
+<pre class="code"><code class="language-cpp">// Pause all sounds
+GetAudio().SetPaused(true);
+
+// Resume all sounds
+GetAudio().SetPaused(false);
+
+// Check if globally paused
+bool isPaused = GetAudio().IsPaused();
+</code></pre><h1 id="direct-clip-playback">Direct clip playback</h1>
+<p>Sometimes you do not need all the features offered by the <strong>AudioSource</strong> component, and just want to play a sound with no extra options. In that case, you can call <a href="../../../api/classes/b3d__Audio.html#mem-public-Play" class="api-ref"><code>Audio::Play</code></a> and provide it with an <strong>AudioClip</strong> to play. The clip will play at the provided volume and position. It will stop once it ends (no looping), and you won't have any control over its playback once it starts.</p>
+<pre class="code"><code class="language-cpp">// Play at default position and volume
+GetAudio().Play(audioClip);
+
+// Play at specific position with custom volume
+GetAudio().Play(audioClip, Vector3(10.0f, 0.0f, 5.0f), 0.8f);
+</code></pre><h1 id="device-enumeration-and-switching">Device enumeration and switching</h1>
+<p>If the user has multiple audio devices, you can use the <strong>Audio</strong> system to enumerate through them and switch which device you wish to output to.</p>
+<p>To retrieve a list of all devices, call <a href="../../../api/classes/b3d__Audio.html#mem-public-GetAllDevices" class="api-ref"><code>Audio::GetAllDevices</code></a>. This will return a set of <a href="../../../api/classes/b3d__AudioDevice.html" class="api-ref"><code>AudioDevice</code></a> objects, which contain unique names for all the output devices.</p>
+<p>To switch the active device, call <a href="../../../api/classes/b3d__Audio.html#mem-public-SetActiveDevice" class="api-ref"><code>Audio::SetActiveDevice</code></a>.</p>
+<p>To retrieve the default audio device (the one the user selected in the operating system), call <a href="../../../api/classes/b3d__Audio.html#mem-public-GetDefaultDevice" class="api-ref"><code>Audio::GetDefaultDevice</code></a>.</p>
+<pre class="code"><code class="language-cpp">// Enumerate devices and choose the second one available if present
+const Vector&lt;AudioDevice&gt;&amp; devices = GetAudio().GetAllDevices();
+if (devices.size() &gt; 1)
+	GetAudio().SetActiveDevice(devices[1]);
+
+// Get current active device
+AudioDevice activeDevice = GetAudio().GetActiveDevice();
+B3D_LOG(Info, LogAudio, &quot;Active device: {0}&quot;, activeDevice.Name);
+
+// Get default device
+AudioDevice defaultDevice = GetAudio().GetDefaultDevice();
+B3D_LOG(Info, LogAudio, &quot;Default device: {0}&quot;, defaultDevice.Name);
+</code></pre>
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GizmoDrawing — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GizmoDrawing</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GizmoDrawing">
+		<code>GizmoDrawing()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartGizmo">
+		<code>StartGizmo(<span class="kw">const</span> SPtr&lt;SceneGizmos&gt; &amp;gizmoManager, <span class="kw">const</span> HSceneObject &amp;gizmoParent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndGizmo">
+		<code>EndGizmo() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetColor">
+		<code>SetColor(<span class="kw">const</span> Color &amp;color) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetTransform">
+		<code>SetTransform(<span class="kw">const</span> Matrix4 &amp;transform) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPickable">
+		<code>SetPickable(<span class="kw">bool</span> pickable) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetColor">
+		<code>GetColor() <span class="kw">const</span> -&gt; Color</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTransform">
+		<code>GetTransform() <span class="kw">const</span> -&gt; Matrix4</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawCube">
+		<code>DrawCube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawSphere">
+		<code>DrawSphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawCone">
+		<code>DrawCone(<span class="kw">const</span> Vector3 &amp;basePosition, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawDisc">
+		<code>DrawDisc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireCube">
+		<code>DrawWireCube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireSphere">
+		<code>DrawWireSphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireHemisphere">
+		<code>DrawWireHemisphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireCapsule">
+		<code>DrawWireCapsule(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> height, <span class="kw">float</span> radius) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireCone">
+		<code>DrawWireCone(<span class="kw">const</span> Vector3 &amp;basePosition, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawLine">
+		<code>DrawLine(<span class="kw">const</span> Vector3 &amp;start, <span class="kw">const</span> Vector3 &amp;end) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawLineList">
+		<code>DrawLineList(<span class="kw">const</span> Vector&lt;Vector3&gt; &amp;linePoints) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireDisc">
+		<code>DrawWireDisc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireArc">
+		<code>DrawWireArc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, Degree startAngle, Degree amountAngle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawWireMesh">
+		<code>DrawWireMesh(<span class="kw">const</span> SPtr&lt;MeshData&gt; &amp;meshData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawFrustum">
+		<code>DrawFrustum(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> aspect, Degree FOV, <span class="kw">float</span> nearPlane, <span class="kw">float</span> farPlane) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawIcon">
+		<code>DrawIcon(Vector3 position, HSpriteImage image, <span class="kw">bool</span> fixedScale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DrawText">
+		<code>DrawText(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> String &amp;text, <span class="kw">const</span> HFont &amp;font, <span class="kw">float</span> fontSize = 16.F) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; T &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InstancePtr">
+		<code><span class="kw">static</span> InstancePtr() -&gt; T *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsStarted">
+		<code><span class="kw">static</span> IsStarted() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--Module-T-">
+		<code><span class="kw">virtual</span> ~Module&lt;T&gt;() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnStartUp">
+		<code><span class="kw">virtual</span> OnStartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-OnShutDown">
+		<code><span class="kw">virtual</span> OnShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-InstanceInternal">
+		<code><span class="kw">static</span> InstanceInternal() -&gt; T *&amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsDestroyed">
+		<code><span class="kw">static</span> IsDestroyed() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-IsStartedUp">
+		<code><span class="kw">static</span> IsStartedUp() -&gt; <span class="kw">bool</span> &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mGizmoManager">
+		<code>SPtr&lt;SceneGizmos&gt; mGizmoManager</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mColor">
+		<code>Color mColor</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTransform">
+		<code>Matrix4 mTransform</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mActiveSceneObject">
+		<code>HSceneObject mActiveSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPickable">
+		<code><span class="kw">bool</span> mPickable</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mTransformDirty">
+		<code><span class="kw">bool</span> mTransformDirty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mColorDirty">
+		<code><span class="kw">bool</span> mColorDirty</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene-Editor.html">Scene</a>
+				
+			
+			/ <span>GizmoDrawing</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GizmoDrawing</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Module.html">Module&lt;GizmoDrawing&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Provides easy access to the rendering of gizmo elements.</p>
+<p>Gizmos are icons and 3D objects usually rendered in scene view
+for various visualization purposes (for example a <a class="type-ref" href="b3d__Camera.html">Camera</a> component will have a gizmo that draws a <a class="type-ref" href="b3d__Camera.html">Camera</a> icon since
+otherwise it has no visual representation). Aside from being rendered, gizmos can also be selected by the user as if
+they were normal scene elements.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GizmoDrawing" class="member public method">
+	<h4 class="member-name">GizmoDrawing</h4>
+	<div class="member-signature">GizmoDrawing()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-StartGizmo" class="member public method">
+	<h4 class="member-name">StartGizmo</h4>
+	<div class="member-signature"><span class="kw">void</span> StartGizmo(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SceneGizmos.html">SceneGizmos</a>&gt; &amp;gizmoManager, <span class="kw">const</span> HSceneObject &amp;gizmoParent)</div>
+	<p class="brief">Starts gizmo creation.</p>
+	<div class="description"><p>All further call will be referencing this gizmo. Must be followed by a matching
+<a class="type-ref" href="b3d__GizmoDrawing.html#mem-public-EndGizmo">EndGizmo</a>().</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>gizmoManager</dt><dd>Manager into which all the draw commands will be recorded.</dd><dt>gizmoParent</dt><dd><a class="type-ref" href="b3d__Scene.html">Scene</a> object this gizmo is attached to. Selecting the gizmo will select this scene object.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-EndGizmo" class="member public method">
+	<h4 class="member-name">EndGizmo</h4>
+	<div class="member-signature"><span class="kw">void</span> EndGizmo()</div>
+	<p class="brief">Ends gizmo creation.</p>
+	<div class="description"><p>Must be called after a matching startGizmo().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetColor" class="member public method">
+	<h4 class="member-name">SetColor</h4>
+	<div class="member-signature"><span class="kw">void</span> SetColor(<span class="kw">const</span> <a class="type-ref" href="b3d__Color.html">Color</a> &amp;color)</div>
+	<p class="brief">Changes the color of any further gizmo draw calls.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetTransform" class="member public method">
+	<h4 class="member-name">SetTransform</h4>
+	<div class="member-signature"><span class="kw">void</span> SetTransform(<span class="kw">const</span> Matrix4 &amp;transform)</div>
+	<p class="brief">Changes the transform that will be applied to meshes of any further gizmo draw calls.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetPickable" class="member public method">
+	<h4 class="member-name">SetPickable</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPickable(<span class="kw">bool</span> pickable)</div>
+	<p class="brief">If pickable is set to true, gizmo can be selected by the user, otherwise it will be drawn but cannot be
+interacted with.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetColor" class="member public method">
+	<h4 class="member-name">GetColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> GetColor() <span class="kw">const</span></div>
+	<p class="brief">Returns the currently set gizmo color.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTransform" class="member public method">
+	<h4 class="member-name">GetTransform</h4>
+	<div class="member-signature">Matrix4 GetTransform() <span class="kw">const</span></div>
+	<p class="brief">Returns the currently set gizmo transform.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DrawCube" class="member public method">
+	<h4 class="member-name">DrawCube</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawCube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents)</div>
+	<p class="brief">Draws an axis aligned cuboid.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Center of the cuboid.</dd><dt>extents</dt><dd>Radius of the cuboid in each axis.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawSphere" class="member public method">
+	<h4 class="member-name">DrawSphere</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawSphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius)</div>
+	<p class="brief">Draws a sphere.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DrawCone" class="member public method">
+	<h4 class="member-name">DrawCone</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawCone(<span class="kw">const</span> Vector3 &amp;basePosition, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne)</div>
+	<p class="brief">Draws a solid cone.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>basePosition</dt><dd>Position of the center of the base of the cone.</dd><dt>normal</dt><dd>Orientation of the cone, pointing from center base to the tip of the cone.</dd><dt>height</dt><dd>Height of the cone (along the normal).</dd><dt>radius</dt><dd>Radius of the base of the cone.</dd><dt>scale</dt><dd>Scale applied to cone's disc width
+
+&amp;
+height. Allows you to create elliptical cones.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawDisc" class="member public method">
+	<h4 class="member-name">DrawDisc</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawDisc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius)</div>
+	<p class="brief">Draws a solid disc.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Center of the disc.</dd><dt>normal</dt><dd>Orientation of the disc, pointing in the direction the disc is visible in.</dd><dt>radius</dt><dd>Radius of the disc.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawWireCube" class="member public method">
+	<h4 class="member-name">DrawWireCube</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireCube(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;extents)</div>
+	<p class="brief">Draws a wireframe axis aligned cuboid.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Center of the cuboid.</dd><dt>extents</dt><dd>Radius of the cuboid in each axis.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawWireSphere" class="member public method">
+	<h4 class="member-name">DrawWireSphere</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireSphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius)</div>
+	<p class="brief">Draws a wireframe sphere represented by three discs.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DrawWireHemisphere" class="member public method">
+	<h4 class="member-name">DrawWireHemisphere</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireHemisphere(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> radius)</div>
+	<p class="brief">Draws a wireframe hemisphere represented by three arcs.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DrawWireCapsule" class="member public method">
+	<h4 class="member-name">DrawWireCapsule</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireCapsule(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> height, <span class="kw">float</span> radius)</div>
+	<p class="brief">Draws a wireframe capsule.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>World coordinates of the center of the capsule.</dd><dt>height</dt><dd>Distance between the centers of the capsule's hemispheres.</dd><dt>radius</dt><dd>Distance of each point from the capsule's center-line.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawWireCone" class="member public method">
+	<h4 class="member-name">DrawWireCone</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireCone(<span class="kw">const</span> Vector3 &amp;basePosition, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> height, <span class="kw">float</span> radius, <span class="kw">const</span> Vector2 &amp;scale = Vector2::kOne)</div>
+	<p class="brief">Draws a wireframe cone.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>basePosition</dt><dd>Position of the center of the base of the cone.</dd><dt>normal</dt><dd>Orientation of the cone, pointing from center base to the tip of the cone.</dd><dt>height</dt><dd>Height of the cone (along the normal).</dd><dt>radius</dt><dd>Radius of the base of the cone.</dd><dt>scale</dt><dd>Scale applied to cone's disc width
+
+&amp;
+height. Allows you to create elliptical cones.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawLine" class="member public method">
+	<h4 class="member-name">DrawLine</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawLine(<span class="kw">const</span> Vector3 &amp;start, <span class="kw">const</span> Vector3 &amp;end)</div>
+	<p class="brief">Draws a line between two points.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DrawLineList" class="member public method">
+	<h4 class="member-name">DrawLineList</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawLineList(<span class="kw">const</span> Vector&lt;Vector3&gt; &amp;linePoints)</div>
+	<p class="brief">Draws a list of lines.</p>
+	<div class="description"><p>Provided array must contain pairs of the line start point followed by an end point.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-DrawWireDisc" class="member public method">
+	<h4 class="member-name">DrawWireDisc</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireDisc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius)</div>
+	<p class="brief">Draws a wireframe disc.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Center of the disc.</dd><dt>normal</dt><dd>Orientation of the disc, pointing in the direction the disc is visible in.</dd><dt>radius</dt><dd>Radius of the disc.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawWireArc" class="member public method">
+	<h4 class="member-name">DrawWireArc</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireArc(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> Vector3 &amp;normal, <span class="kw">float</span> radius, Degree startAngle, Degree amountAngle)</div>
+	<p class="brief">Draws a wireframe arc.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Center of the arc.</dd><dt>normal</dt><dd>Orientation of the arc, pointing in the direction the arc is visible in.</dd><dt>radius</dt><dd>Radius of the arc.</dd><dt>startAngle</dt><dd>Angle at which to start the arc.</dd><dt>amountAngle</dt><dd>Length of the arc.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawWireMesh" class="member public method">
+	<h4 class="member-name">DrawWireMesh</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawWireMesh(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__MeshData.html">MeshData</a>&gt; &amp;meshData)</div>
+	<p class="brief">Draws a wireframe mesh.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>meshData</dt><dd>Object containing mesh vertices and indices. Vertices must be Vertex3 and indices
+32-bit.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawFrustum" class="member public method">
+	<h4 class="member-name">DrawFrustum</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawFrustum(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">float</span> aspect, Degree FOV, <span class="kw">float</span> nearPlane, <span class="kw">float</span> farPlane)</div>
+	<p class="brief">Draws a wireframe frustum.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Origin of the frustum, or the eye point.</dd><dt>aspect</dt><dd>Ratio of frustum width over frustum height.</dd><dt>FOV</dt><dd>Horizontal field of view in degrees.</dd><dt>nearPlane</dt><dd>Distance to the near frustum plane.</dd><dt>farPlane</dt><dd>Distance to the far frustum plane.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawIcon" class="member public method">
+	<h4 class="member-name">DrawIcon</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawIcon(Vector3 position, HSpriteImage image, <span class="kw">bool</span> fixedScale)</div>
+	<p class="brief">Draws an icon that always faces the camera.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Position of the center of the icon.</dd><dt>image</dt><dd><a class="type-ref" href="b3d__Sprite.html">Sprite</a> image for the icon to draw.</dd><dt>fixedScale</dt><dd>If true then the icon will remain the same size regardless of the distance from camera.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-DrawText" class="member public method">
+	<h4 class="member-name">DrawText</h4>
+	<div class="member-signature"><span class="kw">void</span> DrawText(<span class="kw">const</span> Vector3 &amp;position, <span class="kw">const</span> String &amp;text, <span class="kw">const</span> HFont &amp;font, <span class="kw">float</span> fontSize = 16.F)</div>
+	<p class="brief">Draws a mesh representing 2D text with the specified properties.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>position</dt><dd>Position to render the text at. Text will be centered around this point.</dd><dt>text</dt><dd>Text to draw.</dd><dt>font</dt><dd><a class="type-ref" href="b3d__Font.html">Font</a> to use for rendering the text's characters.</dd><dt>fontSize</dt><dd>Size of the characters, in points.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> T &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-InstancePtr" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InstancePtr</h4>
+	<div class="member-signature"><span class="kw">static</span> T *InstancePtr()</div>
+	<p class="brief">Returns a pointer to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Shuts down this module and frees any resources it is using.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsStarted" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>IsStarted</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> IsStarted()</div>
+	<p class="brief">Query if the module has been started.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--Module-T-" class="member protected method">
+	<h4 class="member-name">~Module&lt;T&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__Module.html">Module</a>&lt;T&gt;() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnStartUp" class="member protected method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnStartUp()</div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-OnShutDown" class="member protected method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> OnShutDown()</div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-InstanceInternal" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>InstanceInternal</h4>
+	<div class="member-signature"><span class="kw">static</span> T *&amp;InstanceInternal()</div>
+	<p class="brief">Returns a singleton instance of this module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsDestroyed" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsDestroyed</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsDestroyed()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been shut down.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-IsStartedUp" class="member protected method">
+	<h4 class="member-name"><span class="tag">static</span>IsStartedUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> &amp;IsStartedUp()</div>
+	<p class="brief">Checks has the <a class="type-ref" href="b3d__Module.html">Module</a> been started up.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mGizmoManager" class="member protected field">
+	<h4 class="member-name">mGizmoManager</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SceneGizmos.html">SceneGizmos</a>&gt; mGizmoManager</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mColor" class="member protected field">
+	<h4 class="member-name">mColor</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Color.html">Color</a> mColor</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTransform" class="member protected field">
+	<h4 class="member-name">mTransform</h4>
+	<div class="member-signature">Matrix4 mTransform</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mActiveSceneObject" class="member protected field">
+	<h4 class="member-name">mActiveSceneObject</h4>
+	<div class="member-signature">HSceneObject mActiveSceneObject</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPickable" class="member protected field">
+	<h4 class="member-name">mPickable</h4>
+	<div class="member-signature"><span class="kw">bool</span> mPickable</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mTransformDirty" class="member protected field">
+	<h4 class="member-name">mTransformDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mTransformDirty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mColorDirty" class="member protected field">
+	<h4 class="member-name">mColorDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mColorDirty</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

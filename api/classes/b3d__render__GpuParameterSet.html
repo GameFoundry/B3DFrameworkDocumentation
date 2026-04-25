@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::render::GpuParameterSet — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuParameterSet</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuParameterSet">
+		<code><span class="kw">virtual</span> ~GpuParameterSet() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOwnerPool">
+		<code>GetOwnerPool() <span class="kw">const</span> -&gt; GpuParameterSetPool *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUniformBuffer">
+		<code>SetUniformBuffer(<span class="kw">u32</span> slot, <span class="kw">const</span> GpuBufferSuballocation &amp;suballocation, <span class="kw">u32</span> arrayIndex = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetUniformBuffer-1">
+		<code>SetUniformBuffer(<span class="kw">const</span> StringView &amp;name, <span class="kw">const</span> GpuBufferSuballocation &amp;suballocation, <span class="kw">u32</span> arrayIndex = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TrySetUniformBuffer">
+		<code>TrySetUniformBuffer(<span class="kw">const</span> StringView &amp;name, <span class="kw">const</span> GpuBufferSuballocation &amp;suballocation, <span class="kw">u32</span> arrayIndex = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TGpuParameterSet-IsRenderProxy-">
+		<code><span class="kw">virtual</span> ~TGpuParameterSet&lt;IsRenderProxy&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStructParameter">
+		<code>GetStructParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterStruct&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSampledTextureParameter">
+		<code>GetSampledTextureParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterSampledTexture&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStorageTextureParameter">
+		<code>GetStorageTextureParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterStorageTexture&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStorageBufferParameter">
+		<code>GetStorageBufferParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterStorageBuffer&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUniformBufferParameter">
+		<code>GetUniformBufferParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterUniformBuffer&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSamplerStateParameter">
+		<code>GetSamplerStateParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterSampler&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetStructParameter">
+		<code>TryGetStructParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterStruct&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetSampledTextureParameter">
+		<code>TryGetSampledTextureParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterSampledTexture&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetStorageTextureParameter">
+		<code>TryGetStorageTextureParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterStorageTexture&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetStorageBufferParameter">
+		<code>TryGetStorageBufferParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterStorageBuffer&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetUniformBufferParameter">
+		<code>TryGetUniformBufferParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterUniformBuffer&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetSamplerStateParameter">
+		<code>TryGetSamplerStateParameter(<span class="kw">const</span> StringView &amp;name, TGpuParameterSampler&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUniformBuffer">
+		<code>GetUniformBuffer(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; UniformBufferType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSampledTexture">
+		<code>GetSampledTexture(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; TextureType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStorageTexture">
+		<code>GetStorageTexture(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; TextureType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStorageBuffer">
+		<code>GetStorageBuffer(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; BufferType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSamplerState">
+		<code>GetSamplerState(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; SPtr&lt;SamplerState&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTextureSurface">
+		<code>GetTextureSurface(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">const</span> TextureSurface &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetStorageTextureSurface">
+		<code>GetStorageTextureSurface(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">const</span> TextureSurface &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSampledTexture">
+		<code><span class="kw">virtual</span> SetSampledTexture(<span class="kw">u32</span> slot, <span class="kw">const</span> TextureType &amp;texture, <span class="kw">const</span> TextureSurface &amp;surface = TextureSurface::kComplete, <span class="kw">u32</span> arrayIndex = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStorageTexture">
+		<code><span class="kw">virtual</span> SetStorageTexture(<span class="kw">u32</span> slot, <span class="kw">const</span> TextureType &amp;texture, <span class="kw">const</span> TextureSurface &amp;surface, <span class="kw">u32</span> arrayIndex = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetStorageBuffer">
+		<code><span class="kw">virtual</span> SetStorageBuffer(<span class="kw">u32</span> slot, <span class="kw">const</span> BufferType &amp;buffer, <span class="kw">u32</span> arrayIndex = 0, GpuBufferViewInformation view = GpuBufferViewInformation()) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSamplerState">
+		<code><span class="kw">virtual</span> SetSamplerState(<span class="kw">u32</span> slot, <span class="kw">const</span> SPtr&lt;SamplerState&gt; &amp;sampler, <span class="kw">u32</span> arrayIndex = 0) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GpuParameterSet">
+		<code>GpuParameterSet(<span class="kw">const</span> SPtr&lt;GpuPipelineParameterSetLayout&gt; &amp;parameterLayout, <span class="kw">u32</span> setIndex)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GetSelf">
+		<code>GetSelf() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;GpuParameterSet&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SyncFromCoreObject">
+		<code>SyncFromCoreObject(<span class="kw">const</span> CoreSyncData &amp;data, FrameAllocator &amp;allocator) <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mOwnerPool">
+		<code>GpuParameterSetPool * mOwnerPool</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUniformBufferData">
+		<code>UniformBufferData * mUniformBufferData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSampledTextureData">
+		<code>TextureData * mSampledTextureData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStorageTextureData">
+		<code>TextureData * mStorageTextureData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mStorageBufferData">
+		<code>StorageBufferData * mStorageBufferData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSamplerStates">
+		<code>SPtr&lt;SamplerState&gt; * mSamplerStates</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuParameterSet</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">render::GpuParameterSet</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__render__RenderProxy.html">RenderProxy</a>, 
+				
+					<a class="type-ref" href="b3d__TGpuParameterSet.html">TGpuParameterSet&lt;true&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Render thread version of <a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuParameterSet" class="member public method">
+	<h4 class="member-name">~GpuParameterSet</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuParameterSet() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetOwnerPool" class="member public method">
+	<h4 class="member-name">GetOwnerPool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuParameterSetPool.html">GpuParameterSetPool</a> *GetOwnerPool() <span class="kw">const</span></div>
+	<p class="brief">Returns the descriptor pool this parameter set was allocated from.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetUniformBuffer" class="member public method">
+	<h4 class="member-name">SetUniformBuffer</h4>
+	<div class="member-signature"><span class="kw">bool</span> SetUniformBuffer(<span class="kw">u32</span> slot, <span class="kw">const</span> GpuBufferSuballocation &amp;suballocation, <span class="kw">u32</span> arrayIndex = 0)</div>
+	<p class="brief">Sets uniform buffer using a pool suballocation at the specified slot.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>slot</dt><dd>Binding slot within set.</dd><dt>suballocation</dt><dd>Pool suballocation handle.</dd><dt>arrayIndex</dt><dd>Array index if binding is an array.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if successful, false if binding not found.</p>
+	
+</div><div id="mem-public-SetUniformBuffer-1" class="member public method">
+	<h4 class="member-name">SetUniformBuffer</h4>
+	<div class="member-signature"><span class="kw">bool</span> SetUniformBuffer(<span class="kw">const</span> StringView &amp;name, <span class="kw">const</span> GpuBufferSuballocation &amp;suballocation, <span class="kw">u32</span> arrayIndex = 0)</div>
+	<p class="brief">Sets uniform buffer using a pool suballocation (by name).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Parameter name.</dd><dt>suballocation</dt><dd>Pool suballocation handle.</dd><dt>arrayIndex</dt><dd>Array index if binding is an array.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if successful, false if binding not found.</p>
+	
+</div><div id="mem-public-TrySetUniformBuffer" class="member public method">
+	<h4 class="member-name">TrySetUniformBuffer</h4>
+	<div class="member-signature"><span class="kw">bool</span> TrySetUniformBuffer(<span class="kw">const</span> StringView &amp;name, <span class="kw">const</span> GpuBufferSuballocation &amp;suballocation, <span class="kw">u32</span> arrayIndex = 0)</div>
+	<p class="brief">Tries to set uniform buffer using a pool suballocation (no warnings).</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Parameter name.</dd><dt>suballocation</dt><dd>Pool suballocation handle</dd><dt>arrayIndex</dt><dd>Array index if binding is an array</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if successful, false if binding not found</p>
+	
+</div><div id="mem-public--TGpuParameterSet-IsRenderProxy-" class="member public method">
+	<h4 class="member-name">~TGpuParameterSet&lt;IsRenderProxy&gt;</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~<a class="type-ref" href="b3d__TGpuParameterSet.html">TGpuParameterSet</a>&lt;IsRenderProxy&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStructParameter" class="member public method">
+	<h4 class="member-name">GetStructParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> GetStructParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterStruct.html">TGpuParameterStruct</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSampledTextureParameter" class="member public method">
+	<h4 class="member-name">GetSampledTextureParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> GetSampledTextureParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterSampledTexture.html">TGpuParameterSampledTexture</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStorageTextureParameter" class="member public method">
+	<h4 class="member-name">GetStorageTextureParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> GetStorageTextureParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterStorageTexture.html">TGpuParameterStorageTexture</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStorageBufferParameter" class="member public method">
+	<h4 class="member-name">GetStorageBufferParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> GetStorageBufferParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterStorageBuffer.html">TGpuParameterStorageBuffer</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUniformBufferParameter" class="member public method">
+	<h4 class="member-name">GetUniformBufferParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> GetUniformBufferParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterUniformBuffer.html">TGpuParameterUniformBuffer</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSamplerStateParameter" class="member public method">
+	<h4 class="member-name">GetSamplerStateParameter</h4>
+	<div class="member-signature"><span class="kw">void</span> GetSamplerStateParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterSampler.html">TGpuParameterSampler</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetStructParameter" class="member public method">
+	<h4 class="member-name">TryGetStructParameter</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryGetStructParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterStruct.html">TGpuParameterStruct</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetSampledTextureParameter" class="member public method">
+	<h4 class="member-name">TryGetSampledTextureParameter</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryGetSampledTextureParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterSampledTexture.html">TGpuParameterSampledTexture</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetStorageTextureParameter" class="member public method">
+	<h4 class="member-name">TryGetStorageTextureParameter</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryGetStorageTextureParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterStorageTexture.html">TGpuParameterStorageTexture</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetStorageBufferParameter" class="member public method">
+	<h4 class="member-name">TryGetStorageBufferParameter</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryGetStorageBufferParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterStorageBuffer.html">TGpuParameterStorageBuffer</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetUniformBufferParameter" class="member public method">
+	<h4 class="member-name">TryGetUniformBufferParameter</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryGetUniformBufferParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterUniformBuffer.html">TGpuParameterUniformBuffer</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetSamplerStateParameter" class="member public method">
+	<h4 class="member-name">TryGetSamplerStateParameter</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryGetSamplerStateParameter(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="b3d__TGpuParameterSampler.html">TGpuParameterSampler</a>&lt;IsRenderProxy&gt; &amp;output) <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUniformBuffer" class="member public method">
+	<h4 class="member-name">GetUniformBuffer</h4>
+	<div class="member-signature">UniformBufferType GetUniformBuffer(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Gets a uniform buffer from the specified slot/array index combination.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSampledTexture" class="member public method">
+	<h4 class="member-name">GetSampledTexture</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> GetSampledTexture(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Gets a texture bound to the specified slot/array index combination.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStorageTexture" class="member public method">
+	<h4 class="member-name">GetStorageTexture</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> GetStorageTexture(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Gets a storage texture bound to the specified slot/array index combination.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStorageBuffer" class="member public method">
+	<h4 class="member-name">GetStorageBuffer</h4>
+	<div class="member-signature">BufferType GetStorageBuffer(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Gets a buffer bound to the specified slot/array index combination.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSamplerState" class="member public method">
+	<h4 class="member-name">GetSamplerState</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; GetSamplerState(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Gets a sampler state bound to the specified slot/array index combination.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTextureSurface" class="member public method">
+	<h4 class="member-name">GetTextureSurface</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;GetTextureSurface(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Gets information that determines which texture surfaces to bind as a sampled texture parameter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetStorageTextureSurface" class="member public method">
+	<h4 class="member-name">GetStorageTextureSurface</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;GetStorageTextureSurface(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Gets information that determines which texture surfaces to bind as a storage texture parameter.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetSampledTexture" class="member public method">
+	<h4 class="member-name">SetSampledTexture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> SetSampledTexture(<span class="kw">u32</span> slot, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;texture, <span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface = TextureSurface::kComplete, <span class="kw">u32</span> arrayIndex = 0)</div>
+	<p class="brief">Sets a texture at the specified slot.</p>
+	<div class="description"><p>Returns true if the operation succeeded, otherwise logs and errors and returns false.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetStorageTexture" class="member public method">
+	<h4 class="member-name">SetStorageTexture</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> SetStorageTexture(<span class="kw">u32</span> slot, <span class="kw">const</span> <a class="type-ref" href="../enums/b3d__TextureType.html">TextureType</a> &amp;texture, <span class="kw">const</span> <a class="type-ref" href="b3d__TextureSurface.html">TextureSurface</a> &amp;surface, <span class="kw">u32</span> arrayIndex = 0)</div>
+	<p class="brief">Sets a storage texture at the specified slot.</p>
+	<div class="description"><p>Returns true if the operation succeeded, otherwise logs and errors and returns false.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetStorageBuffer" class="member public method">
+	<h4 class="member-name">SetStorageBuffer</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> SetStorageBuffer(<span class="kw">u32</span> slot, <span class="kw">const</span> BufferType &amp;buffer, <span class="kw">u32</span> arrayIndex = 0, <a class="type-ref" href="b3d__GpuBufferViewInformation.html">GpuBufferViewInformation</a> view = <a class="type-ref" href="b3d__GpuBufferViewInformation.html">GpuBufferViewInformation</a>())</div>
+	<p class="brief">Sets a storage buffer at the specified slot combination.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>slot</dt><dd>Slot at which to bind the buffer, as defined by the pipeline GPU program.</dd><dt>buffer</dt><dd>Buffer to bind.</dd><dt>arrayIndex</dt><dd>In case the bind point represents an array, index to bind the buffer to.</dd><dt>view</dt><dd>Optional view information that controls how is the buffer viewed when bound to the pipeline.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Returns true if the operation succeeded, otherwise logs and errors and returns false.</p>
+	
+</div><div id="mem-public-SetSamplerState" class="member public method">
+	<h4 class="member-name">SetSamplerState</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> SetSamplerState(<span class="kw">u32</span> slot, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; &amp;sampler, <span class="kw">u32</span> arrayIndex = 0)</div>
+	<p class="brief">Sets a sampler state at the specified slot.</p>
+	<div class="description"><p>Returns true if the operation succeeded, otherwise logs and errors and returns false.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GpuParameterSet" class="member protected method">
+	<h4 class="member-name">GpuParameterSet</h4>
+	<div class="member-signature">GpuParameterSet(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuPipelineParameterSetLayout.html">GpuPipelineParameterSetLayout</a>&gt; &amp;parameterLayout, <span class="kw">u32</span> setIndex)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-GetSelf" class="member protected method">
+	<h4 class="member-name">GetSelf</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a>&gt; GetSelf() <span class="kw">const</span> <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SyncFromCoreObject" class="member protected method">
+	<h4 class="member-name">SyncFromCoreObject</h4>
+	<div class="member-signature"><span class="kw">void</span> SyncFromCoreObject(<span class="kw">const</span> <a class="type-ref" href="b3d__CoreSyncData.html">CoreSyncData</a> &amp;data, <a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator) <span class="kw">override</span></div>
+	<p class="brief">Update internal data from provided memory buffer that was populated with data from the owning <a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mOwnerPool" class="member protected field">
+	<h4 class="member-name">mOwnerPool</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuParameterSetPool.html">GpuParameterSetPool</a> * mOwnerPool</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUniformBufferData" class="member protected field">
+	<h4 class="member-name">mUniformBufferData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TGpuParameterSet__UniformBufferData.html">UniformBufferData</a> * mUniformBufferData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSampledTextureData" class="member protected field">
+	<h4 class="member-name">mSampledTextureData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TGpuParameterSet__TextureData.html">TextureData</a> * mSampledTextureData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStorageTextureData" class="member protected field">
+	<h4 class="member-name">mStorageTextureData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TGpuParameterSet__TextureData.html">TextureData</a> * mStorageTextureData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mStorageBufferData" class="member protected field">
+	<h4 class="member-name">mStorageBufferData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TGpuParameterSet__StorageBufferData.html">StorageBufferData</a> * mStorageBufferData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSamplerStates" class="member protected field">
+	<h4 class="member-name">mSamplerStates</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__SamplerState.html">SamplerState</a>&gt; * mSamplerStates</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

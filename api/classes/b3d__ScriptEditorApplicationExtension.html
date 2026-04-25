@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::ScriptEditorApplicationExtension — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">ScriptEditorApplicationExtension</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-ScriptEditorApplicationExtension">
+		<code>ScriptEditorApplicationExtension()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAssemblyName">
+		<code><span class="kw">static</span> GetAssemblyName() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetNamespace">
+		<code><span class="kw">static</span> GetNamespace() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTypeName">
+		<code><span class="kw">static</span> GetTypeName() -&gt; <span class="kw">const</span> <span class="kw">char</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetupScriptBindings">
+		<code><span class="kw">static</span> SetupScriptBindings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartUp">
+		<code><span class="kw">static</span> StartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ShutDown">
+		<code><span class="kw">static</span> ShutDown() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code><span class="kw">static</span> Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMetaData">
+		<code><span class="kw">static</span> GetMetaData() -&gt; <span class="kw">const</span> ScriptTypeMetaData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-InitializeMetaDataAtLoadTime">
+		<code><span class="kw">static</span> InitializeMetaDataAtLoadTime() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnStatusBarClicked">
+		<code><span class="kw">static</span> OnStatusBarClicked() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetStatusScene">
+		<code><span class="kw">static</span> InternalSetStatusScene(MonoString *name, <span class="kw">bool</span> modified) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetStatusProject">
+		<code><span class="kw">static</span> InternalSetStatusProject(<span class="kw">bool</span> modified) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetStatusCompiling">
+		<code><span class="kw">static</span> InternalSetStatusCompiling(<span class="kw">bool</span> compiling) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetStatusImporting">
+		<code><span class="kw">static</span> InternalSetStatusImporting(<span class="kw">bool</span> importing, <span class="kw">float</span> percent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetCompilerPath">
+		<code><span class="kw">static</span> InternalGetCompilerPath() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetMonoExecPath">
+		<code><span class="kw">static</span> InternalGetMonoExecPath() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetBuiltinReleaseAssemblyPath">
+		<code><span class="kw">static</span> InternalGetBuiltinReleaseAssemblyPath() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetBuiltinDebugAssemblyPath">
+		<code><span class="kw">static</span> InternalGetBuiltinDebugAssemblyPath() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetScriptAssemblyPath">
+		<code><span class="kw">static</span> InternalGetScriptAssemblyPath() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetFrameworkAssemblyPath">
+		<code><span class="kw">static</span> InternalGetFrameworkAssemblyPath() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetEngineAssemblyName">
+		<code><span class="kw">static</span> InternalGetEngineAssemblyName() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetEditorAssemblyName">
+		<code><span class="kw">static</span> InternalGetEditorAssemblyName() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetScriptGameAssemblyName">
+		<code><span class="kw">static</span> InternalGetScriptGameAssemblyName() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalGetScriptEditorAssemblyName">
+		<code><span class="kw">static</span> InternalGetScriptEditorAssemblyName() -&gt; MonoString *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSaveScene">
+		<code><span class="kw">static</span> InternalSaveScene(ScriptSceneInstance *scriptSceneInstance, MonoString *relativePath) -&gt; MonoObject *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalLoadProject">
+		<code><span class="kw">static</span> InternalLoadProject(MonoString *path) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalReloadAssemblies">
+		<code><span class="kw">static</span> InternalReloadAssemblies() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalOpenFolder">
+		<code><span class="kw">static</span> InternalOpenFolder(MonoString *path) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalRunUnitTests">
+		<code><span class="kw">static</span> InternalRunUnitTests() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalQuit">
+		<code><span class="kw">static</span> InternalQuit() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalToggleToolbarItem">
+		<code><span class="kw">static</span> InternalToggleToolbarItem(MonoString *name, <span class="kw">bool</span> on) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalSetMainRenderTarget">
+		<code><span class="kw">static</span> InternalSetMainRenderTarget(ScriptRenderTarget *renderTarget) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InternalHasFocus">
+		<code><span class="kw">static</span> InternalHasFocus() -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ScriptInteropEditor.html">Interop</a>
+				
+			
+			/ <span>ScriptEditorApplicationExtension</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">ScriptEditorApplicationExtension</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__TScriptTypeDefinition.html">TScriptTypeDefinition&lt;ScriptEditorApplicationExtension&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Interop class between C++</p>
+<p>&amp;
+CLR for <a class="type-ref" href="b3d__EditorApplication.html">EditorApplication</a>.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-ScriptEditorApplicationExtension" class="member public method">
+	<h4 class="member-name">ScriptEditorApplicationExtension</h4>
+	<div class="member-signature">ScriptEditorApplicationExtension()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetAssemblyName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetAssemblyName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetAssemblyName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetNamespace" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetNamespace</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetNamespace()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTypeName" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetTypeName</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <span class="kw">char</span> *GetTypeName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetupScriptBindings" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>SetupScriptBindings</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> SetupScriptBindings()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-StartUp" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>StartUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> StartUp()</div>
+	<p class="brief">Registers internal callbacks.</p>
+	<div class="description"><p>Must be called on scripting system load.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ShutDown" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>ShutDown</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> ShutDown()</div>
+	<p class="brief">Unregisters internal callbacks.</p>
+	<div class="description"><p>Must be called on scripting system shutdown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Update</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> Update()</div>
+	<p class="brief">Called every frame.</p>
+	<div class="description"><p>Triggers delayed project load.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMetaData" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetMetaData</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">const</span> <a class="type-ref" href="b3d__ScriptTypeMetaData.html">ScriptTypeMetaData</a> *GetMetaData()</div>
+	<p class="brief">Returns the meta-data storing information about the script type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-InitializeMetaDataAtLoadTime" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>InitializeMetaDataAtLoadTime</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InitializeMetaDataAtLoadTime()</div>
+	<p class="brief">Takes care of initializing the meta-data when the application first load.</p>
+	<div class="description"><p>The meta-data will be registered with a global manager that will ensure
+it is kept up-to-date after operations such as assembly (re)load.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-OnStatusBarClicked" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>OnStatusBarClicked</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> OnStatusBarClicked()</div>
+	<p class="brief">Triggered when the user clicks on the editor's status bar.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetStatusScene" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetStatusScene</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetStatusScene(MonoString *name, <span class="kw">bool</span> modified)</div>
+	<p class="brief">*********************************************************************</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetStatusProject" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetStatusProject</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetStatusProject(<span class="kw">bool</span> modified)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetStatusCompiling" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetStatusCompiling</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetStatusCompiling(<span class="kw">bool</span> compiling)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetStatusImporting" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetStatusImporting</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetStatusImporting(<span class="kw">bool</span> importing, <span class="kw">float</span> percent)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetCompilerPath" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetCompilerPath</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetCompilerPath()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetMonoExecPath" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetMonoExecPath</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetMonoExecPath()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetBuiltinReleaseAssemblyPath" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetBuiltinReleaseAssemblyPath</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetBuiltinReleaseAssemblyPath()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetBuiltinDebugAssemblyPath" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetBuiltinDebugAssemblyPath</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetBuiltinDebugAssemblyPath()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetScriptAssemblyPath" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetScriptAssemblyPath</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetScriptAssemblyPath()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetFrameworkAssemblyPath" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetFrameworkAssemblyPath</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetFrameworkAssemblyPath()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetEngineAssemblyName" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetEngineAssemblyName</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetEngineAssemblyName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetEditorAssemblyName" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetEditorAssemblyName</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetEditorAssemblyName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetScriptGameAssemblyName" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetScriptGameAssemblyName</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetScriptGameAssemblyName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalGetScriptEditorAssemblyName" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalGetScriptEditorAssemblyName</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoString *InternalGetScriptEditorAssemblyName()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSaveScene" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSaveScene</h4>
+	<div class="member-signature"><span class="kw">static</span> MonoObject *InternalSaveScene(ScriptSceneInstance *scriptSceneInstance, MonoString *relativePath)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalLoadProject" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalLoadProject</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalLoadProject(MonoString *path)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalReloadAssemblies" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalReloadAssemblies</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalReloadAssemblies()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalOpenFolder" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalOpenFolder</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalOpenFolder(MonoString *path)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalRunUnitTests" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalRunUnitTests</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalRunUnitTests()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalQuit" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalQuit</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalQuit()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalToggleToolbarItem" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalToggleToolbarItem</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalToggleToolbarItem(MonoString *name, <span class="kw">bool</span> on)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalSetMainRenderTarget" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalSetMainRenderTarget</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> InternalSetMainRenderTarget(ScriptRenderTarget *renderTarget)</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-InternalHasFocus" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>InternalHasFocus</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">bool</span> InternalHasFocus()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SpriteImage — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SpriteImage</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindOrAllocateImageToFitArea">
+		<code><span class="kw">virtual</span> FindOrAllocateImageToFitArea(<span class="kw">const</span> Size2I &amp;size) = 0 -&gt; SPtr&lt;SpriteImageAllocation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindOrAllocateScaledImage">
+		<code><span class="kw">virtual</span> FindOrAllocateScaledImage(<span class="kw">float</span> scale) = 0 -&gt; SPtr&lt;SpriteImageAllocation&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DeallocateImage">
+		<code><span class="kw">virtual</span> DeallocateImage(SpriteImageAllocation *allocation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TSpriteImage-IsRenderProxy-">
+		<code>~TSpriteImage&lt;IsRenderProxy&gt;() <span class="kw">override</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EvaluateAnimation">
+		<code>EvaluateAnimation(<span class="kw">const</span> SpriteImageAllocationType &amp;allocation, <span class="kw">float</span> t) <span class="kw">const</span> -&gt; Area2</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultAllocatedImage">
+		<code>GetDefaultAllocatedImage() <span class="kw">const</span> -&gt; <span class="kw">const</span> SpriteImageAllocationType &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultAllocatedImageAsShared">
+		<code>GetDefaultAllocatedImageAsShared() <span class="kw">const</span> -&gt; SPtr&lt;SpriteImageAllocationType&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAnimationFrameSize">
+		<code>GetAnimationFrameSize() <span class="kw">const</span> -&gt; Size2UI</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkRenderProxyDataDirtyInternal">
+		<code>MarkRenderProxyDataDirtyInternal() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SpriteImage">
+		<code>SpriteImage(<span class="kw">const</span> SpriteImageCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxy">
+		<code>CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;render::RenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-CreateRenderProxySyncPacket">
+		<code>CreateRenderProxySyncPacket(FrameAllocator &amp;allocator, <span class="kw">u32</span> flags) <span class="kw">override</span> -&gt; RenderProxySyncPacket *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDefaultAllocatedImage">
+		<code>SPtr&lt;SpriteImageAllocationType&gt; mDefaultAllocatedImage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mScaledAllocatedImages">
+		<code>TInlineArray&lt;SpriteImageAllocationType *, 2&gt; mScaledAllocatedImages</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/2D.html">2D</a>
+				
+			
+			/ <span>SpriteImage</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SpriteImage</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Resource.html">Resource</a>, 
+				
+					<a class="type-ref" href="b3d__TSpriteImage.html">TSpriteImage&lt;false&gt;</a>
+				
+			</div>
+			
+			<div class="description"><p>Image that references a part of a texture by specifying an UV range.</p>
+<p>When the sprite image is rendered
+only the portion of the texture specified by the UV range will be rendered.</p>
+<p><a class="type-ref" href="b3d__Sprite.html">Sprite</a> images also allow you to specify sprite sheet animation by varying which portion of the UV is selected over time.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-FindOrAllocateImageToFitArea" class="member public method">
+	<h4 class="member-name">FindOrAllocateImageToFitArea</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__SpriteImageAllocation.html">SpriteImageAllocation</a>&gt; FindOrAllocateImageToFitArea(<span class="kw">const</span> Size2I &amp;size) = 0</div>
+	<p class="brief">Attempts to allocate a new image that is of appropriate quality to fit into the provided area.</p>
+	<div class="description"><p>This is mostly used by vector shapes, which will
+usually want to re-render themselves to fit the requested size and achieve the best possible quality.</p>
+<p>The image will be scaled uniformly until one or both dimensions of the image match the provided size. One dimension may be smaller than the
+provided size.</p>
+<p>Implementations may choose to avoid re-rendering and just return the default allocated image instead, in which case its up to the caller
+to scale the image appropriately (e.g. using bilinear filtering or scale9grid).</p>
+<p>If an existing allocation for the provided size already exists, it will be returned and a new allocation will not be made alive. Allocated
+portion of the texture will remain alive as long as there is at least a single reference to the returned <a class="type-ref" href="b3d__SpriteImageAllocation.html">SpriteImageAllocation</a>.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>size</dt><dd>Requested size of the allocation, in physical pixel units.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__TreeTextureAtlasLayout__Allocation.html">Allocation</a> structure that provides information about the allocation and used for tracking allocation lifetime.</p>
+	
+</div><div id="mem-public-FindOrAllocateScaledImage" class="member public method">
+	<h4 class="member-name">FindOrAllocateScaledImage</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__SpriteImageAllocation.html">SpriteImageAllocation</a>&gt; FindOrAllocateScaledImage(<span class="kw">float</span> scale) = 0</div>
+	<p class="brief">Attempts to allocate a new image that is of appropriate quality for a scaled version of the default image.</p>
+	<div class="description"><p>This is mostly used by vector shapes,
+which will usually want to re-render themselves to fit the requested scale and achieve the best possible quality (e.g. scale may change when
+display DPI changes, or when user zooms in/out).</p>
+<p>Implementations may choose to avoid re-rendering and just return the default allocated image instead, in which case its up to the caller
+to scale the image appropriately (e.g. using bilinear filtering or scale9grid).</p>
+<p>If an existing allocation for the provided size already exists, it will be returned and a new allocation will not be made alive. Allocated
+portion of the texture will remain alive as long as there is at least a single reference to the returned <a class="type-ref" href="b3d__SpriteImageAllocation.html">SpriteImageAllocation</a>.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>scale</dt><dd>Scale to apply.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> <a class="type-ref" href="b3d__TreeTextureAtlasLayout__Allocation.html">Allocation</a> structure that provides information about the allocation and used for tracking allocation lifetime.</p>
+	
+</div><div id="mem-public-DeallocateImage" class="member public method">
+	<h4 class="member-name">DeallocateImage</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> DeallocateImage(<a class="type-ref" href="b3d__SpriteImageAllocation.html">SpriteImageAllocation</a> *allocation)</div>
+	<p class="brief">Frees any data associated with the provided allocation.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public--TSpriteImage-IsRenderProxy-" class="member public method">
+	<h4 class="member-name">~TSpriteImage&lt;IsRenderProxy&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__TSpriteImage.html">TSpriteImage</a>&lt;IsRenderProxy&gt;() <span class="kw">override</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-EvaluateAnimation" class="member public method">
+	<h4 class="member-name">EvaluateAnimation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__simd__Area2.html">Area2</a> EvaluateAnimation(<span class="kw">const</span> SpriteImageAllocationType &amp;allocation, <span class="kw">float</span> t) <span class="kw">const</span></div>
+	<p class="brief">Evaluates the UV coordinate offset and size to use at the specified animation time.</p>
+	<div class="description"><p>If the sprite texture doesn't
+have animation playback enabled then just the default offset and size will be provided, otherwise the
+animation will be evaluated and appropriate UV returned.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>allocation</dt><dd>Image allocation to evaluate animation for. Must be owned by this sprite image.</dd><dt>t</dt><dd><a class="type-ref" href="b3d__Time.html">Time</a> to evaluate the animation at.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> UV range of the animation frame at the specified time.</p>
+	
+</div><div id="mem-public-GetDefaultAllocatedImage" class="member public method">
+	<h4 class="member-name">GetDefaultAllocatedImage</h4>
+	<div class="member-signature"><span class="kw">const</span> SpriteImageAllocationType &amp;GetDefaultAllocatedImage() <span class="kw">const</span></div>
+	<p class="brief">Returns the default (unscaled) image allocation, using the image size as provided on the sprite image construction.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultAllocatedImageAsShared" class="member public method">
+	<h4 class="member-name">GetDefaultAllocatedImageAsShared</h4>
+	<div class="member-signature">SPtr&lt;SpriteImageAllocationType&gt; GetDefaultAllocatedImageAsShared() <span class="kw">const</span></div>
+	<p class="brief">Returns the default (unscaled) image allocation, using the image size as provided on the sprite image construction.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAnimationFrameSize" class="member public method">
+	<h4 class="member-name">GetAnimationFrameSize</h4>
+	<div class="member-signature">Size2UI GetAnimationFrameSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the size of a single animation frame in logical pixel units.</p>
+	<div class="description"><p>If the texture has no animation this is the same as GetLogicalSize().</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-MarkRenderProxyDataDirtyInternal" class="member internal method">
+	<h4 class="member-name">MarkRenderProxyDataDirtyInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkRenderProxyDataDirtyInternal() <span class="kw">override</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-SpriteImage" class="member protected method">
+	<h4 class="member-name">SpriteImage</h4>
+	<div class="member-signature">SpriteImage(<span class="kw">const</span> <a class="type-ref" href="b3d__SpriteImageCreateInformation.html">SpriteImageCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-Destroy" class="member protected method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief">Frees all the data held by this object.</p>
+	<div class="description"><p>If the object has a render proxy, the internal reference to the render proxy will be released, but the
+proxy will not be destroyed unless this was the last reference. If render proxy destruction does happen, it
+is not immediate, but rather queued for destruction on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderProxy" class="member protected method">
+	<h4 class="member-name">CreateRenderProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates an object that contains render thread specific data and methods for this object.</p>
+	<div class="description"><p>Can be null if such
+object is not required.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-CreateRenderProxySyncPacket" class="member protected method">
+	<h4 class="member-name">CreateRenderProxySyncPacket</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RenderProxySyncPacket.html">RenderProxySyncPacket</a> *CreateRenderProxySyncPacket(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;allocator, <span class="kw">u32</span> flags) <span class="kw">override</span></div>
+	<p class="brief">Creates a data packet that will be used for syncing the core object with it's render proxy.</p>
+	<div class="description"><p>Caller must free the retrieved packet using the provided allocator when done using it.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mDefaultAllocatedImage" class="member protected field">
+	<h4 class="member-name">mDefaultAllocatedImage</h4>
+	<div class="member-signature">SPtr&lt;SpriteImageAllocationType&gt; mDefaultAllocatedImage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mScaledAllocatedImages" class="member protected field">
+	<h4 class="member-name">mScaledAllocatedImages</h4>
+	<div class="member-signature">TInlineArray&lt;SpriteImageAllocationType *, 2&gt; mScaledAllocatedImages</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

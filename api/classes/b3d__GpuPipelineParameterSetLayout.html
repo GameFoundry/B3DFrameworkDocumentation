@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuPipelineParameterSetLayout — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuPipelineParameterSetLayout</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuPipelineParameterSetLayout">
+		<code><span class="kw">virtual</span> ~GpuPipelineParameterSetLayout() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetResourceCount">
+		<code>GetResourceCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetResourceCount-1">
+		<code>GetResourceCount(GpuParameterType type) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBindingCount">
+		<code>GetBindingCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBindingCount-1">
+		<code>GetBindingCount(GpuParameterType type) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSequentialResourceIndex">
+		<code>GetSequentialResourceIndex(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSequentialBindingIndex">
+		<code>GetSequentialBindingIndex(<span class="kw">u32</span> slot) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSlot">
+		<code>GetSlot(GpuParameterType type, <span class="kw">u32</span> sequentialBindingIndex) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSlot-1">
+		<code>GetSlot(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetArraySize">
+		<code>GetArraySize(GpuParameterType type, <span class="kw">u32</span> sequentialBindingIndex) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDynamicOffsetCount">
+		<code>GetDynamicOffsetCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDynamicOffsetIndex">
+		<code>GetDynamicOffsetIndex(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDynamicOffsetIndex-1">
+		<code>GetDynamicOffsetIndex(<span class="kw">const</span> StringView &amp;name, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasUniform">
+		<code>HasUniform(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasUniformOfType">
+		<code>HasUniformOfType(<span class="kw">const</span> StringView &amp;name, GpuParameterType type) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetUniformInformation">
+		<code>TryGetUniformInformation(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span> -&gt; <span class="kw">const</span> UniformInformation *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetUniformInformation-1">
+		<code>TryGetUniformInformation(GpuParameterType type, <span class="kw">u32</span> sequentialBindingIndex) <span class="kw">const</span> -&gt; <span class="kw">const</span> UniformInformation *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetUniformInformation-2">
+		<code>TryGetUniformInformation(<span class="kw">u32</span> slot) <span class="kw">const</span> -&gt; <span class="kw">const</span> UniformInformation *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasUniformBufferMember">
+		<code>HasUniformBufferMember(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetUniformBufferMemberInformation">
+		<code>TryGetUniformBufferMemberInformation(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span> -&gt; <span class="kw">const</span> GpuUniformBufferMemberInformation *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GpuPipelineParameterSetLayout">
+		<code>GpuPipelineParameterSetLayout(<span class="kw">const</span> GpuProgramParameterDescription &amp;parameterDescription)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUniformMap">
+		<code>Map&lt;String, UniformInformation, std::less&lt;&gt;&gt; mUniformMap</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUniforms">
+		<code>TInlineArray&lt;UniformInformation *, 32&gt; mUniforms</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUniformsPerType">
+		<code>Array&lt;TInlineArray&lt;UniformInformation *, 16&gt;, (<span class="kw">u32</span>)GpuParameterType::Count&gt; mUniformsPerType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mResourceCountPerType">
+		<code>Array&lt;<span class="kw">u32</span>, (<span class="kw">u32</span>)GpuParameterType::Count&gt; mResourceCountPerType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mUniformBufferMembers">
+		<code>Map&lt;String, GpuUniformBufferMemberInformation, std::less&lt;&gt;&gt; mUniformBufferMembers</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mResourceCount">
+		<code><span class="kw">u32</span> mResourceCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mBindingCount">
+		<code><span class="kw">u32</span> mBindingCount</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mDynamicOffsetCount">
+		<code><span class="kw">u32</span> mDynamicOffsetCount</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuPipelineParameterSetLayout</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuPipelineParameterSetLayout</code>
+			</h1>
+			
+			
+			<div class="description"><p>Contains information about a single GPU program parameter set.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuPipelineParameterSetLayout" class="member public method">
+	<h4 class="member-name">~GpuPipelineParameterSetLayout</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuPipelineParameterSetLayout() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetResourceCount" class="member public method">
+	<h4 class="member-name">GetResourceCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetResourceCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of elements in the set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetResourceCount-1" class="member public method">
+	<h4 class="member-name">GetResourceCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetResourceCount(<a class="type-ref" href="../enums/b3d__GpuParameterType.html">GpuParameterType</a> type) <span class="kw">const</span></div>
+	<p class="brief">Returns the number of elements in a particular set for the specified parameter type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBindingCount" class="member public method">
+	<h4 class="member-name">GetBindingCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetBindingCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of binding slots in the set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBindingCount-1" class="member public method">
+	<h4 class="member-name">GetBindingCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetBindingCount(<a class="type-ref" href="../enums/b3d__GpuParameterType.html">GpuParameterType</a> type) <span class="kw">const</span></div>
+	<p class="brief">Returns the number of binding slots in the set for the specified parameter type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSequentialResourceIndex" class="member public method">
+	<h4 class="member-name">GetSequentialResourceIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSequentialResourceIndex(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex) <span class="kw">const</span></div>
+	<p class="brief">Converts a slot/array index combination into a sequential index that maps to the parameter in that parameter type's array.</p>
+	<div class="description"><p>The sequential
+index is relative to the set.</p>
+<p>If the slot or array index is out of valid range, the method logs an error and returns ~0u. Only performs range checking in debug mode.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSequentialBindingIndex" class="member public method">
+	<h4 class="member-name">GetSequentialBindingIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSequentialBindingIndex(<span class="kw">u32</span> slot) <span class="kw">const</span></div>
+	<p class="brief">Converts a slot into a sequential index that maps to the parameter in that parameter type's array.</p>
+	<div class="description"><p>This is similar to
+<a class="type-ref" href="b3d__GpuPipelineParameterSetLayout.html#mem-public-GetSequentialResourceIndex">GetSequentialResourceIndex</a>(), but does not account for array indices. The sequential index is relative to the set.</p>
+<p>If the slot is out of valid range, the method logs an error and returns ~0u. Only performs range checking in debug mode.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetSlot" class="member public method">
+	<h4 class="member-name">GetSlot</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSlot(<a class="type-ref" href="../enums/b3d__GpuParameterType.html">GpuParameterType</a> type, <span class="kw">u32</span> sequentialBindingIndex) <span class="kw">const</span></div>
+	<p class="brief">Retrieves a slot from sequential binding index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetSlot-1" class="member public method">
+	<h4 class="member-name">GetSlot</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetSlot(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Finds slot index of a parameter with the specified name.</p>
+	<div class="description"><p>Slot index is set to ~0u if parameter cannot be found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetArraySize" class="member public method">
+	<h4 class="member-name">GetArraySize</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetArraySize(<a class="type-ref" href="../enums/b3d__GpuParameterType.html">GpuParameterType</a> type, <span class="kw">u32</span> sequentialBindingIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns the number of entries in the array at the specified sequential binding index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDynamicOffsetCount" class="member public method">
+	<h4 class="member-name">GetDynamicOffsetCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDynamicOffsetCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of dynamic offset slots in the set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDynamicOffsetIndex" class="member public method">
+	<h4 class="member-name">GetDynamicOffsetIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDynamicOffsetIndex(<span class="kw">u32</span> slot, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns an index that can be used for applying a dynamic offset for buffer lookup.</p>
+	<div class="description"><p>The index can be provided
+to the command buffer after <a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a> using this layout have been bound on the command buffer.</p>
+<p>Returns ~0u if parameter at the specific slot doesn't support dynamic offsets (supported on uniform and storage buffers),
+or if the parameter is not found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetDynamicOffsetIndex-1" class="member public method">
+	<h4 class="member-name">GetDynamicOffsetIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetDynamicOffsetIndex(<span class="kw">const</span> StringView &amp;name, <span class="kw">u32</span> arrayIndex = 0) <span class="kw">const</span></div>
+	<p class="brief">Returns an index that can be used for applying a dynamic offset for buffer lookup.</p>
+	<div class="description"><p>The index can be provided
+to the command buffer after <a class="type-ref" href="b3d__GpuParameterSet.html">GpuParameterSet</a> using this layout have been bound on the command buffer.</p>
+<p>Returns ~0u if parameter at the specific set/slot combination doesn't support dynamic offsets (supported on uniform and storage buffers),
+or if the parameter is not found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-HasUniform" class="member public method">
+	<h4 class="member-name">HasUniform</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasUniform(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the layout has a uniform with the specified name.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasUniformOfType" class="member public method">
+	<h4 class="member-name">HasUniformOfType</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasUniformOfType(<span class="kw">const</span> StringView &amp;name, <a class="type-ref" href="../enums/b3d__GpuParameterType.html">GpuParameterType</a> type) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the layout has a uniform with the specified name and type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetUniformInformation" class="member public method">
+	<h4 class="member-name">TryGetUniformInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UniformInformation.html">UniformInformation</a> *TryGetUniformInformation(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns information about a uniform parameter by the specified name, or null if not found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetUniformInformation-1" class="member public method">
+	<h4 class="member-name">TryGetUniformInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UniformInformation.html">UniformInformation</a> *TryGetUniformInformation(<a class="type-ref" href="../enums/b3d__GpuParameterType.html">GpuParameterType</a> type, <span class="kw">u32</span> sequentialBindingIndex) <span class="kw">const</span></div>
+	<p class="brief">Returns information about a uniform parameter by the specified type and sequential index, or null if not found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetUniformInformation-2" class="member public method">
+	<h4 class="member-name">TryGetUniformInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UniformInformation.html">UniformInformation</a> *TryGetUniformInformation(<span class="kw">u32</span> slot) <span class="kw">const</span></div>
+	<p class="brief">Returns information about a uniform parameter by the specified slot, or null if not found.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasUniformBufferMember" class="member public method">
+	<h4 class="member-name">HasUniformBufferMember</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasUniformBufferMember(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns true if the layout has a uniform buffer member with the specified name in the set.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-TryGetUniformBufferMemberInformation" class="member public method">
+	<h4 class="member-name">TryGetUniformBufferMemberInformation</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GpuUniformBufferMemberInformation.html">GpuUniformBufferMemberInformation</a> *TryGetUniformBufferMemberInformation(<span class="kw">const</span> StringView &amp;name) <span class="kw">const</span></div>
+	<p class="brief">Returns information about a member of a uniform buffer by the specified name, or null if not found.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GpuPipelineParameterSetLayout" class="member protected method">
+	<h4 class="member-name">GpuPipelineParameterSetLayout</h4>
+	<div class="member-signature">GpuPipelineParameterSetLayout(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuProgramParameterDescription.html">GpuProgramParameterDescription</a> &amp;parameterDescription)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mUniformMap" class="member protected field">
+	<h4 class="member-name">mUniformMap</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__UniformInformation.html">UniformInformation</a>, <a class="type-ref" href="std__less.html">std::less</a>&lt;&gt;&gt; mUniformMap</div>
+	<p class="brief">A map of all uniforms.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUniforms" class="member protected field">
+	<h4 class="member-name">mUniforms</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__UniformInformation.html">UniformInformation</a> *, 32&gt; mUniforms</div>
+	<p class="brief">Uniform for each slot index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUniformsPerType" class="member protected field">
+	<h4 class="member-name">mUniformsPerType</h4>
+	<div class="member-signature">Array&lt;TInlineArray&lt;<a class="type-ref" href="b3d__UniformInformation.html">UniformInformation</a> *, 16&gt;, (<span class="kw">u32</span>)<a class="type-ref" href="../enums/b3d__GpuParameterType.html#val-Count">GpuParameterType::Count</a>&gt; mUniformsPerType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mResourceCountPerType" class="member protected field">
+	<h4 class="member-name">mResourceCountPerType</h4>
+	<div class="member-signature">Array&lt;<span class="kw">u32</span>, (<span class="kw">u32</span>)<a class="type-ref" href="../enums/b3d__GpuParameterType.html#val-Count">GpuParameterType::Count</a>&gt; mResourceCountPerType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mUniformBufferMembers" class="member protected field">
+	<h4 class="member-name">mUniformBufferMembers</h4>
+	<div class="member-signature">Map&lt;String, <a class="type-ref" href="b3d__GpuUniformBufferMemberInformation.html">GpuUniformBufferMemberInformation</a>, <a class="type-ref" href="std__less.html">std::less</a>&lt;&gt;&gt; mUniformBufferMembers</div>
+	<p class="brief">All data parameters in all uniform buffers.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mResourceCount" class="member protected field">
+	<h4 class="member-name">mResourceCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mResourceCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mBindingCount" class="member protected field">
+	<h4 class="member-name">mBindingCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mBindingCount</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mDynamicOffsetCount" class="member protected field">
+	<h4 class="member-name">mDynamicOffsetCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mDynamicOffsetCount</div>
+	<p class="brief">Number of dynamic offset slots in this set.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

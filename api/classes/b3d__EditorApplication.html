@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::EditorApplication — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">EditorApplication</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-EditorApplication">
+		<code>EditorApplication()</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--EditorApplication">
+		<code><span class="kw">virtual</span> ~EditorApplication() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-StartUp">
+		<code><span class="kw">static</span> StartUp() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Instance">
+		<code><span class="kw">static</span> Instance() -&gt; EditorApplication &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsProjectLoaded">
+		<code>IsProjectLoaded() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProjectPath">
+		<code>GetProjectPath() <span class="kw">const</span> -&gt; <span class="kw">const</span> Path &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProjectName">
+		<code>GetProjectName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEditorSettings">
+		<code>GetEditorSettings() <span class="kw">const</span> -&gt; SPtr&lt;EditorSettings&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetProjectSettings">
+		<code>GetProjectSettings() <span class="kw">const</span> -&gt; SPtr&lt;ProjectSettings&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetUndoRedo">
+		<code>GetUndoRedo() <span class="kw">const</span> -&gt; SPtr&lt;UndoRedo&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveEditorSettings">
+		<code>SaveEditorSettings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveProjectSettings">
+		<code>SaveProjectSettings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SaveProject">
+		<code>SaveProject() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnloadProject">
+		<code>UnloadProject() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-LoadProject">
+		<code>LoadProject(<span class="kw">const</span> Path &amp;path) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateProject">
+		<code>CreateProject(<span class="kw">const</span> Path &amp;path) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsValidProjectPath">
+		<code>IsValidProjectPath(<span class="kw">const</span> Path &amp;path) -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetMainScene">
+		<code>SetMainScene(<span class="kw">const</span> SPtr&lt;EditorSceneInstance&gt; &amp;scene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMainScene">
+		<code>GetMainScene() <span class="kw">const</span> -&gt; SPtr&lt;EditorSceneInstance&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsEditor">
+		<code>IsEditor() <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnQuitRequested">
+		<code>Event&lt;<span class="kw">void</span> ()&gt; OnQuitRequested</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnStartUp">
+		<code>OnStartUp() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnShutDown">
+		<code>OnShutDown() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PreUpdate">
+		<code>PreUpdate() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-PostUpdate">
+		<code>PostUpdate() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-NotifyQuitRequested">
+		<code>NotifyQuitRequested() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-StartUpRenderer">
+		<code>StartUpRenderer() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-StartUpScriptManager">
+		<code>StartUpScriptManager() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateScriptManager">
+		<code>UpdateScriptManager() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetShaderIncludeHandler">
+		<code>GetShaderIncludeHandler() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;IShaderIncludeHandler&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-LoadWidgetLayout">
+		<code>LoadWidgetLayout() -&gt; SPtr&lt;EditorWindowLayout&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SaveWidgetLayout">
+		<code>SaveWidgetLayout(<span class="kw">const</span> SPtr&lt;EditorWindowLayout&gt; &amp;layout) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-SaveDefaultWidgetLayout">
+		<code>SaveDefaultWidgetLayout(<span class="kw">const</span> Path &amp;folder) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-LoadEditorSettings">
+		<code>LoadEditorSettings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-LoadProjectSettings">
+		<code>LoadProjectSettings() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEditorSettings">
+		<code>SPtr&lt;EditorSettings&gt; mEditorSettings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mProjectSettings">
+		<code>SPtr&lt;ProjectSettings&gt; mProjectSettings</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUndoRedo">
+		<code>SPtr&lt;UndoRedo&gt; mUndoRedo</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsProjectLoaded">
+		<code><span class="kw">bool</span> mIsProjectLoaded</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mProjectPath">
+		<code>Path mProjectPath</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mProjectName">
+		<code>String mProjectName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSplashScreenTimer">
+		<code>Timer mSplashScreenTimer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mSplashScreenShown">
+		<code><span class="kw">bool</span> mSplashScreenShown</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMainScene">
+		<code>SPtr&lt;EditorSceneInstance&gt; mMainScene</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Application-Editor.html">Application</a>
+				
+			
+			/ <span>EditorApplication</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">EditorApplication</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__Application.html">Application</a>
+				
+			</div>
+			
+			<div class="description"><p>Primary editor class containing the editor entry point.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-EditorApplication" class="member public method">
+	<h4 class="member-name">EditorApplication</h4>
+	<div class="member-signature">EditorApplication()</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--EditorApplication" class="member public method">
+	<h4 class="member-name">~EditorApplication</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~EditorApplication() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-StartUp" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>StartUp</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> StartUp()</div>
+	<p class="brief">Starts the editor with the specified render and audio systems.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Instance" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Instance</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__EditorApplication.html">EditorApplication</a> &amp;Instance()</div>
+	<p class="brief">Returns a reference to the module instance.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Module.html">Module</a> has to have been started up first otherwise an exception will
+be thrown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsProjectLoaded" class="member public method">
+	<h4 class="member-name">IsProjectLoaded</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsProjectLoaded() <span class="kw">const</span></div>
+	<p class="brief">Checks whether the editor currently has a project loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetProjectPath" class="member public method">
+	<h4 class="member-name">GetProjectPath</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;GetProjectPath() <span class="kw">const</span></div>
+	<p class="brief">Returns the path to the currently loaded project.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetProjectName" class="member public method">
+	<h4 class="member-name">GetProjectName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetProjectName() <span class="kw">const</span></div>
+	<p class="brief">Returns the name of the currently loaded project.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetEditorSettings" class="member public method">
+	<h4 class="member-name">GetEditorSettings</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorSettings.html">EditorSettings</a>&gt; GetEditorSettings() <span class="kw">const</span></div>
+	<p class="brief">Returns a set of serializable editor settings that contain every globally customizable editor property.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetProjectSettings" class="member public method">
+	<h4 class="member-name">GetProjectSettings</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectSettings.html">ProjectSettings</a>&gt; GetProjectSettings() <span class="kw">const</span></div>
+	<p class="brief">Returns a set of serializable project settings that contain every customizable property specific to a project.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetUndoRedo" class="member public method">
+	<h4 class="member-name">GetUndoRedo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoRedo.html">UndoRedo</a>&gt; GetUndoRedo() <span class="kw">const</span></div>
+	<p class="brief">Returns the global undo-redo manager.</p>
+	<div class="description"><p>Use this to register undoable operations that are not tied to a particular window, but rather to editor as a whole.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SaveEditorSettings" class="member public method">
+	<h4 class="member-name">SaveEditorSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveEditorSettings()</div>
+	<p class="brief">Saves the current editor settings at the default location.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SaveProjectSettings" class="member public method">
+	<h4 class="member-name">SaveProjectSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveProjectSettings()</div>
+	<p class="brief">Saves the current project settings at the default location.</p>
+	<div class="description"><p>Does nothing if no project is loaded.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SaveProject" class="member public method">
+	<h4 class="member-name">SaveProject</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveProject()</div>
+	<p class="brief">Saves any project specific data, if a project is currently loaded.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnloadProject" class="member public method">
+	<h4 class="member-name">UnloadProject</h4>
+	<div class="member-signature"><span class="kw">void</span> UnloadProject()</div>
+	<p class="brief">Unloads the currently loaded project, if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-LoadProject" class="member public method">
+	<h4 class="member-name">LoadProject</h4>
+	<div class="member-signature"><span class="kw">void</span> LoadProject(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief">Loads a new project, unloading the current one.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd>Absolute path to the root project folder. Must be pointing to a valid project.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CreateProject" class="member public method">
+	<h4 class="member-name">CreateProject</h4>
+	<div class="member-signature"><span class="kw">void</span> CreateProject(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief">Creates a new project at the specified path.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd><a class="type-ref" href="b3d__Path.html">Path</a> to the folder where to create the project in. Name of this folder will be the name of
+the project.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-IsValidProjectPath" class="member public method">
+	<h4 class="member-name">IsValidProjectPath</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsValidProjectPath(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;path)</div>
+	<p class="brief">Checks is the provided folder a valid project.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>path</dt><dd>Absolute path to the root project folder.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-SetMainScene" class="member public method">
+	<h4 class="member-name">SetMainScene</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMainScene(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorSceneInstance.html">EditorSceneInstance</a>&gt; &amp;scene)</div>
+	<p class="brief">Provides access to what is considered the main scene in the editor.</p>
+	<div class="description"><p>Main scene is the primary scene shown in the scene, game and hierarchy windows.
+Guaranteed not to be null except during startup and shutdown.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMainScene" class="member public method">
+	<h4 class="member-name">GetMainScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorSceneInstance.html">EditorSceneInstance</a>&gt; GetMainScene() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsEditor" class="member public method">
+	<h4 class="member-name">IsEditor</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEditor() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns true if the application is running in an editor, false if standalone.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnQuitRequested" class="member public field">
+	<h4 class="member-name">OnQuitRequested</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> ()&gt; OnQuitRequested</div>
+	<p class="brief">Callback when the user requests application exit.</p>
+	<div class="description"><p>The receiver is expected to handle shutdown if required.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-OnStartUp" class="member private method">
+	<h4 class="member-name">OnStartUp</h4>
+	<div class="member-signature"><span class="kw">void</span> OnStartUp() <span class="kw">override</span></div>
+	<p class="brief">Override if you want your module to be notified once it has been constructed and started.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-OnShutDown" class="member private method">
+	<h4 class="member-name">OnShutDown</h4>
+	<div class="member-signature"><span class="kw">void</span> OnShutDown() <span class="kw">override</span></div>
+	<p class="brief">Override if you want your module to be notified just before it is deleted.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-PreUpdate" class="member private method">
+	<h4 class="member-name">PreUpdate</h4>
+	<div class="member-signature"><span class="kw">void</span> PreUpdate() <span class="kw">override</span></div>
+	<p class="brief">Called for each iteration of the main loop.</p>
+	<div class="description"><p>Called before any game objects or plugins are updated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-PostUpdate" class="member private method">
+	<h4 class="member-name">PostUpdate</h4>
+	<div class="member-signature"><span class="kw">void</span> PostUpdate() <span class="kw">override</span></div>
+	<p class="brief">Called for each iteration of the main loop.</p>
+	<div class="description"><p>Called after all game objects and plugins are updated.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-NotifyQuitRequested" class="member private method">
+	<h4 class="member-name">NotifyQuitRequested</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyQuitRequested() <span class="kw">override</span></div>
+	<p class="brief">Issues a request for the application to close.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Application.html">Application</a> may choose to ignore the request depending on the
+circumstances and the implementation.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-StartUpRenderer" class="member private method">
+	<h4 class="member-name">StartUpRenderer</h4>
+	<div class="member-signature"><span class="kw">void</span> StartUpRenderer() <span class="kw">override</span></div>
+	<p class="brief">Initializes the renderer specified during construction.</p>
+	<div class="description"><p>Called during initialization.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-StartUpScriptManager" class="member private method">
+	<h4 class="member-name">StartUpScriptManager</h4>
+	<div class="member-signature"><span class="kw">void</span> StartUpScriptManager() <span class="kw">override</span></div>
+	<p class="brief">Initializes the script manager.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateScriptManager" class="member private method">
+	<h4 class="member-name">UpdateScriptManager</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateScriptManager() <span class="kw">override</span></div>
+	<p class="brief">Calls per-frame update on the script manager.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-GetShaderIncludeHandler" class="member private method">
+	<h4 class="member-name">GetShaderIncludeHandler</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IShaderIncludeHandler.html">IShaderIncludeHandler</a>&gt; GetShaderIncludeHandler() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns a handler that is used for resolving shader include file paths.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-LoadWidgetLayout" class="member private method">
+	<h4 class="member-name">LoadWidgetLayout</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorWindowLayout.html">EditorWindowLayout</a>&gt; LoadWidgetLayout()</div>
+	<p class="brief">Loads the previously saved editor widget layout from the default location.</p>
+	<div class="description"><p>Can return null if no layout was
+previously saved.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-SaveWidgetLayout" class="member private method">
+	<h4 class="member-name">SaveWidgetLayout</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveWidgetLayout(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__EditorWindowLayout.html">EditorWindowLayout</a>&gt; &amp;layout)</div>
+	<p class="brief">Saves the provided widget layout at the default layout location.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-SaveDefaultWidgetLayout" class="member private method">
+	<h4 class="member-name">SaveDefaultWidgetLayout</h4>
+	<div class="member-signature"><span class="kw">void</span> SaveDefaultWidgetLayout(<span class="kw">const</span> <a class="type-ref" href="b3d__Path.html">Path</a> &amp;folder)</div>
+	<p class="brief">Saves the default widget layout in the provided folder.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-LoadEditorSettings" class="member private method">
+	<h4 class="member-name">LoadEditorSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> LoadEditorSettings()</div>
+	<p class="brief">Loads the previously saved editor settings from the default location.</p>
+	<div class="description"><p>Overwrites any current settings.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-LoadProjectSettings" class="member private method">
+	<h4 class="member-name">LoadProjectSettings</h4>
+	<div class="member-signature"><span class="kw">void</span> LoadProjectSettings()</div>
+	<p class="brief">Loads the previously saved project settings from the default location within the active project.</p>
+	<div class="description"><p>Loads default
+settings if no project is active. Overwrites any current settings.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mEditorSettings" class="member private field">
+	<h4 class="member-name">mEditorSettings</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorSettings.html">EditorSettings</a>&gt; mEditorSettings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mProjectSettings" class="member private field">
+	<h4 class="member-name">mProjectSettings</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ProjectSettings.html">ProjectSettings</a>&gt; mProjectSettings</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUndoRedo" class="member private field">
+	<h4 class="member-name">mUndoRedo</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__UndoRedo.html">UndoRedo</a>&gt; mUndoRedo</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsProjectLoaded" class="member private field">
+	<h4 class="member-name">mIsProjectLoaded</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsProjectLoaded</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mProjectPath" class="member private field">
+	<h4 class="member-name">mProjectPath</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Path.html">Path</a> mProjectPath</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mProjectName" class="member private field">
+	<h4 class="member-name">mProjectName</h4>
+	<div class="member-signature">String mProjectName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSplashScreenTimer" class="member private field">
+	<h4 class="member-name">mSplashScreenTimer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Timer.html">Timer</a> mSplashScreenTimer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mSplashScreenShown" class="member private field">
+	<h4 class="member-name">mSplashScreenShown</h4>
+	<div class="member-signature"><span class="kw">bool</span> mSplashScreenShown</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMainScene" class="member private field">
+	<h4 class="member-name">mMainScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__EditorSceneInstance.html">EditorSceneInstance</a>&gt; mMainScene</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

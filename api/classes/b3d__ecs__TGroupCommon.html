@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>struct b3d::ecs::TGroupCommon — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">TGroupCommon</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--TGroupCommon-OwnedTypeCount--IncludedTypeCount--ExcludedTypeCount-">
+		<code>~TGroupCommon&lt;OwnedTypeCount, IncludedTypeCount, ExcludedTypeCount&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Size">
+		<code>Size() <span class="kw">const</span> -&gt; <span class="kw">u64</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-OwnsType">
+		<code>OwnsType(TypeHash elementTypeHash) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--TGroupCommon-0--IncludedTypeCount--ExcludedTypeCount-">
+		<code>~TGroupCommon&lt;0, IncludedTypeCount, ExcludedTypeCount&gt;()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGroupStorage">
+		<code>GetGroupStorage() -&gt; TSparseSet&lt;SparseSetDeletePolicy::SwapAndErase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetGroupStorage-1">
+		<code>GetGroupStorage() <span class="kw">const</span> -&gt; <span class="kw">const</span> TSparseSet&lt;SparseSetDeletePolicy::SwapAndErase&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public--GroupCommon">
+		<code><span class="kw">virtual</span> ~GroupCommon() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-SwapEntry">
+		<code>SwapEntry(<span class="kw">u64</span> packedIndex, Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryAddEntryToGroupAfterAdd">
+		<code>TryAddEntryToGroupAfterAdd(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryAddEntryToGroupBeforeRemove">
+		<code>TryAddEntryToGroupBeforeRemove(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryRemoveFromGroup">
+		<code>TryRemoveFromGroup(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryAddEntryToGroupAfterAdd-1">
+		<code>TryAddEntryToGroupAfterAdd(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryAddEntryToGroupBeforeRemove-1">
+		<code>TryAddEntryToGroupBeforeRemove(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-TryRemoveFromGroup-1">
+		<code>TryRemoveFromGroup(Entity entity) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIncludedTypeStorage">
+		<code>std::array&lt;SparseSet *, OwnedTypeCount + IncludedTypeCount&gt; mIncludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mExcludedTypeStorage">
+		<code>std::array&lt;SparseSet *, ExcludedTypeCount&gt; mExcludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEventHandles">
+		<code>std::array&lt;THEvent&lt;ThreadUnsafe&gt;, (OwnedTypeCount + IncludedTypeCount + ExcludedTypeCount) * 2&gt; mEventHandles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextIndex">
+		<code><span class="kw">u64</span> mNextIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIncludedTypeStorage-1">
+		<code>std::array&lt;SparseSet *, IncludedTypeCount&gt; mIncludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mExcludedTypeStorage-1">
+		<code>std::array&lt;SparseSet *, ExcludedTypeCount&gt; mExcludedTypeStorage</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEventHandles-1">
+		<code>std::array&lt;THEvent&lt;ThreadUnsafe&gt;, (IncludedTypeCount + ExcludedTypeCount) * 2&gt; mEventHandles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGroupEntities">
+		<code>TSparseSet&lt;SparseSetDeletePolicy::SwapAndErase&gt; mGroupEntities</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/ECS.html">ECS</a>
+				
+			
+			/ <span>TGroupCommon</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">struct</span>
+				<code class="class-qname">ecs::TGroupCommon</code>
+			</h1>
+			
+			<div class="class-template"><code>template&lt;u32 OwnedTypeCount, u32 IncludedTypeCount, u32 ExcludedTypeCount&gt;</code></div>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__ecs__GroupCommon.html">GroupCommon</a>
+				
+			</div>
+			
+			<div class="description"><p>Provides helper functionality for owning groups.</p>
+</div>
+			
+			<section class="tparam-panel">
+				<h2 class="tparam-panel-title">Template parameters</h2>
+				<table class="tparam-table">
+					<tbody>
+					
+						<tr><th scope="row"><code>OwnedTypeCount</code></th><td><p>Number of types owned by the group. All owned types will be sorted and tightly packed in their respective storage so they
+may be quickly iterated over.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>IncludedTypeCount</code></th><td><p>Number of types in the included type filter.</p>
+</td></tr>
+					
+						<tr><th scope="row"><code>ExcludedTypeCount</code></th><td><p>Number of types in the excluded type filter.</p>
+</td></tr>
+					
+					</tbody>
+				</table>
+			</section>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--TGroupCommon-OwnedTypeCount--IncludedTypeCount--ExcludedTypeCount-" class="member public method">
+	<h4 class="member-name">~TGroupCommon&lt;OwnedTypeCount, IncludedTypeCount, ExcludedTypeCount&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__ecs__TGroupCommon.html">TGroupCommon</a>&lt;OwnedTypeCount, IncludedTypeCount, ExcludedTypeCount&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Size" class="member public method">
+	<h4 class="member-name">Size</h4>
+	<div class="member-signature"><span class="kw">u64</span> Size() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of entities in the group.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-OwnsType" class="member public method">
+	<h4 class="member-name">OwnsType</h4>
+	<div class="member-signature"><span class="kw">bool</span> OwnsType(TypeHash elementTypeHash) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks if the provided type hash is an element type of one of the owned storage types.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public--TGroupCommon-0--IncludedTypeCount--ExcludedTypeCount-" class="member public method">
+	<h4 class="member-name">~TGroupCommon&lt;0, IncludedTypeCount, ExcludedTypeCount&gt;</h4>
+	<div class="member-signature">~<a class="type-ref" href="b3d__ecs__TGroupCommon.html">TGroupCommon</a>&lt;0, IncludedTypeCount, ExcludedTypeCount&gt;()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGroupStorage" class="member public method">
+	<h4 class="member-name">GetGroupStorage</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__TSparseSet.html">TSparseSet</a>&lt;<a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html#val-SwapAndErase">SparseSetDeletePolicy::SwapAndErase</a>&gt; &amp;GetGroupStorage()</div>
+	<p class="brief">Returns a set of entities that match the group filters.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetGroupStorage-1" class="member public method">
+	<h4 class="member-name">GetGroupStorage</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__TSparseSet.html">TSparseSet</a>&lt;<a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html#val-SwapAndErase">SparseSetDeletePolicy::SwapAndErase</a>&gt; &amp;GetGroupStorage() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public--GroupCommon" class="member public method">
+	<h4 class="member-name">~GroupCommon</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GroupCommon() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-SwapEntry" class="member private method">
+	<h4 class="member-name">SwapEntry</h4>
+	<div class="member-signature"><span class="kw">void</span> SwapEntry(<span class="kw">u64</span> packedIndex, Entity entity)</div>
+	<p class="brief">Swaps locations of two entities and their associated components in all owned storages.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>packedIndex</dt><dd>Packed index of the entity to swap from.</dd><dt>entity</dt><dd>Entity to swap to.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-TryAddEntryToGroupAfterAdd" class="member private method">
+	<h4 class="member-name">TryAddEntryToGroupAfterAdd</h4>
+	<div class="member-signature"><span class="kw">void</span> TryAddEntryToGroupAfterAdd(Entity entity)</div>
+	<p class="brief">Checks if the entity passes the group filter, and if so adds the entity to the packed entity list.</p>
+	<div class="description"><p>This should be called whenever an entity is
+added to any referenced storage types, so we can check if the entity was added to the included type storage.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryAddEntryToGroupBeforeRemove" class="member private method">
+	<h4 class="member-name">TryAddEntryToGroupBeforeRemove</h4>
+	<div class="member-signature"><span class="kw">void</span> TryAddEntryToGroupBeforeRemove(Entity entity)</div>
+	<p class="brief">Checks if the entity passes the group filter, and if so adds the entity to the packed entity list.</p>
+	<div class="description"><p>This should be called whenever an entity is
+removed from any referenced storage types, so we can check if the entity has been removed from the last excluded storage.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryRemoveFromGroup" class="member private method">
+	<h4 class="member-name">TryRemoveFromGroup</h4>
+	<div class="member-signature"><span class="kw">void</span> TryRemoveFromGroup(Entity entity)</div>
+	<p class="brief">Removes an entity from the list of packed group entities.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-TryAddEntryToGroupAfterAdd-1" class="member private method">
+	<h4 class="member-name">TryAddEntryToGroupAfterAdd</h4>
+	<div class="member-signature"><span class="kw">void</span> TryAddEntryToGroupAfterAdd(Entity entity)</div>
+	<p class="brief">Checks if the entity passes the group filter, and if so adds the entity to the packed entity list.</p>
+	<div class="description"><p>This should be called whenever an entity is
+added to any referenced storage types, so we can check if the entity was added to the included type storage.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryAddEntryToGroupBeforeRemove-1" class="member private method">
+	<h4 class="member-name">TryAddEntryToGroupBeforeRemove</h4>
+	<div class="member-signature"><span class="kw">void</span> TryAddEntryToGroupBeforeRemove(Entity entity)</div>
+	<p class="brief">Checks if the entity passes the group filter, and if so adds the entity to the packed entity list.</p>
+	<div class="description"><p>This should be called whenever an entity is
+removed from any referenced storage types, so we can check if the entity has been removed from the last excluded storage.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-TryRemoveFromGroup-1" class="member private method">
+	<h4 class="member-name">TryRemoveFromGroup</h4>
+	<div class="member-signature"><span class="kw">void</span> TryRemoveFromGroup(Entity entity)</div>
+	<p class="brief">Removes an entity from the list of packed group entities.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mIncludedTypeStorage" class="member private field">
+	<h4 class="member-name">mIncludedTypeStorage</h4>
+	<div class="member-signature">std::array&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *, OwnedTypeCount + IncludedTypeCount&gt; mIncludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mExcludedTypeStorage" class="member private field">
+	<h4 class="member-name">mExcludedTypeStorage</h4>
+	<div class="member-signature">std::array&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *, ExcludedTypeCount&gt; mExcludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mEventHandles" class="member private field">
+	<h4 class="member-name">mEventHandles</h4>
+	<div class="member-signature">std::array&lt;<a class="type-ref" href="b3d__THEvent.html">THEvent</a>&lt;ThreadUnsafe&gt;, (OwnedTypeCount + IncludedTypeCount + ExcludedTypeCount) * 2&gt; mEventHandles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextIndex" class="member private field">
+	<h4 class="member-name">mNextIndex</h4>
+	<div class="member-signature"><span class="kw">u64</span> mNextIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIncludedTypeStorage-1" class="member private field">
+	<h4 class="member-name">mIncludedTypeStorage</h4>
+	<div class="member-signature">std::array&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *, IncludedTypeCount&gt; mIncludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mExcludedTypeStorage-1" class="member private field">
+	<h4 class="member-name">mExcludedTypeStorage</h4>
+	<div class="member-signature">std::array&lt;<a class="type-ref" href="b3d__ecs__SparseSet.html">SparseSet</a> *, ExcludedTypeCount&gt; mExcludedTypeStorage</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mEventHandles-1" class="member private field">
+	<h4 class="member-name">mEventHandles</h4>
+	<div class="member-signature">std::array&lt;<a class="type-ref" href="b3d__THEvent.html">THEvent</a>&lt;ThreadUnsafe&gt;, (IncludedTypeCount + ExcludedTypeCount) * 2&gt; mEventHandles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGroupEntities" class="member private field">
+	<h4 class="member-name">mGroupEntities</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__TSparseSet.html">TSparseSet</a>&lt;<a class="type-ref" href="../enums/b3d__ecs__SparseSetDeletePolicy.html#val-SwapAndErase">SparseSetDeletePolicy::SwapAndErase</a>&gt; mGroupEntities</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

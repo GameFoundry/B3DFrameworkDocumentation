@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::RendererExtension — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RendererExtension</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code><span class="kw">virtual</span> Initialize(<span class="kw">const</span> Any &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code><span class="kw">virtual</span> Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Check">
+		<code><span class="kw">virtual</span> Check(<span class="kw">const</span> render::Camera &amp;camera) = 0 -&gt; RendererExtensionRequest</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Render">
+		<code><span class="kw">virtual</span> Render(<span class="kw">const</span> render::Camera &amp;camera, <span class="kw">const</span> render::RendererViewContext &amp;viewContext) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPriority">
+		<code>GetPriority() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLocation">
+		<code>GetLocation() <span class="kw">const</span> -&gt; RenderLocation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RendererExtension">
+		<code>RendererExtension(RenderLocation location, <span class="kw">u32</span> priority)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected--RendererExtension">
+		<code><span class="kw">virtual</span> ~RendererExtension() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-QueueInitializeOnRenderThread">
+		<code><span class="kw">static</span> QueueInitializeOnRenderThread(RendererExtension *extension, <span class="kw">const</span> Any &amp;data, <span class="kw">const</span> SPtr&lt;RendererScene&gt; &amp;scene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-QueueDeleteOnRenderThread">
+		<code><span class="kw">static</span> QueueDeleteOnRenderThread(RendererExtension *extension) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLocation">
+		<code>RenderLocation mLocation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPriority">
+		<code><span class="kw">u32</span> mPriority</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAssociatedScene">
+		<code>WeakSPtr&lt;render::RendererScene&gt; mAssociatedScene</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Renderer.html">Renderer</a>
+				
+			
+			/ <span>RendererExtension</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">RendererExtension</code>
+			</h1>
+			
+			
+			<div class="description"><p>Interface that can be implemented in order to provide custom rendering code to the renderer.</p>
+<p>See Renderer::addPlugin().</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Initialize(<span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;data)</div>
+	<p class="brief">Called when the renderer extension is first initialized.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Destroy()</div>
+	<p class="brief">Called just before the renderer extension is destroyed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Check" class="member public method">
+	<h4 class="member-name">Check</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="../enums/b3d__RendererExtensionRequest.html">RendererExtensionRequest</a> Check(<span class="kw">const</span> <a class="type-ref" href="b3d__render__Camera.html">render::Camera</a> &amp;camera) = 0</div>
+	<p class="brief">Returns true if the render() method should be called for the provided camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Render" class="member public method">
+	<h4 class="member-name">Render</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Render(<span class="kw">const</span> <a class="type-ref" href="b3d__render__Camera.html">render::Camera</a> &amp;camera, <span class="kw">const</span> <a class="type-ref" href="b3d__render__RendererViewContext.html">render::RendererViewContext</a> &amp;viewContext) = 0</div>
+	<p class="brief">Called at the point at which rendering should be performed for the provided camera.</p>
+	<div class="description"><p>Relevant render targets
+are guaranteed to be already bound to the render API, depending on the <a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>. Note that actual structure
+of the render targets depends on the active renderer.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>camera</dt><dd><a class="type-ref" href="b3d__Camera.html">Camera</a> through which the renderer is currently rendering.</dd><dt>viewContext</dt><dd>Additional information about the currently rendered view.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetPriority" class="member public method">
+	<h4 class="member-name">GetPriority</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetPriority() <span class="kw">const</span></div>
+	<p class="brief">Determines when will the render() method execute, compared to other plugins using the same <a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>.</p>
+	<div class="description"><p>Higher number means the extension will execute before extensions with lower numbers. Priorities only matter for
+extensions that share the same <a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetLocation" class="member public method">
+	<h4 class="member-name">GetLocation</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a> GetLocation() <span class="kw">const</span></div>
+	<p class="brief">Returns a location that determines at which point in rendering should the system call the render() method.</p>
+	<div class="description"><p>See
+<a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a>.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-RendererExtension" class="member protected method">
+	<h4 class="member-name">RendererExtension</h4>
+	<div class="member-signature">RendererExtension(<a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a> location, <span class="kw">u32</span> priority)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected--RendererExtension" class="member protected method">
+	<h4 class="member-name">~RendererExtension</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RendererExtension() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-QueueInitializeOnRenderThread" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>QueueInitializeOnRenderThread</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> QueueInitializeOnRenderThread(<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *extension, <span class="kw">const</span> <a class="type-ref" href="b3d__Any.html">Any</a> &amp;data, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>&gt; &amp;scene)</div>
+	<p class="brief">Initializer that triggers when a renderer extension is first constructed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-QueueDeleteOnRenderThread" class="member private method">
+	<h4 class="member-name"><span class="tag">static</span>QueueDeleteOnRenderThread</h4>
+	<div class="member-signature"><span class="kw">static</span> <span class="kw">void</span> QueueDeleteOnRenderThread(<a class="type-ref" href="b3d__RendererExtension.html">RendererExtension</a> *extension)</div>
+	<p class="brief"><a class="type-ref" href="b3d__Deleter.html">Deleter</a> that triggers when a renderer extension object goes out of scope.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mLocation" class="member private field">
+	<h4 class="member-name">mLocation</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__RenderLocation.html">RenderLocation</a> mLocation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPriority" class="member private field">
+	<h4 class="member-name">mPriority</h4>
+	<div class="member-signature"><span class="kw">u32</span> mPriority</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAssociatedScene" class="member private field">
+	<h4 class="member-name">mAssociatedScene</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__render__RendererScene.html">render::RendererScene</a>&gt; mAssociatedScene</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

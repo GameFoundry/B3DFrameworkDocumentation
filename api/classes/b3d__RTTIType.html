@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::RTTIType — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">RTTIType</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-RTTIType">
+		<code>RTTIType() = default</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--RTTIType">
+		<code><span class="kw">virtual</span> ~RTTIType()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDerivedClasses">
+		<code><span class="kw">virtual</span> GetDerivedClasses() <span class="kw">const</span> = 0 -&gt; Vector&lt;RTTIType *&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetBaseClass">
+		<code><span class="kw">virtual</span> GetBaseClass() <span class="kw">const</span> = 0 -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsDerivedFrom">
+		<code><span class="kw">virtual</span> IsDerivedFrom(<span class="kw">const</span> RTTIType *base) <span class="kw">const</span> = 0 -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NewRttiObject">
+		<code><span class="kw">virtual</span> NewRttiObject() = 0 -&gt; SPtr&lt;IReflectable&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiName">
+		<code><span class="kw">virtual</span> GetRttiName() = 0 -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiId">
+		<code><span class="kw">virtual</span> GetRttiId() <span class="kw">const</span> = 0 -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDefaultObject">
+		<code><span class="kw">virtual</span> GetDefaultObject() <span class="kw">const</span> = 0 -&gt; IReflectable *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyOperationStarted">
+		<code><span class="kw">virtual</span> NotifyOperationStarted(IReflectable &amp;object, RTTIOperationTypeFlags operationType, RTTIOperationContext &amp;context) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-NotifyOperationEnded">
+		<code><span class="kw">virtual</span> NotifyOperationEnded(IReflectable &amp;object, RTTIOperationTypeFlags operationType, RTTIOperationContext &amp;context) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetDeltaHandler">
+		<code><span class="kw">virtual</span> GetDeltaHandler() <span class="kw">const</span> -&gt; IDeltaHandler &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetFieldCount">
+		<code>GetFieldCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetField">
+		<code>GetField(<span class="kw">u32</span> idx) -&gt; RTTIField *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindField">
+		<code>FindField(<span class="kw">const</span> String &amp;name) -&gt; RTTIField *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FindField-1">
+		<code>FindField(<span class="kw">int</span> uniqueFieldId) -&gt; RTTIField *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetSchema">
+		<code>GetSchema() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;RTTISchema&gt; &amp;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterDerivedClassInternal">
+		<code><span class="kw">virtual</span> RegisterDerivedClassInternal(RTTIType *derivedClass) = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CloneInternal">
+		<code><span class="kw">virtual</span> CloneInternal(FrameAllocator &amp;alloc) = 0 -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-InitializeDefaultObject">
+		<code><span class="kw">virtual</span> InitializeDefaultObject() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-InitSchemaInternal">
+		<code>InitSchemaInternal() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-AddNewField">
+		<code>AddNewField(RTTIField *field) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSchema">
+		<code>SPtr&lt;RTTISchema&gt; mSchema</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFields">
+		<code>Vector&lt;RTTIField *&gt; mFields</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+				
+					/ <a href="../groups/RTTI.html">RTTI</a>
+				
+			
+			/ <span>RTTIType</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">RTTIType</code>
+			</h1>
+			
+			
+			<div class="description"><p>Provides an interface for accessing fields of a certain class.</p>
+<p><a class="type-ref" href="b3d__Any__Data.html">Data</a> can be easily accessed by getter and setter methods.</p>
+<p>Supported data types:</p>
+<ul>
+<li>Plain types - All types defined in B3DRTTIField.h, mostly native types and POD (plain old data) structs. <a class="type-ref" href="b3d__Any__Data.html">Data</a> is parsed byte by byte.
+No pointers to plain types are supported. <a class="type-ref" href="b3d__Any__Data.html">Data</a> is passed around by value.</li>
+<li>Reflectable types - <a class="type-ref" href="b3d__Any.html">Any</a> class deriving from <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>. <a class="type-ref" href="b3d__Any__Data.html">Data</a> is parsed based on fields in its RTTI class. Can be pointer or value type.</li>
+<li>Arrays of both plain and reflectable types are supported</li>
+<li><a class="type-ref" href="b3d__Any__Data.html">Data</a> blocks - A managed or unmanaged block of data. See ManagedDataBlock.</li>
+</ul>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-RTTIType" class="member public method">
+	<h4 class="member-name">RTTIType</h4>
+	<div class="member-signature">RTTIType() = default</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--RTTIType" class="member public method">
+	<h4 class="member-name">~RTTIType</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~RTTIType()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDerivedClasses" class="member public method">
+	<h4 class="member-name">GetDerivedClasses</h4>
+	<div class="member-signature"><span class="kw">virtual</span> Vector&lt;<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *&gt; &amp;GetDerivedClasses() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns RTTI type information for all classes that derive from the class that owns this RTTI type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetBaseClass" class="member public method">
+	<h4 class="member-name">GetBaseClass</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetBaseClass() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns RTTI type information for the class that owns this RTTI type.</p>
+	<div class="description"><p>If the class has not base type, null is
+returned instead.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsDerivedFrom" class="member public method">
+	<h4 class="member-name">IsDerivedFrom</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">bool</span> IsDerivedFrom(<span class="kw">const</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *base) <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns true if current RTTI class is derived from .
+(Or if it is the same type as base)</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NewRttiObject" class="member public method">
+	<h4 class="member-name">NewRttiObject</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>&gt; NewRttiObject() = 0</div>
+	<p class="brief">Creates a new instance of the class owning this RTTI type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiName" class="member public method">
+	<h4 class="member-name">GetRttiName</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> String &amp;GetRttiName() = 0</div>
+	<p class="brief">Returns the name of the class owning this RTTI type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiId" class="member public method">
+	<h4 class="member-name">GetRttiId</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">u32</span> GetRttiId() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns an RTTI id that uniquely represents each class in the RTTI system.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDefaultObject" class="member public method">
+	<h4 class="member-name">GetDefaultObject</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> *GetDefaultObject() <span class="kw">const</span> = 0</div>
+	<p class="brief">Returns the default constructed object of this type.</p>
+	<div class="description"><p>Will return null if the class is abstract.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-NotifyOperationStarted" class="member public method">
+	<h4 class="member-name">NotifyOperationStarted</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyOperationStarted(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, RTTIOperationTypeFlags operationType, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context) = 0</div>
+	<p class="brief">Called before any operation that is iterating over the type's fields starts.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-NotifyOperationEnded" class="member public method">
+	<h4 class="member-name">NotifyOperationEnded</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> NotifyOperationEnded(<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a> &amp;object, RTTIOperationTypeFlags operationType, <a class="type-ref" href="b3d__RTTIOperationContext.html">RTTIOperationContext</a> &amp;context) = 0</div>
+	<p class="brief">Called after any operation that is iterating over the type's fields ends.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetDeltaHandler" class="member public method">
+	<h4 class="member-name">GetDeltaHandler</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__IDeltaHandler.html">IDeltaHandler</a> &amp;GetDeltaHandler() <span class="kw">const</span></div>
+	<p class="brief">Returns a handler that determines how are deltas generated and applied when it comes to objects of this RTTI
+type.</p>
+	<div class="description"><p>A delta is a list of differences between two objects that may be saved, viewed or applied to another
+object.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetFieldCount" class="member public method">
+	<h4 class="member-name">GetFieldCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetFieldCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of fields in this RTTI type.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetField" class="member public method">
+	<h4 class="member-name">GetField</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> *GetField(<span class="kw">u32</span> idx)</div>
+	<p class="brief">Returns a field based on the field index.</p>
+	<div class="description"><p>Use getNumFields() to get total number of fields available.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-FindField" class="member public method">
+	<h4 class="member-name">FindField</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> *FindField(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Tries to find a field with the specified name.</p>
+	<div class="description"><p>Throws an exception if it can't.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>The name of the field.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-FindField-1" class="member public method">
+	<h4 class="member-name">FindField</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> *FindField(<span class="kw">int</span> uniqueFieldId)</div>
+	<p class="brief">Tries to find a field with the specified unique ID.</p>
+	<div class="description"><p>Doesn't throw an exception if it can't find the field
+(Unlike findField(const String</p>
+<p>&amp;</p>
+<p>)).</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>uniqueFieldId</dt><dd>Unique identifier for the field.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> nullptr if it can't find the field.</p>
+	
+</div><div id="mem-public-GetSchema" class="member public method">
+	<h4 class="member-name">GetSchema</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RTTISchema.html">RTTISchema</a>&gt; &amp;GetSchema() <span class="kw">const</span></div>
+	<p class="brief">Returns a set of serializable meta-data describing the RTTI type.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-RegisterDerivedClassInternal" class="member internal method">
+	<h4 class="member-name">RegisterDerivedClassInternal</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RegisterDerivedClassInternal(<a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *derivedClass) = 0</div>
+	<p class="brief">Called by the RTTI system when a class is first found in order to form child/parent class hierarchy.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CloneInternal" class="member internal method">
+	<h4 class="member-name">CloneInternal</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *CloneInternal(<a class="type-ref" href="b3d__FrameAllocator.html">FrameAllocator</a> &amp;alloc) = 0</div>
+	<p class="brief">Constucts a cloned version of the underlying class.</p>
+	<div class="description"><p>The cloned version will not have any field information and
+should instead be used for passing to various <a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> methods during serialization/deserialization. This
+allows each object instance to have a unique places to store temporary instance-specific data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-InitializeDefaultObject" class="member internal method">
+	<h4 class="member-name">InitializeDefaultObject</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> InitializeDefaultObject() = 0</div>
+	<p class="brief">Constructs the default object for the type, if it's possible to construct one.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-InitSchemaInternal" class="member internal method">
+	<h4 class="member-name">InitSchemaInternal</h4>
+	<div class="member-signature"><span class="kw">void</span> InitSchemaInternal()</div>
+	<p class="brief">Initializes the type schema.</p>
+	<div class="description"><p>Should be called once after construction.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-AddNewField" class="member protected method">
+	<h4 class="member-name">AddNewField</h4>
+	<div class="member-signature"><span class="kw">void</span> AddNewField(<a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> *field)</div>
+	<p class="brief">Tries to add a new field to the fields array, and throws an exception if a field with the same name or id
+already exists.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>field</dt><dd>Field, must be non-null.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mSchema" class="member protected field">
+	<h4 class="member-name">mSchema</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RTTISchema.html">RTTISchema</a>&gt; mSchema</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mFields" class="member private field">
+	<h4 class="member-name">mFields</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__RTTIField.html">RTTIField</a> *&gt; mFields</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::TextGeometry::Line — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">Line</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetWidth">
+		<code>GetWidth() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetHeight">
+		<code>GetHeight() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetYOffset">
+		<code>GetYOffset() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateWidthWithChararacter">
+		<code>CalculateWidthWithChararacter(<span class="kw">const</span> CharacterInformation &amp;characterInformation) <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-FillBuffer">
+		<code>FillBuffer(<span class="kw">u32</span> page, Vector2 *outVertices, Vector2 *outUVs, <span class="kw">u32</span> *outIndices, <span class="kw">u32</span> offset, <span class="kw">u32</span> size) <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsAtWordBoundary">
+		<code>IsAtWordBoundary() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetCharacterCount">
+		<code>GetCharacterCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-HasNewlineChar">
+		<code>HasNewlineChar() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-Add">
+		<code>Add(<span class="kw">u32</span> characterIndex, <span class="kw">const</span> CharacterInformation &amp;characterInformation) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddSpace">
+		<code>AddSpace(<span class="kw">float</span> spaceWidth) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-AddWord">
+		<code>AddWord(<span class="kw">u32</span> wordIndex, <span class="kw">const</span> Word &amp;word) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Initialize">
+		<code>Initialize(TextGeometry *textData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-Finalize">
+		<code>Finalize(<span class="kw">bool</span> hasNewlineChar) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-IsEmpty">
+		<code>IsEmpty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-RemoveLastWord">
+		<code>RemoveLastWord() -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-CalculateBounds">
+		<code>CalculateBounds() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTextData">
+		<code>TextGeometry * mTextData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWordStartIndex">
+		<code><span class="kw">u32</span> mWordStartIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWordEndIndex">
+		<code><span class="kw">u32</span> mWordEndIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mWidth">
+		<code><span class="kw">float</span> mWidth</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHeight">
+		<code><span class="kw">float</span> mHeight</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsEmpty">
+		<code><span class="kw">bool</span> mIsEmpty</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHasNewline">
+		<code><span class="kw">bool</span> mHasNewline</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Text.html">Text</a>
+				
+			
+			/ <span>Line</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">TextGeometry::Line</code>
+			</h1>
+			
+			
+			<div class="description"><p>Represents a single line as a set of words.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-GetWidth" class="member public method">
+	<h4 class="member-name">GetWidth</h4>
+	<div class="member-signature"><span class="kw">float</span> GetWidth() <span class="kw">const</span></div>
+	<p class="brief">Returns width of the line in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetHeight" class="member public method">
+	<h4 class="member-name">GetHeight</h4>
+	<div class="member-signature"><span class="kw">float</span> GetHeight() <span class="kw">const</span></div>
+	<p class="brief">Returns height of the line in pixels.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetYOffset" class="member public method">
+	<h4 class="member-name">GetYOffset</h4>
+	<div class="member-signature"><span class="kw">float</span> GetYOffset() <span class="kw">const</span></div>
+	<p class="brief">Returns an offset used to separate two lines.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CalculateWidthWithChararacter" class="member public method">
+	<h4 class="member-name">CalculateWidthWithChararacter</h4>
+	<div class="member-signature"><span class="kw">float</span> CalculateWidthWithChararacter(<span class="kw">const</span> <a class="type-ref" href="b3d__CharacterInformation.html">CharacterInformation</a> &amp;characterInformation) <span class="kw">const</span></div>
+	<p class="brief">Calculates new width of the line if we were to add the provided character, without actually adding it.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>characterInformation</dt><dd>Character description from the font.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Width of the line in pixels with the character appended to it.</p>
+	
+</div><div id="mem-public-FillBuffer" class="member public method">
+	<h4 class="member-name">FillBuffer</h4>
+	<div class="member-signature"><span class="kw">u32</span> FillBuffer(<span class="kw">u32</span> page, Vector2 *outVertices, Vector2 *outUVs, <span class="kw">u32</span> *outIndices, <span class="kw">u32</span> offset, <span class="kw">u32</span> size) <span class="kw">const</span></div>
+	<p class="brief">Fills the vertex/uv/index buffers for the specified page, with all the character data needed for rendering.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>page</dt><dd>The page.</dd><dt>outVertices</dt><dd>Pre-allocated array where character vertices will be written.</dd><dt>outUVs</dt><dd>Pre-allocated array where character uv coordinates will be written.</dd><dt>outIndices</dt><dd>Pre-allocated array where character indices will be written.</dd><dt>offset</dt><dd>Offsets the location at which the method writes to the buffers. Counted as number
+of quads.</dd><dt>size</dt><dd>Total number of quads that can fit into the specified buffers.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Number of quads that were written.</p>
+	
+</div><div id="mem-public-IsAtWordBoundary" class="member public method">
+	<h4 class="member-name">IsAtWordBoundary</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsAtWordBoundary() <span class="kw">const</span></div>
+	<p class="brief">Checks are we at a word boundary (meaning the next added character will start a new word).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetCharacterCount" class="member public method">
+	<h4 class="member-name">GetCharacterCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetCharacterCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the total number of characters on this line.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-HasNewlineChar" class="member public method">
+	<h4 class="member-name">HasNewlineChar</h4>
+	<div class="member-signature"><span class="kw">bool</span> HasNewlineChar() <span class="kw">const</span></div>
+	<p class="brief">Query if this line was created explicitly due to a newline character.</p>
+	<div class="description"><p>As opposed to a line that was created
+because a word couldn't fit on the previous line.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-Add" class="member private method">
+	<h4 class="member-name">Add</h4>
+	<div class="member-signature"><span class="kw">void</span> Add(<span class="kw">u32</span> characterIndex, <span class="kw">const</span> <a class="type-ref" href="b3d__CharacterInformation.html">CharacterInformation</a> &amp;characterInformation)</div>
+	<p class="brief">Appends a new character to the line.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>characterIndex</dt><dd>Sequential index of the character in the original string.</dd><dt>characterInformation</dt><dd>Character description from the font.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-AddSpace" class="member private method">
+	<h4 class="member-name">AddSpace</h4>
+	<div class="member-signature"><span class="kw">void</span> AddSpace(<span class="kw">float</span> spaceWidth)</div>
+	<p class="brief">Appends a space to the line.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-AddWord" class="member private method">
+	<h4 class="member-name">AddWord</h4>
+	<div class="member-signature"><span class="kw">void</span> AddWord(<span class="kw">u32</span> wordIndex, <span class="kw">const</span> <a class="type-ref" href="b3d__TextGeometry__Word.html">Word</a> &amp;word)</div>
+	<p class="brief">Adds a new word to the line.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>wordIndex</dt><dd>Sequential index of the word in the original string. Spaces are counted as words as well.</dd><dt>word</dt><dd>Description of the word.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-Initialize" class="member private method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize(<a class="type-ref" href="b3d__TextGeometry.html">TextGeometry</a> *textData)</div>
+	<p class="brief">Initializes the line.</p>
+	<div class="description"><p>Must be called after construction.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-Finalize" class="member private method">
+	<h4 class="member-name">Finalize</h4>
+	<div class="member-signature"><span class="kw">void</span> Finalize(<span class="kw">bool</span> hasNewlineChar)</div>
+	<p class="brief">Finalizes the line.</p>
+	<div class="description"><p>Do not add new characters/words after a line has been finalized.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>hasNewlineChar</dt><dd>Set to true if line was create due to an explicit newline char. As opposed to a
+line that was created because a word couldn't fit on the previous line.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-private-IsEmpty" class="member private method">
+	<h4 class="member-name">IsEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsEmpty() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the line contains no words.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-RemoveLastWord" class="member private method">
+	<h4 class="member-name">RemoveLastWord</h4>
+	<div class="member-signature"><span class="kw">u32</span> RemoveLastWord()</div>
+	<p class="brief">Removes last word from the line and returns its sequential index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-CalculateBounds" class="member private method">
+	<h4 class="member-name">CalculateBounds</h4>
+	<div class="member-signature"><span class="kw">void</span> CalculateBounds()</div>
+	<p class="brief">Calculates the line width and height in pixels.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mTextData" class="member private field">
+	<h4 class="member-name">mTextData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__TextGeometry.html">TextGeometry</a> * mTextData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWordStartIndex" class="member private field">
+	<h4 class="member-name">mWordStartIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mWordStartIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWordEndIndex" class="member private field">
+	<h4 class="member-name">mWordEndIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mWordEndIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mWidth" class="member private field">
+	<h4 class="member-name">mWidth</h4>
+	<div class="member-signature"><span class="kw">float</span> mWidth</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHeight" class="member private field">
+	<h4 class="member-name">mHeight</h4>
+	<div class="member-signature"><span class="kw">float</span> mHeight</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsEmpty" class="member private field">
+	<h4 class="member-name">mIsEmpty</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsEmpty</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHasNewline" class="member private field">
+	<h4 class="member-name">mHasNewline</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHasNewline</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

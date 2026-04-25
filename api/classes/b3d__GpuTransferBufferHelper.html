@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuTransferBufferHelper — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuTransferBufferHelper</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GpuTransferBufferHelper">
+		<code>GpuTransferBufferHelper(GpuDevice &amp;device, GpuQueueId targetQueue)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuTransferBufferHelper">
+		<code>~GpuTransferBufferHelper()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetOrCreateTransferCommandBuffer">
+		<code>GetOrCreateTransferCommandBuffer() -&gt; <span class="kw">const</span> SPtr&lt;render::GpuCommandBuffer&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SubmitTransferCommandBuffer">
+		<code>SubmitTransferCommandBuffer(<span class="kw">bool</span> wait = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndFrame">
+		<code>EndFrame() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-RegisterCurrentThreadIfNeeded">
+		<code>RegisterCurrentThreadIfNeeded() -&gt; ThreadData *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-GetCurrentThreadData">
+		<code>GetCurrentThreadData() -&gt; ThreadData *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGpuDevice">
+		<code>GpuDevice &amp; mGpuDevice</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTargetQueueType">
+		<code>GpuQueueType mTargetQueueType</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTargetQueueIndex">
+		<code><span class="kw">u32</span> mTargetQueueIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRegistryMutex">
+		<code>Mutex mRegistryMutex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mThreadRegistry">
+		<code>Vector&lt;UPtr&lt;ThreadData&gt;&gt; mThreadRegistry</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuTransferBufferHelper</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuTransferBufferHelper</code>
+			</h1>
+			
+			
+			<div class="description"><p>Helper that manages automatic creation and submission of transfer command buffers.</p>
+<p>Primarily used for buffer/texture read/write operations,
+in case the user doesn't provide an explicit command buffer to perform them on.</p>
+<p><a class="type-ref" href="b3d__Thread.html">Thread</a> safe.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GpuTransferBufferHelper" class="member public method">
+	<h4 class="member-name">GpuTransferBufferHelper</h4>
+	<div class="member-signature">GpuTransferBufferHelper(<a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp;device, <a class="type-ref" href="b3d__GpuQueueId.html">GpuQueueId</a> targetQueue)</div>
+	<p class="brief">Creates a transfer buffer helper for the specified device and target queue.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>device</dt><dd>GPU device this helper belongs to.</dd><dt>targetQueue</dt><dd>Queue that transfer command buffers will be submitted to.</dd>
+	</dl>
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuTransferBufferHelper" class="member public method">
+	<h4 class="member-name">~GpuTransferBufferHelper</h4>
+	<div class="member-signature">~GpuTransferBufferHelper()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetOrCreateTransferCommandBuffer" class="member public method">
+	<h4 class="member-name">GetOrCreateTransferCommandBuffer</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuCommandBuffer.html">render::GpuCommandBuffer</a>&gt; &amp;GetOrCreateTransferCommandBuffer()</div>
+	<p class="brief">Returns a command buffer for transfer operations on the current thread.</p>
+	<div class="description"><p>If no command buffer exists for this
+thread, one is created. The command buffer will be submitted to the configured target queue.</p>
+<p>This is a helper method that creates a transient transfer command buffer under the hood.</p>
+</div>
+	
+	
+	<p class="returns"><strong>Returns:</strong> Transfer command buffer for the current thread.</p>
+	
+</div><div id="mem-public-SubmitTransferCommandBuffer" class="member public method">
+	<h4 class="member-name">SubmitTransferCommandBuffer</h4>
+	<div class="member-signature"><span class="kw">void</span> SubmitTransferCommandBuffer(<span class="kw">bool</span> wait = <span class="kw">false</span>)</div>
+	<p class="brief">Submits the active transfer command buffer for the current thread.</p>
+	<div class="description"><p>After submission, the command buffer is invalidated and a new one will be created on the next GetOrCreate call.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>wait</dt><dd>If true, blocks until the command buffer finishes executing on the GPU.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-EndFrame" class="member public method">
+	<h4 class="member-name">EndFrame</h4>
+	<div class="member-signature"><span class="kw">void</span> EndFrame()</div>
+	<p class="brief">Advances all transfer command buffer pool rings to the next frame.</p>
+	<div class="description"><p>Called at the end of each frame by the renderer.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-RegisterCurrentThreadIfNeeded" class="member private method">
+	<h4 class="member-name">RegisterCurrentThreadIfNeeded</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuTransferBufferHelper__ThreadData.html">ThreadData</a> *RegisterCurrentThreadIfNeeded()</div>
+	<p class="brief">Registers the current thread if not already registered.</p>
+	<div class="description"><p>Returns the thread data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-GetCurrentThreadData" class="member private method">
+	<h4 class="member-name">GetCurrentThreadData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuTransferBufferHelper__ThreadData.html">ThreadData</a> *GetCurrentThreadData()</div>
+	<p class="brief">Gets the thread data for the current thread, or nullptr if not registered.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mGpuDevice" class="member private field">
+	<h4 class="member-name">mGpuDevice</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuDevice.html">GpuDevice</a> &amp; mGpuDevice</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTargetQueueType" class="member private field">
+	<h4 class="member-name">mTargetQueueType</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GpuQueueType.html">GpuQueueType</a> mTargetQueueType</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTargetQueueIndex" class="member private field">
+	<h4 class="member-name">mTargetQueueIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mTargetQueueIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRegistryMutex" class="member private field">
+	<h4 class="member-name">mRegistryMutex</h4>
+	<div class="member-signature">Mutex mRegistryMutex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mThreadRegistry" class="member private field">
+	<h4 class="member-name">mThreadRegistry</h4>
+	<div class="member-signature">Vector&lt;UPtr&lt;<a class="type-ref" href="b3d__GpuTransferBufferHelper__ThreadData.html">ThreadData</a>&gt;&gt; mThreadRegistry</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

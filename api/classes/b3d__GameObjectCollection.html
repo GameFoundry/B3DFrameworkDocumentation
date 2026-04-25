@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GameObjectCollection — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GameObjectCollection</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GameObjectCollection">
+		<code>GameObjectCollection(PrivatelyConstruct)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GameObjectCollection">
+		<code>~GameObjectCollection()</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetId">
+		<code>GetId() <span class="kw">const</span> -&gt; UUID</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterNewObject">
+		<code>RegisterNewObject(<span class="kw">const</span> SPtr&lt;GameObject&gt; &amp;object) -&gt; GameObjectHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterExistingObject">
+		<code>RegisterExistingObject(<span class="kw">const</span> GameObjectHandle &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-UnregisterObject">
+		<code>UnregisterObject(GameObjectHandle &amp;object, <span class="kw">bool</span> triggerDestroyEvent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetObject">
+		<code>GetObject(<span class="kw">const</span> UUID &amp;id) <span class="kw">const</span> -&gt; GameObjectHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-TryGetObject">
+		<code>TryGetObject(<span class="kw">const</span> UUID &amp;id, GameObjectHandle &amp;outObject) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ObjectExists">
+		<code>ObjectExists(<span class="kw">const</span> UUID &amp;id) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetObjectCount">
+		<code>GetObjectCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ReplaceGameObjectInstance">
+		<code>ReplaceGameObjectInstance(GameObjectHandle &amp;newObjectHandle, <span class="kw">const</span> SPtr&lt;GameObjectInstanceData&gt; &amp;originalObjectInstanceData) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ChangeGameObjectId">
+		<code>ChangeGameObjectId(GameObjectHandle &amp;gameObject, <span class="kw">const</span> UUID &amp;newId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-BeginHandleResolve">
+		<code>BeginHandleResolve() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-EndHandleResolve">
+		<code>EndHandleResolve() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterUnresolvedHandle">
+		<code>RegisterUnresolvedHandle(GameObjectHandle &amp;handle) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-RegisterUnresolvedHandleIdRemapping">
+		<code>RegisterUnresolvedHandleIdRemapping(<span class="kw">const</span> UUID &amp;originalId, <span class="kw">const</span> UUID &amp;newId) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-QueueForDestroy">
+		<code>QueueForDestroy(<span class="kw">const</span> GameObjectHandle &amp;object) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-DestroyQueuedObjects">
+		<code>DestroyQueuedObjects() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetECSRegistry">
+		<code>GetECSRegistry() -&gt; ecs::Registry &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetECSRegistry-1">
+		<code>GetECSRegistry() <span class="kw">const</span> -&gt; <span class="kw">const</span> ecs::Registry &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create() -&gt; SPtr&lt;GameObjectCollection&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-OnDestroyed">
+		<code>Event&lt;<span class="kw">void</span> (<span class="kw">const</span> HGameObject &amp;)&gt; OnDestroyed</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mId">
+		<code>UUID mId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHandleResolveActive">
+		<code><span class="kw">bool</span> mHandleResolveActive</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUUIDRemapping">
+		<code>UnorderedMap&lt;UUID, UUID&gt; mUUIDRemapping</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mObjects">
+		<code>UnorderedMap&lt;UUID, GameObjectHandle&gt; mObjects</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mQueuedForDestroy">
+		<code>UnorderedMap&lt;UUID, GameObjectHandle&gt; mQueuedForDestroy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mOrderedQueuedForDestroy">
+		<code>Vector&lt;UUID&gt; mOrderedQueuedForDestroy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUnresolvedHandleSharedHandleData">
+		<code>UnorderedMap&lt;UUID, SPtr&lt;GameObjectHandleData&gt;&gt; mUnresolvedHandleSharedHandleData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mUnresolvedHandles">
+		<code>Vector&lt;GameObjectHandle&gt; mUnresolvedHandles</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mECSRegistry">
+		<code>ecs::Registry mECSRegistry</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>GameObjectCollection</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GameObjectCollection</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					std::enable_shared_from_this&lt;GameObjectCollection&gt;
+				
+			</div>
+			
+			<div class="description"><p>Collection of all game objects associated with a particular scene or prefab.</p>
+<p>Provides functionality to patch game object handles
+as may be needed when deserializing, updating from prefab, applying deltas, and similar.</p>
+<p>Also maintains an ECS registry that holds all the entities and components created by its game objects.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GameObjectCollection" class="member public method">
+	<h4 class="member-name">GameObjectCollection</h4>
+	<div class="member-signature">GameObjectCollection(<a class="type-ref" href="b3d__GameObjectCollection__PrivatelyConstruct.html">PrivatelyConstruct</a>)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GameObjectCollection" class="member public method">
+	<h4 class="member-name">~GameObjectCollection</h4>
+	<div class="member-signature">~GameObjectCollection()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetId" class="member public method">
+	<h4 class="member-name">GetId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> GetId() <span class="kw">const</span></div>
+	<p class="brief">Unique ID for the collection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-RegisterNewObject" class="member public method">
+	<h4 class="member-name">RegisterNewObject</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> RegisterNewObject(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObject.html">GameObject</a>&gt; &amp;object)</div>
+	<p class="brief">Registers a newly created game object and returns the handle to the object.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Constructed <a class="type-ref" href="b3d__GameObject.html">GameObject</a> to wrap in the handle and initialize.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> Handle to the <a class="type-ref" href="b3d__GameObject.html">GameObject</a>.</p>
+	
+</div><div id="mem-public-RegisterExistingObject" class="member public method">
+	<h4 class="member-name">RegisterExistingObject</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterExistingObject(<span class="kw">const</span> <a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;object)</div>
+	<p class="brief">Registers a game object that already has a handle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-UnregisterObject" class="member public method">
+	<h4 class="member-name">UnregisterObject</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterObject(<a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;object, <span class="kw">bool</span> triggerDestroyEvent)</div>
+	<p class="brief">Unregisters the game object.</p>
+	<div class="description"><p>Handles to this object will no longer be valid after this call.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>object</dt><dd>Object handle to unregister.</dd><dt>triggerDestroyEvent</dt><dd>If true, will trigger <a class="type-ref" href="b3d__GameObjectCollection.html#mem-public-OnDestroyed">OnDestroyed</a> event. Should be true if the object was instantiated
+and is being destroyed.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetObject" class="member public method">
+	<h4 class="member-name">GetObject</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> GetObject(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;id) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a game object based on the provided ID.</p>
+	<div class="description"><p>Returns empty handle if ID cannot be found.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-TryGetObject" class="member public method">
+	<h4 class="member-name">TryGetObject</h4>
+	<div class="member-signature"><span class="kw">bool</span> TryGetObject(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;id, <a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;outObject) <span class="kw">const</span></div>
+	<p class="brief">Attempts to find a game object handle based on the provided ID.</p>
+	<div class="description"><p>Returns true if object with the
+specified ID is found, false otherwise.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ObjectExists" class="member public method">
+	<h4 class="member-name">ObjectExists</h4>
+	<div class="member-signature"><span class="kw">bool</span> ObjectExists(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;id) <span class="kw">const</span></div>
+	<p class="brief">Checks if the <a class="type-ref" href="b3d__GameObject.html">GameObject</a> with the specified ID exists.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetObjectCount" class="member public method">
+	<h4 class="member-name">GetObjectCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetObjectCount() <span class="kw">const</span></div>
+	<p class="brief">Returns the number of game objects registered with this collection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ReplaceGameObjectInstance" class="member public method">
+	<h4 class="member-name">ReplaceGameObjectInstance</h4>
+	<div class="member-signature"><span class="kw">void</span> ReplaceGameObjectInstance(<a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;newObjectHandle, <span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectInstanceData.html">GameObjectInstanceData</a>&gt; &amp;originalObjectInstanceData)</div>
+	<p class="brief">Call this method after you clone/copy/deserialize a new instance of an existing game object.</p>
+	<div class="description"><p>It will ensure that
+any existing handles are updated so they point to the newly created object. The old object is expected to be
+discarded, as they cannot both exist at once.</p>
+<p>This works because any old handles will point to the original <a class="type-ref" href="b3d__GameObjectInstanceData.html">GameObjectInstanceData</a>, which we just patched to
+point to the new object.</p>
+<p>And any new handles will be patched when we update
+itself, as our system guarantees that all handles
+created during a single clone/deserialization operation share the same handle data, so it's enough to just patch
+this handle.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>newObjectHandle</dt><dd>Newly created handle pointing to the newly created object.</dd><dt>originalObjectInstanceData</dt><dd>Game object instance data of the game object we're replacing.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-ChangeGameObjectId" class="member public method">
+	<h4 class="member-name">ChangeGameObjectId</h4>
+	<div class="member-signature"><span class="kw">void</span> ChangeGameObjectId(<a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;gameObject, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;newId)</div>
+	<p class="brief">Changes the instance ID of the provided game object.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-BeginHandleResolve" class="member public method">
+	<h4 class="member-name">BeginHandleResolve</h4>
+	<div class="member-signature"><span class="kw">void</span> BeginHandleResolve()</div>
+	<p class="brief">Notifies the collection that we are about to register game objects whose handle might not be immediately valid.</p>
+	<div class="description"><p>This
+is primarily used during deserialization, as game objects and handles will be registered with the collection during
+deserialization as they are deserialized, but may be resolved only after deserialization for the entire collection is
+complete.</p>
+<p>Must be followed by <a class="type-ref" href="b3d__GameObjectCollection.html#mem-public-EndHandleResolve">EndHandleResolve</a>(), which will resolve any unresolved handles. When handle resolve is active you are
+allowed to call the following methods:</p>
+<ul>
+<li><a class="type-ref" href="b3d__GameObjectCollection.html#mem-public-RegisterUnresolvedHandle">RegisterUnresolvedHandle</a>()
+<ul>
+<li><a class="type-ref" href="b3d__GameObjectCollection.html#mem-public-RegisterUnresolvedHandleIdRemapping">RegisterUnresolvedHandleIdRemapping</a>()</li>
+</ul>
+</li>
+</ul>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-EndHandleResolve" class="member public method">
+	<h4 class="member-name">EndHandleResolve</h4>
+	<div class="member-signature"><span class="kw">void</span> EndHandleResolve()</div>
+	<p class="brief">Ends the handle resolve process started in <a class="type-ref" href="b3d__GameObjectCollection.html#mem-public-BeginHandleResolve">BeginHandleResolve</a>().</p>
+	<div class="description"><p>Resolves any unresolved handles by mapping them to
+the correct game object instance data and correct id.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RegisterUnresolvedHandle" class="member public method">
+	<h4 class="member-name">RegisterUnresolvedHandle</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterUnresolvedHandle(<a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;handle)</div>
+	<p class="brief">Registers a handle to be resolved when <a class="type-ref" href="b3d__GameObjectCollection.html#mem-public-EndHandleResolve">EndHandleResolve</a>() is called.</p>
+	<div class="description"><p>Unresolved handles are generated during deserialization,
+as the objects they are pointing to might not be deserialized yet.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-RegisterUnresolvedHandleIdRemapping" class="member public method">
+	<h4 class="member-name">RegisterUnresolvedHandleIdRemapping</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterUnresolvedHandleIdRemapping(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;originalId, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;newId)</div>
+	<p class="brief">Notifies the system that id of the object an resolved handle is pointing to has changed.</p>
+	<div class="description"><p>Useful if you are generating new IDs
+during deserialization.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>originalId</dt><dd>Current ID, as registered by <a class="type-ref" href="b3d__GameObjectCollection.html#mem-public-RegisterUnresolvedHandle">RegisterUnresolvedHandle</a>.</dd><dt>newId</dt><dd>New wanted ID of the object.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-QueueForDestroy" class="member public method">
+	<h4 class="member-name">QueueForDestroy</h4>
+	<div class="member-signature"><span class="kw">void</span> QueueForDestroy(<span class="kw">const</span> <a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a> &amp;object)</div>
+	<p class="brief">Queues the object to be destroyed at the end of a <a class="type-ref" href="b3d__GameObject.html">GameObject</a> update cycle.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-DestroyQueuedObjects" class="member public method">
+	<h4 class="member-name">DestroyQueuedObjects</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyQueuedObjects()</div>
+	<p class="brief">Destroys any GameObjects that were queued for destruction.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetECSRegistry" class="member public method">
+	<h4 class="member-name">GetECSRegistry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;GetECSRegistry()</div>
+	<p class="brief">Returns the ECS registry associated with this collection.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetECSRegistry-1" class="member public method">
+	<h4 class="member-name">GetECSRegistry</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;GetECSRegistry() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; Create()</div>
+	<p class="brief">Creates a new empty game object collection.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-public-OnDestroyed" class="member public field">
+	<h4 class="member-name">OnDestroyed</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__Event.html">Event</a>&lt;<span class="kw">void</span> (<span class="kw">const</span> HGameObject &amp;)&gt; OnDestroyed</div>
+	<p class="brief">Triggered when a game object is being destroyed.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mId" class="member private field">
+	<h4 class="member-name">mId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mId</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHandleResolveActive" class="member private field">
+	<h4 class="member-name">mHandleResolveActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> mHandleResolveActive</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUUIDRemapping" class="member private field">
+	<h4 class="member-name">mUUIDRemapping</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; mUUIDRemapping</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mObjects" class="member private field">
+	<h4 class="member-name">mObjects</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a>&gt; mObjects</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mQueuedForDestroy" class="member private field">
+	<h4 class="member-name">mQueuedForDestroy</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, <a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a>&gt; mQueuedForDestroy</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mOrderedQueuedForDestroy" class="member private field">
+	<h4 class="member-name">mOrderedQueuedForDestroy</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>&gt; mOrderedQueuedForDestroy</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUnresolvedHandleSharedHandleData" class="member private field">
+	<h4 class="member-name">mUnresolvedHandleSharedHandleData</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, SPtr&lt;<a class="type-ref" href="b3d__GameObjectHandleData.html">GameObjectHandleData</a>&gt;&gt; mUnresolvedHandleSharedHandleData</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mUnresolvedHandles" class="member private field">
+	<h4 class="member-name">mUnresolvedHandles</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__GameObjectHandle.html">GameObjectHandle</a>&gt; mUnresolvedHandles</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mECSRegistry" class="member private field">
+	<h4 class="member-name">mECSRegistry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> mECSRegistry</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

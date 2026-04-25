@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::DockManager — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">DockManager</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(EditorRenderWindow *parentWindow) -&gt; DockManager *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Insert">
+		<code>Insert(EditorWindowTabGroup *relativeTo, DockableEditorWindow *windowToInsert, DockLocation location) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLayout">
+		<code>GetLayout() <span class="kw">const</span> -&gt; SPtr&lt;DockManagerLayout&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetLayout">
+		<code>SetLayout(<span class="kw">const</span> SPtr&lt;DockManagerLayout&gt; &amp;layout) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetArea">
+		<code>SetArea(<span class="kw">const</span> GUIPhysicalArea &amp;area) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDPIScale">
+		<code>SetDPIScale(<span class="kw">float</span> dpiScale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CloseAll">
+		<code>CloseAll() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsInInteractionBounds">
+		<code>IsInInteractionBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span> <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-DockManager">
+		<code>DockManager(EditorRenderWindow *parentWindow, <span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private--DockManager">
+		<code>~DockManager() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-UpdateDropOverlay">
+		<code>UpdateDropOverlay(<span class="kw">const</span> GUIPhysicalArea &amp;area) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-InsidePolygon">
+		<code>InsidePolygon(Vector2 *polygonPoints, <span class="kw">u32</span> pointCount, Vector2 point) <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-ToggleMaximize">
+		<code>ToggleMaximize(DockContainer *container) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DoOnMouseEvent">
+		<code>DoOnMouseEvent(<span class="kw">const</span> GUIMouseEvent &amp;event) <span class="kw">override</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRenderer">
+		<code>SPtr&lt;render::DockOverlayRenderer&gt; mRenderer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParentWindow">
+		<code>EditorRenderWindow * mParentWindow</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRootContainer">
+		<code>DockContainer mRootContainer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mArea">
+		<code>GUIPhysicalArea mArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mDropOverlayMesh">
+		<code>HMesh mDropOverlayMesh</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastOverlayBounds">
+		<code>GUIPhysicalArea mLastOverlayBounds</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsMaximized">
+		<code><span class="kw">bool</span> mIsMaximized</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMaximizedContainer">
+		<code>DockContainer * mMaximizedContainer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRestoredLayout">
+		<code>SPtr&lt;DockManagerLayout&gt; mRestoredLayout</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMouseOverContainer">
+		<code>DockContainer * mMouseOverContainer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mHighlightedDropLocation">
+		<code>DockLocation mHighlightedDropLocation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mShowOverlay">
+		<code><span class="kw">bool</span> mShowOverlay</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTopDropPolygon">
+		<code>Vector2 * mTopDropPolygon</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBottomDropPolygon">
+		<code>Vector2 * mBottomDropPolygon</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLeftDropPolygon">
+		<code>Vector2 * mLeftDropPolygon</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRightDropPolygon">
+		<code>Vector2 * mRightDropPolygon</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/EditorWindow.html">EditorWindow</a>
+				
+			
+			/ <span>DockManager</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">DockManager</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__GUIElementContainer.html">GUIElementContainer</a>
+				
+			</div>
+			
+			<div class="description"><p>GUI element that allows editor windows to be docked in it using arbitrary layouts.</p>
+<p>Docked windows can be resized,
+undocked, maximized or closed as needed.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__DockManager.html">DockManager</a> *Create(<a class="type-ref" href="b3d__EditorRenderWindow.html">EditorRenderWindow</a> *parentWindow)</div>
+	<p class="brief">Creates a new dock manager for the specified window.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Update" class="member public method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Internal method.</p>
+	<div class="description"><p>Called once every frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Insert" class="member public method">
+	<h4 class="member-name">Insert</h4>
+	<div class="member-signature"><span class="kw">void</span> Insert(<a class="type-ref" href="b3d__EditorWindowTabGroup.html">EditorWindowTabGroup</a> *relativeTo, <a class="type-ref" href="b3d__DockableEditorWindow.html">DockableEditorWindow</a> *windowToInsert, <a class="type-ref" href="../enums/b3d__DockManager__DockLocation.html">DockLocation</a> location)</div>
+	<p class="brief">Inserts a new window at the specified location.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>relativeTo</dt><dd>Tab group relative to which to insert the window. Can be null in which case the window
+is inserted at the root.</dd><dt>windowToInsert</dt><dd>Window we want to insert into the dock layout.</dd><dt>location</dt><dd>Location to insert the window at, relative to
+container.
+If
+is null this is ignored.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-GetLayout" class="member public method">
+	<h4 class="member-name">GetLayout</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DockManagerLayout.html">DockManagerLayout</a>&gt; GetLayout() <span class="kw">const</span></div>
+	<p class="brief">Returns a saved layout of all the currently docked windows and their positions and areas.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetLayout" class="member public method">
+	<h4 class="member-name">SetLayout</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLayout(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__DockManagerLayout.html">DockManagerLayout</a>&gt; &amp;layout)</div>
+	<p class="brief">Sets a previously saved layout of docked windows.</p>
+	<div class="description"><p>This will close all currently active windows and open and
+position new ones according to the layout.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetArea" class="member public method">
+	<h4 class="member-name">SetArea</h4>
+	<div class="member-signature"><span class="kw">void</span> SetArea(<span class="kw">const</span> GUIPhysicalArea &amp;area)</div>
+	<p class="brief">Changes the position and size of the dock manager.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetDPIScale" class="member public method">
+	<h4 class="member-name">SetDPIScale</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDPIScale(<span class="kw">float</span> dpiScale)</div>
+	<p class="brief">Sets the DPI scale of all the container GUI widgets.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-CloseAll" class="member public method">
+	<h4 class="member-name">CloseAll</h4>
+	<div class="member-signature"><span class="kw">void</span> CloseAll()</div>
+	<p class="brief">Closes all docked windows.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsInInteractionBounds" class="member public method">
+	<h4 class="member-name">IsInInteractionBounds</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsInInteractionBounds(<span class="kw">const</span> GUIPhysicalPoint &amp;position) <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Checks is the specified position within interactable bounds of a GUI element.</p>
+	<div class="description"><p>These are the bounds that will be used for hit tests for e.g. mouse cursor.
+By default this is the same as the absolute clipped bounds of the GUI element. Position is relative to parent GUI widget.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-private-DockManager" class="member private method">
+	<h4 class="member-name">DockManager</h4>
+	<div class="member-signature">DockManager(<a class="type-ref" href="b3d__EditorRenderWindow.html">EditorRenderWindow</a> *parentWindow, <span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private--DockManager" class="member private method">
+	<h4 class="member-name">~DockManager</h4>
+	<div class="member-signature">~DockManager() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-UpdateDropOverlay" class="member private method">
+	<h4 class="member-name">UpdateDropOverlay</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateDropOverlay(<span class="kw">const</span> GUIPhysicalArea &amp;area)</div>
+	<p class="brief">Updates the dock overlay mesh that is displayed when user is dragging a window over a certain area.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-InsidePolygon" class="member private method">
+	<h4 class="member-name">InsidePolygon</h4>
+	<div class="member-signature"><span class="kw">bool</span> InsidePolygon(Vector2 *polygonPoints, <span class="kw">u32</span> pointCount, Vector2 point) <span class="kw">const</span></div>
+	<p class="brief">Checks is the provided point inside the provided polygon.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>polygonPoints</dt><dd>Points of the polygon to test against.</dd><dt>pointCount</dt><dd>Number of points in &quot;polyPoints&quot;.</dd><dt>point</dt><dd>Point to check if it's in the polygon.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> True if the point is in the polygon.</p>
+	
+</div><div id="mem-private-ToggleMaximize" class="member private method">
+	<h4 class="member-name">ToggleMaximize</h4>
+	<div class="member-signature"><span class="kw">void</span> ToggleMaximize(<a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> *container)</div>
+	<p class="brief">Maximizes or restored the specified container.</p>
+	<div class="description"><p>If any container is previously maximized it needs to be toggled
+back to restored state before maximizing another.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DoOnMouseEvent" class="member private method">
+	<h4 class="member-name">DoOnMouseEvent</h4>
+	<div class="member-signature"><span class="kw">bool</span> DoOnMouseEvent(<span class="kw">const</span> <a class="type-ref" href="b3d__GUIMouseEvent.html">GUIMouseEvent</a> &amp;event) <span class="kw">override</span></div>
+	<p class="brief">Called when a mouse event is received on any GUI element the mouse is interacting with.</p>
+	<div class="description"><p>Return true if you have
+processed the event and don't want other elements to process it.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mRenderer" class="member private field">
+	<h4 class="member-name">mRenderer</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__DockOverlayRenderer.html">render::DockOverlayRenderer</a>&gt; mRenderer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParentWindow" class="member private field">
+	<h4 class="member-name">mParentWindow</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__EditorRenderWindow.html">EditorRenderWindow</a> * mParentWindow</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRootContainer" class="member private field">
+	<h4 class="member-name">mRootContainer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> mRootContainer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mArea" class="member private field">
+	<h4 class="member-name">mArea</h4>
+	<div class="member-signature">GUIPhysicalArea mArea</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mDropOverlayMesh" class="member private field">
+	<h4 class="member-name">mDropOverlayMesh</h4>
+	<div class="member-signature">HMesh mDropOverlayMesh</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastOverlayBounds" class="member private field">
+	<h4 class="member-name">mLastOverlayBounds</h4>
+	<div class="member-signature">GUIPhysicalArea mLastOverlayBounds</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsMaximized" class="member private field">
+	<h4 class="member-name">mIsMaximized</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsMaximized</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMaximizedContainer" class="member private field">
+	<h4 class="member-name">mMaximizedContainer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> * mMaximizedContainer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRestoredLayout" class="member private field">
+	<h4 class="member-name">mRestoredLayout</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__DockManagerLayout.html">DockManagerLayout</a>&gt; mRestoredLayout</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMouseOverContainer" class="member private field">
+	<h4 class="member-name">mMouseOverContainer</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__DockManager__DockContainer.html">DockContainer</a> * mMouseOverContainer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mHighlightedDropLocation" class="member private field">
+	<h4 class="member-name">mHighlightedDropLocation</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__DockManager__DockLocation.html">DockLocation</a> mHighlightedDropLocation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mShowOverlay" class="member private field">
+	<h4 class="member-name">mShowOverlay</h4>
+	<div class="member-signature"><span class="kw">bool</span> mShowOverlay</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTopDropPolygon" class="member private field">
+	<h4 class="member-name">mTopDropPolygon</h4>
+	<div class="member-signature">Vector2 * mTopDropPolygon</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBottomDropPolygon" class="member private field">
+	<h4 class="member-name">mBottomDropPolygon</h4>
+	<div class="member-signature">Vector2 * mBottomDropPolygon</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLeftDropPolygon" class="member private field">
+	<h4 class="member-name">mLeftDropPolygon</h4>
+	<div class="member-signature">Vector2 * mLeftDropPolygon</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRightDropPolygon" class="member private field">
+	<h4 class="member-name">mRightDropPolygon</h4>
+	<div class="member-signature">Vector2 * mRightDropPolygon</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

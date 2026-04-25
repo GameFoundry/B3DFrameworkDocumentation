@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GroupAllocator — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout page-is-internal">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GroupAllocator</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GroupAllocator">
+		<code>GroupAllocator() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GroupAllocator-1">
+		<code>GroupAllocator(GroupAllocator &amp;&amp;other) <span class="kw">noexcept</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GroupAllocator">
+		<code>~GroupAllocator() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reserve">
+		<code>Reserve(<span class="kw">u32</span> amount) -&gt; GroupAllocator &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Allocate">
+		<code>Allocate(<span class="kw">u32</span> amount) -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Free">
+		<code>Free(<span class="kw">void</span> *data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Operators</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-operator-">
+		<code>GroupAllocator &amp;operator=(GroupAllocator &amp;&amp;other) <span class="kw">noexcept</span></code>
+	</a>
+</li>
+					</ul>
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBuffer">
+		<code><span class="kw">u8</span> * mBuffer</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextAllocation">
+		<code><span class="kw">u8</span> * mNextAllocation</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mByteCount">
+		<code><span class="kw">u32</span> mByteCount</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Utility.html">Utility</a>
+				
+			
+				
+					/ <a href="../groups/Memory.html">Memory</a>
+				
+			
+			/ <span>GroupAllocator</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GroupAllocator</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__INonCopyable.html">INonCopyable</a>
+				
+			</div>
+			
+			<div class="description"><p>Provides an easy way to group multiple allocations under a single (actual) allocation.</p>
+<p>Requires the user to first
+call <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Reserve">Reserve</a>() methods for all requested data elements, followed by <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Initialize">Initialize</a>(), after which allocation/deallocation
+can follow using <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Allocate">Allocate</a>/<a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Free">Free</a> methods.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GroupAllocator" class="member public method">
+	<h4 class="member-name">GroupAllocator</h4>
+	<div class="member-signature">GroupAllocator() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GroupAllocator-1" class="member public method">
+	<h4 class="member-name">GroupAllocator</h4>
+	<div class="member-signature">GroupAllocator(<a class="type-ref" href="b3d__GroupAllocator.html">GroupAllocator</a> &amp;&amp;other) <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GroupAllocator" class="member public method">
+	<h4 class="member-name">~GroupAllocator</h4>
+	<div class="member-signature">~GroupAllocator() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize()</div>
+	<p class="brief">Allocates internal memory as reserved by previous calls to <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Reserve">Reserve</a>().</p>
+	<div class="description"><p>Must be called before any calls to <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Allocate">Allocate</a>.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Reserve" class="member public method">
+	<h4 class="member-name">Reserve</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GroupAllocator.html">GroupAllocator</a> &amp;Reserve(<span class="kw">u32</span> amount)</div>
+	<p class="brief">Reserves the specified amount of bytes to allocate.</p>
+	<div class="description"><p>Multiple calls to <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Reserve">Reserve</a>() are cumulative. After all needed
+memory is reserved, call <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Initialize">Initialize</a>(), followed by actual allocation via <a class="type-ref" href="b3d__GroupAllocator.html#mem-public-Allocate">Allocate</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Allocate" class="member public method">
+	<h4 class="member-name">Allocate</h4>
+	<div class="member-signature"><span class="kw">u8</span> *Allocate(<span class="kw">u32</span> amount)</div>
+	<p class="brief">Allocates a new piece of memory of the specified size.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>amount</dt><dd>Amount of memory to allocate, in bytes.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Free" class="member public method">
+	<h4 class="member-name">Free</h4>
+	<div class="member-signature"><span class="kw">void</span> Free(<span class="kw">void</span> *data)</div>
+	<p class="brief">Deallocates a previously allocated piece of memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Frees any internally allocated buffers.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Operators</h3>
+				<div class="member-list">
+					<div id="mem-public-operator-" class="member public method">
+	<h4 class="member-name">operator=</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GroupAllocator.html">GroupAllocator</a> &amp;operator=(<a class="type-ref" href="b3d__GroupAllocator.html">GroupAllocator</a> &amp;&amp;other) <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mBuffer" class="member private field">
+	<h4 class="member-name">mBuffer</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mBuffer</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextAllocation" class="member private field">
+	<h4 class="member-name">mNextAllocation</h4>
+	<div class="member-signature"><span class="kw">u8</span> * mNextAllocation</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mByteCount" class="member private field">
+	<h4 class="member-name">mByteCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> mByteCount</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

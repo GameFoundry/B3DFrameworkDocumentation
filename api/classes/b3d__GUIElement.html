@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GUIElement — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GUIElement</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIElement">
+		<code>GUIElement() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GUIElement-1">
+		<code>GUIElement(<span class="kw">const</span> GUISizeConstraints &amp;sizeConstraints)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GUIElement">
+		<code><span class="kw">virtual</span> ~GUIElement() <span class="kw">noexcept</span> = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPosition">
+		<code>SetPosition(GUILogicalUnit x, GUILogicalUnit y) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetPosition-1">
+		<code>SetPosition(<span class="kw">const</span> GUILogicalPoint &amp;position) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetWidth">
+		<code>SetWidth(GUILogicalUnit width) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFlexibleWidth">
+		<code>SetFlexibleWidth(GUILogicalUnit minWidth = 0, GUILogicalUnit maxWidth = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetHeight">
+		<code>SetHeight(GUILogicalUnit height) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetFlexibleHeight">
+		<code>SetFlexibleHeight(GUILogicalUnit minHeight = 0, GUILogicalUnit maxHeight = 0) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetSize">
+		<code>SetSize(<span class="kw">const</span> GUILogicalSize &amp;size) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ResetSizeConstraints">
+		<code><span class="kw">virtual</span> ResetSizeConstraints() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetScale">
+		<code>SetScale(<span class="kw">float</span> scale) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetHidden">
+		<code>SetHidden(<span class="kw">bool</span> hidden) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetActive">
+		<code>SetActive(<span class="kw">bool</span> active) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-SetDisabled">
+		<code>SetDisabled(<span class="kw">bool</span> disabled) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetLayoutCalculatedSize">
+		<code>GetLayoutCalculatedSize() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUILogicalSize &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateSizeInLayout">
+		<code>CalculateSizeInLayout() <span class="kw">const</span> -&gt; GUILogicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculatePositionRelativeTo">
+		<code>CalculatePositionRelativeTo(GUIElement *relativeTo = <span class="kw">nullptr</span>) <span class="kw">const</span> -&gt; GUILogicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateAbsoluteBoundsRelativeTo">
+		<code>CalculateAbsoluteBoundsRelativeTo(GUIElement *relativeTo = <span class="kw">nullptr</span>) -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateAbsoluteBounds">
+		<code>CalculateAbsoluteBounds() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CalculateScreenBounds">
+		<code>CalculateScreenBounds() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAbsoluteBounds">
+		<code>GetAbsoluteBounds() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WidgetToElementSpace">
+		<code>WidgetToElementSpace(<span class="kw">const</span> GUIPhysicalPoint &amp;point) <span class="kw">const</span> -&gt; GUILogicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ElementToWidgetSpace">
+		<code>ElementToWidgetSpace(<span class="kw">const</span> GUILogicalPoint &amp;point) <span class="kw">const</span> -&gt; GUIPhysicalPoint</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-WidgetToElementSpace-1">
+		<code>WidgetToElementSpace(<span class="kw">const</span> GUIPhysicalArea &amp;area) <span class="kw">const</span> -&gt; GUILogicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-ElementToWidgetSpace-1">
+		<code>ElementToWidgetSpace(<span class="kw">const</span> GUILogicalArea &amp;area) <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAbsolutePosition">
+		<code>GetAbsolutePosition() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIPhysicalPoint &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAbsoluteScale">
+		<code>GetAbsoluteScale() <span class="kw">const</span> -&gt; <span class="kw">float</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code><span class="kw">virtual</span> Destroy() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsPendingDestroy">
+		<code>IsPendingDestroy() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRttiStatic">
+		<code><span class="kw">static</span> GetRttiStatic() -&gt; RTTIType *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRtti">
+		<code>GetRtti() <span class="kw">const</span> <span class="kw">override</span> -&gt; RTTIType *</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateOptimalLayoutSizes">
+		<code><span class="kw">virtual</span> UpdateOptimalLayoutSizes() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateLayout">
+		<code><span class="kw">virtual</span> UpdateLayout() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateLayoutForChildren">
+		<code><span class="kw">virtual</span> UpdateLayoutForChildren() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateLayoutIfDirty">
+		<code>UpdateLayoutIfDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateAbsoluteCoordinates">
+		<code><span class="kw">virtual</span> UpdateAbsoluteCoordinates(<span class="kw">const</span> GUIPhysicalPointF &amp;parentOrigin, <span class="kw">float</span> parentScale, <span class="kw">const</span> GUIPhysicalAreaF &amp;parentVisibleArea) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UpdateAbsoluteCoordinatesForChildren">
+		<code><span class="kw">virtual</span> UpdateAbsoluteCoordinatesForChildren() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetLayoutData">
+		<code><span class="kw">virtual</span> SetLayoutData(<span class="kw">const</span> GUILayoutData &amp;data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetLayoutData">
+		<code>GetLayoutData() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUILayoutData &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetParent">
+		<code>SetParent(GUIElement *parent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetChildCount">
+		<code>GetChildCount() <span class="kw">const</span> -&gt; <span class="kw">u32</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetChild">
+		<code>GetChild(<span class="kw">u32</span> index) <span class="kw">const</span> -&gt; GUIElement *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetVisibleChildren">
+		<code><span class="kw">virtual</span> GetVisibleChildren() <span class="kw">const</span> -&gt; <span class="kw">const</span> TInlineArray&lt;GUIElement *, 4&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateUnconstrainedOptimalSize">
+		<code><span class="kw">virtual</span> CalculateUnconstrainedOptimalSize() <span class="kw">const</span> = 0 -&gt; GUILogicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateConstrainedOptimalSize">
+		<code>CalculateConstrainedOptimalSize() <span class="kw">const</span> -&gt; GUILogicalSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetSizeConstraints">
+		<code>GetSizeConstraints() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUISizeConstraints &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-CalculateConstrainedSizeRange">
+		<code><span class="kw">virtual</span> CalculateConstrainedSizeRange() <span class="kw">const</span> -&gt; GUIConstrainedSizeRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetConstrainedSizeRange">
+		<code><span class="kw">virtual</span> GetConstrainedSizeRange() <span class="kw">const</span> -&gt; GUIConstrainedSizeRange</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetMargins">
+		<code><span class="kw">virtual</span> GetMargins() <span class="kw">const</span> -&gt; <span class="kw">const</span> RectOffset &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetPadding">
+		<code><span class="kw">virtual</span> GetPadding() <span class="kw">const</span> -&gt; <span class="kw">const</span> RectOffset &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetParent">
+		<code>GetParent() <span class="kw">const</span> -&gt; GUIElement *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetParentWidget">
+		<code>GetParentWidget() <span class="kw">const</span> -&gt; GUIWidget *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsHidden">
+		<code>IsHidden() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsActive">
+		<code>IsActive() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsDisabled">
+		<code>IsDisabled() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsCulled">
+		<code>IsCulled() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsHiddenOrCulled">
+		<code>IsHiddenOrCulled() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetHiddenRecursive">
+		<code>SetHiddenRecursive(<span class="kw">bool</span> hidden) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetActiveRecursive">
+		<code>SetActiveRecursive(<span class="kw">bool</span> active) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetDisabledRecursive">
+		<code>SetDisabledRecursive(<span class="kw">bool</span> disabled) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetCulled">
+		<code>SetCulled(<span class="kw">bool</span> culled) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-ChangeParentWidget">
+		<code><span class="kw">virtual</span> ChangeParentWidget(GUIWidget *widget) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterChildElement">
+		<code><span class="kw">virtual</span> RegisterChildElement(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UnregisterChildElement">
+		<code><span class="kw">virtual</span> UnregisterChildElement(GUIElement *element) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkLayoutAsDirty">
+		<code>MarkLayoutAsDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkAbsoluteCoordinatesAsDirty">
+		<code>MarkAbsoluteCoordinatesAsDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkContentAsDirty">
+		<code>MarkContentAsDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkMeshAsDirty">
+		<code>MarkMeshAsDirty() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-IsLayoutDirty">
+		<code>IsLayoutDirty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-AreAbsoluteCoordinatesDirty">
+		<code>AreAbsoluteCoordinatesDirty() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-MarkAsClean">
+		<code>MarkAsClean() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetQuadTreeId">
+		<code>SetQuadTreeId(<span class="kw">const</span> SpatialTreeElementId &amp;id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetQuadTreeId">
+		<code>GetQuadTreeId() <span class="kw">const</span> -&gt; <span class="kw">const</span> SpatialTreeElementId &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetAbsoluteClippedArea">
+		<code>GetAbsoluteClippedArea() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIPhysicalArea &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetIntermediateAbsolutePosition">
+		<code>GetIntermediateAbsolutePosition() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIPhysicalPointF &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetIntermediateAbsoluteClippedArea">
+		<code>GetIntermediateAbsoluteClippedArea() <span class="kw">const</span> -&gt; <span class="kw">const</span> GUIPhysicalAreaF &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetClippedAreaTranslatedRelativeToParent">
+		<code>GetClippedAreaTranslatedRelativeToParent() <span class="kw">const</span> -&gt; GUIPhysicalArea</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdateAbsoluteCoordinatesWithExplicitContentSize">
+		<code>UpdateAbsoluteCoordinatesWithExplicitContentSize(<span class="kw">const</span> GUIPhysicalPointF &amp;parentOrigin, <span class="kw">float</span> parentScale, <span class="kw">const</span> GUIPhysicalAreaF &amp;parentVisibleArea, <span class="kw">const</span> GUILogicalSize &amp;contentSize) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-UpdatePanelAndLayoutUpdateParents">
+		<code>UpdatePanelAndLayoutUpdateParents() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-RefreshLayoutUpdateParentsForChildren">
+		<code>RefreshLayoutUpdateParentsForChildren() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-FindLayoutUpdateParent">
+		<code>FindLayoutUpdateParent() -&gt; GUIElement *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetPanelParent">
+		<code>SetPanelParent(GUIPanel *panelParent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-SetLayoutUpdateParent">
+		<code>SetLayoutUpdateParent(GUIElement *layoutUpdateParent) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-DestroyChildElements">
+		<code>DestroyChildElements() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParentWidget">
+		<code>GUIWidget * mParentWidget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mPanelParent">
+		<code>GUIPanel * mPanelParent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLayoutUpdateParent">
+		<code>GUIElement * mLayoutUpdateParent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mParent">
+		<code>GUIElement * mParent</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mChildren">
+		<code>TInlineArray&lt;GUIElement *, 4&gt; mChildren</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mFlags">
+		<code>GUIElementInternalStateFlags mFlags</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIsPendingDestroy">
+		<code><span class="kw">bool</span> mIsPendingDestroy</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mQuadTreeId">
+		<code>SpatialTreeElementId mQuadTreeId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mSizeConstraints">
+		<code>GUISizeConstraints mSizeConstraints</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mScale">
+		<code><span class="kw">float</span> mScale</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mLayoutData">
+		<code>GUILayoutData mLayoutData</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAbsolutePosition">
+		<code>GUIPhysicalPoint mAbsolutePosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAbsoluteSize">
+		<code>GUIPhysicalSize mAbsoluteSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAbsoluteScale">
+		<code><span class="kw">float</span> mAbsoluteScale</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mAbsoluteClippedArea">
+		<code>GUIPhysicalArea mAbsoluteClippedArea</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIntermediateAbsolutePosition">
+		<code>GUIPhysicalPointF mIntermediateAbsolutePosition</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mIntermediateAbsoluteClippedArea">
+		<code>GUIPhysicalAreaF mIntermediateAbsoluteClippedArea</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GUI.html">GUI</a>
+				
+			
+			/ <span>GUIElement</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GUIElement</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__IReflectable.html">IReflectable</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>
+				
+			</div>
+			
+			<div class="description"><p>Base class for all GUI elements.</p>
+<p>Provides general functionality such as element size/position, as well as handling child/parent relationships.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-GUIElement" class="member public method">
+	<h4 class="member-name">GUIElement</h4>
+	<div class="member-signature">GUIElement() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GUIElement-1" class="member public method">
+	<h4 class="member-name">GUIElement</h4>
+	<div class="member-signature">GUIElement(<span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;sizeConstraints)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GUIElement" class="member public method">
+	<h4 class="member-name">~GUIElement</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GUIElement() <span class="kw">noexcept</span> = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetPosition" class="member public method">
+	<h4 class="member-name">SetPosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPosition(GUILogicalUnit x, GUILogicalUnit y)</div>
+	<p class="brief">Sets element position relative to parent GUI panel.</p>
+	<div class="description"><p>Values should be provided in logical pixel units.</p>
+<p>Be aware that this value will be ignored if GUI element is part of a layout since then the layout controls its placement.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetPosition-1" class="member public method">
+	<h4 class="member-name">SetPosition</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPosition(<span class="kw">const</span> GUILogicalPoint &amp;position)</div>
+	<p class="brief">Sets element position relative to parent GUI panel.</p>
+	<div class="description"><p>Values should be provided in logical pixel units.</p>
+<p>Be aware that this value will be ignored if GUI element is part of a layout since then the layout controls its placement.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetWidth" class="member public method">
+	<h4 class="member-name">SetWidth</h4>
+	<div class="member-signature"><span class="kw">void</span> SetWidth(GUILogicalUnit width)</div>
+	<p class="brief">Sets fixed element width.</p>
+	<div class="description"><p>Value should be in logical pixel units.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFlexibleWidth" class="member public method">
+	<h4 class="member-name">SetFlexibleWidth</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFlexibleWidth(GUILogicalUnit minWidth = 0, GUILogicalUnit maxWidth = 0)</div>
+	<p class="brief">Sets flexible element width.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> will be resized according to its contents and parent layout but will
+always stay within the provided range. If maximum width is zero, the element is allowed to expand as much as
+it needs. Values should be in logical pixel units.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetHeight" class="member public method">
+	<h4 class="member-name">SetHeight</h4>
+	<div class="member-signature"><span class="kw">void</span> SetHeight(GUILogicalUnit height)</div>
+	<p class="brief">Sets fixed element height.</p>
+	<div class="description"><p>Value should be in logical pixel units.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetFlexibleHeight" class="member public method">
+	<h4 class="member-name">SetFlexibleHeight</h4>
+	<div class="member-signature"><span class="kw">void</span> SetFlexibleHeight(GUILogicalUnit minHeight = 0, GUILogicalUnit maxHeight = 0)</div>
+	<p class="brief">Sets flexible element height.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> will be resized according to its contents and parent layout but will
+always stay within the provided range. If maximum height is zero, the element is allowed to expand as much as
+it needs. Values provided should be in logical pixel units.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetSize" class="member public method">
+	<h4 class="member-name">SetSize</h4>
+	<div class="member-signature"><span class="kw">void</span> SetSize(<span class="kw">const</span> GUILogicalSize &amp;size)</div>
+	<p class="brief">Sets fixed width and height of a GUI element.</p>
+	<div class="description"><p>Values provided should be in logical pixel units.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-ResetSizeConstraints" class="member public method">
+	<h4 class="member-name">ResetSizeConstraints</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ResetSizeConstraints()</div>
+	<p class="brief">Resets element size constraints to their initial values dictated by the element's style.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-SetScale" class="member public method">
+	<h4 class="member-name">SetScale</h4>
+	<div class="member-signature"><span class="kw">void</span> SetScale(<span class="kw">float</span> scale)</div>
+	<p class="brief">Sets the scale of the GUI element.</p>
+	<div class="description"><p>Note that scale will not affect the size of this GUI element, but will rather scale all of its contents.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetHidden" class="member public method">
+	<h4 class="member-name">SetHidden</h4>
+	<div class="member-signature"><span class="kw">void</span> SetHidden(<span class="kw">bool</span> hidden)</div>
+	<p class="brief">Hides or shows this element and recursively applies the same state to all the child elements.</p>
+	<div class="description"><p>This will not
+remove the element from the layout, the room for it will still be reserved but it just won't be visible.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetActive" class="member public method">
+	<h4 class="member-name">SetActive</h4>
+	<div class="member-signature"><span class="kw">void</span> SetActive(<span class="kw">bool</span> active)</div>
+	<p class="brief">Activates or deactives this element and recursively applies the same state to all the child elements.</p>
+	<div class="description"><p>This has
+the same effect as setVisible(), but when disabled it will also remove the element from the layout, essentially
+having the same effect is if you destroyed the element.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-SetDisabled" class="member public method">
+	<h4 class="member-name">SetDisabled</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDisabled(<span class="kw">bool</span> disabled)</div>
+	<p class="brief">Disables or enables the element.</p>
+	<div class="description"><p>Disabled elements cannot be interacted with and have a faded out appearance.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetLayoutCalculatedSize" class="member public method">
+	<h4 class="member-name">GetLayoutCalculatedSize</h4>
+	<div class="member-signature"><span class="kw">const</span> GUILogicalSize &amp;GetLayoutCalculatedSize() <span class="kw">const</span></div>
+	<p class="brief">Returns width/height of the GUI element.</p>
+	<div class="description"><p>This will be the fixed width/height if set by the user, or automatically
+determined by the layout update pass if not fixed. Size is provided in logical pixel units.</p>
+<p>Always returns value calculated by last layout update. This means out of date value may be returned if the
+layout has been dirtied since then.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CalculateSizeInLayout" class="member public method">
+	<h4 class="member-name">CalculateSizeInLayout</h4>
+	<div class="member-signature">GUILogicalSize CalculateSizeInLayout() <span class="kw">const</span></div>
+	<p class="brief">Returns width/height of the GUI element.</p>
+	<div class="description"><p>This will be the fixed width/height if set by the user, or automatically
+determined by the layout update pass if not fixed. Size is provided in logical pixel units.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CalculatePositionRelativeTo" class="member public method">
+	<h4 class="member-name">CalculatePositionRelativeTo</h4>
+	<div class="member-signature">GUILogicalPoint CalculatePositionRelativeTo(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *relativeTo = <span class="kw">nullptr</span>) <span class="kw">const</span></div>
+	<p class="brief">Calculates position of the GUI element, relative to the provided parent element (or parent panel if null).</p>
+	<div class="description"><p>The value is provided in logical pixel units.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativeTo</dt><dd><a class="type-ref" href="b3d__ecs__Parent.html">Parent</a> element of the provided element relative to which to return the position. If null
+the position relative to parent panel is returned. Behavior is undefined if
+provided parent is not a parent of the element.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CalculateAbsoluteBoundsRelativeTo" class="member public method">
+	<h4 class="member-name">CalculateAbsoluteBoundsRelativeTo</h4>
+	<div class="member-signature">GUIPhysicalArea CalculateAbsoluteBoundsRelativeTo(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *relativeTo = <span class="kw">nullptr</span>)</div>
+	<p class="brief">Calculates bounds of the GUI element, relative to the provided parent element (or parent panel if null), with
+scaling applied.</p>
+	<div class="description"><p>The values are provided in physical pixel units.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>relativeTo</dt><dd><a class="type-ref" href="b3d__ecs__Parent.html">Parent</a> element of the provided element relative to which to return the bounds. If null
+the bounds relative to parent panel are returned. Behavior is undefined if
+provided parent is not a parent of the element.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-CalculateAbsoluteBounds" class="member public method">
+	<h4 class="member-name">CalculateAbsoluteBounds</h4>
+	<div class="member-signature">GUIPhysicalArea CalculateAbsoluteBounds() <span class="kw">const</span></div>
+	<p class="brief">Calculates bounds of the GUI element, relative to the parent GUI widget, with scaling applied.</p>
+	<div class="description"><p>The values are provided in physical pixel units.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CalculateScreenBounds" class="member public method">
+	<h4 class="member-name">CalculateScreenBounds</h4>
+	<div class="member-signature">GUIPhysicalArea CalculateScreenBounds() <span class="kw">const</span></div>
+	<p class="brief">Calculates bounds of the GUI element in screen space.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAbsoluteBounds" class="member public method">
+	<h4 class="member-name">GetAbsoluteBounds</h4>
+	<div class="member-signature">GUIPhysicalArea GetAbsoluteBounds() <span class="kw">const</span></div>
+	<p class="brief">Returns bounds of the GUI element, relative to the parent GUI widget.</p>
+	<div class="description"><p>Absolute values represent the final
+position and size of the GUI element, affected by DPI scale, parent scale and self scale. The values are
+provided in physical pixel units.</p>
+<p>Always returns value calculated by last layout update. This means out of date value may be returned if the
+layout has been dirtied since then.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-WidgetToElementSpace" class="member public method">
+	<h4 class="member-name">WidgetToElementSpace</h4>
+	<div class="member-signature">GUILogicalPoint WidgetToElementSpace(<span class="kw">const</span> GUIPhysicalPoint &amp;point) <span class="kw">const</span></div>
+	<p class="brief">Converts a point relative to the parent widget, into a point relative to this element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ElementToWidgetSpace" class="member public method">
+	<h4 class="member-name">ElementToWidgetSpace</h4>
+	<div class="member-signature">GUIPhysicalPoint ElementToWidgetSpace(<span class="kw">const</span> GUILogicalPoint &amp;point) <span class="kw">const</span></div>
+	<p class="brief">Converts a point relative to this element, into a point relative to the parent widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-WidgetToElementSpace-1" class="member public method">
+	<h4 class="member-name">WidgetToElementSpace</h4>
+	<div class="member-signature">GUILogicalArea WidgetToElementSpace(<span class="kw">const</span> GUIPhysicalArea &amp;area) <span class="kw">const</span></div>
+	<p class="brief">Converts an area relative to the parent widget, into an area relative to this element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-ElementToWidgetSpace-1" class="member public method">
+	<h4 class="member-name">ElementToWidgetSpace</h4>
+	<div class="member-signature">GUIPhysicalArea ElementToWidgetSpace(<span class="kw">const</span> GUILogicalArea &amp;area) <span class="kw">const</span></div>
+	<p class="brief">Converts an area relative to this element, into an area relative to the parent widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAbsolutePosition" class="member public method">
+	<h4 class="member-name">GetAbsolutePosition</h4>
+	<div class="member-signature"><span class="kw">const</span> GUIPhysicalPoint &amp;GetAbsolutePosition() <span class="kw">const</span></div>
+	<p class="brief">Returns the position of the GUI element, relative to the parent widget.</p>
+	<div class="description"><p>Absolute values represent the final
+position of the GUI element, affected by DPI scale and parent scale. The values are provided in physical pixel units.</p>
+<p>Always returns value calculated by last layout update. This means out of date value may be returned if the
+layout has been dirtied since then.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetAbsoluteScale" class="member public method">
+	<h4 class="member-name">GetAbsoluteScale</h4>
+	<div class="member-signature"><span class="kw">float</span> GetAbsoluteScale() <span class="kw">const</span></div>
+	<p class="brief">Combined local and parent scale.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Destroy()</div>
+	<p class="brief"><a class="type-ref" href="b3d__GUIElement.html#mem-public-Destroy">Destroy</a> the element.</p>
+	<div class="description"><p>Removes it from parent and widget, and queues it for deletion. <a class="type-ref" href="b3d__TextureAtlasUtility__Element.html">Element</a> memory will be
+released delayed, next frame.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-IsPendingDestroy" class="member public method">
+	<h4 class="member-name">IsPendingDestroy</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsPendingDestroy() <span class="kw">const</span></div>
+	<p class="brief">Checks if element is queued for deletion.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRttiStatic" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>GetRttiStatic</h4>
+	<div class="member-signature"><span class="kw">static</span> <a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRttiStatic()</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRtti" class="member public method">
+	<h4 class="member-name">GetRtti</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__RTTIType.html">RTTIType</a> *GetRtti() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Returns an interface you can use to access class' Run <a class="type-ref" href="b3d__Time.html">Time</a> <a class="type-ref" href="../enums/b3d__TDropDownAreaPlacement__Type.html">Type</a> Information.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-UpdateOptimalLayoutSizes" class="member internal method">
+	<h4 class="member-name">UpdateOptimalLayoutSizes</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateOptimalLayoutSizes()</div>
+	<p class="brief">Calculates optimal sizes of all child elements, as determined by their style and layout options.</p>
+	<div class="description"><p>This is performed recursively
+over all child elements, starting with the bottom-most child element. This should be called before UpdateLayoutRecursive().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateLayout" class="member internal method">
+	<h4 class="member-name">UpdateLayout</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateLayout()</div>
+	<p class="brief">Calculates element positions and sizes based on their options and layout.</p>
+	<div class="description"><p>This is an expensive operation that requires
+multiple passes over all child GUI elements. The operation is performed in three passes:</p>
+<ol>
+<li>Optimal sizes for all elements are determined. This is done for the bottom-most child first, and then for parent elements.</li>
+<li>Layout calculations are performed for all elements, starting with the top-most element. This determines relative positions and
+final element size.</li>
+<li>Absolute coordinate calculations are performed for all elements, starting with the top-most element. This adds parent coordinates
+to the element's local coordinates, and calculates the visible area of the element (area of the element as clipped by the parent,
+e.g. for elements in a scroll area that might not be fully visible).</li>
+</ol>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateLayoutForChildren" class="member internal method">
+	<h4 class="member-name">UpdateLayoutForChildren</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateLayoutForChildren()</div>
+	<p class="brief">Calculates sizes and relative positions for all child elements.</p>
+	<div class="description"><p>Should be preceded with a call to <a class="type-ref" href="b3d__GUIElement.html#mem-internal-UpdateOptimalLayoutSizes">UpdateOptimalLayoutSizes</a>().</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateLayoutIfDirty" class="member internal method">
+	<h4 class="member-name">UpdateLayoutIfDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateLayoutIfDirty()</div>
+	<p class="brief">Triggers a layout update immediately if the layout has been dirtied.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UpdateAbsoluteCoordinates" class="member internal method">
+	<h4 class="member-name">UpdateAbsoluteCoordinates</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateAbsoluteCoordinates(<span class="kw">const</span> GUIPhysicalPointF &amp;parentOrigin, <span class="kw">float</span> parentScale, <span class="kw">const</span> GUIPhysicalAreaF &amp;parentVisibleArea)</div>
+	<p class="brief">Updates the absolute coordinates of the GUI element using the currently assigned relative coordinates and the provided
+.</p>
+	<div class="description"><p>Also calculates the visible area clip rectangle and marks culled elements if they have no visible area.
+This should be called after updating the layout (as layout update calculates the needed relative coordinates).
+This may also be called independently of layout update, which is useful for scroll areas that then do not require
+a full layout pass to scroll their children.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>parentOrigin</dt><dd>Absolute origin to add to the relative coordinates, in order to determine the absolute element coordinates.</dd><dt>parentScale</dt><dd>Scale of the parent GUI element.</dd><dt>parentVisibleArea</dt><dd>Absolute visible (clipped) area though which this element may be seen. This will be used for culling and clipping.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-internal-UpdateAbsoluteCoordinatesForChildren" class="member internal method">
+	<h4 class="member-name">UpdateAbsoluteCoordinatesForChildren</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UpdateAbsoluteCoordinatesForChildren()</div>
+	<p class="brief">Calls <a class="type-ref" href="b3d__GUIElement.html#mem-internal-UpdateAbsoluteCoordinates">UpdateAbsoluteCoordinates</a>() on all child elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetLayoutData" class="member internal method">
+	<h4 class="member-name">SetLayoutData</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> SetLayoutData(<span class="kw">const</span> <a class="type-ref" href="b3d__GUILayoutData.html">GUILayoutData</a> &amp;data)</div>
+	<p class="brief">Updates layout data that determines GUI elements relative position, size and depth in the GUI widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetLayoutData" class="member internal method">
+	<h4 class="member-name">GetLayoutData</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GUILayoutData.html">GUILayoutData</a> &amp;GetLayoutData() <span class="kw">const</span></div>
+	<p class="brief">Retrieves layout data that determines GUI elements relative position, size and depth in the GUI widget.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetParent" class="member internal method">
+	<h4 class="member-name">SetParent</h4>
+	<div class="member-signature"><span class="kw">void</span> SetParent(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *parent)</div>
+	<p class="brief">Sets a new parent for this element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetChildCount" class="member internal method">
+	<h4 class="member-name">GetChildCount</h4>
+	<div class="member-signature"><span class="kw">u32</span> GetChildCount() <span class="kw">const</span></div>
+	<p class="brief">Returns number of child elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetChild" class="member internal method">
+	<h4 class="member-name">GetChild</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *GetChild(<span class="kw">u32</span> index) <span class="kw">const</span></div>
+	<p class="brief">Return the child element at the specified index.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetVisibleChildren" class="member internal method">
+	<h4 class="member-name">GetVisibleChildren</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> TInlineArray&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *, 4&gt; &amp;GetVisibleChildren() <span class="kw">const</span></div>
+	<p class="brief">Returns all children that can be seen through the parent's visible area (i.e. all elements that are not culled or explicitly made invisible).</p>
+	<div class="description"><p>Note this
+may return all child elements on GUI elements that do not support culling. Only well defined after layout update.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-CalculateUnconstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateUnconstrainedOptimalSize</h4>
+	<div class="member-signature"><span class="kw">virtual</span> GUILogicalSize CalculateUnconstrainedOptimalSize() <span class="kw">const</span> = 0</div>
+	<p class="brief">Calculates the optimal size for the GUI element, ignoring size constraints.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CalculateConstrainedOptimalSize" class="member internal method">
+	<h4 class="member-name">CalculateConstrainedOptimalSize</h4>
+	<div class="member-signature">GUILogicalSize CalculateConstrainedOptimalSize() <span class="kw">const</span></div>
+	<p class="brief">Returns the result of <a class="type-ref" href="b3d__GUIElement.html#mem-internal-CalculateUnconstrainedOptimalSize">CalculateUnconstrainedOptimalSize</a>() with size constrains applied.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetSizeConstraints" class="member internal method">
+	<h4 class="member-name">GetSizeConstraints</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> &amp;GetSizeConstraints() <span class="kw">const</span></div>
+	<p class="brief">Returns size constraints that determine how is the GUI element allowed to be resized by the layout.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-CalculateConstrainedSizeRange" class="member internal method">
+	<h4 class="member-name">CalculateConstrainedSizeRange</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__GUIConstrainedSizeRange.html">GUIConstrainedSizeRange</a> CalculateConstrainedSizeRange() <span class="kw">const</span></div>
+	<p class="brief">Calculates element size based on its optimal size constrained by its size constraint options.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetConstrainedSizeRange" class="member internal method">
+	<h4 class="member-name">GetConstrainedSizeRange</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <a class="type-ref" href="b3d__GUIConstrainedSizeRange.html">GUIConstrainedSizeRange</a> GetConstrainedSizeRange() <span class="kw">const</span></div>
+	<p class="brief">Returns element size constrained by its size constraints.</p>
+	<div class="description"><p>This is different from CalculateConstrainedSize() because this method may return cached size.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetMargins" class="member internal method">
+	<h4 class="member-name">GetMargins</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <a class="type-ref" href="b3d__RectOffset.html">RectOffset</a> &amp;GetMargins() <span class="kw">const</span></div>
+	<p class="brief">Returns GUI element margins.</p>
+	<div class="description"><p>Margins are modified by changing element style and determines minimum distance
+between GUI element border and surrounding GUI elements.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetPadding" class="member internal method">
+	<h4 class="member-name">GetPadding</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">const</span> <a class="type-ref" href="b3d__RectOffset.html">RectOffset</a> &amp;GetPadding() <span class="kw">const</span></div>
+	<p class="brief">Returns GUI element padding.</p>
+	<div class="description"><p>Padding is modified by changing element style and determines minimum distance
+between GUI element border and contents.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetParent" class="member internal method">
+	<h4 class="member-name">GetParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *GetParent() <span class="kw">const</span></div>
+	<p class="brief">Returns parent GUI base element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetParentWidget" class="member internal method">
+	<h4 class="member-name">GetParentWidget</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *GetParentWidget() <span class="kw">const</span></div>
+	<p class="brief">Returns parent GUI widget, can be null.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-IsHidden" class="member internal method">
+	<h4 class="member-name">IsHidden</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsHidden() <span class="kw">const</span></div>
+	<p class="brief">Checks if element is explicitly hidden.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-IsActive" class="member internal method">
+	<h4 class="member-name">IsActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsActive() <span class="kw">const</span></div>
+	<p class="brief">Checks if element is active or inactive.</p>
+	<div class="description"><p>Inactive elements are not visible, don't take up space
+in their parent layouts, and can't be interacted with.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-IsDisabled" class="member internal method">
+	<h4 class="member-name">IsDisabled</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsDisabled() <span class="kw">const</span></div>
+	<p class="brief">Checks if element is disabled.</p>
+	<div class="description"><p>Disabled elements cannot be interacted with and have a faded out appearance.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-IsCulled" class="member internal method">
+	<h4 class="member-name">IsCulled</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsCulled() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the element is not visible due to being culled by its parent bounds.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-IsHiddenOrCulled" class="member internal method">
+	<h4 class="member-name">IsHiddenOrCulled</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsHiddenOrCulled() <span class="kw">const</span></div>
+	<p class="brief">Checks if element is invisible.</p>
+	<div class="description"><p>Either due to explicitly being hidden or due to being culled by the parent.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetHiddenRecursive" class="member internal method">
+	<h4 class="member-name">SetHiddenRecursive</h4>
+	<div class="member-signature"><span class="kw">void</span> SetHiddenRecursive(<span class="kw">bool</span> hidden)</div>
+	<p class="brief">Internal version of <a class="type-ref" href="b3d__GUIElement.html#mem-public-SetHidden">SetHidden</a>() that doesn't modify local visibility, instead it is only meant to be called
+on child elements of the element whose visibility was modified.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetActiveRecursive" class="member internal method">
+	<h4 class="member-name">SetActiveRecursive</h4>
+	<div class="member-signature"><span class="kw">void</span> SetActiveRecursive(<span class="kw">bool</span> active)</div>
+	<p class="brief">Internal version of <a class="type-ref" href="b3d__GUIElement.html#mem-public-SetActive">SetActive</a>() that doesn't modify local state, instead it is only meant to be called
+on child elements of the element whose state was modified.
+
+@copydoc <a class="type-ref" href="b3d__GUIElement.html#mem-public-SetActive">SetActive</a></p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetDisabledRecursive" class="member internal method">
+	<h4 class="member-name">SetDisabledRecursive</h4>
+	<div class="member-signature"><span class="kw">void</span> SetDisabledRecursive(<span class="kw">bool</span> disabled)</div>
+	<p class="brief">Internal version of <a class="type-ref" href="b3d__GUIElement.html#mem-public-SetDisabled">SetDisabled</a>() that doesn't modify local state, instead it is only meant to be called
+on child elements of the element whose state was modified.
+
+@copydoc <a class="type-ref" href="b3d__GUIElement.html#mem-public-SetDisabled">SetDisabled</a></p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetCulled" class="member internal method">
+	<h4 class="member-name">SetCulled</h4>
+	<div class="member-signature"><span class="kw">void</span> SetCulled(<span class="kw">bool</span> culled)</div>
+	<p class="brief">Marks the object and all children as culled.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-ChangeParentWidget" class="member internal method">
+	<h4 class="member-name">ChangeParentWidget</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> ChangeParentWidget(<a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> *widget)</div>
+	<p class="brief">Changes the active GUI element widget.</p>
+	<div class="description"><p>This allows you to move an element to a different viewport, or change
+element style by using a widget with a different skin. You are allowed to pass null here, but elements with no
+parent will be unmanaged. You will be responsible for deleting them manually, and they will not render anywhere.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-RegisterChildElement" class="member internal method">
+	<h4 class="member-name">RegisterChildElement</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> RegisterChildElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Registers a new child element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UnregisterChildElement" class="member internal method">
+	<h4 class="member-name">UnregisterChildElement</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> UnregisterChildElement(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *element)</div>
+	<p class="brief">Unregisters an existing child element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-MarkLayoutAsDirty" class="member internal method">
+	<h4 class="member-name">MarkLayoutAsDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkLayoutAsDirty()</div>
+	<p class="brief">Marks the element's dimensions as dirty, triggering a layout rebuild.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-MarkAbsoluteCoordinatesAsDirty" class="member internal method">
+	<h4 class="member-name">MarkAbsoluteCoordinatesAsDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkAbsoluteCoordinatesAsDirty()</div>
+	<p class="brief">Marks the element's absolute coordinates as dirty.</p>
+	<div class="description"><p>This is usually true when the parent moves but relative
+positions/sizes of children remain unchanged. Or when area through which children are seen changes. Both
+cases are common for scroll areas.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-MarkContentAsDirty" class="member internal method">
+	<h4 class="member-name">MarkContentAsDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkContentAsDirty()</div>
+	<p class="brief">Marks the element's contents as dirty, which causes the sprite meshes to be recreated from scratch.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-MarkMeshAsDirty" class="member internal method">
+	<h4 class="member-name">MarkMeshAsDirty</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkMeshAsDirty()</div>
+	<p class="brief">Mark only the elements that operate directly on the sprite mesh without requiring the mesh to be recreated as
+dirty.</p>
+	<div class="description"><p>This includes position, depth and clip rectangle. This will cause the parent widget mesh to be rebuilt
+from its child element's meshes.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-IsLayoutDirty" class="member internal method">
+	<h4 class="member-name">IsLayoutDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsLayoutDirty() <span class="kw">const</span></div>
+	<p class="brief">Returns true if the element requires layout update (e.g. if its optimal size has changed).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-AreAbsoluteCoordinatesDirty" class="member internal method">
+	<h4 class="member-name">AreAbsoluteCoordinatesDirty</h4>
+	<div class="member-signature"><span class="kw">bool</span> AreAbsoluteCoordinatesDirty() <span class="kw">const</span></div>
+	<p class="brief">Returns true if absolute coordinates of child elements need to be updated (e.g. element is a scroll area and it has been scrolled).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-MarkAsClean" class="member internal method">
+	<h4 class="member-name">MarkAsClean</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkAsClean()</div>
+	<p class="brief">Marks the element contents to be up to date (meaning it's processed by the GUI system).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetQuadTreeId" class="member internal method">
+	<h4 class="member-name">SetQuadTreeId</h4>
+	<div class="member-signature"><span class="kw">void</span> SetQuadTreeId(<span class="kw">const</span> <a class="type-ref" href="b3d__SpatialTreeElementId.html">SpatialTreeElementId</a> &amp;id)</div>
+	<p class="brief">ID of the element in a quad-tree managed by its direct parent.</p>
+	<div class="description"><p>Quad-tree can be used for speeding up lookup for elements containing many children.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetQuadTreeId" class="member internal method">
+	<h4 class="member-name">GetQuadTreeId</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__SpatialTreeElementId.html">SpatialTreeElementId</a> &amp;GetQuadTreeId() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetAbsoluteClippedArea" class="member internal method">
+	<h4 class="member-name">GetAbsoluteClippedArea</h4>
+	<div class="member-signature"><span class="kw">const</span> GUIPhysicalArea &amp;GetAbsoluteClippedArea() <span class="kw">const</span></div>
+	<p class="brief">Returns the position and size of the GUI element, relative to the parent widget.</p>
+	<div class="description"><p>The returned area is clipped by the visible
+area as specified by the parent GUI element (e.g. if the parent is a scroll area or similar, only some or none of the GUI element may
+be visible, if it's scrolled out of view). Provided value is in physical pixel units.</p>
+<p>Always returns value calculated by last layout update. This means out of date value may be returned if the
+layout has been dirtied since then.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-GetIntermediateAbsolutePosition" class="member internal method">
+	<h4 class="member-name">GetIntermediateAbsolutePosition</h4>
+	<div class="member-signature"><span class="kw">const</span> GUIPhysicalPointF &amp;GetIntermediateAbsolutePosition() <span class="kw">const</span></div>
+	<p class="brief">Similar to <a class="type-ref" href="b3d__GUIElement.html#mem-public-GetAbsolutePosition">GetAbsolutePosition</a>(), but contains floating point data that is not rounded, useful primarily for calculating child absolute coordinates without losing precision.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetIntermediateAbsoluteClippedArea" class="member internal method">
+	<h4 class="member-name">GetIntermediateAbsoluteClippedArea</h4>
+	<div class="member-signature"><span class="kw">const</span> GUIPhysicalAreaF &amp;GetIntermediateAbsoluteClippedArea() <span class="kw">const</span></div>
+	<p class="brief">Similar to <a class="type-ref" href="b3d__GUIElement.html#mem-internal-GetAbsoluteClippedArea">GetAbsoluteClippedArea</a>(), but contains floating point data that is not rounded, useful primarily for calculating child absolute coordinates without losing precision.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetClippedAreaTranslatedRelativeToParent" class="member internal method">
+	<h4 class="member-name">GetClippedAreaTranslatedRelativeToParent</h4>
+	<div class="member-signature">GUIPhysicalArea GetClippedAreaTranslatedRelativeToParent() <span class="kw">const</span></div>
+	<p class="brief">Same as <a class="type-ref" href="b3d__GUIElement.html#mem-internal-GetAbsoluteClippedArea">GetAbsoluteClippedArea</a>(), except the area position is made relative to this GUI element.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-protected-UpdateAbsoluteCoordinatesWithExplicitContentSize" class="member protected method">
+	<h4 class="member-name">UpdateAbsoluteCoordinatesWithExplicitContentSize</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdateAbsoluteCoordinatesWithExplicitContentSize(<span class="kw">const</span> GUIPhysicalPointF &amp;parentOrigin, <span class="kw">float</span> parentScale, <span class="kw">const</span> GUIPhysicalAreaF &amp;parentVisibleArea, <span class="kw">const</span> GUILogicalSize &amp;contentSize)</div>
+	<p class="brief">Same as <a class="type-ref" href="b3d__GUIElement.html#mem-internal-UpdateAbsoluteCoordinates">UpdateAbsoluteCoordinates</a>, but allows the user to provide explicit size of this GUI element's contents.</p>
+	<div class="description"><p>This is useful for e.g. scroll areas where the content size may be
+larger than the layout calculated area used by default.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-UpdatePanelAndLayoutUpdateParents" class="member protected method">
+	<h4 class="member-name">UpdatePanelAndLayoutUpdateParents</h4>
+	<div class="member-signature"><span class="kw">void</span> UpdatePanelAndLayoutUpdateParents()</div>
+	<p class="brief">Finds anchor and update parents and recursively assigns them to all children.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-RefreshLayoutUpdateParentsForChildren" class="member protected method">
+	<h4 class="member-name">RefreshLayoutUpdateParentsForChildren</h4>
+	<div class="member-signature"><span class="kw">void</span> RefreshLayoutUpdateParentsForChildren()</div>
+	<p class="brief">Refreshes update parents of all child elements.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-FindLayoutUpdateParent" class="member protected method">
+	<h4 class="member-name">FindLayoutUpdateParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *FindLayoutUpdateParent()</div>
+	<p class="brief">Finds the first parent element whose size doesn't depend on child sizes.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-SetPanelParent" class="member protected method">
+	<h4 class="member-name">SetPanelParent</h4>
+	<div class="member-signature"><span class="kw">void</span> SetPanelParent(<a class="type-ref" href="b3d__GUIPanel.html">GUIPanel</a> *panelParent)</div>
+	<p class="brief">Helper method for recursion in <a class="type-ref" href="b3d__GUIElement.html#mem-protected-UpdatePanelAndLayoutUpdateParents">UpdatePanelAndLayoutUpdateParents</a>().</p>
+	<div class="description"><p>Sets the provided anchor parent for all children recursively.
+Recursion stops when a child anchor is detected.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-SetLayoutUpdateParent" class="member protected method">
+	<h4 class="member-name">SetLayoutUpdateParent</h4>
+	<div class="member-signature"><span class="kw">void</span> SetLayoutUpdateParent(<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *layoutUpdateParent)</div>
+	<p class="brief">Helper method for recursion in <a class="type-ref" href="b3d__GUIElement.html#mem-protected-UpdatePanelAndLayoutUpdateParents">UpdatePanelAndLayoutUpdateParents</a>().</p>
+	<div class="description"><p>Sets the provided update parent for all children recursively.
+Recursion stops when a child update parent is detected.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-DestroyChildElements" class="member protected method">
+	<h4 class="member-name">DestroyChildElements</h4>
+	<div class="member-signature"><span class="kw">void</span> DestroyChildElements()</div>
+	<p class="brief">Unregisters and destroys all child elements.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mParentWidget" class="member protected field">
+	<h4 class="member-name">mParentWidget</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIWidget.html">GUIWidget</a> * mParentWidget</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mPanelParent" class="member protected field">
+	<h4 class="member-name">mPanelParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIPanel.html">GUIPanel</a> * mPanelParent</div>
+	<p class="brief">First panel in the parent hierarchy, if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLayoutUpdateParent" class="member protected field">
+	<h4 class="member-name">mLayoutUpdateParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> * mLayoutUpdateParent</div>
+	<p class="brief"><a class="type-ref" href="b3d__ecs__Parent.html">Parent</a> on which we need to call layout update if this element's size changes.</p>
+	<div class="description"><p>This will be the first parent GUI element that doesn't have fixed bounds.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-mParent" class="member protected field">
+	<h4 class="member-name">mParent</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> * mParent</div>
+	<p class="brief">Direct parent of this element.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mChildren" class="member protected field">
+	<h4 class="member-name">mChildren</h4>
+	<div class="member-signature">TInlineArray&lt;<a class="type-ref" href="b3d__GUIElement.html">GUIElement</a> *, 4&gt; mChildren</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mFlags" class="member protected field">
+	<h4 class="member-name">mFlags</h4>
+	<div class="member-signature">GUIElementInternalStateFlags mFlags</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIsPendingDestroy" class="member protected field">
+	<h4 class="member-name">mIsPendingDestroy</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsPendingDestroy</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mQuadTreeId" class="member protected field">
+	<h4 class="member-name">mQuadTreeId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SpatialTreeElementId.html">SpatialTreeElementId</a> mQuadTreeId</div>
+	<p class="brief">If the parent GUI element maintains a quad tree of its children, this will be ID of the element within the quad-tree.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mSizeConstraints" class="member protected field">
+	<h4 class="member-name">mSizeConstraints</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUISizeConstraints.html">GUISizeConstraints</a> mSizeConstraints</div>
+	<p class="brief">Constraints on the element size as set by the style sheet, or set explicitly at runtime.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mScale" class="member protected field">
+	<h4 class="member-name">mScale</h4>
+	<div class="member-signature"><span class="kw">float</span> mScale</div>
+	<p class="brief">Scale to apply to the GUI element and all children.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mLayoutData" class="member protected field">
+	<h4 class="member-name">mLayoutData</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GUILayoutData.html">GUILayoutData</a> mLayoutData</div>
+	<p class="brief">Relative position (to parent), size, depth and other information, calculated during a layout update.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAbsolutePosition" class="member protected field">
+	<h4 class="member-name">mAbsolutePosition</h4>
+	<div class="member-signature">GUIPhysicalPoint mAbsolutePosition</div>
+	<p class="brief">Absolute position of the GUI element (relative to parent GUI widget).</p>
+	<div class="description"><p>Only valid after layout update</p>
+<p>&amp;
+absolute coordinate update.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-mAbsoluteSize" class="member protected field">
+	<h4 class="member-name">mAbsoluteSize</h4>
+	<div class="member-signature">GUIPhysicalSize mAbsoluteSize</div>
+	<p class="brief">Final size to use for the element.</p>
+	<div class="description"><p>Same as <a class="type-ref" href="b3d__GUILayoutData.html#mem-public-Size">GUILayoutData::Size</a>, scaled by GUI element scale.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-mAbsoluteScale" class="member protected field">
+	<h4 class="member-name">mAbsoluteScale</h4>
+	<div class="member-signature"><span class="kw">float</span> mAbsoluteScale</div>
+	<p class="brief">Combined local and parent scale.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mAbsoluteClippedArea" class="member protected field">
+	<h4 class="member-name">mAbsoluteClippedArea</h4>
+	<div class="member-signature">GUIPhysicalArea mAbsoluteClippedArea</div>
+	<p class="brief">Absolute area of the GUI element as clipped by the parent visible bounds (e.g. if a parent is a scroll area).</p>
+	<div class="description"><p>Only valid after layout update</p>
+<p>&amp;
+absolute coordinate update.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-protected-mIntermediateAbsolutePosition" class="member protected field">
+	<h4 class="member-name">mIntermediateAbsolutePosition</h4>
+	<div class="member-signature">GUIPhysicalPointF mIntermediateAbsolutePosition</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-protected-mIntermediateAbsoluteClippedArea" class="member protected field">
+	<h4 class="member-name">mIntermediateAbsoluteClippedArea</h4>
+	<div class="member-signature">GUIPhysicalAreaF mIntermediateAbsoluteClippedArea</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

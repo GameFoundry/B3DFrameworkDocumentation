@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::SceneInstance — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">SceneInstance</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-SceneInstance">
+		<code>SceneInstance(ConstructPrivately dummy, <span class="kw">const</span> String &amp;name, <span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> UUID &amp;associatedResourceId)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--SceneInstance">
+		<code>~SceneInstance() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Initialize">
+		<code>Initialize() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Destroy">
+		<code>Destroy() <span class="kw">override</span> -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetName">
+		<code>GetName() <span class="kw">const</span> -&gt; <span class="kw">const</span> String &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRoot">
+		<code>GetRoot() <span class="kw">const</span> -&gt; <span class="kw">const</span> HSceneObject &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-IsActive">
+		<code>IsActive() <span class="kw">const</span> -&gt; <span class="kw">bool</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetPhysicsScene">
+		<code>GetPhysicsScene() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;PhysicsScene&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetRendererScene">
+		<code>GetRendererScene() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;RendererScene&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAnimationScene">
+		<code>GetAnimationScene() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;AnimationScene&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetParticleScene">
+		<code>GetParticleScene() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;ParticleScene&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTime">
+		<code>GetTime() <span class="kw">const</span> -&gt; <span class="kw">const</span> SceneTime &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetTime-1">
+		<code>GetTime() -&gt; SceneTime &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAssociatedResourceId">
+		<code>GetAssociatedResourceId() <span class="kw">const</span> -&gt; <span class="kw">const</span> UUID &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetAllCameras">
+		<code>GetAllCameras() <span class="kw">const</span> -&gt; <span class="kw">const</span> UnorderedMap&lt;UUID, HCamera&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMainCamera">
+		<code>GetMainCamera() <span class="kw">const</span> -&gt; HCamera</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetEditorSceneInstance">
+		<code>GetEditorSceneInstance() <span class="kw">const</span> -&gt; SPtr&lt;IEditorSceneInstance&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear(<span class="kw">bool</span> forceAll = <span class="kw">false</span>) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-CreateSceneObject">
+		<code>CreateSceneObject(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags = 0) -&gt; HSceneObject</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> String &amp;name) -&gt; SPtr&lt;SceneInstance&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create-1">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> HSceneObject &amp;root) -&gt; SPtr&lt;SceneInstance&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create-2">
+		<code><span class="kw">static</span> Create(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> UUID &amp;associatedResourceId) -&gt; SPtr&lt;SceneInstance&gt;</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+				<section class="toc-section internal">
+					<h4 class="toc-vis-header">Internal</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetECSRegistry">
+		<code>GetECSRegistry() -&gt; ecs::Registry &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetECSRegistry-1">
+		<code>GetECSRegistry() <span class="kw">const</span> -&gt; <span class="kw">const</span> ecs::Registry &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-GetGameObjectCollection">
+		<code>GetGameObjectCollection() <span class="kw">const</span> -&gt; <span class="kw">const</span> SPtr&lt;GameObjectCollection&gt; &amp;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetAssociatedResourceId">
+		<code>SetAssociatedResourceId(<span class="kw">const</span> UUID &amp;id) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetRoot">
+		<code>SetRoot(<span class="kw">const</span> HSceneObject &amp;newRoot) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-FixedUpdate">
+		<code>FixedUpdate() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-Update">
+		<code>Update() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-RegisterCamera">
+		<code>RegisterCamera(<span class="kw">const</span> HCamera &amp;camera) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-UnregisterCamera">
+		<code>UnregisterCamera(<span class="kw">const</span> HCamera &amp;camera) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-NotifyMainCameraStateChanged">
+		<code>NotifyMainCameraStateChanged(<span class="kw">const</span> HCamera &amp;camera) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetMainCameraRenderTarget">
+		<code>SetMainCameraRenderTarget(<span class="kw">const</span> SPtr&lt;RenderTarget&gt; &amp;renderTarget) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-internal-SetEditorSceneInstance">
+		<code>SetEditorSceneInstance(<span class="kw">const</span> SPtr&lt;IEditorSceneInstance&gt; &amp;scene) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-CreateRenderProxy">
+		<code>CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span> -&gt; SPtr&lt;render::RenderProxy&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-OnMainRenderTargetResized">
+		<code>OnMainRenderTargetResized() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mName">
+		<code>String mName</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRoot">
+		<code>HSceneObject mRoot</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAssociatedResourceId">
+		<code>UUID mAssociatedResourceId</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mIsActive">
+		<code><span class="kw">bool</span> mIsActive</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPhysicsScene">
+		<code>SPtr&lt;PhysicsScene&gt; mPhysicsScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mRendererScene">
+		<code>SPtr&lt;RendererScene&gt; mRendererScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mAnimationScene">
+		<code>SPtr&lt;AnimationScene&gt; mAnimationScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mParticleScene">
+		<code>SPtr&lt;ParticleScene&gt; mParticleScene</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mGameObjectCollection">
+		<code>SPtr&lt;GameObjectCollection&gt; mGameObjectCollection</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTime">
+		<code>SceneTime mTime</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCameras">
+		<code>UnorderedMap&lt;UUID, HCamera&gt; mCameras</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMainCameras">
+		<code>Vector&lt;HCamera&gt; mMainCameras</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mPrimaryRenderTarget">
+		<code>SPtr&lt;RenderTarget&gt; mPrimaryRenderTarget</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mMainRenderTargetResizedHandle">
+		<code>HEvent mMainRenderTargetResizedHandle</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mEditorSceneInstance">
+		<code>WeakSPtr&lt;IEditorSceneInstance&gt; mEditorSceneInstance</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Scene.html">Scene</a>
+				
+			
+			/ <span>SceneInstance</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">SceneInstance</code>
+			</h1>
+			
+			
+			<div class="class-bases">
+				<span class="label">Inherits:</span>
+				
+					<a class="type-ref" href="b3d__CoreObject.html">CoreObject</a>, 
+				
+					<a class="type-ref" href="b3d__IScriptExportable.html">IScriptExportable</a>, 
+				
+					<a class="type-ref" href="b3d__SceneInstanceComponents.html">SceneInstanceComponents</a>
+				
+			</div>
+			
+			<div class="description"><p>Contains information about an instantiated scene.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-SceneInstance" class="member public method">
+	<h4 class="member-name">SceneInstance</h4>
+	<div class="member-signature">SceneInstance(<a class="type-ref" href="b3d__SceneInstance__ConstructPrivately.html">ConstructPrivately</a> dummy, <span class="kw">const</span> String &amp;name, <span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;associatedResourceId)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--SceneInstance" class="member public method">
+	<h4 class="member-name">~SceneInstance</h4>
+	<div class="member-signature">~SceneInstance() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Initialize" class="member public method">
+	<h4 class="member-name">Initialize</h4>
+	<div class="member-signature"><span class="kw">void</span> Initialize() <span class="kw">override</span></div>
+	<p class="brief">Initializes all the internal data of this object.</p>
+	<div class="description"><p>Must be called right after construction for new objects,
+or after deserialization for deserialized objects. If requested, render proxy is created and queued for
+initialization on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Destroy" class="member public method">
+	<h4 class="member-name">Destroy</h4>
+	<div class="member-signature"><span class="kw">void</span> Destroy() <span class="kw">override</span></div>
+	<p class="brief">Frees all the data held by this object.</p>
+	<div class="description"><p>If the object has a render proxy, the internal reference to the render proxy will be released, but the
+proxy will not be destroyed unless this was the last reference. If render proxy destruction does happen, it
+is not immediate, but rather queued for destruction on the render thread.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetName" class="member public method">
+	<h4 class="member-name">GetName</h4>
+	<div class="member-signature"><span class="kw">const</span> String &amp;GetName() <span class="kw">const</span></div>
+	<p class="brief">Name of the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetRoot" class="member public method">
+	<h4 class="member-name">GetRoot</h4>
+	<div class="member-signature"><span class="kw">const</span> HSceneObject &amp;GetRoot() <span class="kw">const</span></div>
+	<p class="brief">Root object of the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-IsActive" class="member public method">
+	<h4 class="member-name">IsActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> IsActive() <span class="kw">const</span></div>
+	<p class="brief">Checks is the scene currently active.</p>
+	<div class="description"><p>IF inactive the scene properties aside from the name are undefined.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetPhysicsScene" class="member public method">
+	<h4 class="member-name">GetPhysicsScene</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__PhysicsScene.html">PhysicsScene</a>&gt; &amp;GetPhysicsScene() <span class="kw">const</span></div>
+	<p class="brief">Representation of the scene used by the physics sub-system.</p>
+	<div class="description"><p>Contains all the objects that can be physically interacted with.
+Exact implementation depends on the physics plugin used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetRendererScene" class="member public method">
+	<h4 class="member-name">GetRendererScene</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>&gt; &amp;GetRendererScene() <span class="kw">const</span></div>
+	<p class="brief">Representation of the scene used by the renderer.</p>
+	<div class="description"><p>Contains all the objects that need to be rendered.
+Exact implementation depends on the renderer plugin used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetAnimationScene" class="member public method">
+	<h4 class="member-name">GetAnimationScene</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__AnimationScene.html">AnimationScene</a>&gt; &amp;GetAnimationScene() <span class="kw">const</span></div>
+	<p class="brief">Returns the object responsible for updating animations in this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetParticleScene" class="member public method">
+	<h4 class="member-name">GetParticleScene</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__ParticleScene.html">ParticleScene</a>&gt; &amp;GetParticleScene() <span class="kw">const</span></div>
+	<p class="brief">Returns the object responsible for updating particles in this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTime" class="member public method">
+	<h4 class="member-name">GetTime</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__SceneTime.html">SceneTime</a> &amp;GetTime() <span class="kw">const</span></div>
+	<p class="brief">Returns an object that manages time associated with this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetTime-1" class="member public method">
+	<h4 class="member-name">GetTime</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SceneTime.html">SceneTime</a> &amp;GetTime()</div>
+	<p class="brief">Easier way to access the <a class="type-ref" href="b3d__Time.html">Time</a> module.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAssociatedResourceId" class="member public method">
+	<h4 class="member-name">GetAssociatedResourceId</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;GetAssociatedResourceId() <span class="kw">const</span></div>
+	<p class="brief">Returns the ID of the resource that the scene instance is associated with (e.g. resource the scene was loaded from.).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetAllCameras" class="member public method">
+	<h4 class="member-name">GetAllCameras</h4>
+	<div class="member-signature"><span class="kw">const</span> UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, HCamera&gt; &amp;GetAllCameras() <span class="kw">const</span></div>
+	<p class="brief">Returns all cameras in the scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-GetMainCamera" class="member public method">
+	<h4 class="member-name">GetMainCamera</h4>
+	<div class="member-signature">HCamera GetMainCamera() <span class="kw">const</span></div>
+	<p class="brief">Returns the camera in the scene marked as main.</p>
+	<div class="description"><p>Main camera controls the final render surface that is displayed
+to the user. If there are multiple main cameras, the first one found returned.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetEditorSceneInstance" class="member public method">
+	<h4 class="member-name">GetEditorSceneInstance</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__IEditorSceneInstance.html">IEditorSceneInstance</a>&gt; GetEditorSceneInstance() <span class="kw">const</span></div>
+	<p class="brief">Editor scene instance, if running from within the editor.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear(<span class="kw">bool</span> forceAll = <span class="kw">false</span>)</div>
+	<p class="brief">Removes all scene objects from the scene, except for persistent objects.</p>
+	<div class="description"><p>If
+is true, removes even the persistent objects.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-CreateSceneObject" class="member public method">
+	<h4 class="member-name">CreateSceneObject</h4>
+	<div class="member-signature">HSceneObject CreateSceneObject(<span class="kw">const</span> String &amp;name, <span class="kw">u32</span> flags = 0)</div>
+	<p class="brief">Creates a new scene object in the scene instance.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>name</dt><dd>Name of the scene object.</dd><dt>flags</dt><dd>Optional flags that control object behavior. See SceneObjectFlags.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; Create(<span class="kw">const</span> String &amp;name)</div>
+	<p class="brief">Creates a new empty scene instance.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create-1" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; Create(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> HSceneObject &amp;root)</div>
+	<p class="brief">Creates a new scene instance with an existing hierarchy.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create-2" class="member public method">
+	<h4 class="member-name"><span class="tag">static</span>Create</h4>
+	<div class="member-signature"><span class="kw">static</span> SPtr&lt;<a class="type-ref" href="b3d__SceneInstance.html">SceneInstance</a>&gt; Create(<span class="kw">const</span> String &amp;name, <span class="kw">const</span> HSceneObject &amp;root, <span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;associatedResourceId)</div>
+	<p class="brief">Creates a new scene instance with an existing hierarchy and associated resource ID.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+			<section class="members internal">
+				<h2>Internal</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-internal-GetECSRegistry" class="member internal method">
+	<h4 class="member-name">GetECSRegistry</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;GetECSRegistry()</div>
+	<p class="brief">Returns the ECS registry for this scene.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetECSRegistry-1" class="member internal method">
+	<h4 class="member-name">GetECSRegistry</h4>
+	<div class="member-signature"><span class="kw">const</span> <a class="type-ref" href="b3d__ecs__Registry.html">ecs::Registry</a> &amp;GetECSRegistry() <span class="kw">const</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-internal-GetGameObjectCollection" class="member internal method">
+	<h4 class="member-name">GetGameObjectCollection</h4>
+	<div class="member-signature"><span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; &amp;GetGameObjectCollection() <span class="kw">const</span></div>
+	<p class="brief">Returns the game object collection storing all the scene's game objects.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetAssociatedResourceId" class="member internal method">
+	<h4 class="member-name">SetAssociatedResourceId</h4>
+	<div class="member-signature"><span class="kw">void</span> SetAssociatedResourceId(<span class="kw">const</span> <a class="type-ref" href="b3d__UUID.html">UUID</a> &amp;id)</div>
+	<p class="brief">Sets the ID of the resource that the scene instance is associated with (e.g. resource the scene was loaded from.).</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetRoot" class="member internal method">
+	<h4 class="member-name">SetRoot</h4>
+	<div class="member-signature"><span class="kw">void</span> SetRoot(<span class="kw">const</span> HSceneObject &amp;newRoot)</div>
+	<p class="brief">Changes the root scene object.</p>
+	<div class="description"><p><a class="type-ref" href="b3d__Any.html">Any</a> persistent objects will remain in the scene, now parented to the new root. All non-persistent objects
+in the old root are destroyed.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-FixedUpdate" class="member internal method">
+	<h4 class="member-name">FixedUpdate</h4>
+	<div class="member-signature"><span class="kw">void</span> FixedUpdate()</div>
+	<p class="brief">Called every frame before <a class="type-ref" href="b3d__SceneInstance.html#mem-internal-Update">Update</a>().</p>
+	<div class="description"><p>Calls <a class="type-ref" href="b3d__SceneInstance.html#mem-internal-FixedUpdate">FixedUpdate</a>() methods on all active components and advances physics.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-Update" class="member internal method">
+	<h4 class="member-name">Update</h4>
+	<div class="member-signature"><span class="kw">void</span> Update()</div>
+	<p class="brief">Called every frame.</p>
+	<div class="description"><p>Calls <a class="type-ref" href="b3d__SceneInstance.html#mem-internal-Update">Update</a>() methods on all active components.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-RegisterCamera" class="member internal method">
+	<h4 class="member-name">RegisterCamera</h4>
+	<div class="member-signature"><span class="kw">void</span> RegisterCamera(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Notifies the scene instance that a new camera was created.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-UnregisterCamera" class="member internal method">
+	<h4 class="member-name">UnregisterCamera</h4>
+	<div class="member-signature"><span class="kw">void</span> UnregisterCamera(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Notifies the scene instance that a camera was removed.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-NotifyMainCameraStateChanged" class="member internal method">
+	<h4 class="member-name">NotifyMainCameraStateChanged</h4>
+	<div class="member-signature"><span class="kw">void</span> NotifyMainCameraStateChanged(<span class="kw">const</span> HCamera &amp;camera)</div>
+	<p class="brief">Notifies the scene instance that a camera either became the main camera, or has stopped being main camera.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-internal-SetMainCameraRenderTarget" class="member internal method">
+	<h4 class="member-name">SetMainCameraRenderTarget</h4>
+	<div class="member-signature"><span class="kw">void</span> SetMainCameraRenderTarget(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__RenderTarget.html">RenderTarget</a>&gt; &amp;renderTarget)</div>
+	<p class="brief">Sets the render target that the main camera in the scene (if any) will render its view to.</p>
+	<div class="description"><p>This generally means
+the main game window when running standalone, or the Game viewport when running in editor.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-internal-SetEditorSceneInstance" class="member internal method">
+	<h4 class="member-name">SetEditorSceneInstance</h4>
+	<div class="member-signature"><span class="kw">void</span> SetEditorSceneInstance(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__IEditorSceneInstance.html">IEditorSceneInstance</a>&gt; &amp;scene)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-CreateRenderProxy" class="member private method">
+	<h4 class="member-name">CreateRenderProxy</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__render__RenderProxy.html">render::RenderProxy</a>&gt; CreateRenderProxy() <span class="kw">const</span> <span class="kw">override</span></div>
+	<p class="brief">Creates an object that contains render thread specific data and methods for this object.</p>
+	<div class="description"><p>Can be null if such
+object is not required.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-OnMainRenderTargetResized" class="member private method">
+	<h4 class="member-name">OnMainRenderTargetResized</h4>
+	<div class="member-signature"><span class="kw">void</span> OnMainRenderTargetResized()</div>
+	<p class="brief">Callback that is triggered when the main render target size is changed.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mName" class="member private field">
+	<h4 class="member-name">mName</h4>
+	<div class="member-signature">String mName</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRoot" class="member private field">
+	<h4 class="member-name">mRoot</h4>
+	<div class="member-signature">HSceneObject mRoot</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAssociatedResourceId" class="member private field">
+	<h4 class="member-name">mAssociatedResourceId</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__UUID.html">UUID</a> mAssociatedResourceId</div>
+	<p class="brief">ID of the resource the scene was loaded from, if any.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-private-mIsActive" class="member private field">
+	<h4 class="member-name">mIsActive</h4>
+	<div class="member-signature"><span class="kw">bool</span> mIsActive</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPhysicsScene" class="member private field">
+	<h4 class="member-name">mPhysicsScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__PhysicsScene.html">PhysicsScene</a>&gt; mPhysicsScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mRendererScene" class="member private field">
+	<h4 class="member-name">mRendererScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RendererScene.html">RendererScene</a>&gt; mRendererScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mAnimationScene" class="member private field">
+	<h4 class="member-name">mAnimationScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__AnimationScene.html">AnimationScene</a>&gt; mAnimationScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mParticleScene" class="member private field">
+	<h4 class="member-name">mParticleScene</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__ParticleScene.html">ParticleScene</a>&gt; mParticleScene</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mGameObjectCollection" class="member private field">
+	<h4 class="member-name">mGameObjectCollection</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__GameObjectCollection.html">GameObjectCollection</a>&gt; mGameObjectCollection</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTime" class="member private field">
+	<h4 class="member-name">mTime</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__SceneTime.html">SceneTime</a> mTime</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCameras" class="member private field">
+	<h4 class="member-name">mCameras</h4>
+	<div class="member-signature">UnorderedMap&lt;<a class="type-ref" href="b3d__UUID.html">UUID</a>, HCamera&gt; mCameras</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMainCameras" class="member private field">
+	<h4 class="member-name">mMainCameras</h4>
+	<div class="member-signature">Vector&lt;HCamera&gt; mMainCameras</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mPrimaryRenderTarget" class="member private field">
+	<h4 class="member-name">mPrimaryRenderTarget</h4>
+	<div class="member-signature">SPtr&lt;<a class="type-ref" href="b3d__RenderTarget.html">RenderTarget</a>&gt; mPrimaryRenderTarget</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mMainRenderTargetResizedHandle" class="member private field">
+	<h4 class="member-name">mMainRenderTargetResizedHandle</h4>
+	<div class="member-signature">HEvent mMainRenderTargetResizedHandle</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mEditorSceneInstance" class="member private field">
+	<h4 class="member-name">mEditorSceneInstance</h4>
+	<div class="member-signature">WeakSPtr&lt;<a class="type-ref" href="b3d__IEditorSceneInstance.html">IEditorSceneInstance</a>&gt; mEditorSceneInstance</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

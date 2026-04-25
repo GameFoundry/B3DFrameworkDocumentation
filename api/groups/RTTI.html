@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RTTI — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<article class="group-page">
+	<nav class="crumbs">
+		<a href="../index.html">API</a> / <span>RTTI</span>
+	</nav>
+	<h1>RTTI</h1>
+	<p class="group-desc">Run-time type information defining and querying.</p>
+
+	
+
+	
+
+	
+
+	
+	<section>
+		<h2>Classes</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__IReflectable.html">IReflectable</a></code>
+				<span class="brief">— Interface implemented by classes that provide run time type information.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__TRTTIType.html">TRTTIType</a></code>
+				<span class="brief">— Allows you to provide a run-time type information for a specific class, along with support for
+serialization/deserialization.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Structs</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RTTIFieldInfo.html">RTTIFieldInfo</a></code>
+				<span class="brief">— Provides various optional information regarding a RTTI field.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a></code>
+				<span class="brief">— Template that you may specialize with a class if you want to provide simple serialization for it.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RTTIPlainTypeHelper.html">RTTIPlainTypeHelper</a></code>
+				<span class="brief">— Helper that allows you to construct a <a class="type-ref" href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a>
+&lt;T
+&gt; specialization more easily.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RTTISchema.html">RTTISchema</a></code>
+				<span class="brief">— Contains serializable meta-data about a <a class="type-ref" href="../classes/b3d__RTTIType.html">RTTIType</a>.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../classes/b3d__RTTIOperationContext.html">RTTIOperationContext</a></code>
+				<span class="brief">— Provides information about the operation being performed on <a class="type-ref" href="../classes/b3d__RTTIType.html">RTTIType</a> objects.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Enums</h2>
+		
+		<ul class="entity-list">
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__RTTIFieldFlag.html">RTTIFieldFlag</a></code>
+				<span class="brief">— Various flags you can assign to RTTI fields.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__ReflectableObjectFlag.html">ReflectableObjectFlag</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Flags.html">Flags</a> that may be set on <a class="type-ref" href="../classes/b3d__IReflectable.html">IReflectable</a> objects.</span>
+			</li>
+			
+			<li class="entity">
+				<code><a href="../enums/b3d__RTTIOperationType.html">RTTIOperationType</a></code>
+				<span class="brief">— List of operations that may be performed on a <a class="type-ref" href="../classes/b3d__RTTIType.html">RTTIType</a> object, to be used with RTTITypeOnOperationStarted/Ended notifies.</span>
+			</li>
+			
+		</ul>
+	
+	</section>
+	
+
+	
+	<section>
+		<h2>Free functions</h2>
+		
+		
+		<div id="fn-B3DRTTISize" class="member free-function">
+			<h3>B3DRTTISize</h3>
+			<pre class="signature"><code>BitLength B3DRTTISize(const ElemType &amp;data, bool compress = false)</code></pre>
+			<p class="brief">Helper method when serializing known data types that have valid
+<a class="type-ref" href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a> specialization.</p>
+			<div class="description"><p>Returns the size of the element when serialized.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIWrite" class="member free-function">
+			<h3>B3DRTTIWrite</h3>
+			<pre class="signature"><code>BitLength B3DRTTIWrite(const ElemType &amp;data, Bitstream &amp;stream, bool compress = false)</code></pre>
+			<p class="brief">Helper method when serializing known data types that have valid <a class="type-ref" href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a> specialization.</p>
+			<div class="description"><p>The data will be
+written to the provided stream and its write cursor advanced.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIRead" class="member free-function">
+			<h3>B3DRTTIRead</h3>
+			<pre class="signature"><code>BitLength B3DRTTIRead(ElemType &amp;data, Bitstream &amp;stream, bool compress = false)</code></pre>
+			<p class="brief">Helper method when serializing known data types that have valid <a class="type-ref" href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a> specialization.</p>
+			<div class="description"><p>The data will be
+read from the provided stream and its read cursor advanced.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIWriteWithSizeHeader" class="member free-function">
+			<h3>B3DRTTIWriteWithSizeHeader</h3>
+			<pre class="signature"><code>BitLength B3DRTTIWriteWithSizeHeader(Bitstream &amp;stream, const T &amp;data, bool compress, P p)</code></pre>
+			<p class="brief">Writes a set of data to the stream through the user provided function
+and then
+writes the size of that data as a header.</p>
+			<div class="description"><p>The size header is written as a 32-bit integer
+right before the data written by .
+The size value will include the size of the data
+from
+as well as the size of the header itself (32-bits). The size of the data is
+determined by the return value from .
+Returns the size written.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIReadSizeHeader" class="member free-function">
+			<h3>B3DRTTIReadSizeHeader</h3>
+			<pre class="signature"><code>BitLength B3DRTTIReadSizeHeader(T &amp;stream, bool compress, BitLength &amp;size)</code></pre>
+			<p class="brief">Reads the size header that was encoded with <a class="type-ref" href="RTTI.html#fn-B3DRTTIWriteWithSizeHeader">B3DRTTIWriteWithSizeHeader</a>.
+contain
+the size value read from the stream, while the return value represents the number of bits
+read from the header itself (e.g. 4 bytes for uncompressed size).</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIAddHeaderSize" class="member free-function">
+			<h3>B3DRTTIAddHeaderSize</h3>
+			<pre class="signature"><code>inline void B3DRTTIAddHeaderSize(BitLength &amp;size, bool compress)</code></pre>
+			<p class="brief">Increments the provided size with the required size of the header.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIIsOfType" class="member free-function">
+			<h3>B3DRTTIIsOfType</h3>
+			<pre class="signature"><code>bool B3DRTTIIsOfType(IReflectable *object)</code></pre>
+			<p class="brief">Returns true if the provided object can be safely cast into type T.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIIsOfType-1" class="member free-function">
+			<h3>B3DRTTIIsOfType</h3>
+			<pre class="signature"><code>bool B3DRTTIIsOfType(SPtr&lt;IReflectable&gt; object)</code></pre>
+			<p class="brief">Returns true if the provided object can be safely cast into type T.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTICreate" class="member free-function">
+			<h3>B3DRTTICreate</h3>
+			<pre class="signature"><code>SPtr&lt;IReflectable&gt; B3DRTTICreate(u32 rttiId)</code></pre>
+			<p class="brief">Creates a new object just from its type ID.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIIsSubclass" class="member free-function">
+			<h3>B3DRTTIIsSubclass</h3>
+			<pre class="signature"><code>bool B3DRTTIIsSubclass(const IReflectable *object)</code></pre>
+			<p class="brief">Checks is the current object a subclass of some type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTIIsSubclass-1" class="member free-function">
+			<h3>B3DRTTIIsSubclass</h3>
+			<pre class="signature"><code>bool B3DRTTIIsSubclass(const SPtr&lt;IReflectable&gt; &amp;object)</code></pre>
+			<p class="brief">Checks is the current object a subclass of some type.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTICast" class="member free-function">
+			<h3>B3DRTTICast</h3>
+			<pre class="signature"><code>T *B3DRTTICast(const IReflectable *object)</code></pre>
+			<p class="brief">Attempts to cast the object to the provided type, or returns null if cast is not valid.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DRTTICast-1" class="member free-function">
+			<h3>B3DRTTICast</h3>
+			<pre class="signature"><code>SPtr&lt;T&gt; B3DRTTICast(const SPtr&lt;IReflectable&gt; object)</code></pre>
+			<p class="brief">Attempts to cast the object to the provided type, or returns null if cast is not valid.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DGetTypeNameFromPrettyFunction" class="member free-function">
+			<h3>B3DGetTypeNameFromPrettyFunction</h3>
+			<pre class="signature"><code>constexpr std::string_view B3DGetTypeNameFromPrettyFunction()</code></pre>
+			<p class="brief">Returns the type name for the class ,
+using the 'pretty function' macro provided by many compilers.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DGetTypeHash" class="member free-function">
+			<h3>B3DGetTypeHash</h3>
+			<pre class="signature"><code>constexpr HashType B3DGetTypeHash()</code></pre>
+			<p class="brief">Computes a hash value for the current class name.</p>
+			<div class="description"><p>Uses <a class="type-ref" href="RTTI.html#fn-B3DGetTypeNameFromPrettyFunction">B3DGetTypeNameFromPrettyFunction</a>() to compute the hash from.</p>
+</div>
+			
+			
+			
+		</div>
+		
+		<div id="fn-B3DGetRuntimeTypeId" class="member free-function">
+			<h3>B3DGetRuntimeTypeId</h3>
+			<pre class="signature"><code>constexpr TypeId B3DGetRuntimeTypeId()</code></pre>
+			<p class="brief">Returns a unique type identifier for the provided type.</p>
+			
+			
+			
+			
+		</div>
+		
+	
+	</section>
+	
+
+	
+	<section class="internal-section">
+		<h2>Internal</h2>
+		<p class="group-desc">Symbols intended for engine-internal use. Not part of the public API.</p>
+		
+		<section>
+			<h3>Classes</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__IRTTIIterator.html">IRTTIIterator</a></code>
+				<span class="brief">— Interface for a RTTI iterator.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRTTIIterator.html">TRTTIIterator</a></code>
+				<span class="brief">— Wraps a container that can be used for sequentially reading container contents, inserting new elements in the container, and retrieving container element count.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIType.html">RTTIType</a></code>
+				<span class="brief">— Provides an interface for accessing fields of a certain class.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Structs</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRTTIPlainTypeImplementation.html">TRTTIPlainTypeImplementation</a></code>
+				<span class="brief">— Default implementation of <a class="type-ref" href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a> for a particular type T.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__B3DHasRTTIPlainTypeSpecialization.html">B3DHasRTTIPlainTypeSpecialization</a></code>
+				<span class="brief">— Checks has the user specialized <a class="type-ref" href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a>
+&lt;T
+&gt; for T.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIWriteProcessor.html">RTTIWriteProcessor</a></code>
+				<span class="brief">— Helper that calls <a class="type-ref" href="RTTI.html#fn-B3DRTTIWrite">B3DRTTIWrite</a>() using operator(), and accumulates written size.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIReadProcessor.html">RTTIReadProcessor</a></code>
+				<span class="brief">— Helper that calls <a class="type-ref" href="RTTI.html#fn-B3DRTTIRead">B3DRTTIRead</a>() using operator().</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTISizeProcessor.html">RTTISizeProcessor</a></code>
+				<span class="brief">— Helper that calls <a class="type-ref" href="RTTI.html#fn-B3DRTTISize">B3DRTTISize</a>() using operator().</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRTTIIteratorAdapter.html">TRTTIIteratorAdapter</a></code>
+				<span class="brief">— Provides an adapter that allows <a class="type-ref" href="../classes/b3d__TRTTIIterator.html">TRTTIIterator</a>
+&lt;T
+&gt; to iterate over some type T that might not provide the default iterator interface.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TRTTIIterator::</span><a href="../classes/b3d__TRTTIIterator__HasKeyType.html">HasKeyType</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><span class="qname-ns">TRTTIIterator::</span><a href="../classes/b3d__TRTTIIterator__HasFind.html">HasFind</a></code>
+				
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRTTIIteratorDeleter.html">TRTTIIteratorDeleter</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Deleter.html">Deleter</a> that can be passed to unique pointer referencing <a class="type-ref" href="../classes/b3d__TRTTIIterator.html">TRTTIIterator</a>
+&lt;DataType
+, IsContainer&gt;.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIFieldDataTypeSchema.html">RTTIFieldDataTypeSchema</a></code>
+				<span class="brief">— Information about a type stored in a <a class="type-ref" href="../classes/b3d__RTTIField.html">RTTIField</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIFieldSchema.html">RTTIFieldSchema</a></code>
+				<span class="brief">— Contains serializable meta-data about a single RTTI field.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIField.html">RTTIField</a></code>
+				<span class="brief">— Structure that keeps meta-data concerning a single class field.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIIteratorField.html">RTTIIteratorField</a></code>
+				<span class="brief">— Provides interface to be implemented by specializations of <a class="type-ref" href="../classes/b3d__TRTTIIteratorField.html">TRTTIIteratorField</a>.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__TRTTIIteratorField.html">TRTTIIteratorField</a></code>
+				<span class="brief">— RTTI field type that supports iteration over arbitrary containers, including maps.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIDataBlockFieldBase.html">RTTIDataBlockFieldBase</a></code>
+				<span class="brief">— Base class containing common functionality for a data block class field.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__RTTIDataBlockField.html">RTTIDataBlockField</a></code>
+				<span class="brief">— Class containing a data block field containing a specific type.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__InitRTTIOnStart.html">InitRTTIOnStart</a></code>
+				<span class="brief">— Used for initializing a certain type as soon as the program is loaded.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../classes/b3d__GetRttiType.html">GetRttiType</a></code>
+				<span class="brief">— Template that returns RTTI type of the specified type, unless the specified type is <a class="type-ref" href="../classes/b3d__IReflectable.html">IReflectable</a> in which case it
+returns a null.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Enums</h3>
+			
+		<ul class="entity-list">
+			
+			<li class="entity internal">
+				<code><a href="../enums/b3d__RTTIFieldDataType.html">RTTIFieldDataType</a></code>
+				<span class="brief">— <a class="type-ref" href="../classes/b3d__Any__Data.html">Data</a> types we can serialize:
+
+- Reflectable - Reference to an object implementing the <a class="type-ref" href="../classes/b3d__IReflectable.html">IReflectable</a> interface.</span>
+			</li>
+			
+			<li class="entity internal">
+				<code><a href="../enums/b3d__RTTIFieldType.html">RTTIFieldType</a></code>
+				<span class="brief">— Field type that is used for accessing data for a particular field in a <a class="type-ref" href="../classes/b3d__RTTIType.html">RTTIType</a>.</span>
+			</li>
+			
+		</ul>
+	
+		</section>
+		
+		
+		<section>
+			<h3>Free functions</h3>
+			
+		
+		<div id="fn-IsReflectable" class="member free-function internal">
+			<h3>IsReflectable</h3>
+			<pre class="signature"><code>constexpr bool IsReflectable()</code></pre>
+			<p class="brief">Checks is the provided type a value type deriving from <a class="type-ref" href="../classes/b3d__IReflectable.html">IReflectable</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-IsReflectableShared" class="member free-function internal">
+			<h3>IsReflectableShared</h3>
+			<pre class="signature"><code>constexpr bool IsReflectableShared()</code></pre>
+			<p class="brief">Checks is the provided type a shared pointer referencing a type deriving from <a class="type-ref" href="../classes/b3d__IReflectable.html">IReflectable</a>.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-IsPlain" class="member free-function internal">
+			<h3>IsPlain</h3>
+			<pre class="signature"><code>constexpr bool IsPlain()</code></pre>
+			<p class="brief">Checks is the provided type a plain type (implements the <a class="type-ref" href="../classes/b3d__RTTIPlainType.html">RTTIPlainType</a>
+&lt;T
+&gt; specialization).</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-CreateFieldTypeSchema" class="member free-function internal">
+			<h3>CreateFieldTypeSchema</h3>
+			<pre class="signature"><code>RTTIFieldDataTypeSchema CreateFieldTypeSchema(const RTTIFieldInfo &amp;fieldInfo)</code></pre>
+			<p class="brief">Creates a schema for a type stored in a field.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-ReadPlainType" class="member free-function internal">
+			<h3>ReadPlainType</h3>
+			<pre class="signature"><code>void ReadPlainType(T &amp;value, Bitstream &amp;stream, const RTTIFieldInfo &amp;info, bool useCompression)</code></pre>
+			<p class="brief">Reads the provided plain object from the stream.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-WritePlainType" class="member free-function internal">
+			<h3>WritePlainType</h3>
+			<pre class="signature"><code>void WritePlainType(const T &amp;value, Bitstream &amp;stream, const RTTIFieldInfo &amp;info, bool useCompression)</code></pre>
+			<p class="brief">Writes the provided plain object to the stream.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetPlainTypeSize" class="member free-function internal">
+			<h3>GetPlainTypeSize</h3>
+			<pre class="signature"><code>BitLength GetPlainTypeSize(const T &amp;value, const RTTIFieldInfo &amp;info, bool useCompression)</code></pre>
+			<p class="brief">Returns the size of the provided plain object.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-SetReflectableValue" class="member free-function internal">
+			<h3>SetReflectableValue</h3>
+			<pre class="signature"><code>void SetReflectableValue(T &amp;value, const IReflectable &amp;reflectable)</code></pre>
+			<p class="brief">Assigns the reflectable value to the provided field value.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetReflectableValue" class="member free-function internal">
+			<h3>GetReflectableValue</h3>
+			<pre class="signature"><code>const IReflectable &amp;GetReflectableValue(const T &amp;value)</code></pre>
+			<p class="brief">Reads the reflectable value from the provided field value.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-SetReflectablePointerValue" class="member free-function internal">
+			<h3>SetReflectablePointerValue</h3>
+			<pre class="signature"><code>void SetReflectablePointerValue(T &amp;value, const SPtr&lt;IReflectable&gt; &amp;reflectable)</code></pre>
+			<p class="brief">Assigns the reflectable pointer to the provided field value.</p>
+			
+			
+			
+			
+		</div>
+		
+		<div id="fn-GetReflectablePointerValue" class="member free-function internal">
+			<h3>GetReflectablePointerValue</h3>
+			<pre class="signature"><code>SPtr&lt;IReflectable&gt; GetReflectablePointerValue(const T &amp;value)</code></pre>
+			<p class="brief">Reads the reflectable pointer from the provided field value.</p>
+			
+			
+			
+			
+		</div>
+		
+	
+		</section>
+		
+	</section>
+	
+</article>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

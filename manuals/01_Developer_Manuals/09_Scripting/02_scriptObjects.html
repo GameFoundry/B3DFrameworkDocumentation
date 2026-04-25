@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script objects — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../../00_User_Manuals/00_build.html">Setting up a project</a></li>
+	<li><a href="../../00_User_Manuals/01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../../00_User_Manuals/02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../00_User_Manuals/03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../../00_User_Manuals/03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../../00_User_Manuals/04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../../00_User_Manuals/05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../../00_User_Manuals/05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="../../00_User_Manuals/06_Gameplay/00_customComponents.html">Creating components</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="../../00_User_Manuals/06_Gameplay/03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../../00_User_Manuals/07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../../00_User_Manuals/07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../../00_User_Manuals/08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../../00_User_Manuals/08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../../00_User_Manuals/09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../../00_User_Manuals/09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../../00_User_Manuals/10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../../00_User_Manuals/10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../../00_User_Manuals/11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../../00_User_Manuals/11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../../00_User_Manuals/12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../../00_User_Manuals/13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../../00_User_Manuals/14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../../00_User_Manuals/15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../../00_User_Manuals/15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="01_mono.html">Interacting with the script runtime</a></li>
+	<li class="active"><a href="02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../101_codeStyle.html">Coding style</a></li>
+	<li><a href="../102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Script objects</h1>
+		<p>What we have shown in the previous manual is enough to expose an object to C# and communicate with it. However the framework provides another API built on top of that functionality in the form of script objects. This API handles some of the boilerplate code required for exposing an object to C#, provides a common interface all script objects need to implement, handles assembly refresh (due to script hot-swap) and gracefully handles managed object lifetime and destruction.</p>
+<p>To implement the script object interface for a particular type you need two classes:</p>
+<ul>
+<li>A native interop class (C++)</li>
+<li>Managed wrapper class for the type (C#)</li>
+</ul>
+<h1 id="architecture-overview">Architecture overview</h1>
+<p>The script binding system has a layered architecture:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__IScriptExportable.html" class="api-ref"><code>IScriptExportable</code></a> - Interface implemented by native types that are exported to script. Provides the link from the native object to its script wrapper, and participates in script reload.</li>
+<li><a href="../../../api/classes/b3d__IScriptObjectWrapper.html" class="api-ref"><code>IScriptObjectWrapper</code></a> - Base interface for all script object wrappers. Tracks the bidirectional link between a native object and its script object, and handles lifetime notifications.</li>
+<li><a href="../../../api/classes/b3d__ScriptObjectWrapper.html" class="api-ref"><code>ScriptObjectWrapper</code></a> - Extends <strong>IScriptObjectWrapper</strong> with GC handle management, script reload support, and the factory method for creating wrappers.</li>
+<li><a href="../../../api/classes/b3d__TScriptTypeDefinition.html" class="api-ref"><code>TScriptTypeDefinition</code></a> - Template that provides per-type meta-data (<code>sInteropMetaData</code>), auto-registration with <strong>MonoManager</strong>, and detection of optional <code>SetupScriptBindings()</code> and <code>InitializeAdditionalMetaData()</code> methods.</li>
+<li><a href="../../../api/classes/b3d__TScriptObjectWrapper.html" class="api-ref"><code>TScriptObjectWrapper</code></a> - Template combining <strong>ScriptObjectWrapper</strong> (or a custom base) with <strong>TScriptTypeDefinition</strong>. This is the primary base class for most script interop objects.</li>
+</ul>
+<h2 id="specialized-wrappers">Specialized wrappers</h2>
+<p>Several specialized wrapper templates are provided for common native object categories. These handle type-specific concerns like reference counting, handle management and RTTI-based type lookup:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__TScriptReflectableWrapper.html" class="api-ref"><code>TScriptReflectableWrapper</code></a> - For <strong>IReflectable</strong>-derived types passed as shared pointers (e.g. render settings, collider shapes). Inherits from <strong>ScriptReflectableWrapper</strong>.</li>
+<li><a href="../../../api/classes/b3d__TScriptResourceWrapper.html" class="api-ref"><code>TScriptResourceWrapper</code></a> - For <strong>Resource</strong>-derived types passed as resource handles (e.g. <strong>Mesh</strong>, <strong>Texture</strong>). Inherits from <strong>ScriptResourceWrapper</strong>.</li>
+<li><a href="../../../api/classes/b3d__TScriptGameObjectWrapper.html" class="api-ref"><code>TScriptGameObjectWrapper</code></a> - For <strong>GameObject</strong>-derived types passed as game object handles (e.g. <strong>Component</strong>, <strong>SceneObject</strong>). Inherits from <strong>ScriptGameObjectWrapper</strong>.</li>
+<li><a href="../../../api/classes/b3d__TScriptNonReflectableWrapper.html" class="api-ref"><code>TScriptNonReflectableWrapper</code></a> - For non-<strong>IReflectable</strong> types passed as shared pointers. Inherits from <strong>TScriptNonReflectableWrapperBase</strong>.</li>
+<li><a href="../../../api/classes/b3d__TScriptValueTypeWrapper.html" class="api-ref"><code>TScriptValueTypeWrapper</code></a> - For value types that are copied when crossing the C++/C# boundary. Uses weak handle lifetime tracking.</li>
+</ul>
+<p>Each specialized wrapper provides:</p>
+<ul>
+<li>A constructor accepting the appropriate native handle/pointer type</li>
+<li><code>CreateScriptObjectAndWrapper()</code> - Creates both the managed object and the wrapper, and associates them with a native object</li>
+<li><code>GetOrCreateScriptObject()</code> - Returns the existing managed object for a native object, or creates a new one if none exists</li>
+<li><code>GetNativeObjectAsShared()</code> or <code>GetNativeObjectAsHandle()</code> - Retrieves the wrapped native object</li>
+</ul>
+<h1 id="native-interop-class">Native interop class</h1>
+<p>This class is intended as a wrapper for the C++ class you're exposing to the scripting API. It will contain all the code needed for C++/C# interop. Which base class to use depends on the type of native object being wrapped:</p>
+<table>
+<thead>
+<tr>
+<th>Native object type</th>
+<th>Base class template</th>
+<th>Constructor parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IReflectable</strong> subclass (shared ptr)</td>
+<td><code>TScriptReflectableWrapper&lt;NativeType, SelfType&gt;</code></td>
+<td><code>const SPtr&lt;NativeType&gt;&amp;</code></td>
+</tr>
+<tr>
+<td><strong>Resource</strong> subclass (handle)</td>
+<td><code>TScriptResourceWrapper&lt;NativeType, SelfType&gt;</code></td>
+<td><code>const TResourceHandle&lt;NativeType&gt;&amp;</code></td>
+</tr>
+<tr>
+<td><strong>GameObject</strong> subclass (handle)</td>
+<td><code>TScriptGameObjectWrapper&lt;NativeType, SelfType&gt;</code></td>
+<td><code>const TGameObjectHandle&lt;NativeType&gt;&amp;</code></td>
+</tr>
+<tr>
+<td>Non-reflectable (shared ptr)</td>
+<td><code>TScriptNonReflectableWrapper&lt;NativeType, SelfType&gt;</code></td>
+<td><code>const SPtr&lt;NativeType&gt;&amp;</code></td>
+</tr>
+<tr>
+<td>Value type (by value)</td>
+<td><code>TScriptValueTypeWrapper&lt;NativeType, SelfType&gt;</code></td>
+<td><code>const NativeType&amp;</code></td>
+</tr>
+<tr>
+<td>Other / manual</td>
+<td><code>TScriptObjectWrapper&lt;SelfType&gt;</code></td>
+<td><code>IScriptExportable*</code></td>
+</tr>
+</tbody>
+</table>
+<p>The implementation of the class must include the @B3D_SCRIPT_TYPE_DEFINITION macro. The macro accepts (in order):</p>
+<ul>
+<li>the assembly constant for the managed wrapper class, usually <code>kEngineAssembly</code> or <code>kEditorAssembly</code></li>
+<li>the namespace constant for the managed wrapper class, usually <code>kEngineNs</code> or <code>kEditorNs</code></li>
+<li>the name of the managed wrapper class</li>
+</ul>
+<p>Each wrapper must also provide a static <code>CreateScriptObject(bool construct)</code> method that creates the managed object instance.</p>
+<pre class="code"><code class="language-cpp">// Example: wrapping an IReflectable-derived type
+class ScriptMyObject : public TScriptReflectableWrapper&lt;MyObject, ScriptMyObject&gt;
+{
+public:
+	B3D_SCRIPT_TYPE_DEFINITION(kEngineAssembly, kEngineNs, &quot;MyObject&quot;)
+
+	ScriptMyObject(const SPtr&lt;MyObject&gt;&amp; nativeObject)
+		: TScriptReflectableWrapper(nativeObject)
+	{ }
+
+	static MonoObject* CreateScriptObject(bool construct);
+	static void SetupScriptBindings();
+};
+</code></pre><h2 id="setupscriptbindings">SetupScriptBindings</h2>
+<p><strong>B3D_SCRIPT_TYPE_DEFINITION</strong> works together with <a href="../../../api/classes/b3d__TScriptTypeDefinition.html" class="api-ref"><code>TScriptTypeDefinition</code></a> to auto-detect an optional static <code>SetupScriptBindings()</code> method on your class. If present, it gets called automatically on startup and whenever the assembly containing the related managed class is loaded.</p>
+<p>Every <strong>TScriptTypeDefinition</strong> provides a static <code>sInteropMetaData</code> field (of type <a href="../../../api/classes/b3d__ScriptTypeMetaData.html" class="api-ref"><code>ScriptTypeMetaData</code></a>) you can use for retrieving the <strong>MonoClass</strong> of the related managed class. You can use that <strong>MonoClass</strong> to register internal methods to it (as described in the previous manual).</p>
+<pre class="code"><code class="language-cpp">class ScriptMyObject : public TScriptReflectableWrapper&lt;MyObject, ScriptMyObject&gt;
+{
+	// Other code ...
+
+	static float internal_GetSomeValue(ScriptMyObject* self);
+	static void internal_SetSomeValue(ScriptMyObject* self, float value);
+};
+
+void ScriptMyObject::SetupScriptBindings()
+{
+	sInteropMetaData.ScriptClass-&gt;AddInternalCall(&quot;Internal_GetSomeValue&quot;, &amp;ScriptMyObject::internal_GetSomeValue);
+	sInteropMetaData.ScriptClass-&gt;AddInternalCall(&quot;Internal_SetSomeValue&quot;, &amp;ScriptMyObject::internal_SetSomeValue);
+}
+</code></pre><p><strong>SetupScriptBindings()</strong> is also a good spot to retrieve <strong>MonoMethod</strong>%s (or thunks) for managed methods that need to be called by the script interop object, if any.</p>
+<h2 id="creating-script-object-instances">Creating script object instances</h2>
+<p>If your class is not static you will need to eventually create an instance of the script object. The specialized wrappers provide <code>CreateScriptObjectAndWrapper()</code> and <code>GetOrCreateScriptObject()</code> static methods for this purpose.</p>
+<p><code>GetOrCreateScriptObject()</code> is the preferred entry point — it first checks if the native object already has an associated script object (via <a href="../../../api/classes/b3d__IScriptExportable.html#mem-public-GetScriptObjectWrapper" class="api-ref"><code>IScriptExportable::GetScriptObjectWrapper</code></a>), and only creates a new one if needed. For <strong>IReflectable</strong> and <strong>GameObject</strong> types, it also performs RTTI-based lookup to find the correct wrapper type for derived classes.</p>
+<pre class="code"><code class="language-cpp">// From C++: get or create the managed object for a native object
+SPtr&lt;MyObject&gt; nativeObject = ...;
+MonoObject* managedObj = ScriptMyObject::GetOrCreateScriptObject(nativeObject);
+</code></pre><p>If the managed object is created from C# (e.g. via a constructor), you should set up an internal method that accepts the managed object instance and creates the wrapper:</p>
+<pre class="code"><code class="language-cpp">void ScriptMyObject::internal_CreateInstance(MonoObject* scriptObject)
+{
+	SPtr&lt;MyObject&gt; nativeObject = B3DMakeShared&lt;MyObject&gt;();
+	ScriptObjectWrapper::Create&lt;ScriptMyObject&gt;(nativeObject, scriptObject);
+}
+</code></pre><p><code>ScriptObjectWrapper::Create</code> is the factory method for creating wrappers. It takes the native object and the managed object as parameters:</p>
+<pre class="code"><code class="language-cpp">template&lt;typename ScriptWrapperType, typename NativeType&gt;
+static ScriptWrapperType* Create(NativeType&amp;&amp; nativeObject, MonoObject* scriptObject);
+</code></pre><p>If you ever receive a <strong>MonoObject</strong> of the type you know that has a <strong>TScriptObjectWrapper</strong> implemented, you can retrieve it by calling the static <code>GetScriptObjectWrapper(MonoObject*)</code> method.</p>
+<pre class="code"><code class="language-cpp">void ScriptMyObject::internal_SetSomeObject(MonoObject* obj)
+{
+	ScriptSomeObject* someObj = ScriptSomeObject::GetScriptObjectWrapper(obj);
+}
+</code></pre><h2 id="lifetime-tracking">Lifetime tracking</h2>
+<p>Script object wrappers manage the link between the native object and the managed object using GC handles. The <a href="../../../api/enums/b3d__ScriptObjectLifetimeTrackingMode.html" class="api-ref"><code>ScriptObjectLifetimeTrackingMode</code></a> enum controls the behavior:</p>
+<ul>
+<li><code>StrongHandleWithGarbageCollection</code> (default) - The wrapper holds a strong GC handle. Periodically, the system checks if the native object's reference count has dropped to 1 (only the wrapper holds it). If so, the handle transitions to weak, allowing garbage collection to destroy both the managed and native objects.</li>
+<li><code>StrongHandleWithExplicitDestroy</code> - The wrapper holds a strong GC handle that is released when the native object is explicitly destroyed. Used by <strong>GameObject</strong> and <strong>Resource</strong> types.</li>
+<li><code>WeakHandle</code> - The wrapper holds a weak GC handle. The native object is freed when the managed object is garbage collected. Used by value types.</li>
+</ul>
+<h2 id="destroying-script-object-instances">Destroying script object instances</h2>
+<p>When the managed object is destroyed (e.g. goes out of scope and gets garbage collected) the system will automatically take care of freeing the related <strong>TScriptObjectWrapper</strong>. You can override <code>NotifyScriptObjectDestroyed(bool isDestroyedDueToScriptReload)</code> if you need to perform additional cleanup. Similarly, <code>NotifyNativeObjectDestroyed()</code> is called when the native object is destroyed first.</p>
+<h1 id="iscriptexportable">IScriptExportable</h1>
+<p>Native types that are exported to script should implement the <a href="../../../api/classes/b3d__IScriptExportable.html" class="api-ref"><code>IScriptExportable</code></a> interface. This provides the native-side link to the script world:</p>
+<ul>
+<li><code>GetScriptObjectWrapper()</code> - Returns the associated <strong>IScriptObjectWrapper</strong>, or null if no script object exists yet.</li>
+<li>Script reload callbacks (mirroring those on <strong>ScriptObjectWrapper</strong>) - <code>ShouldPersistScriptReload()</code>, <code>BackupDataBeforeScriptReload()</code>, <code>RecreateScriptObjectAfterScriptReload()</code>, <code>RestoreDataAfterScriptReload()</code>, <code>NotifyScriptReloadFinished()</code>.</li>
+</ul>
+<p>The association between a native object and its wrapper is set up automatically when <code>ScriptObjectWrapper::Create()</code> is called.</p>
+<h1 id="managed-wrapper-object">Managed wrapper object</h1>
+<p>Creating the script interop class is one half of the job done. You also need to create the managed counterpart, however that is significantly simpler.</p>
+<p>Every managed script object must implement the <strong>ScriptObject</strong> interface. For example a C# version of the class we're using in this example would look like:</p>
+<pre class="code"><code class="language-csharp">namespace b3d
+{
+	public class MyObject : ScriptObject
+	{
+		public MyObject()
+		{
+			Internal_CreateInstance(this)
+		}
+
+		public float SomeValue
+		{
+			get { return Internal_GetSomeValue(GetCachedPtr()); }
+			set { Internal_SetSomeValue(GetCachedPtr(), value); }
+		}
+
+		[MethodImpl(MethodImplOptions.InternalCall)]
+		private static extern void Internal_CreateInstance(MyObject obj);
+
+		[MethodImpl(MethodImplOptions.InternalCall)]
+		private static extern float Internal_GetSomeValue(IntPtr obj);
+
+		[MethodImpl(MethodImplOptions.InternalCall)]
+		private static extern void Internal_SetSomeValue(IntPtr obj, float value);
+	}
+}
+</code></pre><p>All managed <strong>ScriptObject</strong>%s provide a <strong>ScriptObject::GetCachedPtr()</strong> method which returns an <strong>IntPtr</strong> which points to the script interop object. This is the preferred approach for passing a reference to the native wrapper — the corresponding C++ function then accepts the script object wrapper directly:</p>
+<pre class="code"><code class="language-cpp">float ScriptMyObject::internal_GetSomeValue(ScriptMyObject* self)
+{
+	// Access the native object directly through the wrapper
+	return self-&gt;GetNativeObjectAsShared()-&gt;GetSomeValue();
+}
+</code></pre><h1 id="assembly-refresh">Assembly refresh</h1>
+<p>Assembly refresh is the process that happens when managed code is recompiled and scripts need to be reloaded. This is primarily used in Banshee 3D editor to hot-reload the scripts while the editor is still running. When assembly refresh happens all managed objects are effectively destroyed.</p>
+<p>By default any script objects of such managed objects are destroyed as well. In many cases this is okay, for example GUI elements don't persist refresh, because they're just rebuilt from the managed code every time the refresh happens. However objects like resources, scene objects and components are persistent - we don't wish to reload the entire scene and all resources every time assembly refresh happens.</p>
+<p>Specialized wrappers like <strong>TScriptGameObjectWrapper</strong> and <strong>TScriptResourceWrapper</strong> automatically persist through reload (their <code>ShouldPersistScriptReload()</code> returns <code>true</code>). For other wrapper types, override the method:</p>
+<pre class="code"><code class="language-cpp">class ScriptMyObject : public TScriptReflectableWrapper&lt;MyObject, ScriptMyObject&gt;
+{
+	bool ShouldPersistScriptReload() const override { return true; }
+	...
+};
+</code></pre><p>This ensures that your object is treated properly during assembly refresh. Persistent objects then need to handle four different actions, represented by overrideable methods. These methods are called in the order specified, during assembly refresh.</p>
+<ul>
+<li><code>BackupDataBeforeScriptReload()</code> - Called just before the refresh starts. The object is still alive here and you can use this time to save the contents of the managed object before it is destroyed. Returns a <code>TOptional&lt;ScriptObjectReloadPersistentData&gt;</code> containing any data to carry across the reload.</li>
+<li><code>NotifyScriptObjectDestroyed(bool isDestroyedDueToScriptReload)</code> - Called after assembly unload happened and the managed object was destroyed. Override this to prevent the <strong>TScriptObjectWrapper</strong> itself from being deleted when <code>isDestroyedDueToScriptReload</code> is <code>true</code>. If a reload is not in progress, clean up normally.</li>
+<li><code>RecreateScriptObjectAfterScriptReload()</code> - Creates the managed instance after new assemblies are loaded. By default this calls <code>CreateScriptObject(true)</code> and binds it. The native object's <strong>IScriptExportable</strong> interface is also given an opportunity to handle recreation.</li>
+<li><code>RestoreDataAfterScriptReload(const ScriptObjectReloadPersistentData&amp; data)</code> - Called after all assemblies are loaded, and after all script interop objects were either destroyed (non-persistent) or had their managed instances re-created (persistent). Restore here any data saved during <code>BackupDataBeforeScriptReload()</code>.</li>
+</ul>
+<p>Note that both <strong>ScriptObjectWrapper</strong> and <strong>IScriptExportable</strong> have reload callbacks. The wrapper-side callbacks manage the script object lifecycle, while the native-side callbacks on <strong>IScriptExportable</strong> allow the native object to participate in the reload process independently of the wrapper.</p>
+<h1 id="deriving-from-tscriptobjectwrapper">Deriving from TScriptObjectWrapper</h1>
+<p>Sometimes script objects are polymorphic. For example a <strong>GUIElement</strong> is derived from <strong>ScriptObject</strong> in managed code, and <strong>GUIButton</strong> is derived from <strong>GUIElement</strong>, however they both have script interop objects of their own.</p>
+<p>Due to the nature of how script interop objects are defined we cannot follow the same simple chain of inheritance in C++ code. For example class definition for the script interop object for <strong>GUIElement</strong> would be:</p>
+<pre class="code"><code class="language-cpp">class ScriptGUIElement : public TScriptObjectWrapper&lt;ScriptGUIElement&gt;
+{
+public:
+	B3D_SCRIPT_TYPE_DEFINITION(kEngineAssembly, kEngineNs, &quot;GUIElement&quot;)
+...
+}
+</code></pre><p>But what would it be for <strong>GUIButton</strong>? It also needs to implement <strong>TScriptObjectWrapper</strong> with its own <strong>B3D_SCRIPT_TYPE_DEFINITION</strong> macro so we cannot just inherit from <strong>ScriptGUIElement</strong> directly as it would clash.</p>
+<p>The solution is to create a third class that will serve as a base for both. This third class will be a base class for <strong>TScriptObjectWrapper</strong> (its second template parameter allows us to override its default <strong>ScriptObjectWrapper</strong> base class). The third class will need to inherit <a href="../../../api/classes/b3d__ScriptObjectWrapper.html" class="api-ref"><code>ScriptObjectWrapper</code></a> and can implement any functionality common to all GUI elements (e.g. it might store a pointer to a native <strong>GUIElement</strong>).</p>
+<p>Provided our common base class is defined as such:</p>
+<pre class="code"><code class="language-cpp">class ScriptGUIElementBase : public ScriptObjectWrapper
+{
+	// Functionality common to all GUI elements
+};
+</code></pre><p>Then we can define the script interop object for <strong>GUIElement</strong> as:</p>
+<pre class="code"><code class="language-cpp">class ScriptGUIElement : public TScriptObjectWrapper&lt;ScriptGUIElement, ScriptGUIElementBase&gt;
+{
+public:
+	B3D_SCRIPT_TYPE_DEFINITION(kEngineAssembly, kEngineNs, &quot;GUIElement&quot;)
+...
+};
+</code></pre><p>And the interop object for <strong>GUIButton</strong> would then be:</p>
+<pre class="code"><code class="language-cpp">class ScriptGUIButton : public TScriptObjectWrapper&lt;ScriptGUIButton, ScriptGUIElementBase&gt;
+{
+public:
+	B3D_SCRIPT_TYPE_DEFINITION(kEngineAssembly, kEngineNs, &quot;GUIButton&quot;)
+...
+};
+</code></pre><p>This ensures that all GUI elements can now be accessed through the common <strong>ScriptGUIElementBase</strong> interface. This is important if <strong>GUIElement</strong> provides some internal method calls shared between all GUI element types, otherwise we wouldn't know what to cast the interop object held by its managed object to.</p>
+<p>Note that the specialized wrappers (<strong>TScriptReflectableWrapper</strong>, <strong>TScriptResourceWrapper</strong>, etc.) already follow this pattern — they use their non-template base class (e.g. <strong>ScriptReflectableWrapper</strong>) as the common base, and all derived types share it via the third template parameter.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

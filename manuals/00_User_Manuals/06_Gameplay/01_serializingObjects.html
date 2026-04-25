@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run-time type information — Banshee Engine</title>
+<link rel="stylesheet" href="../../../static/css/site.css">
+<link rel="stylesheet" href="../../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../index.html">Manuals</a>
+		<a href="../../../api/index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="manual-layout">
+	<aside class="manual-sidebar">
+		<h3><a href="../../index.html">Manuals</a></h3>
+		<ul>
+	<li><span class="manual-dir">User Manuals</span><ul>
+	<li><a href="../00_build.html">Setting up a project</a></li>
+	<li><a href="../01_startingUp.html">Startup and main loop</a></li>
+	<li><a href="../02_scenesAndComponents.html">Scene objects and components</a></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../03_Resources/00_resourceBasicsAndImport.html">Resource basics and import</a></li>
+	<li><a href="../03_Resources/01_resourceSavingAndLoading.html">Resource saving and loading</a></li>
+	<li><a href="../03_Resources/02_resourcePackages.html">Resource packages</a></li>
+</ul></li>
+	<li><span class="manual-dir">Rendering</span><ul>
+	<li><a href="../04_Rendering/00_cameras.html">Cameras</a></li>
+	<li><a href="../04_Rendering/01_renderingObjects.html">Renderable object</a></li>
+	<li><a href="../04_Rendering/02_importingMeshes.html">Meshes</a></li>
+	<li><a href="../04_Rendering/03_simpleMaterial.html">Materials</a></li>
+	<li><a href="../04_Rendering/04_importingTextures.html">Textures</a></li>
+	<li><a href="../04_Rendering/05_lights.html">Lights</a></li>
+	<li><a href="../04_Rendering/06_savingScene.html">Saving a scene</a></li>
+</ul></li>
+	<li><span class="manual-dir">Input</span><ul>
+	<li><a href="../05_Input/00_inputPolling.html">Input polling</a></li>
+	<li><a href="../05_Input/01_inputEvents.html">Input events</a></li>
+	<li><a href="../05_Input/02_virtualInput.html">Virtual input</a></li>
+</ul></li>
+	<li><span class="manual-dir">Gameplay</span><ul>
+	<li><a href="00_customComponents.html">Creating components</a></li>
+	<li class="active"><a href="01_serializingObjects.html">Run-time type information</a></li>
+	<li><a href="02_scenesAndPrefabs.html">Scenes and prefabs</a></li>
+	<li><a href="03_advancedScenes.html">Advanced scene management</a></li>
+</ul></li>
+	<li><span class="manual-dir">GUI</span><ul>
+	<li><a href="../07_GUI/00_spriteImages.html">Sprite images</a></li>
+	<li><a href="../07_GUI/01_guiSetup.html">GUI setup</a></li>
+	<li><a href="../07_GUI/02_guiElements.html">GUI elements</a></li>
+	<li><a href="../07_GUI/03_guiLayouts.html">GUI layouts</a></li>
+	<li><a href="../07_GUI/04_guiStyles.html">GUI styles</a></li>
+	<li><a href="../07_GUI/05_fonts.html">Fonts</a></li>
+	<li><a href="../07_GUI/06_guiLocalization.html">Localization</a></li>
+	<li><a href="../07_GUI/07_vectorShapes.html">Vector shapes</a></li>
+</ul></li>
+	<li><span class="manual-dir">Audio</span><ul>
+	<li><a href="../08_Audio/00_importingAudio.html">Importing audio</a></li>
+	<li><a href="../08_Audio/01_playingAudio.html">Playing audio</a></li>
+</ul></li>
+	<li><span class="manual-dir">Physics</span><ul>
+	<li><a href="../09_Physics/00_colliders.html">Colliders</a></li>
+	<li><a href="../09_Physics/01_physicsMesh.html">Physics meshes</a></li>
+	<li><a href="../09_Physics/02_triggers.html">Triggers</a></li>
+	<li><a href="../09_Physics/03_sceneQueries.html">Scene queries</a></li>
+	<li><a href="../09_Physics/04_rigidbodies.html">Dynamic objects</a></li>
+	<li><a href="../09_Physics/05_physicsMaterial.html">Physics material</a></li>
+	<li><a href="../09_Physics/06_characterController.html">Character controller</a></li>
+	<li><a href="../09_Physics/07_joints.html">Joints</a></li>
+</ul></li>
+	<li><span class="manual-dir">Animation</span><ul>
+	<li><a href="../10_Animation/00_animationClip.html">Loading animation clips</a></li>
+	<li><a href="../10_Animation/01_animation.html">Playing animation</a></li>
+	<li><a href="../10_Animation/02_bones.html">Bones</a></li>
+	<li><a href="../10_Animation/03_advancedAnimation.html">Advanced animation</a></li>
+</ul></li>
+	<li><span class="manual-dir">Particles</span><ul>
+	<li><a href="../11_Particles/00_particleSystem.html">Setting up a particle system</a></li>
+	<li><a href="../11_Particles/01_particleEmitters.html">Emitter shapes</a></li>
+	<li><a href="../11_Particles/02_particleEvolers.html">Particle evolvers</a></li>
+	<li><a href="../11_Particles/03_particleSettings.html">Other particle system settings</a></li>
+	<li><a href="../11_Particles/04_gpuParticles.html">GPU particles</a></li>
+</ul></li>
+	<li><span class="manual-dir">Advanced Rendering</span><ul>
+	<li><a href="../12_Advanced_Rendering/00_renderSettings.html">Render settings</a></li>
+	<li><a href="../12_Advanced_Rendering/01_skybox.html">Skybox</a></li>
+	<li><a href="../12_Advanced_Rendering/02_reflectionProbes.html">Reflection environment</a></li>
+	<li><a href="../12_Advanced_Rendering/03_indirectLighting.html">Indirect lighting</a></li>
+	<li><a href="../12_Advanced_Rendering/04_decals.html">Decals</a></li>
+	<li><a href="../12_Advanced_Rendering/05_advancedTextures.html">Advanced textures</a></li>
+	<li><a href="../12_Advanced_Rendering/06_creatingMeshes.html">Advanced meshes</a></li>
+	<li><a href="../12_Advanced_Rendering/07_offscreenRendering.html">Offscreen rendering</a></li>
+	<li><a href="../12_Advanced_Rendering/08_windows.html">Windows</a></li>
+	<li><a href="../12_Advanced_Rendering/09_renderBackends.html">Render backends</a></li>
+</ul></li>
+	<li><span class="manual-dir">Custom Materials</span><ul>
+	<li><a href="../13_Custom_Materials/00_bsl.html">BSL syntax</a></li>
+	<li><a href="../13_Custom_Materials/01_importingShaders.html">Importing shaders</a></li>
+	<li><a href="../13_Custom_Materials/02_surfaceShaders.html">Surface &amp; lighting shaders</a></li>
+	<li><a href="../13_Custom_Materials/03_particleSurfaceShaders.html">Particle surface shaders</a></li>
+</ul></li>
+	<li><a href="../14_advancedRtti.html">Advanced RTTI</a></li>
+	<li><span class="manual-dir">Utilities</span><ul>
+	<li><a href="../15_Utilities/00_containers.html">Containers</a></li>
+	<li><a href="../15_Utilities/01_strings.html">Strings</a></li>
+	<li><a href="../15_Utilities/02_memory.html">Memory allocation</a></li>
+	<li><a href="../15_Utilities/03_smartPointers.html">Smart pointers</a></li>
+	<li><a href="../15_Utilities/04_events.html">Events</a></li>
+	<li><a href="../15_Utilities/05_fileSystem.html">File system</a></li>
+	<li><a href="../15_Utilities/06_math.html">Math</a></li>
+	<li><a href="../15_Utilities/07_logging.html">Logging messages</a></li>
+	<li><a href="../15_Utilities/08_time.html">Measuring time</a></li>
+	<li><a href="../15_Utilities/09_cursors.html">Cursors</a></li>
+	<li><a href="../15_Utilities/10_profiling.html">Profiling</a></li>
+	<li><a href="../15_Utilities/11_animCurves.html">Animation curves</a></li>
+	<li><a href="../15_Utilities/12_colorGradient.html">Color gradient</a></li>
+	<li><a href="../15_Utilities/13_distributions.html">Distributions</a></li>
+	<li><a href="../15_Utilities/14_prefabs.html">Prefabs</a></li>
+	<li><a href="../15_Utilities/15_ecs.html">Entity component system</a></li>
+	<li><a href="../15_Utilities/16_flags.html">Flags</a></li>
+	<li><a href="../15_Utilities/17_modules.html">Modules</a></li>
+	<li><a href="../15_Utilities/18_threading.html">Threading</a></li>
+	<li><a href="../15_Utilities/19_uuid.html">UUID</a></li>
+	<li><a href="../15_Utilities/20_result.html">Result and TResult</a></li>
+	<li><a href="../15_Utilities/21_asyncOp.html">AsyncOp and TAsyncOp</a></li>
+	<li><a href="../15_Utilities/22_spatialTree.html">Spatial Tree</a></li>
+	<li><a href="../15_Utilities/23_persistentCache.html">Persistent Cache</a></li>
+	<li><a href="../15_Utilities/24_commandLine.html">Command line</a></li>
+	<li><a href="../15_Utilities/25_configVariables.html">Configuration variables</a></li>
+</ul></li>
+</ul></li>
+	<li><span class="manual-dir">Developer Manuals</span><ul>
+	<li><a href="../../01_Developer_Manuals/00_architecture.html">Architecture</a></li>
+	<li><span class="manual-dir">Low Level rendering</span><ul>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/00_renderThread.html">Render Thread</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/01_commandBuffers.html">Command buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/02_gpuPrograms.html">GPU programs</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/03_nonProgrammableStates.html">Non-programmable states</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/04_renderTargets.html">Render targets</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/05_geometry.html">Geometry</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/06_drawing.html">Drawing</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/07_gpuBuffers.html">GPU Buffers</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/08_loadStoreTextures.html">Textures</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/09_compute.html">Compute</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/10_gpuProfiling.html">GPU profiling</a></li>
+	<li><a href="../../01_Developer_Manuals/01_Low_Level_rendering/11_lowLevelRenderingExample.html">Working example</a></li>
+</ul></li>
+	<li><span class="manual-dir">More Utilities</span><ul>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/01_advMemory.html">Advanced memory allocation</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/02_crashHandling.html">Crash handling</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/03_dynLib.html">Dynamic libraries</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/05_any.html">Any</a></li>
+	<li><a href="../../01_Developer_Manuals/02_More_Utilities/06_unitTests.html">Unit tests</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/03_advMaterials.html">Advanced materials</a></li>
+	<li><a href="../../01_Developer_Manuals/05_plugins.html">Plugins</a></li>
+	<li><span class="manual-dir">Renderer</span><ul>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/00_rendererExtensions.html">Renderer extensions</a></li>
+	<li><a href="../../01_Developer_Manuals/07_Renderer/01_customRenderer.html">Creating a renderer plugin</a></li>
+</ul></li>
+	<li><span class="manual-dir">Resources</span><ul>
+	<li><a href="../../01_Developer_Manuals/08_Resources/00_customResources.html">Creating new resource types</a></li>
+	<li><a href="../../01_Developer_Manuals/08_Resources/01_customImporters.html">Creating custom importers</a></li>
+</ul></li>
+	<li><span class="manual-dir">Scripting</span><ul>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/00_scriptingAuto.html">Exposing code to script API (automated)</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/01_mono.html">Interacting with the script runtime</a></li>
+	<li><a href="../../01_Developer_Manuals/09_Scripting/02_scriptObjects.html">Script objects</a></li>
+</ul></li>
+	<li><span class="manual-dir">Build</span><ul>
+	<li><a href="../../01_Developer_Manuals/10_Build/00_importingBuiltinAssets.html">Importing built-in assets</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/01_generatingDocs.html">Generating documentation</a></li>
+	<li><a href="../../01_Developer_Manuals/10_Build/02_generatingScriptBindings.html">Generating script bindings</a></li>
+</ul></li>
+	<li><a href="../../01_Developer_Manuals/100_customGui.html">Extending the GUI system</a></li>
+	<li><a href="../../01_Developer_Manuals/101_codeStyle.html">Coding style</a></li>
+	<li><a href="../../01_Developer_Manuals/102_quickRef.html">Quick reference</a></li>
+</ul></li>
+</ul>
+	</aside>
+	<article class="manual-article">
+		<h1>Run-time type information</h1>
+		<p>Run-time type information (RTTI) provides meta-data about components (as well as non-component objects). This meta-data allows for features such as dynamic-casting, type-checking and most importantly, serialization.</p>
+<p>Often components will have data you will want to persist across application sessions (for example <strong>Renderable</strong> component needs to remember which <strong>Mesh</strong> and <strong>Material</strong> it references). This persistent data will be automatically saved when a scene is saved, and loaded along with the scene. This process is called data serialization.</p>
+<p>In order to make an object serializable you need to set up a RTTI interface that allows the system to query information about the object, retrieve and set its data. In this example we talk primarily about components, but the same interface can be used for resources and normal objects.</p>
+<p>Any object that is serializable (and therefore provides RTTI information) must implement the <a href="../../../api/classes/b3d__IReflectable.html" class="api-ref"><code>IReflectable</code></a> interface. If you are creating custom components or resources, <strong>Component</strong> and <strong>Resource</strong> base classes already derive from this interface so you don't need to specify it manually. The interface is simple, requiring you to implement two methods:</p>
+<ul>
+<li>RTTIType* GetRtti() const;</li>
+<li>static RTTIType* GetRttiStatic();</li>
+</ul>
+<p>Implementations of these methods will return an object containing all RTTI for a specific class. In the rest of this manual we'll focus on explaining how to create a RTTI class implementation returned by these methods.</p>
+<pre class="code"><code class="language-cpp">// IReflectable implementation for a component
+class MyComponent : public Component
+{
+public:
+	MyComponent(const HSceneObject&amp; parent)
+		: Component(parent)
+	{}
+
+	// ...class members...
+
+	static RTTIType* GetRttiStatic()
+	{
+		return MyComponentRTTI::Instance();
+	}
+
+	RTTIType* GetRtti() const override
+	{
+		return MyComponent::GetRttiStatic();
+	}
+};
+
+// IReflectable implementation for a normal class
+class MyClass : public IReflectable
+{
+	// ...class members...
+
+	static RTTIType* GetRttiStatic()
+	{
+		return MyClassRTTI::Instance();
+	}
+
+	RTTIType* GetRtti() const override
+	{
+		return MyClass::GetRttiStatic();
+	}
+};
+</code></pre><h1 id="creating-the-rtti-type">Creating the RTTI type</h1>
+<p>All RTTI objects must implement the <a href="../../../api/classes/b3d__TRTTIType.html" class="api-ref"><code>TRTTIType</code></a>&lt;Type, BaseType, MyRTTIType&gt; template interface. The interface accepts three template parameters:</p>
+<ul>
+<li><em>Type</em> - Class of the object we're creating RTTI for (e.g. <em>MyClass</em> or <em>MyComponent</em> from example above)</li>
+<li><em>BaseType</em> - Base type of the object we're creating RTTI for (e.g. <em>IReflectable</em> or <em>Component</em> from example above)</li>
+<li><em>MyRTTIType</em> - Name of the RTTI class itself</li>
+</ul>
+<pre class="code"><code class="language-cpp">class MyClassRTTI : public TRTTIType&lt;MyClass, IReflectable, MyClassRTTI&gt;
+{
+	// ...
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	// ...
+};
+</code></pre><p>The RTTI object must at least implement the following methods:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__RTTIType.html#mem-public-GetRttiName" class="api-ref"><code>RTTIType::GetRttiName</code></a>() - Returns the name of the class the RTTI describes</li>
+<li><a href="../../../api/classes/b3d__RTTIType.html#mem-public-GetRttiId" class="api-ref"><code>RTTIType::GetRttiId</code></a>() - Returns an identifier that uniquely identifies the class. This should be a unique integer equal or larger than 200000 (in order to avoid conflict with built-in types).</li>
+<li><a href="../../../api/classes/b3d__RTTIType.html#mem-public-NewRttiObject" class="api-ref"><code>RTTIType::NewRttiObject</code></a>() - Creates a new empty instance of the class the RTTI describes</li>
+</ul>
+<pre class="code"><code class="language-cpp">enum TypeIds
+{
+	TID_MyClass = 200000,
+	TID_MyComponent = 200001
+};
+
+class MyClassRTTI : public TRTTIType&lt;MyClass, IReflectable, MyClassRTTI&gt;
+{
+public:
+	const String&amp; GetRttiName() override
+	{
+		static String name = &quot;MyClass&quot;;
+		return name;
+	}
+
+	u32 GetRttiId() const override
+	{
+		return TID_MyClass;
+	}
+
+	SPtr&lt;IReflectable&gt; NewRttiObject() override
+	{
+		return B3DMakeShared&lt;MyClass&gt;();
+	}
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+public:
+	const String&amp; GetRttiName() override
+	{
+		static String name = &quot;MyComponent&quot;;
+		return name;
+	}
+
+	u32 GetRttiId() const override
+	{
+		return TID_MyComponent;
+	}
+
+	SPtr&lt;IReflectable&gt; NewRttiObject() override
+	{
+		return SceneObject::CreateEmptyComponent&lt;MyComponent&gt;();
+	}
+};
+</code></pre><blockquote>
+<p>Note that when creating new instances of components within the RTTI type class, you must use <strong>SceneObject::CreateEmptyComponent<T>()</strong> method, instead of just creating a normal shared pointer.</p>
+</blockquote>
+<p>This is the minimal amount of work you need to do in order to implement RTTI. The RTTI types above now describe the class type, but not any of its members. In order to actually have class data serialized, you also need to define member fields.</p>
+<h1 id="member-fields">Member fields</h1>
+<p>Member fields give the RTTI type a way to access (retrieve and assign) data from various members in the class the RTTI type describes.</p>
+<p>Let's imagine our <em>MyComponent</em> class had a few data members:</p>
+<pre class="code"><code class="language-cpp">class MyComponent : public Component
+{
+public:
+	// ...
+
+	u32 myInt;
+	float myFloat;
+	String myString;
+
+	// ...
+};
+</code></pre><p>Its field definition within the RTTI type would look like so:</p>
+<pre class="code"><code class="language-cpp">class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER(myInt, 0)
+		B3D_RTTI_MEMBER(myFloat, 1)
+		B3D_RTTI_MEMBER(myString, 2)
+	B3D_RTTI_END_MEMBERS
+
+public:
+	// ... GetRttiName, GetRttiId, NewRttiObject ...
+};
+</code></pre><p>Field definition portion of the RTTI type always begins with the @B3D_RTTI_BEGIN_MEMBERS macro, and ends with the @B3D_RTTI_END_MEMBERS macro. Note that these macros must appear before the <code>public:</code> section of the RTTI class.</p>
+<h2 id="field-types">Field types</h2>
+<p>The main macro for defining fields is @B3D_RTTI_MEMBER, which takes the field name and a unique ID. This macro works for:</p>
+<ul>
+<li><strong>Plain types</strong>: Basic types like ints, floats, strings, and POD structs</li>
+<li><strong>Reflectable types</strong>: Objects deriving from <strong>IReflectable</strong> (either by value or as SPtr)</li>
+<li><strong>Resource handles</strong>: HMesh, HTexture, etc.</li>
+<li><strong>Component handles</strong>: HRenderable, HCamera, etc.</li>
+</ul>
+<pre class="code"><code class="language-cpp">// Component definition with various field types
+class MyComponent : public Component
+{
+public:
+	// ...
+
+	u32 myInt;
+	float myFloat;
+	String myString;
+	SPtr&lt;MyClass&gt; myPtrClass;
+	MyClass myClass;
+	HRenderable renderable; // Component handle
+	HMesh mesh; // Resource handle
+
+	// ...
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER(myInt, 0)
+		B3D_RTTI_MEMBER(myFloat, 1)
+		B3D_RTTI_MEMBER(myString, 2)
+		B3D_RTTI_MEMBER(myPtrClass, 3)
+		B3D_RTTI_MEMBER(myClass, 4)
+		B3D_RTTI_MEMBER(renderable, 5)
+		B3D_RTTI_MEMBER(mesh, 6)
+	B3D_RTTI_END_MEMBERS
+
+public:
+	// ...
+};
+</code></pre><p>Each field must have an ID unique within the RTTI type. If you remove members from the RTTI type, you should not re-use their IDs for other members. Additionally, if the type of a specific field changes, you should assign it a new ID. The IDs allow the system to map previously serialized data to the current structure of the object.</p>
+<h2 id="container-fields">Container fields</h2>
+<p>For container types (like Vector, Map, etc.), use the @B3D_RTTI_MEMBER_CONTAINER macro:</p>
+<pre class="code"><code class="language-cpp">class MyComponent : public Component
+{
+public:
+	// ...
+
+	Vector&lt;u32&gt; myInts;
+	Vector&lt;SPtr&lt;MyClass&gt;&gt; myPtrClasses;
+	Vector&lt;HMesh&gt; meshes;
+
+	// ...
+};
+
+class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		B3D_RTTI_MEMBER_CONTAINER(myInts, 0)
+		B3D_RTTI_MEMBER_CONTAINER(myPtrClasses, 1)
+		B3D_RTTI_MEMBER_CONTAINER(meshes, 2)
+	B3D_RTTI_END_MEMBERS
+
+public:
+	// ...
+};
+</code></pre><h2 id="field-info-and-flags">Field info and flags</h2>
+<p>You can provide additional metadata about fields using the @B3D_RTTI_MEMBER_INFO and @B3D_RTTI_MEMBER_CONTAINER_INFO macros, which accept a <a href="../../../api/classes/b3d__RTTIFieldInfo.html" class="api-ref"><code>RTTIFieldInfo</code></a> parameter:</p>
+<pre class="code"><code class="language-cpp">class MyComponentRTTI : public TRTTIType&lt;MyComponent, Component, MyComponentRTTI&gt;
+{
+	B3D_RTTI_BEGIN_MEMBERS
+		// Skip this field when comparing or copying deltas
+		B3D_RTTI_MEMBER_INFO(mPrefabResourceId, 0,
+			RTTIFieldInfo(RTTIFieldFlag::SkipInDeltaCompare | RTTIFieldFlag::SkipInDeltaCopy))
+
+		// Normal field
+		B3D_RTTI_MEMBER(myInt, 1)
+	B3D_RTTI_END_MEMBERS
+
+public:
+	// ...
+};
+</code></pre><p>Available field flags include:</p>
+<ul>
+<li><strong>SkipInDeltaCompare</strong> - Field won't be compared when generating deltas</li>
+<li><strong>SkipInDeltaCopy</strong> - Field won't be copied when applying deltas</li>
+<li><strong>WeakRef</strong> - Field is a weak reference and won't be serialized deeply</li>
+</ul>
+<h2 id="generated-members">Generated members</h2>
+<p>Sometimes you need to serialize data that isn't directly stored in the class, but is computed or transformed. Use @B3D_RTTI_GENERATED_MEMBER for such fields:</p>
+<pre class="code"><code class="language-cpp">class SceneObjectRTTI : public TRTTIType&lt;SceneObject, GameObject, SceneObjectRTTI&gt;
+{
+	// These members exist in the RTTI class, not the SceneObject
+	Vector&lt;SPtr&lt;SceneObject&gt;&gt; mChildren;
+	Vector&lt;SPtr&lt;Component&gt;&gt; mComponents;
+
+	B3D_RTTI_BEGIN_MEMBERS
+		// Generated members reference fields in the RTTI class
+		B3D_RTTI_GENERATED_MEMBER_CONTAINER(mChildren, 0)
+		B3D_RTTI_GENERATED_MEMBER_CONTAINER(mComponents, 1)
+
+		// Regular members reference fields in SceneObject
+		B3D_RTTI_MEMBER(mLocalTfrm, 2)
+	B3D_RTTI_END_MEMBERS
+
+public:
+	void OnOperationStarted(SceneObject&amp; object, RTTIOperationTypeFlags operationType, RTTIOperationContext&amp; context) override
+	{
+		// Populate generated members before serialization
+		if (operationType.IsSet(RTTIOperationType::ReadBit))
+		{
+			mChildren.clear();
+			for (const auto&amp; entry : object.mChildren)
+				mChildren.push_back(entry.GetShared());
+		}
+	}
+};
+</code></pre><p>Note the system guarantees that a unique instance of the RTTI class will be created for each object, so you can safely store references to generated members in the RTTI class.</p>
+<h1 id="using-rtti">Using RTTI</h1>
+<p>Once the RTTI type class has been created, in most cases it will be used automatically. In the case of components it will be used when saving/loading a scene, and in the case of resources it will be used when saving/loading a resource. But for any other class you will want to know how to utilize it manually.</p>
+<h2 id="manually-serializing">Manually serializing</h2>
+<p>To manually serialize an object you can use the <a href="../../../api/classes/b3d__FileEncoder.html" class="api-ref"><code>FileEncoder</code></a> class or <a href="../../../api/classes/b3d__BinarySerializer.html" class="api-ref"><code>BinarySerializer</code></a> class.</p>
+<h3 id="using-fileencoder">Using FileEncoder</h3>
+<p><a href="../../../api/classes/b3d__FileEncoder.html" class="api-ref"><code>FileEncoder</code></a> serializes objects to a file:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;IReflectable&gt; myObject = B3DMakeShared&lt;MyClass&gt;();
+
+FileEncoder encoder(&quot;Path/To/My/File.asset&quot;);
+encoder.Encode(myObject.get());
+</code></pre><p>To decode from a file, use <a href="../../../api/classes/b3d__FileDecoder.html" class="api-ref"><code>FileDecoder</code></a>:</p>
+<pre class="code"><code class="language-cpp">FileDecoder decoder(&quot;Path/To/My/File.asset&quot;);
+SPtr&lt;IReflectable&gt; myObjectCopy = decoder.Decode();
+</code></pre><h3 id="using-binaryserializer">Using BinarySerializer</h3>
+<p><a href="../../../api/classes/b3d__BinarySerializer.html" class="api-ref"><code>BinarySerializer</code></a> serializes objects to/from memory streams:</p>
+<pre class="code"><code class="language-cpp">SPtr&lt;IReflectable&gt; myObject = B3DMakeShared&lt;MyClass&gt;();
+
+BinarySerializer binarySerializer;
+SPtr&lt;MemoryDataStream&gt; stream = B3DMakeShared&lt;MemoryDataStream&gt;();
+binarySerializer.Encode(myObject.get(), stream);
+
+stream-&gt;Seek(0);
+SPtr&lt;IReflectable&gt; myObjectCopy = binarySerializer.Decode(stream, stream-&gt;Size());
+</code></pre><blockquote>
+<p>For advanced serialization options, contexts, and detailed control over the serialization process, see the <a href="../14_advancedRtti.html">Advanced RTTI</a> manual.</p>
+</blockquote>
+<h2 id="casting--queries">Casting &amp; queries</h2>
+<p>Aside from using RTTI for serialization, you can also use it to manually query various information about objects, as well as create and cast object instances.</p>
+<p>Global queries:</p>
+<ul>
+<li><a href="../../../api/groups/RTTI.html#fn-B3DRTTIIsOfType" class="api-ref"><code>B3DRTTIIsOfType</code></a> - Checks if a specific object is of type <em>T</em></li>
+<li><a href="../../../api/groups/RTTI.html#fn-B3DRTTIIsSubclass" class="api-ref"><code>B3DRTTIIsSubclass</code></a> - Checks if a specific object is derived from type <em>T</em></li>
+<li><a href="../../../api/groups/RTTI.html#fn-B3DRTTICreate" class="api-ref"><code>B3DRTTICreate</code></a> - Creates a new object from its type ID</li>
+<li><a href="../../../api/groups/RTTI.html#fn-B3DRTTICast" class="api-ref"><code>B3DRTTICast</code></a> - Casts an object to the specified type if the cast is valid, or returns null otherwise</li>
+</ul>
+<p><strong>IReflectable</strong> queries:</p>
+<ul>
+<li><a href="../../../api/classes/b3d__IReflectable.html#mem-public-GetTypeName" class="api-ref"><code>IReflectable::GetTypeName</code></a> - Gets the name of the object's type</li>
+<li><a href="../../../api/classes/b3d__IReflectable.html#mem-public-GetTypeId" class="api-ref"><code>IReflectable::GetTypeId</code></a> - Gets the type ID of the object's type</li>
+</ul>
+<pre class="code"><code class="language-cpp">IReflectable* myObject = ...;
+
+B3DRTTIIsOfType&lt;Texture&gt;(myObject);
+B3DRTTIIsSubclass&lt;Texture&gt;(myObject);
+B3DRTTICreate(TID_Texture);
+Texture* myTexture = B3DRTTICast&lt;Texture&gt;(myObject);
+
+myObject-&gt;GetTypeName();
+myObject-&gt;GetTypeId();
+</code></pre><h1 id="advanced-rtti">Advanced RTTI</h1>
+<p>For advanced RTTI features including:</p>
+<ul>
+<li>Manually defining fields without macros using RTTI iterators</li>
+<li>Creating custom RTTIPlainType specializations</li>
+<li>Advanced serialization options (shallow, compressed, no-metadata)</li>
+<li>Operation notifications and versioning</li>
+<li>RTTI querying and introspection</li>
+<li>Data block fields</li>
+</ul>
+<p>See the <a href="../14_advancedRtti.html">Advanced RTTI</a> manual.</p>
+
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../../static/search.json&#34;;
+</script>
+<script src="../../../static/js/search.js"></script>
+<script src="../../../static/js/nav.js"></script>
+</body>
+</html>

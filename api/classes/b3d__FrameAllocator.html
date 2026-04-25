@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::FrameAllocator — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">FrameAllocator</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public-FrameAllocator">
+		<code>FrameAllocator(<span class="kw">u32</span> blockSize = kDefaultBlockSize)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--FrameAllocator">
+		<code>~FrameAllocator() <span class="kw">noexcept</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Allocate">
+		<code>Allocate(<span class="kw">u32</span> allocationSize) -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-AllocateAligned">
+		<code>AllocateAligned(<span class="kw">u32</span> allocationSize, <span class="kw">u32</span> alignment) -&gt; <span class="kw">u8</span> *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Free">
+		<code>Free(<span class="kw">u8</span> *data) -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-MarkFrame">
+		<code>MarkFrame() -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Clear">
+		<code>Clear() -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+			
+				
+				<section class="toc-section private">
+					<h4 class="toc-vis-header">Private</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-AllocateBlock">
+		<code>AllocateBlock(<span class="kw">u32</span> wantedSize) -&gt; MemoryBlock *</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-DeallocateBlock">
+		<code>DeallocateBlock(MemoryBlock *block) -&gt; <span class="kw">void</span></code>
+	</a>
+</li>
+					</ul>
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBlockSize">
+		<code><span class="kw">u32</span> mBlockSize</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mBlocks">
+		<code>Vector&lt;MemoryBlock *&gt; mBlocks</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mFreeBlock">
+		<code>MemoryBlock * mFreeBlock</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mNextBlockIndex">
+		<code><span class="kw">u32</span> mNextBlockIndex</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mTotalAllocatedBytes">
+		<code>std::atomic&lt;<span class="kw">u32</span>&gt; mTotalAllocatedBytes</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mLastFrame">
+		<code><span class="kw">void</span> * mLastFrame</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-private-mCurrentFrameDepth">
+		<code><span class="kw">u32</span> mCurrentFrameDepth</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/Memory.html">Memory</a>
+				
+			
+			/ <span>FrameAllocator</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">FrameAllocator</code>
+			</h1>
+			
+			
+			<div class="description"><p>Frame allocator.</p>
+<p>Performs very fast allocations using a bump allocator pattern but can only free all of its memory
+at once. Perfect for allocations that last just a single frame.</p>
+<p>Frames can be nested within each other using <a class="type-ref" href="b3d__FrameAllocator.html#mem-public-MarkFrame">MarkFrame</a>() and <a class="type-ref" href="b3d__FrameAllocator.html#mem-public-Clear">Clear</a>(). Each <a class="type-ref" href="b3d__FrameAllocator.html#mem-public-MarkFrame">MarkFrame</a>() increases the frame depth,
+and <a class="type-ref" href="b3d__FrameAllocator.html#mem-public-Clear">Clear</a>() decreases it. Memory allocated at a specific depth must be freed at the same depth. In debug builds,
+attempting to free memory at a different depth than it was allocated will trigger an assertion.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-public-FrameAllocator" class="member public method">
+	<h4 class="member-name">FrameAllocator</h4>
+	<div class="member-signature">FrameAllocator(<span class="kw">u32</span> blockSize = kDefaultBlockSize)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--FrameAllocator" class="member public method">
+	<h4 class="member-name">~FrameAllocator</h4>
+	<div class="member-signature">~FrameAllocator() <span class="kw">noexcept</span></div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Allocate" class="member public method">
+	<h4 class="member-name">Allocate</h4>
+	<div class="member-signature"><span class="kw">u8</span> *Allocate(<span class="kw">u32</span> allocationSize)</div>
+	<p class="brief">Allocates a new block of memory of the specified size.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>allocationSize</dt><dd>Amount of memory to allocate, in bytes.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-AllocateAligned" class="member public method">
+	<h4 class="member-name">AllocateAligned</h4>
+	<div class="member-signature"><span class="kw">u8</span> *AllocateAligned(<span class="kw">u32</span> allocationSize, <span class="kw">u32</span> alignment)</div>
+	<p class="brief">Allocates a new block of memory of the specified size aligned to the specified boundary.</p>
+	<div class="description"><p>If the aligment is less
+or equal to 16 it is more efficient to use the AllocAligned16() alternative of this method.</p>
+</div>
+	
+	
+	<dl class="params">
+	<dt>allocationSize</dt><dd>Amount of memory to allocate, in bytes.</dd><dt>alignment</dt><dd>Alignment of the allocated memory. Must be power of two.</dd>
+	</dl>
+	
+	
+	
+</div><div id="mem-public-Free" class="member public method">
+	<h4 class="member-name">Free</h4>
+	<div class="member-signature"><span class="kw">void</span> Free(<span class="kw">u8</span> *data)</div>
+	<p class="brief">Deallocates a previously allocated block of memory.</p>
+	
+	
+	
+	
+	
+</div><div id="mem-public-MarkFrame" class="member public method">
+	<h4 class="member-name">MarkFrame</h4>
+	<div class="member-signature"><span class="kw">void</span> MarkFrame()</div>
+	<p class="brief">Marks the beginning of a new frame scope.</p>
+	<div class="description"><p>Increments the frame depth counter.
+The next call to <a class="type-ref" href="b3d__FrameAllocator.html#mem-public-Clear">Clear</a>() will only clear memory allocated past this point.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-Clear" class="member public method">
+	<h4 class="member-name">Clear</h4>
+	<div class="member-signature"><span class="kw">void</span> Clear()</div>
+	<p class="brief">Deallocates all allocated memory since the last call to <a class="type-ref" href="b3d__FrameAllocator.html#mem-public-MarkFrame">MarkFrame</a>() (or all the memory if there was no call
+to <a class="type-ref" href="b3d__FrameAllocator.html#mem-public-MarkFrame">MarkFrame</a>()).</p>
+	<div class="description"><p>Decrements the frame depth counter.</p>
+</div>
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+		
+			
+			<section class="members private">
+				<h2>Private</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-private-AllocateBlock" class="member private method">
+	<h4 class="member-name">AllocateBlock</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__FrameAllocator__MemoryBlock.html">MemoryBlock</a> *AllocateBlock(<span class="kw">u32</span> wantedSize)</div>
+	<p class="brief">Allocates a dynamic block of memory of the wanted size.</p>
+	<div class="description"><p>The exact allocation size might be slightly higher in
+order to store block meta data.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-private-DeallocateBlock" class="member private method">
+	<h4 class="member-name">DeallocateBlock</h4>
+	<div class="member-signature"><span class="kw">void</span> DeallocateBlock(<a class="type-ref" href="b3d__FrameAllocator__MemoryBlock.html">MemoryBlock</a> *block)</div>
+	<p class="brief">Frees a memory block.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-private-mBlockSize" class="member private field">
+	<h4 class="member-name">mBlockSize</h4>
+	<div class="member-signature"><span class="kw">u32</span> mBlockSize</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mBlocks" class="member private field">
+	<h4 class="member-name">mBlocks</h4>
+	<div class="member-signature">Vector&lt;<a class="type-ref" href="b3d__FrameAllocator__MemoryBlock.html">MemoryBlock</a> *&gt; mBlocks</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mFreeBlock" class="member private field">
+	<h4 class="member-name">mFreeBlock</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__FrameAllocator__MemoryBlock.html">MemoryBlock</a> * mFreeBlock</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mNextBlockIndex" class="member private field">
+	<h4 class="member-name">mNextBlockIndex</h4>
+	<div class="member-signature"><span class="kw">u32</span> mNextBlockIndex</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mTotalAllocatedBytes" class="member private field">
+	<h4 class="member-name">mTotalAllocatedBytes</h4>
+	<div class="member-signature">std::atomic&lt;<span class="kw">u32</span>&gt; mTotalAllocatedBytes</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mLastFrame" class="member private field">
+	<h4 class="member-name">mLastFrame</h4>
+	<div class="member-signature"><span class="kw">void</span> * mLastFrame</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-private-mCurrentFrameDepth" class="member private field">
+	<h4 class="member-name">mCurrentFrameDepth</h4>
+	<div class="member-signature"><span class="kw">u32</span> mCurrentFrameDepth</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>

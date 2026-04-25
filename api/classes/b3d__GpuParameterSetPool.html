@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>class b3d::GpuParameterSetPool — Banshee Engine</title>
+<link rel="stylesheet" href="../../static/css/site.css">
+<link rel="stylesheet" href="../../static/vendor/highlight/github.min.css">
+</head>
+<body>
+<header class="site-header">
+	<a class="site-title" href="../../index.html">Banshee Engine Docs</a>
+	<nav class="site-nav">
+		<a href="../../manuals/index.html">Manuals</a>
+		<a href="../index.html">API</a>
+	</nav>
+	<form class="search-form" role="search">
+		<input type="search" id="search-input" placeholder="Search…" autocomplete="off">
+		<div id="search-results" class="search-results" hidden></div>
+	</form>
+</header>
+
+<main class="site-main">
+
+<div class="class-layout">
+	<aside class="class-sidebar" id="class-sidebar">
+		<nav class="class-toc" aria-label="Class members">
+			<h3 class="class-toc-title">GpuParameterSetPool</h3>
+			
+				
+				<section class="toc-section public">
+					<h4 class="toc-vis-header">Public</h4>
+					
+					
+					<h5 class="toc-sub">Methods</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-public--GpuParameterSetPool">
+		<code><span class="kw">virtual</span> ~GpuParameterSetPool() = default</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Create">
+		<code><span class="kw">virtual</span> Create(<span class="kw">const</span> SPtr&lt;GpuPipelineParameterSetLayout&gt; &amp;layout, <span class="kw">u32</span> setIndex, <span class="kw">bool</span> deferredInitialize = <span class="kw">false</span>) = 0 -&gt; SPtr&lt;render::GpuParameterSet&gt;</code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-Reset">
+		<code><span class="kw">virtual</span> Reset() = 0 -&gt; <span class="kw">void</span></code>
+	</a>
+</li><li class="toc-row">
+	<a class="toc-link" href="#mem-public-GetMode">
+		<code>GetMode() <span class="kw">const</span> -&gt; GpuParameterSetPoolMode</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+				</section>
+				
+			
+				
+			
+				
+				<section class="toc-section protected">
+					<h4 class="toc-vis-header">Protected</h4>
+					
+					<h5 class="toc-sub">Constructors</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-GpuParameterSetPool">
+		<code>GpuParameterSetPool(<span class="kw">const</span> GpuParameterSetPoolCreateInformation &amp;createInformation)</code>
+	</a>
+</li>
+					</ul>
+					
+					
+					
+					<h5 class="toc-sub">Fields</h5>
+					<ul class="toc-list">
+						<li class="toc-row">
+	<a class="toc-link" href="#mem-protected-mInformation">
+		<code>GpuParameterSetPoolInformation mInformation</code>
+	</a>
+</li>
+					</ul>
+					
+					
+				</section>
+				
+			
+				
+			
+		</nav>
+	</aside>
+	<div class="class-resize-handle" id="class-resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar"></div>
+
+	<article class="class-article">
+		<nav class="crumbs">
+			<a href="../index.html">API</a>
+			
+				
+					/ <a href="../groups/GpuBackend.html">GpuBackend</a>
+				
+			
+			/ <span>GpuParameterSetPool</span>
+		</nav>
+
+		<header class="class-header">
+			<h1>
+				<span class="kind-label">class</span>
+				<code class="class-qname">GpuParameterSetPool</code>
+			</h1>
+			
+			
+			<div class="description"><p>A pool for allocating GPU parameter sets.</p>
+<p>There are two modes of operation:</p>
+<ul>
+<li>Transient: Used for per-frame allocations. All parameter sets allocated from the pool are deallocated at once.</li>
+<li>Persistent: Used for persistent (multi-frame) allocations. Individual sets are deallocated as the go out of scope.</li>
+</ul>
+<p>Not thread safe. All GpuParameterSets allocated from this pool must be used on the same thread.</p>
+</div>
+			
+		</header>
+
+		
+			
+			<section class="members public">
+				<h2>Public</h2>
+				
+				
+				<h3 class="section-subhead">Methods</h3>
+				<div class="member-list">
+					<div id="mem-public--GpuParameterSetPool" class="member public method">
+	<h4 class="member-name">~GpuParameterSetPool</h4>
+	<div class="member-signature"><span class="kw">virtual</span> ~GpuParameterSetPool() = default</div>
+	
+	
+	
+	
+	
+	
+</div><div id="mem-public-Create" class="member public method">
+	<h4 class="member-name">Create</h4>
+	<div class="member-signature"><span class="kw">virtual</span> SPtr&lt;<a class="type-ref" href="b3d__render__GpuParameterSet.html">render::GpuParameterSet</a>&gt; Create(<span class="kw">const</span> SPtr&lt;<a class="type-ref" href="b3d__GpuPipelineParameterSetLayout.html">GpuPipelineParameterSetLayout</a>&gt; &amp;layout, <span class="kw">u32</span> setIndex, <span class="kw">bool</span> deferredInitialize = <span class="kw">false</span>) = 0</div>
+	<p class="brief">Creates a new parameter set from this pool.</p>
+	
+	
+	
+	<dl class="params">
+	<dt>layout</dt><dd>Layout that describes the GPU parameters for the set.</dd><dt>setIndex</dt><dd>Index of the parameter set that the object will be used for binding parameters for.</dd><dt>deferredInitialize</dt><dd>If true, Initialize() will not be called on the returned object, and the caller
+is expected to call it themselves before first using the object.</dd>
+	</dl>
+	
+	<p class="returns"><strong>Returns:</strong> The created parameter set, or nullptr if allocation failed (e.g., pool exhausted).</p>
+	
+</div><div id="mem-public-Reset" class="member public method">
+	<h4 class="member-name">Reset</h4>
+	<div class="member-signature"><span class="kw">virtual</span> <span class="kw">void</span> Reset() = 0</div>
+	<p class="brief">Resets the pool, freeing all allocated sets at once.</p>
+	<div class="description"><p>Only relevant for transient mode pools.
+After calling <a class="type-ref" href="b3d__GpuParameterSetPool.html#mem-public-Reset">Reset</a>(), all previously allocated parameter sets from this pool become invalid and must not be used.</p>
+</div>
+	
+	
+	
+	
+</div><div id="mem-public-GetMode" class="member public method">
+	<h4 class="member-name">GetMode</h4>
+	<div class="member-signature"><a class="type-ref" href="../enums/b3d__GpuParameterSetPoolMode.html">GpuParameterSetPoolMode</a> GetMode() <span class="kw">const</span></div>
+	<p class="brief">Returns the mode this pool operates in.</p>
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+			</section>
+			
+		
+			
+		
+			
+			<section class="members protected">
+				<h2>Protected</h2>
+				
+				<h3 class="section-subhead">Constructors</h3>
+				<div class="member-list">
+					<div id="mem-protected-GpuParameterSetPool" class="member protected method">
+	<h4 class="member-name">GpuParameterSetPool</h4>
+	<div class="member-signature">GpuParameterSetPool(<span class="kw">const</span> <a class="type-ref" href="b3d__GpuParameterSetPoolCreateInformation.html">GpuParameterSetPoolCreateInformation</a> &amp;createInformation)</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+				
+				<h3 class="section-subhead">Fields</h3>
+				<div class="member-list">
+					<div id="mem-protected-mInformation" class="member protected field">
+	<h4 class="member-name">mInformation</h4>
+	<div class="member-signature"><a class="type-ref" href="b3d__GpuParameterSetPoolInformation.html">GpuParameterSetPoolInformation</a> mInformation</div>
+	
+	
+	
+	
+	
+	
+</div>
+				</div>
+				
+				
+			</section>
+			
+		
+			
+		
+	</article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+	<small>Generated by BansheeDocGenerator.</small>
+</footer>
+
+<script src="../../static/vendor/highlight/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+<script src="../../static/vendor/minisearch.min.js"></script>
+<script>
+	window.BDG_BASE = &#34;../../&#34;;
+	window.BDG_SEARCH_JSON = &#34;../../static/search.json&#34;;
+</script>
+<script src="../../static/js/search.js"></script>
+<script src="../../static/js/nav.js"></script>
+</body>
+</html>
